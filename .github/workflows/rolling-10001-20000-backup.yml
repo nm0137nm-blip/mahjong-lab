@@ -1,0 +1,34 @@
+name: Consolidated encrypted backup for matches 10001 to 20000
+on:
+  pull_request:
+    branches: [project-handoff]
+    paths: ['.github/workflows/rolling-10001-20000-backup.yml','handoff/research-cloud/rolling_backup.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  backup:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: rolling-20000-final-audit-v1
+          run-id: 46355943980
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: /tmp/audit-index
+      - name: Pack exact audited encrypted rolling originals
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          umask 077
+          python3 handoff/research-cloud/rolling_backup.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mahjong-10001-20000-encrypted-backup
+          path: backup-output/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30
