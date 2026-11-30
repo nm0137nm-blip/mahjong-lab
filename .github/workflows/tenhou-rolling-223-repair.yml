@@ -1,0 +1,199 @@
+name: Rolling 20000 missing 223 repair
+on:
+  pull_request:
+    branches: [project-handoff]
+    paths: ['.github/workflows/tenhou-rolling-223-repair.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: tenhou-rolling-223-repair-20261130
+  cancel-in-progress: false
+jobs:
+  pilot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - first: 677
+            last: 677
+          - first: 4940
+            last: 4940
+          - first: 5390
+            last: 5390
+          - first: 5795
+            last: 5795
+          - first: 8822
+            last: 8822
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 1a7852d6bf2ab112b8fa26ba17667cfab777302b
+      - uses: actions/checkout@v4
+        with:
+          ref: 75c87e621b85bc411ef92152f84918a1802dbd2b
+          path: lab
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - uses: actions/download-artifact@v4
+        with:
+          name: corrected-encoder
+          run-id: 44673093075
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: /tmp/fixed-encoder
+      - uses: actions/download-artifact@v4
+        with:
+          name: p1-outer-locked-manifest
+          run-id: 44717123756
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: /tmp/prior-outer
+      - name: Prepare pinned development environment
+        run: |
+          set -euo pipefail
+          cp /tmp/fixed-encoder/encoder-pkg/encoder* lab/assets/mortal/
+          echo '886cb7abb09034dcdf348039d651d63a83cd7edb87d3337a452722c960b9d97a  lab/assets/mortal/encoder.js' | sha256sum -c -
+          echo '0e9dcc57545afb5769d42f372bbd82be5c26941d1e352245b225d62ce0c611bf  lab/assets/mortal/encoder_bg.wasm' | sha256sum -c -
+          mv lab /tmp/lab
+          node --test /tmp/lab/tests/mortal-cpu.test.mjs
+          curl --fail --location --retry 1 --silent --show-error --max-time 160 'https://huggingface.co/xzhe121/Mortal-S42-onnx/resolve/main/model.onnx' -o /tmp/lab/tests/mortal/model.onnx
+          echo '30381bf21389e2d25d3edf48fed11bf772336ef3daeee67d1bdae7fb9dd30cb4  /tmp/lab/tests/mortal/model.onnx' | sha256sum -c -
+          mkdir -p /tmp/probe
+          cd /tmp/probe
+          npm init -y >/dev/null
+          npm install --ignore-scripts --no-audit --no-fund playwright@1.57.0 >/dev/null
+          npx playwright install chromium
+      - name: Generate and encrypt batch
+        env:
+          FIRST: ${{ matrix.first }}
+          LAST: ${{ matrix.last }}
+        run: |
+          set -euo pipefail
+          (cd /tmp/lab && python3 -m http.server 8788 --bind 127.0.0.1 >/tmp/http-log 2>&1) &
+          sleep 2
+          python3 handoff/learning-corpus/collect-1000.py "$FIRST" "$LAST"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tenhou-corpus-rolling-20000-repair-${{ matrix.first }}-${{ matrix.last }}
+          path: corpus-output/
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Delete temporary replay bytes
+        if: always()
+        run: rm -rf /tmp/corpus-stage /tmp/development /tmp/corpus-batch.zip /tmp/corpus-run.log corpus-output
+
+  bulk:
+    needs: pilot
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - first: 678
+            last: 689
+          - first: 690
+            last: 701
+          - first: 702
+            last: 713
+          - first: 714
+            last: 714
+          - first: 4941
+            last: 4952
+          - first: 4953
+            last: 4964
+          - first: 4965
+            last: 4976
+          - first: 4977
+            last: 4988
+          - first: 4989
+            last: 5000
+          - first: 5001
+            last: 5002
+          - first: 5391
+            last: 5402
+          - first: 5403
+            last: 5414
+          - first: 5415
+            last: 5426
+          - first: 5427
+            last: 5438
+          - first: 5439
+            last: 5450
+          - first: 5796
+            last: 5807
+          - first: 5808
+            last: 5819
+          - first: 5820
+            last: 5831
+          - first: 5832
+            last: 5834
+          - first: 8823
+            last: 8834
+          - first: 8835
+            last: 8842
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 1a7852d6bf2ab112b8fa26ba17667cfab777302b
+      - uses: actions/checkout@v4
+        with:
+          ref: 75c87e621b85bc411ef92152f84918a1802dbd2b
+          path: lab
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - uses: actions/download-artifact@v4
+        with:
+          name: corrected-encoder
+          run-id: 44673093075
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: /tmp/fixed-encoder
+      - uses: actions/download-artifact@v4
+        with:
+          name: p1-outer-locked-manifest
+          run-id: 44717123756
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: /tmp/prior-outer
+      - name: Prepare pinned development environment
+        run: |
+          set -euo pipefail
+          cp /tmp/fixed-encoder/encoder-pkg/encoder* lab/assets/mortal/
+          echo '886cb7abb09034dcdf348039d651d63a83cd7edb87d3337a452722c960b9d97a  lab/assets/mortal/encoder.js' | sha256sum -c -
+          echo '0e9dcc57545afb5769d42f372bbd82be5c26941d1e352245b225d62ce0c611bf  lab/assets/mortal/encoder_bg.wasm' | sha256sum -c -
+          mv lab /tmp/lab
+          node --test /tmp/lab/tests/mortal-cpu.test.mjs
+          curl --fail --location --retry 1 --silent --show-error --max-time 160 'https://huggingface.co/xzhe121/Mortal-S42-onnx/resolve/main/model.onnx' -o /tmp/lab/tests/mortal/model.onnx
+          echo '30381bf21389e2d25d3edf48fed11bf772336ef3daeee67d1bdae7fb9dd30cb4  /tmp/lab/tests/mortal/model.onnx' | sha256sum -c -
+          mkdir -p /tmp/probe
+          cd /tmp/probe
+          npm init -y >/dev/null
+          npm install --ignore-scripts --no-audit --no-fund playwright@1.57.0 >/dev/null
+          npx playwright install chromium
+      - name: Generate and encrypt batch
+        env:
+          FIRST: ${{ matrix.first }}
+          LAST: ${{ matrix.last }}
+        run: |
+          set -euo pipefail
+          (cd /tmp/lab && python3 -m http.server 8788 --bind 127.0.0.1 >/tmp/http-log 2>&1) &
+          sleep 2
+          python3 handoff/learning-corpus/collect-1000.py "$FIRST" "$LAST"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tenhou-corpus-rolling-20000-repair-${{ matrix.first }}-${{ matrix.last }}
+          path: corpus-output/
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Delete temporary replay bytes
+        if: always()
+        run: rm -rf /tmp/corpus-stage /tmp/development /tmp/corpus-batch.zip /tmp/corpus-run.log corpus-output
+
