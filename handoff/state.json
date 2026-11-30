@@ -5563,7 +5563,7 @@
         "head": "fad887742efe3fe0b851704647c77d54d6f03570",
         "branch": "feat/rolling-10001-20000-single-backup-20261201",
         "run": 46521053675,
-        "status": "SINGLE_BACKUP_PASS_CHAT_TRANSFER_LIMIT",
+        "status": "FOUR_PARTS_HASH_VERIFIED_LIBRARY_UPLOADS_SUCCEEDED_USER_DEVICE_DOWNLOAD_FAILED",
         "matches": 10000,
         "archives": 188,
         "plannedParts": 2,
@@ -5580,9 +5580,34 @@
           "branch": "feat/rolling-10001-20000-chat-files-20261201",
           "head": "bfe04c4504f220b062c1d1235eea3fe1c131fa05",
           "run": 46525381124,
-          "status": "in_progress",
+          "status": "success",
           "parts": 4,
-          "scope": "4 independent ZIPs ~350MB each plus small index; exact 188 archive hashes and 10000 match coverage; transfer each via GitHub artifact download connector to chat file; verify size/hash before handoff. User cannot open GitHub link."
+          "scope": "4 independent ZIPs ~350MB each plus small index; exact 188 archive hashes and 10000 match coverage; transfer each via GitHub artifact download connector to chat file; verify size/hash before handoff. User cannot open GitHub link.",
+          "artifacts": [
+            15428672739,
+            15429895849,
+            15430435557,
+            15430185718
+          ],
+          "hashAndCRCVerifiedLocally": true,
+          "libraryFolder": "/麻雀LAB/追加10000半荘暗号化原本20261201",
+          "libraryFileIds": [
+            "libfile_3b41e95a2f44819196dc559dfa818354",
+            "libfile_d30283acca7c81919c8928e58fcbd95b",
+            "libfile_8413aa773de48191aedc58404be66248",
+            "libfile_490b97e2e02c81918e4e9ddaef06bbc4"
+          ],
+          "auditIndexLibraryId": "libfile_3f15a588c76c8191bdd8663f5db4d79b",
+          "libraryUploadsSucceeded": 5,
+          "libraryReadbackVerified": false,
+          "userDeviceSaveVerified": false
+        },
+        "smallParts": {
+          "status": "LOCAL_16_ZIPS_REPACKED_ALL_ORIGINAL_SHA_AND_CRC_PASS",
+          "matches": 10000,
+          "archives": 188,
+          "maxPartBytes": 89382403,
+          "scope": "same encrypted originals; no decrypt; direct user download alternative not verified"
         }
       }
     }
