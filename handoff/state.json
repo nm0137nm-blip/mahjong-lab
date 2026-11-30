@@ -4691,7 +4691,7 @@
             }
           },
           "cloudRecovery": {
-            "status": "DETERMINISTIC_REPLAY_PILOT_PASS_FULL_FEATURE_PILOT_RUNNING",
+            "status": "INITIAL_970_CIPHERTEXT_AUDIT_PASS_EXTENSION_PILOT_NAMESPACE_FIX",
             "replay": {
               "pr": 110,
               "run": 46326622369,
@@ -4710,7 +4710,45 @@
               "scope": "v6 actual feature pipeline, no raw outputs, aggregate receipts only",
               "verifiedComplete": false
             },
-            "constraints": "Standard public Linux runners only, no corpus/key uploads, no holdout, no paid APIs, no main/Pages changes. Existing saved v6 results remain valid; rebuild only via exact identity gates. Full bulk and encrypted retention not yet validated."
+            "constraints": "Standard public Linux runners only, no corpus/key uploads, no holdout, no paid APIs, no main/Pages changes. Existing saved v6 results remain valid; rebuild only via exact identity gates. Full bulk and encrypted retention not yet validated.",
+            "initialSweep": {
+              "run": 46336901428,
+              "matches": 970,
+              "artifacts": 32,
+              "receiptAuditRun": 46355996535,
+              "receiptAuditJob": 141640100684,
+              "ciphertextCoverageVerified": true,
+              "plaintextRestoreVerified": false
+            },
+            "extension": {
+              "pr": 115,
+              "failedRun": 46355996535,
+              "failedPilotJobs": [
+                141640201142,
+                141640201207
+              ],
+              "cause": "Original fold keys ext versus ledger extension; exact set mismatch 6020 each",
+              "fixCommit": "444805b775eca5e3c02d3fa2efcf91433660a742",
+              "verified": false
+            },
+            "corpus20000": {
+              "pr": 116,
+              "run": 46355943980,
+              "job": 141639935053,
+              "matches": 20000,
+              "archives": 375,
+              "archiveBytes": 2806028091,
+              "indexSha256": "e9c37805e1aaa559b92b7b2be804d042266ca57ea9c0867c0d2bcfc102b3dbd9",
+              "transportMismatch": 0,
+              "missing": 0,
+              "duplicates": 0,
+              "split": {
+                "development": 15657,
+                "confirmation": 4333,
+                "qa": 10
+              },
+              "scope": "Encrypted transport and commitments only; second 10000 independent content audit and durable backup not verified"
+            }
           }
         }
       }
