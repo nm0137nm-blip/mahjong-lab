@@ -29,7 +29,8 @@ def main():
  m=json.loads(ident);assert len(m['rows'])==6990
  expected={r['shard']:r for r in m['rows'] if r['namespace']=='extension'}
  assert len(expected)==6020 and set(ids)<=set(expected)
- manifest_keys={(r['namespace'],r['shard']) for r in m['rows']}
+ assert {r['namespace'] for r in m['rows']}=={'initial','extension'}
+ manifest_keys={('ext' if r['namespace']=='extension' else 'initial',r['shard']) for r in m['rows']}
  fold_keys=set(e.FOLD)
  log('fold_identity_diagnostic',{'fold_key_count':len(fold_keys),'manifest_count':len(manifest_keys),'missing_count':len(manifest_keys-fold_keys),'extra_count':len(fold_keys-manifest_keys),'fold_namespaces':dict(collections.Counter(str(k[0]) for k in fold_keys)),'manifest_namespaces':dict(collections.Counter(k[0] for k in manifest_keys))})
  assert fold_keys==manifest_keys and len(e.FOLD)==6990
@@ -50,12 +51,12 @@ def main():
  frames=[];states=[];counts=collections.Counter();groups=set()
  with zipfile.ZipFile(p,'w',compression=zipfile.ZIP_DEFLATED) as z,zipfile.ZipFile(w,'w',compression=zipfile.ZIP_DEFLATED) as zw:
   for i in ids:
-   assert ('extension',i) in e.FOLD
+   assert ('ext',i) in e.FOLD
    base=pathlib.Path('/tmp/corpus-stage')/str(i)
    raw=(base/'paipu.json').read_bytes()
-   z.writestr(f'extension/{i}/paipu.json',raw)
-   zw.writestr(f'extension/{i}/wallOrder.json',(base/'wallOrder.json').read_bytes())
-   a,b,c=e.replay(orjson.loads(raw),i,e.FOLD['extension',i]);g=set(map(int,a[:,e.COLS.index('group')]));assert len(g)==1 and not g.intersection(groups);groups.update(g);frames.append(a);states.append(b);counts.update(c)
+   z.writestr(f'ext/{i}/paipu.json',raw)
+   zw.writestr(f'ext/{i}/wallOrder.json',(base/'wallOrder.json').read_bytes())
+   a,b,c=e.replay(orjson.loads(raw),i,e.FOLD['ext',i]);g=set(map(int,a[:,e.COLS.index('group')]));assert len(g)==1 and not g.intersection(groups);groups.update(g);frames.append(a);states.append(b);counts.update(c)
  a=np.concatenate(frames);st=np.concatenate(states);dst=e.OUT/(p.stem+'.npz')
  np.savez_compressed(dst,rows=a,states=st);dst.with_suffix('.json').write_text(json.dumps({'matches':n,'rows':len(a)}))
  log('base',{'matches':n,'rows':len(a),'counts':dict(counts)})
