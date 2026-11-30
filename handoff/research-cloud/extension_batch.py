@@ -29,8 +29,10 @@ def main():
  m=json.loads(ident);assert len(m['rows'])==6990
  expected={r['shard']:r for r in m['rows'] if r['namespace']=='extension'}
  assert len(expected)==6020 and set(ids)<=set(expected)
- assert set(e.FOLD)=={(r['namespace'],r['shard']) for r in m['rows']}
- assert len(e.FOLD)==6990
+ manifest_keys={(r['namespace'],r['shard']) for r in m['rows']}
+ fold_keys=set(e.FOLD)
+ log('fold_identity_diagnostic',{'fold_key_count':len(fold_keys),'manifest_count':len(manifest_keys),'missing_count':len(manifest_keys-fold_keys),'extra_count':len(fold_keys-manifest_keys),'fold_namespaces':dict(collections.Counter(str(k[0]) for k in fold_keys)),'manifest_namespaces':dict(collections.Counter(k[0] for k in manifest_keys))})
+ assert fold_keys==manifest_keys and len(e.FOLD)==6990
  rows=json.loads(pathlib.Path('corpus-output/summary.json').read_text())['rows']
  assert [r['shard'] for r in rows]==ids
  for r in rows:
