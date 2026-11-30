@@ -1,0 +1,27 @@
+name: Final 20000 encrypted corpus audit
+on:
+  pull_request:
+    branches: [project-handoff]
+    paths: ['.github/workflows/rolling-20000-final-audit.yml','handoff/research-cloud/rolling_final_audit.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify complete encrypted corpus and frozen partition commitments
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          umask 077
+          python3 handoff/research-cloud/rolling_final_audit.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rolling-20000-final-audit-v1
+          path: rolling-audit-output/
+          if-no-files-found: error
+          retention-days: 30
