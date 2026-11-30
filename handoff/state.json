@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "PR112 run46333804741: require 6990 development-only identity commitments and exact split hash; validate rolling partial prefixes (223 missing per logs). Then implement bounded feature batch and encrypted outputs, verify exact per-match identity and selected-to-candidate join. No confirmation/QA regeneration, no paid work, no main change. Prior 191-match local v6 audit preserved.",
+    "next": "Check PR113 initial 970 gated run; repair pilot output issues and verify exact identities, archive output and selected candidate equality. If both pilots pass, bulk starts automatically; reconcile exact 970 coverage and verify encrypted outputs. Prepare extension 6020 group/fold mapping pilot (no QA/confirmation) and only then scale. Rolling 223 missing confirmed from original partial summaries; repair separate, not primary feature work. No paid work or main change.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -5255,7 +5255,7 @@
       "mainMerged": false
     },
     "cloudFeatureContinuation": {
-      "status": "TWO_MATCH_FULL_FEATURE_PILOT_PASS_MANIFEST_AUDIT_QUEUED",
+      "status": "IDENTITY_MANIFEST_PASS_GATED_INITIAL_SWEEP_LAUNCHED",
       "pr": 111,
       "branch": "feat/research-cloud-feature-pilot-20261130",
       "head": "65d69389f045929d989e3c8a523c351e04f1b2fc",
@@ -5283,13 +5283,15 @@
       },
       "identityManifest": {
         "pr": 112,
-        "head": "09bf0eb88d12aa7d5622fae113da5b3bf8b30f52",
-        "run": 46333804741,
-        "status": "queued",
-        "targetDevelopment": 6990,
+        "head": "8b3c31a6b078836b9459d8713fb8449504d56357",
+        "run": 46334883746,
+        "artifact": 15339073504,
+        "manifestSha256": "bbf7e5dfef463ff1111efa44ed87fed2746fd1c00f41bd38e5ef3c2400b3527d",
+        "status": "success",
+        "development": 6990,
         "qaExported": 0,
         "confirmationExported": 0,
-        "scope": "encrypted transport and existing metadata only; no decryption, no raw data export"
+        "scope": "encrypted originals and metadata; no decryption"
       },
       "rollingAudit": {
         "run": 45709695837,
@@ -5327,10 +5329,30 @@
             8842
           ]
         ],
-        "verifiedArtifactContents": false,
+        "verifiedArtifactContents": true,
         "reason": "TimeoutError, stage not established",
-        "decision": "verify partial archive prefixes before retry, never count nominal ranges as content audited"
-      }
+        "decision": "verify partial archive prefixes before retry, never count nominal ranges as content audited",
+        "verificationScope": "five encrypted archive transport/summary prefixes, no decryption",
+        "missingConfirmed": 223,
+        "partialVerified": 97
+      },
+      "initialSweep": {
+        "pr": 113,
+        "branch": "feat/research-cloud-initial-sweep-20261130",
+        "head": "f51acb9cb2852ad2a829eb1ac956595ab522c4f6",
+        "run": 46336901428,
+        "status": "queued",
+        "planned": 970,
+        "pilot": 10,
+        "bulk": 960,
+        "bulkJobs": 30,
+        "maxParallel": 8,
+        "gate": "both pilot jobs pass exact identity, 637-column audit, encrypted result artifact upload before bulk",
+        "scope": "initial-only, all original development IDs except 427–456; no QA/confirmation, no paid API, no main change",
+        "retentionDays": 30,
+        "limitations": "artifact readback and downstream model ingestion not yet validated; extension mapping needs separate gated pilot; do not count duplicate cloud replay as additional corpus"
+      },
+      "userDecision20261130": "User explicitly authorizes entering large calculation automatically after gates, no intermediate approval/report necessary."
     }
   },
   "previous_runs": [
