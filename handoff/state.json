@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "Finish PR116 full encrypted 20000 archive audit run 46355943980; inspect logs and receipt, resolve failures without opening holdout, preserve archive index. Initial 970 complete and receipt gate passed. PR115 extension pilot failed strict fold key equality; inspect aggregate diagnostic retry, resolve only verified namespace/key mapping, retain frozen fold assignments and exact development whitelist; bulk only after pilot. No paid API/main change.",
+    "next": "Check PR117 exact missing 160 repair gate and batch outcomes, then audit exact 6990 union of initial, extension and repair ciphertext receipts and aggregate candidate checks; no model training until full feature gate and secure intake. 20000 encrypted archive audit passed; second batch durable backup/content audit pending. No QA/confirmation use, no new paid work, no main changes.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -5350,7 +5350,7 @@
       "replayIdentityRun": 46326622369,
       "scope": "Initial development shards 1 and 2 only, no QA or confirmation, no bulk launch, no paid API or main change",
       "next": "Inspect new run; repair portability issues without changing feature definitions, require exact selected-to-candidate equality and all identity hashes before scaling. Build development-only identity manifest; do not regenerate holdout. Rolling 20k run 45709695837 completed failure; exact successful coverage not yet reconciled.",
-      "observed": "2026-11-30T13:09:00+09:00",
+      "observed": "2026-12-01T06:49:00+09:00",
       "pilotResult": {
         "run": 46333405336,
         "job": 141568158022,
@@ -5477,28 +5477,86 @@
       "extensionSweep": {
         "pr": 115,
         "branch": "feat/research-cloud-extension-sweep-20261130",
-        "head": "23681564b205a4f0218f345b8385dffe72681cbc",
-        "run": 46355996535,
-        "status": "PILOT_FOLD_KEY_GATE_FAILURE_DIAGNOSTIC_RETRY",
+        "head": "5c97244e22136c45d6c9a032931ccebacd86bfef",
+        "run": 46372155218,
+        "status": "5860_SAVED_160_TIMEOUT_REPAIR_PENDING",
         "planned": 6020,
         "pilot": 10,
         "bulk": 6010,
         "maxParallel": 8,
         "gate": "first run 46336901428 succeeds, exact 970 IDs in 32 artifact receipts, ciphertext hashes verified, then extension pilot 10 succeeds before remaining 6010. Gate waits at most 60min then fails closed.",
-        "scope": "development whitelist exact original seed, log, paipu and wall hash; frozen FOLD key set; no QA/confirmation replay, no paid API, no main change",
+        "scope": "allowlisted development only; fold alias ext and +10000 group mapping verified by pilot; exact original replay and selected-candidate checks passed for successful batches; ciphertext readback pending",
         "limitations": "extension mapping and independent full pilot not yet validated; no bulk claimed started; monitor gate timeout and retry only if appropriate",
         "priorRun": 46354833191,
-        "diagnosis": "First extension pilot fails at strict frozen FOLD key equality; added aggregate namespace/count diagnostics, retained strict equality; no bulk started."
+        "diagnosis": "First extension pilot fails at strict frozen FOLD key equality; added aggregate namespace/count diagnostics, retained strict equality; no bulk started.",
+        "attempt": 2,
+        "completed": 5860,
+        "successArtifacts": 185,
+        "failedBatches": 5,
+        "failedJobIds": [
+          142116456382,
+          142116463169,
+          142116473257,
+          142116478098,
+          142116490346
+        ],
+        "failedRanges": [
+          [
+            497,
+            543
+          ],
+          [
+            2114,
+            2157
+          ],
+          [
+            4666,
+            4713
+          ],
+          [
+            5380,
+            5432
+          ],
+          [
+            8474,
+            8525
+          ]
+        ]
       },
       "rollingFinalAudit": {
         "pr": 116,
         "branch": "feat/rolling-20000-final-audit-20261130",
         "head": "f907ebf5a9bc4f7bbf570217053f57f69c70029b",
         "run": 46355943980,
-        "status": "queued",
+        "status": "PASS",
         "plannedMatches": 20000,
         "plannedArchives": 375,
-        "scope": "Encrypted outer transport, ZIP CRC, CMS hashes, unique seed/log/paipu/wall commitments, exact original/repair union and partition metadata. No decryption or holdout content inspection. One runner; no paid API or main change."
+        "scope": "outer archive and recorded commitments only; second 10000 independent plaintext audit and durable backup not complete",
+        "matches": 20000,
+        "archives": 375,
+        "archiveBytes": 2806028091,
+        "archiveIndexSha256": "e9c37805e1aaa559b92b7b2be804d042266ca57ea9c0867c0d2bcfc102b3dbd9",
+        "missing": 0,
+        "duplicates": 0,
+        "transportMismatch": 0,
+        "split": {
+          "development": 15657,
+          "confirmation": 4333,
+          "qa": 10
+        }
+      },
+      "extensionRepair": {
+        "pr": 117,
+        "head": "96356630cdfe17573407856d6269adba9355f1ec",
+        "branch": "fix/research-cloud-extension-160-repair-20261201",
+        "run": 46520675822,
+        "status": "queued",
+        "planned": 160,
+        "batchSize": 8,
+        "batches": 20,
+        "maxParallel": 8,
+        "change": "model readiness timeout 120->180s only; fixed original identity and feature gates; no new seeds",
+        "gate": "185 distinct live artifacts, exact 5 missing frozen whitelist batches, repair only those; audit union after success"
       }
     }
   },
