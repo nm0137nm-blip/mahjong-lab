@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "Check PR111 run46333405336; full feature pilot after directory permission fix. Require selected-to-candidate equality and exact identity hashes, then development-only frozen identity manifest and bounded batches. Investigate rolling 20k failure separately; no confirmation/QA regeneration, no new paid work or main change.",
+    "next": "PR112 run46333804741: require 6990 development-only identity commitments and exact split hash; validate rolling partial prefixes (223 missing per logs). Then implement bounded feature batch and encrypted outputs, verify exact per-match identity and selected-to-candidate join. No confirmation/QA regeneration, no paid work, no main change. Prior 191-match local v6 audit preserved.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -5255,7 +5255,7 @@
       "mainMerged": false
     },
     "cloudFeatureContinuation": {
-      "status": "RUNNING_PORTABILITY_FIX_NOT_FEATURE_PASS",
+      "status": "TWO_MATCH_FULL_FEATURE_PILOT_PASS_MANIFEST_AUDIT_QUEUED",
       "pr": 111,
       "branch": "feat/research-cloud-feature-pilot-20261130",
       "head": "65d69389f045929d989e3c8a523c351e04f1b2fc",
@@ -5267,7 +5267,70 @@
       "replayIdentityRun": 46326622369,
       "scope": "Initial development shards 1 and 2 only, no QA or confirmation, no bulk launch, no paid API or main change",
       "next": "Inspect new run; repair portability issues without changing feature definitions, require exact selected-to-candidate equality and all identity hashes before scaling. Build development-only identity manifest; do not regenerate holdout. Rolling 20k run 45709695837 completed failure; exact successful coverage not yet reconciled.",
-      "observed": "2026-11-30T10:12:00+09:00"
+      "observed": "2026-11-30T10:15:40+09:00",
+      "pilotResult": {
+        "run": 46333405336,
+        "job": 141568158022,
+        "matches": 2,
+        "hands": 17,
+        "decisions": 704,
+        "columns": 637,
+        "ordinary": 7601,
+        "reach": 81,
+        "selectedChecks": 704,
+        "mismatch": 0,
+        "scope": "cloud portability and selected-to-candidate audit; not independent complete feature or model certification"
+      },
+      "identityManifest": {
+        "pr": 112,
+        "head": "09bf0eb88d12aa7d5622fae113da5b3bf8b30f52",
+        "run": 46333804741,
+        "status": "queued",
+        "targetDevelopment": 6990,
+        "qaExported": 0,
+        "confirmationExported": 0,
+        "scope": "encrypted transport and existing metadata only; no decryption, no raw data export"
+      },
+      "rollingAudit": {
+        "run": 45709695837,
+        "totalJobs": 163,
+        "success": 158,
+        "failure": 5,
+        "failedPartialArtifacts": [
+          15071174802,
+          15091401737,
+          15093651084,
+          15094459982,
+          15119967352
+        ],
+        "logDerivedPartial": 97,
+        "logDerivedMissing": 223,
+        "missingRanges": [
+          [
+            677,
+            714
+          ],
+          [
+            4940,
+            5002
+          ],
+          [
+            5390,
+            5450
+          ],
+          [
+            5795,
+            5834
+          ],
+          [
+            8822,
+            8842
+          ]
+        ],
+        "verifiedArtifactContents": false,
+        "reason": "TimeoutError, stage not established",
+        "decision": "verify partial archive prefixes before retry, never count nominal ranges as content audited"
+      }
     }
   },
   "previous_runs": [
