@@ -5557,6 +5557,21 @@
         "maxParallel": 8,
         "change": "model readiness timeout 120->180s only; fixed original identity and feature gates; no new seeds",
         "gate": "185 distinct live artifacts, exact 5 missing frozen whitelist batches, repair only those; audit union after success"
+      },
+      "rollingBackup": {
+        "pr": 118,
+        "head": "fad887742efe3fe0b851704647c77d54d6f03570",
+        "branch": "feat/rolling-10001-20000-single-backup-20261201",
+        "run": 46521053675,
+        "status": "in_progress",
+        "matches": 10000,
+        "archives": 188,
+        "plannedParts": 2,
+        "plannedDownloadCount": 1,
+        "scope": "only additional 10001–20000 rolling originals, audited source hashes, encrypted original ZIPs and recovery indexes; no private key; no decryption",
+        "retentionDays": 30,
+        "userPreference": "minimize number of downloaded files",
+        "next": "verify receipt, exact 10000 coverage and artifact availability; provide single Actions download link; user save not yet verified"
       }
     }
   },
