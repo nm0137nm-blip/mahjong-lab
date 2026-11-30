@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "Check PR113 initial 970 gated run; repair pilot output issues and verify exact identities, archive output and selected candidate equality. If both pilots pass, bulk starts automatically; reconcile exact 970 coverage and verify encrypted outputs. Prepare extension 6020 group/fold mapping pilot (no QA/confirmation) and only then scale. Rolling 223 missing confirmed from original partial summaries; repair separate, not primary feature work. No paid work or main change.",
+    "next": "Check PR113 initial 970 gated run; repair pilot output issues and verify exact identities, archive output and selected candidate equality. If both pilots pass, bulk starts automatically; reconcile exact 970 coverage and verify encrypted outputs. Prepare extension 6020 group/fold mapping pilot (no QA/confirmation) and only then scale. Rolling 223 missing confirmed from original partial summaries; repair separate, not primary feature work. No paid work or main change. Parallel rolling PR114: check repair run 46337486983 and only count new verified shards after exact coverage and audit; prioritize feature sweep.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -5352,7 +5352,23 @@
         "retentionDays": 30,
         "limitations": "artifact readback and downstream model ingestion not yet validated; extension mapping needs separate gated pilot; do not count duplicate cloud replay as additional corpus"
       },
-      "userDecision20261130": "User explicitly authorizes entering large calculation automatically after gates, no intermediate approval/report necessary."
+      "userDecision20261130": "User explicitly authorizes entering large calculation automatically after gates, no intermediate approval/report necessary.",
+      "rollingRepair": {
+        "pr": 114,
+        "branch": "fix/tenhou-rolling-223-repair-20261130",
+        "head": "2baa532e870682ed409e50687df744bf8bb75cf9",
+        "run": 46337486983,
+        "status": "queued",
+        "planned": 223,
+        "pilot": 5,
+        "bulk": 218,
+        "bulkJobs": 21,
+        "maxParallel": 4,
+        "originalCollector": "1a7852d6bf2ab112b8fa26ba17667cfab777302b",
+        "scope": "only missing spans from PR112 verified encrypted summary; original namespace, split, seeds, model and rules; no confirmation analysis",
+        "priority": "feature sweep max8 remains primary; monitor competing capacity; no paid runners or API",
+        "gate": "five isolated previous first failed shards pass before remaining 218; audit exact union and encrypted transport before claiming cumulative 20000"
+      }
     }
   },
   "previous_runs": [
