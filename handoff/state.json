@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "Check PR117 exact missing 160 repair gate and batch outcomes, then audit exact 6990 union of initial, extension and repair ciphertext receipts and aggregate candidate checks; no model training until full feature gate and secure intake. 20000 encrypted archive audit passed; second batch durable backup/content audit pending. No QA/confirmation use, no new paid work, no main changes.",
+    "next": "Monitor PR120 final eight repair and full 6990 encrypted receipt audit run 46527725163. If any replay fails, preserve successes and retry only missing; after receipt audit pass, arrange secure feature intake, independent checks, and leakage-safe modeling. Rolling original backup 4 library parts saved, user downloading 16-part equivalent; independent readback not yet proven. No paid work/main change.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -5550,13 +5550,27 @@
         "head": "96356630cdfe17573407856d6269adba9355f1ec",
         "branch": "fix/research-cloud-extension-160-repair-20261201",
         "run": 46520675822,
-        "status": "queued",
+        "status": "152_SAVED_8_REMAIN",
         "planned": 160,
         "batchSize": 8,
         "batches": 20,
         "maxParallel": 8,
         "change": "model readiness timeout 120->180s only; fixed original identity and feature gates; no new seeds",
-        "gate": "185 distinct live artifacts, exact 5 missing frozen whitelist batches, repair only those; audit union after success"
+        "gate": "185 distinct live artifacts, exact 5 missing frozen whitelist batches, repair only those; audit union after success",
+        "completed": 152,
+        "successArtifacts": 19,
+        "failedJob": 142208371956,
+        "failedShards": [
+          2114,
+          2115,
+          2117,
+          2118,
+          2119,
+          2120,
+          2121,
+          2123
+        ],
+        "reason": "180s replay timeout, feature stage not reached"
       },
       "rollingBackup": {
         "pr": 118,
@@ -5609,6 +5623,19 @@
           "maxPartBytes": 89382403,
           "scope": "same encrypted originals; no decrypt; direct user download alternative not verified"
         }
+      },
+      "finalRepairAudit": {
+        "pr": 120,
+        "head": "cf4144b5d1e5c92f9f5c120a3097bbfbce3e90dc",
+        "branch": "fix/research-cloud-final8-audit-20261201",
+        "run": 46527725163,
+        "status": "queued",
+        "completedMatchesBefore": 6982,
+        "remaining": 8,
+        "maxParallel": 8,
+        "change": "single match per runner; readiness wait 240 seconds; original frozen feature and identity checks",
+        "gate": "Verify exactly 8 missing from previous 185+19 extension artifacts, then repair; all 8 success required before exact 6990 coverage and encrypted 244 archive SHA/CRC/CMS receipt aggregate audit",
+        "limits": "No private key, no plaintext independent audit or model training certification. No confirmation/QA replay or paid API."
       }
     }
   },
