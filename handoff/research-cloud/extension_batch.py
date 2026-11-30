@@ -56,7 +56,7 @@ def main():
    raw=(base/'paipu.json').read_bytes()
    z.writestr(f'ext/{i}/paipu.json',raw)
    zw.writestr(f'ext/{i}/wallOrder.json',(base/'wallOrder.json').read_bytes())
-   a,b,c=e.replay(orjson.loads(raw),i,e.FOLD['ext',i]);g=set(map(int,a[:,e.COLS.index('group')]));assert len(g)==1 and not g.intersection(groups);groups.update(g);frames.append(a);states.append(b);counts.update(c)
+   a,b,c=e.replay(orjson.loads(raw),i+10000,e.FOLD['ext',i]);g=set(map(int,a[:,e.COLS.index('group')]));assert g=={i+10000} and not g.intersection(groups);groups.update(g);frames.append(a);states.append(b);counts.update(c)
  a=np.concatenate(frames);st=np.concatenate(states);dst=e.OUT/(p.stem+'.npz')
  np.savez_compressed(dst,rows=a,states=st);dst.with_suffix('.json').write_text(json.dumps({'matches':n,'rows':len(a)}))
  log('base',{'matches':n,'rows':len(a),'counts':dict(counts)})
