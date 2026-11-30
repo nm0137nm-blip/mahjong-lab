@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "Check PR113 initial 970 gated run; repair pilot output issues and verify exact identities, archive output and selected candidate equality. If both pilots pass, bulk starts automatically; reconcile exact 970 coverage and verify encrypted outputs. Prepare extension 6020 group/fold mapping pilot (no QA/confirmation) and only then scale. Rolling 223 missing confirmed from original partial summaries; repair separate, not primary feature work. No paid work or main change. Parallel rolling PR114: check repair run 46337486983 and only count new verified shards after exact coverage and audit; prioritize feature sweep.",
+    "next": "Check initial sweep 46336901428 failed-job retry (649–680); validate exact 970 coverage and encrypted outputs, then extension 6020 group/fold mapping pilot before scale. Rolling repair 46337486983 success 223/223; audit full original+repair archive exact coverage and encrypted transport, no decryption of confirmation, no new paid work or main change.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -5267,7 +5267,7 @@
       "replayIdentityRun": 46326622369,
       "scope": "Initial development shards 1 and 2 only, no QA or confirmation, no bulk launch, no paid API or main change",
       "next": "Inspect new run; repair portability issues without changing feature definitions, require exact selected-to-candidate equality and all identity hashes before scaling. Build development-only identity manifest; do not regenerate holdout. Rolling 20k run 45709695837 completed failure; exact successful coverage not yet reconciled.",
-      "observed": "2026-11-30T10:15:40+09:00",
+      "observed": "2026-11-30T13:09:00+09:00",
       "pilotResult": {
         "run": 46333405336,
         "job": 141568158022,
@@ -5341,7 +5341,7 @@
         "branch": "feat/research-cloud-initial-sweep-20261130",
         "head": "f51acb9cb2852ad2a829eb1ac956595ab522c4f6",
         "run": 46336901428,
-        "status": "queued",
+        "status": "FAILED_ONE_BATCH_RETRY_REQUEST_ACCEPTED",
         "planned": 970,
         "pilot": 10,
         "bulk": 960,
@@ -5350,7 +5350,18 @@
         "gate": "both pilot jobs pass exact identity, 637-column audit, encrypted result artifact upload before bulk",
         "scope": "initial-only, all original development IDs except 427–456; no QA/confirmation, no paid API, no main change",
         "retentionDays": 30,
-        "limitations": "artifact readback and downstream model ingestion not yet validated; extension mapping needs separate gated pilot; do not count duplicate cloud replay as additional corpus"
+        "limitations": "artifact readback and downstream model ingestion not yet validated; extension mapping needs separate gated pilot; do not count duplicate cloud replay as additional corpus",
+        "completedMatches": 938,
+        "successJobs": 31,
+        "failedJobs": 1,
+        "savedArtifacts": 31,
+        "failedRange": [
+          649,
+          680
+        ],
+        "failedJob": 141582307334,
+        "diagnosis": "shard 649 completed, runner exit on next shard after ~121s; exact underlying timeout cause unconfirmed; no feature output for failed batch",
+        "retry": "rerun only failed job request accepted; verify latest attempt and existing successful artifacts before exact coverage"
       },
       "userDecision20261130": "User explicitly authorizes entering large calculation automatically after gates, no intermediate approval/report necessary.",
       "rollingRepair": {
@@ -5358,7 +5369,7 @@
         "branch": "fix/tenhou-rolling-223-repair-20261130",
         "head": "2baa532e870682ed409e50687df744bf8bb75cf9",
         "run": 46337486983,
-        "status": "queued",
+        "status": "ALL_223_GENERATED_SUCCESS_FINAL_AUDIT_PENDING",
         "planned": 223,
         "pilot": 5,
         "bulk": 218,
@@ -5367,7 +5378,12 @@
         "originalCollector": "1a7852d6bf2ab112b8fa26ba17667cfab777302b",
         "scope": "only missing spans from PR112 verified encrypted summary; original namespace, split, seeds, model and rules; no confirmation analysis",
         "priority": "feature sweep max8 remains primary; monitor competing capacity; no paid runners or API",
-        "gate": "five isolated previous first failed shards pass before remaining 218; audit exact union and encrypted transport before claiming cumulative 20000"
+        "gate": "five isolated previous first failed shards pass before remaining 218; audit exact union and encrypted transport before claiming cumulative 20000",
+        "completed": 223,
+        "successJobs": 26,
+        "artifacts": 26,
+        "generatedCumulative": 20000,
+        "finished": "2026-11-30T12:02:39+09:00"
       }
     }
   },
