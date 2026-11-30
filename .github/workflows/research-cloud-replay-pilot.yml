@@ -82,6 +82,9 @@ jobs:
         run: |
           set -euo pipefail
           umask 077
+          # Hosted Linux runners do not permit unprivileged creation under /mnt.
+          # Preserve the pinned modules' absolute paths without changing feature code.
+          sudo install -d -m 0700 -o "$(id -u)" -g "$(id -g)" /mnt/data
           mkdir -p /tmp/mlab_feature_v3 /mnt/data/mahjong_allseat_dev /mnt/data/mahjong_round_ev_dev_20261126
           cat cloud/handoff/research-cloud/code-{1,2,3,4}.b64 | base64 -d > /tmp/cloud-code.zip
           echo 'fbe260eec2ddd3e730eb64ef13d1394b10bd1fc39779506d220d681156bd3bd1  /tmp/cloud-code.zip' | sha256sum -c -
@@ -112,4 +115,4 @@ jobs:
           fi
       - name: Delete temporary replay bytes
         if: always()
-        run: rm -rf /tmp/corpus-stage /tmp/development /tmp/corpus-batch.zip /tmp/corpus-run.log corpus-output /tmp/mlab_private /tmp/allseat_candidates /tmp/mlab_feature_v3 /tmp/feature-private.log
+        run: rm -rf /tmp/corpus-stage /tmp/development /tmp/corpus-batch.zip /tmp/corpus-run.log corpus-output /tmp/mlab_private /tmp/allseat_candidates /tmp/mlab_feature_v3 /tmp/feature-private.log /tmp/cloud-code.zip /mnt/data/mahjong_allseat_dev /mnt/data/mahjong_round_ev_dev_20261126
