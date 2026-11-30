@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "Monitor PR120 final eight repair and full 6990 encrypted receipt audit run 46527725163. If any replay fails, preserve successes and retry only missing; after receipt audit pass, arrange secure feature intake, independent checks, and leakage-safe modeling. Rolling original backup 4 library parts saved, user downloading 16-part equivalent; independent readback not yet proven. No paid work/main change.",
+    "next": "Check PR121 audit-only run 46535475785; all 6990 feature jobs saved, no replay needed. Verify receipt and exact coverage before secure feature intake and independent content audit, leakage-safe modeling. No paid API, holdout or main change.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -5629,13 +5629,27 @@
         "head": "cf4144b5d1e5c92f9f5c120a3097bbfbce3e90dc",
         "branch": "fix/research-cloud-final8-audit-20261201",
         "run": 46527725163,
-        "status": "queued",
+        "status": "ALL_8_SAVED_AUDIT_FAILED_PR_SHA_CHECK",
         "completedMatchesBefore": 6982,
         "remaining": 8,
         "maxParallel": 8,
         "change": "single match per runner; readiness wait 240 seconds; original frozen feature and identity checks",
         "gate": "Verify exactly 8 missing from previous 185+19 extension artifacts, then repair; all 8 success required before exact 6990 coverage and encrypted 244 archive SHA/CRC/CMS receipt aggregate audit",
-        "limits": "No private key, no plaintext independent audit or model training certification. No confirmation/QA replay or paid API."
+        "limits": "No private key, no plaintext independent audit or model training certification. No confirmation/QA replay or paid API.",
+        "completed": 8,
+        "totalFeatureMatches": 6990,
+        "successArtifacts": 8,
+        "failedAuditJob": 142234555332,
+        "auditFailure": "line 22 head_sha assertion; PR GITHUB_SHA merge SHA vs run head branch SHA suspected; pinned completed run head instead"
+      },
+      "auditOnly": {
+        "pr": 121,
+        "head": "390f04568812900f115dba24ecd40314c227c624",
+        "branch": "fix/research-cloud-6990-audit-only-20261201",
+        "run": 46535475785,
+        "status": "in_progress",
+        "scope": "audit only; verify all 244 encrypted feature archive SHA/CRC/CMS receipt and exact 6990 coverage, no replay or decryption",
+        "change": "pin final repair run 46527725163 exact API head, not current merge SHA; all other gates preserved"
       }
     }
   },
