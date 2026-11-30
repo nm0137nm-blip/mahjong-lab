@@ -4691,7 +4691,7 @@
             }
           },
           "cloudRecovery": {
-            "status": "EXTENSION_GROUP_ID_FIX_RETEST",
+            "status": "INITIAL_970_RECEIPT_PASS_EXTENSION_10_PILOT_PASS_BULK_RUNNING",
             "replay": {
               "pr": 110,
               "run": 46326622369,
@@ -4746,7 +4746,35 @@
                 "bulk": "skipped"
               },
               "groupFixCommit": "5c97244e22136c45d6c9a032931ccebacd86bfef",
-              "retestRuns": []
+              "retestRuns": [
+                {
+                  "run": 46372155218,
+                  "gate": "success",
+                  "pilot": "success",
+                  "matches": 10,
+                  "decisions": 4386,
+                  "ordinary": 48294,
+                  "reach": 302,
+                  "columns": 637,
+                  "mismatch": 0,
+                  "artifacts": [
+                    {
+                      "id": 15355216392,
+                      "matches": 2,
+                      "cmsSha256": "ccfc11d193a240251b0ffb706df80906642e85c8f256e2bac62764ce403e5e25"
+                    },
+                    {
+                      "id": 15355590531,
+                      "matches": 8,
+                      "cmsSha256": "c512a5881558341b25f563a00cd8dbd52a3afaeadabbf5bb854ccdae62e058e6"
+                    }
+                  ],
+                  "bulk": "in_progress",
+                  "independentAudit": false,
+                  "durableRestore": false
+                }
+              ],
+              "pilotVerified": true
             },
             "corpus20000": {
               "pr": 116,
