@@ -1,0 +1,27 @@
+name: Cloud development identity manifest and rolling partial audit
+on:
+  pull_request:
+    branches: [project-handoff]
+    paths: ['.github/workflows/research-cloud-identities.yml','handoff/research-cloud/identity_manifest.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  manifest:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Audit encrypted originals and export development commitments only
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          umask 077
+          python3 handoff/research-cloud/identity_manifest.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cloud-development-identity-manifest-v1
+          path: cloud-identity-output/
+          if-no-files-found: error
+          retention-days: 30
