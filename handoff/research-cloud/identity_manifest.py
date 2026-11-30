@@ -1,5 +1,16 @@
 """Read-only metadata audit. No download/decryption, no token or per-match data in logs."""
-import json,os,urllib.request,collections,re,importlib.util
+import json,os,urllib.request,collections,re,importlib.util,urllib.error,time
+_original_urlopen=urllib.request.urlopen
+def retry_urlopen(*args,**kwargs):
+ for attempt in range(5):
+  try:return _original_urlopen(*args,**kwargs)
+  except urllib.error.HTTPError as e:
+   if e.code not in (429,500,502,503,504) or attempt==4:raise
+   time.sleep(2**attempt)
+  except (TimeoutError,urllib.error.URLError):
+   if attempt==4:raise
+   time.sleep(2**attempt)
+urllib.request.urlopen=retry_urlopen
 base="https://api.github.com/repos/nm0137nm-blip/mahjong-lab/actions/runs/45530376491"
 spec=importlib.util.spec_from_file_location("split","handoff/learning-extension-split.py")
 split=importlib.util.module_from_spec(spec);spec.loader.exec_module(split);parts=split.split()
@@ -63,7 +74,7 @@ def api(url):
  req=urllib.request.Request(url,headers={"Authorization":"Bearer "+os.environ["GH_TOKEN"],"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"})
  with urllib.request.urlopen(req,timeout=30) as r:return json.load(r)
 repair=api(root+"/actions/runs/45571397958/artifacts")["artifacts"]
-assert len(repair)==1 and repair["shard"]["id"]==15003311615 and repair["shard"]["name"]=="tenhou-corpus-extension-repair-2818-2826"
+assert len(repair)==1 and repair[0]["id"]==15003311615 and repair[0]["name"]=="tenhou-corpus-extension-repair-2818-2826"
 assert api(root+"/actions/runs/45571397958")["conclusion"]=="success"
 assert api(root+"/actions/runs/45530376491")["status"]=="completed"
 initial=api(root+"/actions/runs/45502831152/artifacts?per_page=100")["artifacts"]
