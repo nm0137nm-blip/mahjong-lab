@@ -1,0 +1,118 @@
+name: Research cloud full feature pilot
+on:
+  pull_request:
+    branches: [project-handoff]
+    paths: ['.github/workflows/research-cloud-replay-pilot.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: research-cloud-feature-pilot-20261130
+  cancel-in-progress: false
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ec66466a127f2aca6a9b46e81d504c8f3e9f692d
+      - uses: actions/checkout@v4
+        with:
+          ref: 75c87e621b85bc411ef92152f84918a1802dbd2b
+          path: lab
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - uses: actions/download-artifact@v4
+        with:
+          name: corrected-encoder
+          run-id: 44673093075
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: /tmp/fixed-encoder
+      - uses: actions/download-artifact@v4
+        with:
+          name: p1-outer-locked-manifest
+          run-id: 44717123756
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: /tmp/prior-outer
+      - name: Prepare pinned development environment
+        run: |
+          set -euo pipefail
+          cp /tmp/fixed-encoder/encoder-pkg/encoder* lab/assets/mortal/
+          echo '886cb7abb09034dcdf348039d651d63a83cd7edb87d3337a452722c960b9d97a  lab/assets/mortal/encoder.js' | sha256sum -c -
+          echo '0e9dcc57545afb5769d42f372bbd82be5c26941d1e352245b225d62ce0c611bf  lab/assets/mortal/encoder_bg.wasm' | sha256sum -c -
+          mv lab /tmp/lab
+          node --test /tmp/lab/tests/mortal-cpu.test.mjs
+          curl --fail --location --retry 1 --silent --show-error --max-time 160 'https://huggingface.co/xzhe121/Mortal-S42-onnx/resolve/main/model.onnx' -o /tmp/lab/tests/mortal/model.onnx
+          echo '30381bf21389e2d25d3edf48fed11bf772336ef3daeee67d1bdae7fb9dd30cb4  /tmp/lab/tests/mortal/model.onnx' | sha256sum -c -
+          mkdir -p /tmp/probe
+          cd /tmp/probe
+          npm init -y >/dev/null
+          npm install --ignore-scripts --no-audit --no-fund playwright@1.57.0 >/dev/null
+          npx playwright install chromium
+      - name: Generate and encrypt batch
+        env:
+          FIRST: '1'
+          LAST: '2'
+        run: |
+          set -euo pipefail
+          (cd /tmp/lab && python3 -m http.server 8788 --bind 127.0.0.1 >/tmp/http-log 2>&1) &
+          sleep 2
+          python3 handoff/learning-corpus/collect-1000.py "$FIRST" "$LAST"
+      - name: Verify original development-only identities
+        run: |
+          python3 - <<'PY'
+          import json, hashlib
+          from pathlib import Path
+          expected={
+            1:(113264466,'957e3f6faa23ccba4bbda8793f7cd4510b6efadaf685a92e725f9d6ce347cfe9','15f687f81d0861089c3e7046fd01997a9b4895ee6ce0c547e426eccaa3a09189','72b034bff7a21c5016690c435cba83707894633477d1c9f25f54c0d565d1a08d'),
+            2:(2646714417,'4760ea5510318dc08fe5741ec7f5c5f241a551033f4ca5d25ee3b005cad64742','d72c57fb67e5fbd21c62ce1f94a279eb0b231695560ce0be156f7a7a40282494','c4e67d537998eebb9885b7aff56d9aff0bad55717f347bbb69c274a90b63d490')}
+          rows=json.loads(Path('corpus-output/summary.json').read_text())['rows']
+          assert {r['shard'] for r in rows}==set(expected)
+          for r in rows:
+            assert (r['seed'],r['logHash'],r['files']['paipu.json'],r['files']['wallOrder.json'])==expected[r['shard']], 'identity mismatch'
+            assert r['fallbacks']==0
+          print('CLOUD_REPLAY_IDENTITY_PASS matches=2 hands='+str(sum(r['hands'] for r in rows)))
+          PY
+      - uses: actions/checkout@v4
+        with:
+          path: cloud
+      - name: Restore code-only bundle and compile pinned feature modules
+        run: |
+          set -euo pipefail
+          umask 077
+          # Hosted Linux runners do not permit unprivileged creation under /mnt.
+          # Preserve the pinned modules' absolute paths without changing feature code.
+          sudo install -d -m 0700 -o "$(id -u)" -g "$(id -g)" /mnt/data
+          mkdir -p /tmp/mlab_feature_v3 /mnt/data/mahjong_allseat_dev /mnt/data/mahjong_round_ev_dev_20261126
+          cat cloud/handoff/research-cloud/code-{1,2,3,4}.b64 | base64 -d > /tmp/cloud-code.zip
+          echo 'fbe260eec2ddd3e730eb64ef13d1394b10bd1fc39779506d220d681156bd3bd1  /tmp/cloud-code.zip' | sha256sum -c -
+          unzip -q /tmp/cloud-code.zip -d /tmp/mlab_feature_v3
+          cp /tmp/mlab_feature_v3/dependencies/mahjong_allseat_dev/* /mnt/data/mahjong_allseat_dev/
+          cp /tmp/mlab_feature_v3/dependencies/dev_fold_manifest.json /mnt/data/mahjong_round_ev_dev_20261126/
+          python3 -m venv /tmp/feature-venv
+          /tmp/feature-venv/bin/pip install --disable-pip-version-check --quiet numpy==2.3.5 orjson==3.11.9
+          cd /tmp/mlab_feature_v3
+          g++ -O3 -std=c++17 -shared -fPIC shape_cache.cpp -o shape_cache.so
+          g++ -O3 -std=c++17 -shared -fPIC shape_fast.cpp -o shape_fast2.so
+          g++ -O3 -std=c++17 -shared -fPIC shape_v5_fast.cpp -o shape_group_v5_fast.so
+          g++ -O3 -std=c++17 -shared -fPIC /mnt/data/mahjong_allseat_dev/shanten.cpp -o /mnt/data/mahjong_allseat_dev/shanten.so
+      - name: Full feature and independent selected-to-candidate join pilot
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+        run: |
+          set -euo pipefail
+          umask 077
+          if /tmp/feature-venv/bin/python -u cloud/handoff/research-cloud/pilot.py >/tmp/feature-private.log 2>&1; then
+            grep '^CLOUD_STAGE ' /tmp/feature-private.log
+          else
+            grep '^CLOUD_STAGE ' /tmp/feature-private.log || true
+            grep -E '^[A-Za-z]+Error:' /tmp/feature-private.log | cut -d: -f1 | tail -1 || true
+            grep -E '^  File ".+", line [0-9]+, in ' /tmp/feature-private.log | tail -5 || true
+            exit 1
+          fi
+      - name: Delete temporary replay bytes
+        if: always()
+        run: rm -rf /tmp/corpus-stage /tmp/development /tmp/corpus-batch.zip /tmp/corpus-run.log corpus-output /tmp/mlab_private /tmp/allseat_candidates /tmp/mlab_feature_v3 /tmp/feature-private.log /tmp/cloud-code.zip /mnt/data/mahjong_allseat_dev /mnt/data/mahjong_round_ev_dev_20261126
