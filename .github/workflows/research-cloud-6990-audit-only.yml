@@ -1,0 +1,33 @@
+name: Audit all 6990 saved feature batches without recomputation
+on:
+  pull_request:
+    branches: [project-handoff]
+    paths: ['.github/workflows/research-cloud-6990-audit-only.yml','handoff/research-cloud/audit_6990_saved.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: cloud-development-identity-manifest-v1
+          run-id: 46334883746
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: /tmp/cloud-identities
+      - name: Reconcile exact 6990 saved development receipts and encrypted archives
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          umask 077
+          python3 handoff/research-cloud/audit_6990_saved.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cloud-full-6990-feature-audit
+          path: feature-final-audit/
+          if-no-files-found: error
+          retention-days: 30
