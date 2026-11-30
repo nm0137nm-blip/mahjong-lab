@@ -1,4 +1,4 @@
-name: Research cloud replay equivalence pilot
+name: Research cloud full feature pilot
 on:
   pull_request:
     branches: [project-handoff]
@@ -7,12 +7,12 @@ permissions:
   contents: read
   actions: read
 concurrency:
-  group: research-cloud-replay-pilot-20261130
+  group: research-cloud-feature-pilot-20261130
   cancel-in-progress: false
 jobs:
   replay:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
         with:
@@ -75,6 +75,41 @@ jobs:
             assert r['fallbacks']==0
           print('CLOUD_REPLAY_IDENTITY_PASS matches=2 hands='+str(sum(r['hands'] for r in rows)))
           PY
+      - uses: actions/checkout@v4
+        with:
+          path: cloud
+      - name: Restore code-only bundle and compile pinned feature modules
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -p /tmp/mlab_feature_v3 /mnt/data/mahjong_allseat_dev /mnt/data/mahjong_round_ev_dev_20261126
+          cat cloud/handoff/research-cloud/code-{1,2,3,4}.b64 | base64 -d > /tmp/cloud-code.zip
+          echo 'fbe260eec2ddd3e730eb64ef13d1394b10bd1fc39779506d220d681156bd3bd1  /tmp/cloud-code.zip' | sha256sum -c -
+          unzip -q /tmp/cloud-code.zip -d /tmp/mlab_feature_v3
+          cp /tmp/mlab_feature_v3/dependencies/mahjong_allseat_dev/* /mnt/data/mahjong_allseat_dev/
+          cp /tmp/mlab_feature_v3/dependencies/dev_fold_manifest.json /mnt/data/mahjong_round_ev_dev_20261126/
+          python3 -m venv /tmp/feature-venv
+          /tmp/feature-venv/bin/pip install --disable-pip-version-check --quiet numpy==2.3.5 orjson==3.11.9
+          cd /tmp/mlab_feature_v3
+          g++ -O3 -std=c++17 -shared -fPIC shape_cache.cpp -o shape_cache.so
+          g++ -O3 -std=c++17 -shared -fPIC shape_fast.cpp -o shape_fast2.so
+          g++ -O3 -std=c++17 -shared -fPIC shape_v5_fast.cpp -o shape_group_v5_fast.so
+          g++ -O3 -std=c++17 -shared -fPIC /mnt/data/mahjong_allseat_dev/shanten.cpp -o /mnt/data/mahjong_allseat_dev/shanten.so
+      - name: Full feature and independent selected-to-candidate join pilot
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+        run: |
+          set -euo pipefail
+          umask 077
+          if /tmp/feature-venv/bin/python -u cloud/handoff/research-cloud/pilot.py >/tmp/feature-private.log 2>&1; then
+            grep '^CLOUD_STAGE ' /tmp/feature-private.log
+          else
+            grep '^CLOUD_STAGE ' /tmp/feature-private.log || true
+            grep -E '^[A-Za-z]+Error:' /tmp/feature-private.log | cut -d: -f1 | tail -1 || true
+            grep -E '^  File ".+", line [0-9]+, in ' /tmp/feature-private.log | tail -5 || true
+            exit 1
+          fi
       - name: Delete temporary replay bytes
         if: always()
-        run: rm -rf /tmp/corpus-stage /tmp/development /tmp/corpus-batch.zip /tmp/corpus-run.log corpus-output
+        run: rm -rf /tmp/corpus-stage /tmp/development /tmp/corpus-batch.zip /tmp/corpus-run.log corpus-output /tmp/mlab_private /tmp/allseat_candidates /tmp/mlab_feature_v3 /tmp/feature-private.log
