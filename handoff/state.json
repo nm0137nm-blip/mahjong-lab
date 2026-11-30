@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "Check initial sweep 46336901428 failed-job retry (649–680); validate exact 970 coverage and encrypted outputs, then extension 6020 group/fold mapping pilot before scale. Rolling repair 46337486983 success 223/223; audit full original+repair archive exact coverage and encrypted transport, no decryption of confirmation, no new paid work or main change.",
+    "next": "Monitor initial retry 46336901428 attempt 2 and extension PR115 run 46354833191. Gate verifies first 970 receipt coverage and ciphertext hashes before extension pilot, then automatic bulk 6010 only after pilot passes; repair any failures without new seeds or changing feature definitions. Rolling 20000 generated but final encrypted archive audit pending. Preserve QA/confirmation isolation and no paid work/main change.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -5341,7 +5341,7 @@
         "branch": "feat/research-cloud-initial-sweep-20261130",
         "head": "f51acb9cb2852ad2a829eb1ac956595ab522c4f6",
         "run": 46336901428,
-        "status": "FAILED_ONE_BATCH_RETRY_REQUEST_ACCEPTED",
+        "status": "RETRY_ATTEMPT_2_INCOMPLETE",
         "planned": 970,
         "pilot": 10,
         "bulk": 960,
@@ -5361,7 +5361,11 @@
         ],
         "failedJob": 141582307334,
         "diagnosis": "shard 649 completed, runner exit on next shard after ~121s; exact underlying timeout cause unconfirmed; no feature output for failed batch",
-        "retry": "rerun only failed job request accepted; verify latest attempt and existing successful artifacts before exact coverage"
+        "retry": "rerun only failed job request accepted; verify latest attempt and existing successful artifacts before exact coverage",
+        "attempt": 2,
+        "verifiedCompletedMatches": 938,
+        "observed": "2026-11-30T13:41:00+09:00",
+        "note": "API lists duplicate queued/in-progress names for failed shard; no additional rerun requested; verify actual distinct artifact coverage"
       },
       "userDecision20261130": "User explicitly authorizes entering large calculation automatically after gates, no intermediate approval/report necessary.",
       "rollingRepair": {
@@ -5384,6 +5388,20 @@
         "artifacts": 26,
         "generatedCumulative": 20000,
         "finished": "2026-11-30T12:02:39+09:00"
+      },
+      "extensionSweep": {
+        "pr": 115,
+        "branch": "feat/research-cloud-extension-sweep-20261130",
+        "head": "6f96d8e1eb36f3558bdad257f15ad775dcd33d9c",
+        "run": 46354833191,
+        "status": "QUEUED_FIRST_SWEEP_GATE",
+        "planned": 6020,
+        "pilot": 10,
+        "bulk": 6010,
+        "maxParallel": 8,
+        "gate": "first run 46336901428 succeeds, exact 970 IDs in 32 artifact receipts, ciphertext hashes verified, then extension pilot 10 succeeds before remaining 6010. Gate waits at most 60min then fails closed.",
+        "scope": "development whitelist exact original seed, log, paipu and wall hash; frozen FOLD key set; no QA/confirmation replay, no paid API, no main change",
+        "limitations": "extension mapping and independent full pilot not yet validated; no bulk claimed started; monitor gate timeout and retry only if appropriate"
       }
     }
   },
