@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "Check PR111 run46329594358; diagnose and fix portability failures, require full selected-to-candidate equality and exact seed/log/paipu/wall hashes. Before bulk, construct development-only frozen identity manifest from existing corpus metadata, plan bounded shards and encrypted artifact retention; no confirmation or QA regeneration, no secrets in GitHub, no paid work or main change. Existing v6 checkpoint results preserved.",
+    "next": "Check PR111 run46333405336; full feature pilot after directory permission fix. Require selected-to-candidate equality and exact identity hashes, then development-only frozen identity manifest and bounded batches. Investigate rolling 20k failure separately; no confirmation/QA regeneration, no new paid work or main change.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -5253,6 +5253,21 @@
       "completeMatchJob": 138889361814,
       "completeMatchConclusion": "success",
       "mainMerged": false
+    },
+    "cloudFeatureContinuation": {
+      "status": "RUNNING_PORTABILITY_FIX_NOT_FEATURE_PASS",
+      "pr": 111,
+      "branch": "feat/research-cloud-feature-pilot-20261130",
+      "head": "65d69389f045929d989e3c8a523c351e04f1b2fc",
+      "run": 46333405336,
+      "previousRun": 46329594358,
+      "previousJob": 141556091674,
+      "previousFailure": "mkdir /mnt/data permission denied before compilation; original 2 development match identities matched, 17 hands",
+      "fix": "Create private runner-owned /mnt/data with sudo install; preserve pinned feature sources and hash; clean temporary paths",
+      "replayIdentityRun": 46326622369,
+      "scope": "Initial development shards 1 and 2 only, no QA or confirmation, no bulk launch, no paid API or main change",
+      "next": "Inspect new run; repair portability issues without changing feature definitions, require exact selected-to-candidate equality and all identity hashes before scaling. Build development-only identity manifest; do not regenerate holdout. Rolling 20k run 45709695837 completed failure; exact successful coverage not yet reconciled.",
+      "observed": "2026-11-30T10:12:00+09:00"
     }
   },
   "previous_runs": [
