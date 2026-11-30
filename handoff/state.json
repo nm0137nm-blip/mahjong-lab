@@ -4691,7 +4691,7 @@
             }
           },
           "cloudRecovery": {
-            "status": "INITIAL_970_CIPHERTEXT_AUDIT_PASS_EXTENSION_PILOT_NAMESPACE_FIX",
+            "status": "EXTENSION_GROUP_ID_FIX_RETEST",
             "replay": {
               "pr": 110,
               "run": 46326622369,
@@ -4729,7 +4729,24 @@
               ],
               "cause": "Original fold keys ext versus ledger extension; exact set mismatch 6020 each",
               "fixCommit": "444805b775eca5e3c02d3fa2efcf91433660a742",
-              "verified": false
+              "verified": false,
+              "latestFailure": {
+                "run": 46364361099,
+                "gate": "success",
+                "pilotFailures": [
+                  {
+                    "job": 141666627003,
+                    "cause": "timeline_v4 expects ext group shard+10000; wrapper passed raw shard"
+                  },
+                  {
+                    "job": 141666627021,
+                    "cause": "collector TimeoutError; retry same fixed seeds"
+                  }
+                ],
+                "bulk": "skipped"
+              },
+              "groupFixCommit": "5c97244e22136c45d6c9a032931ccebacd86bfef",
+              "retestRuns": []
             },
             "corpus20000": {
               "pr": 116,
