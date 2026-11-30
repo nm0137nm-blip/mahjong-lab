@@ -118,7 +118,7 @@
   },
   "active_task": {
     "phase": "P2a-v4.7 free-only known-case semantic diagnostic",
-    "status": "FEATURE_V6_BLOCKED_LOCAL_RECOVERY_KEY_AND_PERSISTENT_RUNTIME",
+    "status": "CLOUD_REPLAY_RECOVERY_PILOT_PASS_FEATURE_PORT_RUNNING",
     "branch": "feat/coach-p2a-v47-minimal-diagnostic",
     "commit": "7959435bfad0412e9cd94234f01395af05d84789",
     "pr": 71,
@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "Resume only in authorized local environment with original recovery key and restored development checkpoints; never transmit key to GitHub/external services. Latest v6 ciphertext readback verified. No new feature matches this run; no paid work, holdout, training or main changes.",
+    "next": "Check PR111 run46329594358; diagnose and fix portability failures, require full selected-to-candidate equality and exact seed/log/paipu/wall hashes. Before bulk, construct development-only frozen identity manifest from existing corpus metadata, plan bounded shards and encrypted artifact retention; no confirmation or QA regeneration, no secrets in GitHub, no paid work or main change. Existing v6 checkpoint results preserved.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -4689,6 +4689,28 @@
               "libraryId": "libfile_d9a7432330c88191ac39d17eb15e2cd5",
               "fileId": "file_000000001dc88206be34663ecd2a8f9e"
             }
+          },
+          "cloudRecovery": {
+            "status": "DETERMINISTIC_REPLAY_PILOT_PASS_FULL_FEATURE_PILOT_RUNNING",
+            "replay": {
+              "pr": 110,
+              "run": 46326622369,
+              "matches": 2,
+              "hands": 17,
+              "seedLogPaipuWallHashMatch": true,
+              "originalKeySent": false,
+              "holdoutUsed": false
+            },
+            "featurePilot": {
+              "pr": 111,
+              "head": "fb78c210de08e5af983264324443d75b2147846f",
+              "run": 46329594358,
+              "matchesPlanned": 2,
+              "codeBundleSHA256": "fbe260eec2ddd3e730eb64ef13d1394b10bd1fc39779506d220d681156bd3bd1",
+              "scope": "v6 actual feature pipeline, no raw outputs, aggregate receipts only",
+              "verifiedComplete": false
+            },
+            "constraints": "Standard public Linux runners only, no corpus/key uploads, no holdout, no paid APIs, no main/Pages changes. Existing saved v6 results remain valid; rebuild only via exact identity gates. Full bulk and encrypted retention not yet validated."
           }
         }
       }
