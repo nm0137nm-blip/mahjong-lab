@@ -1,0 +1,61 @@
+name: Real encrypted original sequential intake smoke
+on:
+  pull_request:
+    branches: [project-handoff]
+    paths: ['.github/workflows/single-original-ciphertext-smoke.yml','handoff/research-cloud/single_original_ciphertext_smoke.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: cloud-development-identity-manifest-v1
+          run-id: 46334883746
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: /tmp/feature-identities
+      - uses: actions/download-artifact@v4
+        with:
+          name: cloud-full-6990-feature-audit
+          run-id: 46535475785
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: /tmp/feature-audit
+      - name: Sequential frozen-original ciphertext only
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          umask 077
+          python3 handoff/research-cloud/single_original_ciphertext_smoke.py
+  schema-source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 65d69389f045929d989e3c8a523c351e04f1b2fc
+      - name: Inspect pinned code only, never execute or access corpus
+        run: |
+          set -euo pipefail
+          cat handoff/research-cloud/code-{1,2,3,4}.b64 | base64 -d >/tmp/code.zip
+          echo 'fbe260eec2ddd3e730eb64ef13d1394b10bd1fc39779506d220d681156bd3bd1  /tmp/code.zip' | sha256sum -c -
+          python3 - <<'PY'
+          import zipfile,ast,pathlib
+          with zipfile.ZipFile('/tmp/code.zip') as z:
+           names=z.namelist()
+           print('SOURCE_MODULES',','.join(n for n in names if n.endswith('.py')))
+           for n in names:
+            if pathlib.PurePosixPath(n).name not in ('audit_all_candidates_v6.py','observed_outcome.py','extract_candidates.py','timeline_v4.py','run_targets_exact.py','candidate_public_v5.py','selected_role_v5_batched.py'):continue
+            src=z.read(n).decode();tree=ast.parse(src);print('MODULE',n)
+            for node in tree.body:
+             if isinstance(node,(ast.Assign,ast.AnnAssign)):
+              targets=node.targets if isinstance(node,ast.Assign) else [node.target]
+              if any(isinstance(t,ast.Name) and any(k in t.id.upper() for k in ('COL','LABEL','TARGET','FEATURE','SCHEMA','GROUP','FIELDS','NAME')) for t in targets):
+               print('SCHEMA',ast.unparse(node)[:6000])
+            for line in src.splitlines():
+             if 'np.save' in line:print('ARRAY_WRITE',line.strip()[:1500])
+          PY
