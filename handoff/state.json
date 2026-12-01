@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "User approved moving to main research if no problem; infrastructure passes, model accuracy not established (10-match logistic worse than frequency). Stage 100 on single runner sequential chunks; do not certify full feature semantics or use holdout.",
+    "next": "PR126 passed ten-game transport smoke, model performance not established; PR127 100-game main research checkpoint run46576636219 started. Verify run, inspect independent audit and OOF diagnostics, proceed on success without unnecessary user confirmation; no holdout, paid resources, or production change.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -5888,6 +5888,36 @@
           "immediateBrier": 0.012745421219048998,
           "fourthBrier": 0.24877802681254726
         }
+      },
+      "cloudRegression100": {
+        "pr": 127,
+        "branch": "feat/research-cloud-regression-100-20261201",
+        "head": "b0a1f927f9a2a17da52ed4b0bacbf96a262d5369",
+        "run": 46576636219,
+        "status": "RUNNING_100_MATCH_RESEARCH_CHECKPOINT",
+        "userApproved": "User: 10は終わった？ 問題なければ本番に進んで",
+        "matchesPlanned": 100,
+        "batches": [
+          [
+            1,
+            25
+          ],
+          [
+            26,
+            50
+          ],
+          [
+            51,
+            75
+          ],
+          [
+            76,
+            100
+          ]
+        ],
+        "runner": "single standard public ubuntu-24.04; 180min cap; sequential same ephemeral filesystem",
+        "scope": "Exact replay and full candidate equality, independent sampled checks; frozen 637/52 registry digest, selected-only label alignment and group OOF; frequency/basic40/full637 exploratory comparison, conditional/direct EV, immediate and rank, clustered bias and supported exact-turn summaries. Y08 and full semantic/causal gates pending. No row/model artifact export, key, confirmation/QA, paid compute, main modification.",
+        "next": "Check actual run 46576636219 logs; correct failures before scaling. On 100 completion assess compute/memory and compare performance, then 300/970/6990 scalable design (aggregate-only inter-job, no raw data upload). Do not declare production model approved on execution alone."
       }
     }
   },
