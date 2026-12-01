@@ -1,0 +1,16 @@
+name: Synthetic single-original intake guards
+on:
+  pull_request:
+    branches: [project-handoff]
+    paths: ['handoff/research-cloud/single_archive_intake.py','handoff/research-cloud/test_single_archive_intake.py','.github/workflows/single-archive-intake-test.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Synthetic guard tests only; no private keys or actual feature corpus
+        run: |
+          python3 handoff/research-cloud/test_private_feature_intake.py
+          python3 handoff/research-cloud/test_single_archive_intake.py
