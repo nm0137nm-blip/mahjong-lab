@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "PR129 compute-first 6990 continuous pipeline initiated; automatic plan and 100-match aggregate transport gate then eight-way bulk remaining 6890 and coverage reconciliation. Monitor and recover without intermediate user approval. No regression until full compute gate. Existing PR128 not a substitute for this computation.",
+    "next": "Verify rerun actual job status and all 48 artifacts; reconcile exact 6990 frozen development identities and counts. No regression before pooled computation gate.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -6010,14 +6010,14 @@
         "branch": "feat/research-cloud-compute-6990-20261201",
         "head": "d40af1721523e0cfbde73b8ea0ecf51d33f4c227",
         "run": 46599130655,
-        "status": "BULK_RUNNING_WITH_FAILED_BLOCK",
+        "status": "FAILED_JOBS_RERUN_REQUEST_ACCEPTED",
         "matches": 6990,
         "blocks": 48,
         "pilot": 100,
         "bulk": 6890,
         "maxParallel": 8,
         "scope": "All frozen development replay/637 features, candidate equality, selected label join and sampled independent checks. Compute pooled full registry linear sufficient statistics only; automatic gate, no interim model fit. Aggregate-only artifacts, no raw rows/key/holdout/QA/paid runners. Exact logistic/nonlinear and Y08 remain unresolved; no full model-data readiness claim. Final regression and independent audit separate.",
-        "next": "Continue existing matrix; 8 bulk blocks verified; investigate failed replay without exposing private logs; full coverage gate pending; no model fit.",
+        "next": "Verify rerun actual job status and all 48 artifacts; reconcile exact 6990 frozen development identities and counts. No regression before pooled computation gate.",
         "pilotResult": {
           "job": 142475699277,
           "artifact": 15467468547,
@@ -6806,6 +6806,18 @@
             "error": "RuntimeError in replay/run_logged, worker lines 119/63/35; underlying private error not exposed; exit 1",
             "next": "Inspect replay code and retry only failed job after active matrix finishes; do not count partial chunk."
           }
+        },
+        "latestArtifactObservation": {
+          "blocks": 45,
+          "totalBlocks": 48,
+          "scope": "artifact listing only, not pooled reconciliation; 3 absent; 45 retained artifacts, exact halfgame counts pending reconciliation",
+          "observedAt": "2026-12-02T07:59:43+09:00"
+        },
+        "repair": {
+          "action": "rerun_failed_workflow_run_jobs",
+          "run": 46599130655,
+          "accepted": true,
+          "scope": "failed jobs only, preserve successful artifacts; underlying replay cause not established; if repeat failure use targeted diagnostics and replacement coverage without duplicate counting"
         }
       }
     }
