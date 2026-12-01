@@ -5338,7 +5338,7 @@
       "mainMerged": false
     },
     "cloudFeatureContinuation": {
-      "status": "IDENTITY_MANIFEST_PASS_GATED_INITIAL_SWEEP_LAUNCHED",
+      "status": "FULL_6990_ENCRYPTED_RECEIPT_AUDIT_PASS_DURABLE_BACKUP_PENDING",
       "pr": 111,
       "branch": "feat/research-cloud-feature-pilot-20261130",
       "head": "65d69389f045929d989e3c8a523c351e04f1b2fc",
@@ -5349,7 +5349,7 @@
       "fix": "Create private runner-owned /mnt/data with sudo install; preserve pinned feature sources and hash; clean temporary paths",
       "replayIdentityRun": 46326622369,
       "scope": "Initial development shards 1 and 2 only, no QA or confirmation, no bulk launch, no paid API or main change",
-      "next": "Inspect new run; repair portability issues without changing feature definitions, require exact selected-to-candidate equality and all identity hashes before scaling. Build development-only identity manifest; do not regenerate holdout. Rolling 20k run 45709695837 completed failure; exact successful coverage not yet reconciled.",
+      "next": "Preserve 244 encrypted archives in durable storage, verify readback against frozen index, plan private restore/merge without original key in CI; do not replay holdout or claim plaintext audit.",
       "observed": "2026-12-01T06:49:00+09:00",
       "pilotResult": {
         "run": 46333405336,
@@ -5647,9 +5647,26 @@
         "head": "390f04568812900f115dba24ecd40314c227c624",
         "branch": "fix/research-cloud-6990-audit-only-20261201",
         "run": 46535475785,
-        "status": "in_progress",
+        "status": "PASS_ENCRYPTED_RECEIPT_COVERAGE_ONLY",
         "scope": "audit only; verify all 244 encrypted feature archive SHA/CRC/CMS receipt and exact 6990 coverage, no replay or decryption",
-        "change": "pin final repair run 46527725163 exact API head, not current merge SHA; all other gates preserved"
+        "change": "pin final repair run 46527725163 exact API head, not current merge SHA; all other gates preserved",
+        "job": 142260145259,
+        "artifact": 15434166409,
+        "matches": 6990,
+        "initial": 970,
+        "extension": 6020,
+        "archives": 244,
+        "columns": 637,
+        "bytes": 2392000105,
+        "decisions": 3205698,
+        "ordinary": 35435373,
+        "reach": 230946,
+        "missing": 0,
+        "duplicate": 0,
+        "transportMismatch": 0,
+        "batchReportedMismatch": 0,
+        "indexSha256": "7bf72820ed09ec80c4caa7e15dd242569382e8b156699734d4e8ddd1cc56c54e",
+        "limitations": "No independent plaintext audit, durable feature backup/readback, merge or model certification."
       }
     }
   },
