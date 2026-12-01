@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "Actual encrypted sequential recovery smoke PASS (29 development matches, 3 archives), local Python/container still ClientError before new transfer; no decryption or regression. PR125 source-read PASS; strict static registry extraction fails closed. On clean private runtime verify frozen small original and key custody; exact schema and independent feature checks before new full-feature regression. Avoid ~400MB transfer, no holdout access or paid resources.",
+    "next": "Cloud-only redesign approved. PR126 ten-match feasibility workflow run 46575073159 started; inspect actual gates and logs. No local data materialization required. Preserve previous 6990 ciphertext audit; do not count repeated replay as new corpus. No confirmation access, paid resources, production change, or full feature regression certification.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -5833,6 +5833,30 @@
         "next": "Resume private runtime with small frozen original only. Use existing real encrypted smoke PASS, no repeat of prior 244 receipt audit; recover/verify key custody without exposure; independently validate actual 637-column construction, source registry and public reach masks before regression. Static source registry evaluator needs exact diagnostic counts and top-level mutation handling; no fabricated schema.",
         "latestHead": "e82b465e0c6e8b5c3be20492030b1a1d328f39d1",
         "localProbeFinal": "container echo ClientError again; no further files materialized"
+      },
+      "cloudRegressionPilot": {
+        "pr": 126,
+        "branch": "feat/research-cloud-regression-pilot-20261201",
+        "head": "99e301e6794fcf1f6b4b79acee1073e03899e98e",
+        "run": 46575073159,
+        "status": "RUNNING_TEN_MATCH_CLOUD_ONLY_FEASIBILITY",
+        "userApproved": "2026-12-01 JST: user approved proposed GitHub Actions replay-to-regression redesign",
+        "plannedMatches": 10,
+        "shards": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "source": "65d69389f045929d989e3c8a523c351e04f1b2fc",
+        "scope": "Exact deterministic replay, actual 637-column registry, full candidate equality for ten matches, sampled independent public/shape/scoring audit then exploratory group OOF model transport only. Selected observed labels only. Y08 omitted pending verified registry. No holdout, no private key, no plaintext/model upload, no extra paid resources, no main change.",
+        "next": "Inspect run 46575073159; fix only transport or audit issues with evidence, preserve frozen data and semantics. Do not scale or certify before successful gate. After pilot, design memory-bounded 100/300/970/6990 analysis with safe aggregate-only cross-job protocols and full independent feature/label checks."
       }
     }
   },
