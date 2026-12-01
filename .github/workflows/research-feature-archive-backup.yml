@@ -1,0 +1,75 @@
+name: Package audited 6990 encrypted feature archives
+on:
+  pull_request:
+    branches: [project-handoff]
+    paths: ['.github/workflows/research-feature-archive-backup.yml','handoff/research-cloud/feature_archive_backup.py']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  backup:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: cloud-full-6990-feature-audit
+          run-id: 46535475785
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: /tmp/feature-audit
+      - name: Verify and package exact audited development feature originals
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          umask 077
+          python3 handoff/research-cloud/feature_archive_backup.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: feature-6990-backup-part01
+          path: feature-backup/mahjong_features_6990_part01.zip
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: feature-6990-backup-part02
+          path: feature-backup/mahjong_features_6990_part02.zip
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: feature-6990-backup-part03
+          path: feature-backup/mahjong_features_6990_part03.zip
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: feature-6990-backup-part04
+          path: feature-backup/mahjong_features_6990_part04.zip
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: feature-6990-backup-part05
+          path: feature-backup/mahjong_features_6990_part05.zip
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: feature-6990-backup-part06
+          path: feature-backup/mahjong_features_6990_part06.zip
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: feature-6990-backup-index
+          path: feature-backup/backup-index.json
+          if-no-files-found: error
+          retention-days: 30
