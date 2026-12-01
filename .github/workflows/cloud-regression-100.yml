@@ -1,0 +1,143 @@
+name: Cloud regression research 100-game checkpoint
+on:
+  pull_request:
+    branches: [project-handoff]
+    paths: ['.github/workflows/cloud-regression-100.yml','handoff/research-cloud/cloud_regression_100.py']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: research-cloud-regression-100-20261201
+  cancel-in-progress: false
+jobs:
+  pilot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ec66466a127f2aca6a9b46e81d504c8f3e9f692d
+      - uses: actions/checkout@v4
+        with:
+          ref: 75c87e621b85bc411ef92152f84918a1802dbd2b
+          path: lab
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - uses: actions/download-artifact@v4
+        with:
+          name: corrected-encoder
+          run-id: 44673093075
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: /tmp/fixed-encoder
+      - uses: actions/download-artifact@v4
+        with:
+          name: p1-outer-locked-manifest
+          run-id: 44717123756
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: /tmp/prior-outer
+      - name: Prepare pinned development environment
+        run: |
+          set -euo pipefail
+          cp /tmp/fixed-encoder/encoder-pkg/encoder* lab/assets/mortal/
+          echo '886cb7abb09034dcdf348039d651d63a83cd7edb87d3337a452722c960b9d97a  lab/assets/mortal/encoder.js' | sha256sum -c -
+          echo '0e9dcc57545afb5769d42f372bbd82be5c26941d1e352245b225d62ce0c611bf  lab/assets/mortal/encoder_bg.wasm' | sha256sum -c -
+          mv lab /tmp/lab
+          node --test /tmp/lab/tests/mortal-cpu.test.mjs
+          curl --fail --location --retry 1 --silent --show-error --max-time 160 'https://huggingface.co/xzhe121/Mortal-S42-onnx/resolve/main/model.onnx' -o /tmp/lab/tests/mortal/model.onnx
+          echo '30381bf21389e2d25d3edf48fed11bf772336ef3daeee67d1bdae7fb9dd30cb4  /tmp/lab/tests/mortal/model.onnx' | sha256sum -c -
+          mkdir -p /tmp/probe
+          cd /tmp/probe
+          npm init -y >/dev/null
+          npm install --ignore-scripts --no-audit --no-fund playwright@1.57.0 >/dev/null
+          npx playwright install chromium
+      - uses: actions/download-artifact@v4
+        with:
+          name: cloud-development-identity-manifest-v1
+          run-id: 46334883746
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: /tmp/cloud-identities
+      - uses: actions/checkout@v4
+        with:
+          ref: 65d69389f045929d989e3c8a523c351e04f1b2fc
+          path: cloud
+      - uses: actions/checkout@v4
+        with:
+          ref: f51acb9cb2852ad2a829eb1ac956595ab522c4f6
+          path: batch
+      - uses: actions/checkout@v4
+        with:
+          path: regression
+      - name: Restore code-only bundle and compile pinned feature modules
+        run: |
+          set -euo pipefail
+          umask 077
+          # Hosted Linux runners do not permit unprivileged creation under /mnt.
+          # Preserve the pinned modules' absolute paths without changing feature code.
+          sudo install -d -m 0700 -o "$(id -u)" -g "$(id -g)" /mnt/data
+          mkdir -p /tmp/mlab_feature_v3 /mnt/data/mahjong_allseat_dev /mnt/data/mahjong_round_ev_dev_20261126
+          cat cloud/handoff/research-cloud/code-{1,2,3,4}.b64 | base64 -d > /tmp/cloud-code.zip
+          echo 'fbe260eec2ddd3e730eb64ef13d1394b10bd1fc39779506d220d681156bd3bd1  /tmp/cloud-code.zip' | sha256sum -c -
+          unzip -q /tmp/cloud-code.zip -d /tmp/mlab_feature_v3
+          cp /tmp/mlab_feature_v3/dependencies/mahjong_allseat_dev/* /mnt/data/mahjong_allseat_dev/
+          cp /tmp/mlab_feature_v3/dependencies/dev_fold_manifest.json /mnt/data/mahjong_round_ev_dev_20261126/
+          python3 -m venv /tmp/feature-venv
+          /tmp/feature-venv/bin/pip install --disable-pip-version-check --quiet numpy==2.3.5 orjson==3.11.9 scikit-learn==1.7.2
+          /tmp/feature-venv/bin/pip download --no-deps --only-binary=:all: mahjong==1.4.0 -d /tmp/independent-wheel
+          echo '26e1c487973917b3e17358a75809277fc3d868db03f9c4126fc9fa22f142cafe  /tmp/independent-wheel/mahjong-1.4.0-py3-none-any.whl' | sha256sum -c -
+          /tmp/feature-venv/bin/pip install --no-deps /tmp/independent-wheel/mahjong-1.4.0-py3-none-any.whl
+          cd /tmp/mlab_feature_v3
+          g++ -O3 -std=c++17 -shared -fPIC shape_cache.cpp -o shape_cache.so
+          g++ -O3 -std=c++17 -shared -fPIC shape_fast.cpp -o shape_fast2.so
+          g++ -O3 -std=c++17 -shared -fPIC shape_v5_fast.cpp -o shape_group_v5_fast.so
+          g++ -O3 -std=c++17 -shared -fPIC /mnt/data/mahjong_allseat_dev/shanten.cpp -o /mnt/data/mahjong_allseat_dev/shanten.so
+      - name: Sequential fixed batches on the same runner
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+          MKL_NUM_THREADS: '1'
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -p /tmp/replay-pristine
+          cp /tmp/lab/tests/next/run-p1-v2-dev.cjs /tmp/replay-pristine/runner.cjs
+          cp /tmp/lab/index.html /tmp/replay-pristine/index.html
+          cp /tmp/lab/src/coach/phoenix-coach.mjs /tmp/replay-pristine/coach.mjs
+          (cd /tmp/lab && python3 -m http.server 8788 --bind 127.0.0.1 >/tmp/http-log 2>&1) &
+          sleep 2
+          for first in 1 26 51 76; do
+            last=$((first+24))
+            cp /tmp/replay-pristine/runner.cjs /tmp/lab/tests/next/run-p1-v2-dev.cjs
+            cp /tmp/replay-pristine/index.html /tmp/lab/index.html
+            cp /tmp/replay-pristine/coach.mjs /tmp/lab/src/coach/phoenix-coach.mjs
+            rm -rf /tmp/corpus-stage /tmp/development /tmp/corpus-batch.zip corpus-output /tmp/cloud-feature-results.zip cloud-feature-output
+            python3 handoff/learning-corpus/collect-1000.py "$first" "$last"
+            if /tmp/feature-venv/bin/python -u batch/handoff/research-cloud/initial_batch.py "$first" "$last" >/tmp/feature-private.log 2>&1; then
+              grep '^CLOUD_STAGE CLOUD_FULL_FEATURE_BATCH_PASS ' /tmp/feature-private.log
+            else
+              grep '^CLOUD_STAGE ' /tmp/feature-private.log || true
+              grep -E '^[A-Za-z]+Error:' /tmp/feature-private.log | cut -d: -f1 | tail -1 || true
+              grep -E '^  File ".+", line [0-9]+, in ' /tmp/feature-private.log | tail -5 || true
+              exit 1
+            fi
+            rm -rf /tmp/corpus-stage /tmp/development /tmp/corpus-batch.zip corpus-output /tmp/cloud-feature-results.zip cloud-feature-output
+          done
+      - name: Independently sampled feature audit then observed-only regression feasibility
+        env:
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+          MKL_NUM_THREADS: '1'
+        run: |
+          set -euo pipefail
+          umask 077
+          if /tmp/feature-venv/bin/python -u regression/handoff/research-cloud/cloud_regression_100.py >/tmp/regression-private.log 2>&1; then
+            grep '^RESEARCH100 ' /tmp/regression-private.log
+          else
+            grep '^RESEARCH100 ' /tmp/regression-private.log || true
+            grep -E '^[A-Za-z]+Error:' /tmp/regression-private.log | cut -d: -f1 | tail -1 || true
+            grep -E '^  File ".+", line [0-9]+, in ' /tmp/regression-private.log | tail -8 || true
+            exit 1
+          fi
+      - name: Delete temporary replay bytes
+        if: always()
+        run: rm -rf /tmp/corpus-stage /tmp/development /tmp/corpus-batch.zip /tmp/corpus-run.log corpus-output /tmp/mlab_private /tmp/allseat_candidates /tmp/mlab_feature_v3 /tmp/feature-private.log /tmp/cloud-feature-results.zip cloud-feature-output /tmp/regression-private.log /tmp/replay-pristine /tmp/independent-wheel /tmp/feature-venv /tmp/cloud-identities /tmp/cloud-code.zip /mnt/data/mahjong_allseat_dev /mnt/data/mahjong_round_ev_dev_20261126
