@@ -1,0 +1,303 @@
+name: Complete 6990 development computation before regression
+on:
+  pull_request:
+    branches: [project-handoff]
+    paths: ['.github/workflows/compute-6990.yml','handoff/research-cloud/compute_6990_*.py']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: research-cloud-compute-6990-20261201
+  cancel-in-progress: false
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      pilot: ${{ steps.plan.outputs.pilot }}
+      bulk: ${{ steps.plan.outputs.bulk }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: cloud-development-identity-manifest-v1
+          run-id: 46334883746
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: /tmp/cloud-identities
+      - name: Validate full development-only block plan
+        id: plan
+        run: |
+          python3 -m py_compile handoff/research-cloud/compute_6990_*.py
+          python3 handoff/research-cloud/compute_6990_plan.py
+  pilot:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    strategy:
+      matrix: ${{ fromJSON(needs.plan.outputs.pilot) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.namespace == 'initial' && 'ec66466a127f2aca6a9b46e81d504c8f3e9f692d' || '4899af2abba1d7ba38ec6d21a4978b5e19117eb2' }}
+      - uses: actions/checkout@v4
+        with:
+          ref: 75c87e621b85bc411ef92152f84918a1802dbd2b
+          path: lab
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - uses: actions/download-artifact@v4
+        with:
+          name: corrected-encoder
+          run-id: 44673093075
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: /tmp/fixed-encoder
+      - uses: actions/download-artifact@v4
+        with:
+          name: p1-outer-locked-manifest
+          run-id: 44717123756
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: /tmp/prior-outer
+      - name: Prepare pinned development environment
+        run: |
+          set -euo pipefail
+          cp /tmp/fixed-encoder/encoder-pkg/encoder* lab/assets/mortal/
+          echo '886cb7abb09034dcdf348039d651d63a83cd7edb87d3337a452722c960b9d97a  lab/assets/mortal/encoder.js' | sha256sum -c -
+          echo '0e9dcc57545afb5769d42f372bbd82be5c26941d1e352245b225d62ce0c611bf  lab/assets/mortal/encoder_bg.wasm' | sha256sum -c -
+          mv lab /tmp/lab
+          node --test /tmp/lab/tests/mortal-cpu.test.mjs
+          curl --fail --location --retry 1 --silent --show-error --max-time 160 'https://huggingface.co/xzhe121/Mortal-S42-onnx/resolve/main/model.onnx' -o /tmp/lab/tests/mortal/model.onnx
+          echo '30381bf21389e2d25d3edf48fed11bf772336ef3daeee67d1bdae7fb9dd30cb4  /tmp/lab/tests/mortal/model.onnx' | sha256sum -c -
+          mkdir -p /tmp/probe
+          cd /tmp/probe
+          npm init -y >/dev/null
+          npm install --ignore-scripts --no-audit --no-fund playwright@1.57.0 >/dev/null
+          npx playwright install chromium
+      - uses: actions/download-artifact@v4
+        with:
+          name: cloud-development-identity-manifest-v1
+          run-id: 46334883746
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: /tmp/cloud-identities
+      - uses: actions/checkout@v4
+        with:
+          ref: 65d69389f045929d989e3c8a523c351e04f1b2fc
+          path: cloud
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.namespace == 'initial' && 'f51acb9cb2852ad2a829eb1ac956595ab522c4f6' || '5c97244e22136c45d6c9a032931ccebacd86bfef' }}
+          path: batch
+      - uses: actions/checkout@v4
+        with:
+          path: regression
+      - name: Restore code-only bundle and compile pinned feature modules
+        run: |
+          set -euo pipefail
+          umask 077
+          # Hosted Linux runners do not permit unprivileged creation under /mnt.
+          # Preserve the pinned modules' absolute paths without changing feature code.
+          sudo install -d -m 0700 -o "$(id -u)" -g "$(id -g)" /mnt/data
+          mkdir -p /tmp/mlab_feature_v3 /mnt/data/mahjong_allseat_dev /mnt/data/mahjong_round_ev_dev_20261126
+          cat cloud/handoff/research-cloud/code-{1,2,3,4}.b64 | base64 -d > /tmp/cloud-code.zip
+          echo 'fbe260eec2ddd3e730eb64ef13d1394b10bd1fc39779506d220d681156bd3bd1  /tmp/cloud-code.zip' | sha256sum -c -
+          unzip -q /tmp/cloud-code.zip -d /tmp/mlab_feature_v3
+          cp /tmp/mlab_feature_v3/dependencies/mahjong_allseat_dev/* /mnt/data/mahjong_allseat_dev/
+          cp /tmp/mlab_feature_v3/dependencies/dev_fold_manifest.json /mnt/data/mahjong_round_ev_dev_20261126/
+          python3 -m venv /tmp/feature-venv
+          /tmp/feature-venv/bin/pip install --disable-pip-version-check --quiet numpy==2.3.5 orjson==3.11.9
+          /tmp/feature-venv/bin/pip download --no-deps --only-binary=:all: mahjong==1.4.0 -d /tmp/independent-wheel
+          echo '26e1c487973917b3e17358a75809277fc3d868db03f9c4126fc9fa22f142cafe  /tmp/independent-wheel/mahjong-1.4.0-py3-none-any.whl' | sha256sum -c -
+          /tmp/feature-venv/bin/pip install --no-deps /tmp/independent-wheel/mahjong-1.4.0-py3-none-any.whl
+          cd /tmp/mlab_feature_v3
+          g++ -O3 -std=c++17 -shared -fPIC shape_cache.cpp -o shape_cache.so
+          g++ -O3 -std=c++17 -shared -fPIC shape_fast.cpp -o shape_fast2.so
+          g++ -O3 -std=c++17 -shared -fPIC shape_v5_fast.cpp -o shape_group_v5_fast.so
+          g++ -O3 -std=c++17 -shared -fPIC /mnt/data/mahjong_allseat_dev/shanten.cpp -o /mnt/data/mahjong_allseat_dev/shanten.so
+      - name: Compute frozen block, no model fit
+        env:
+          BLOCK: ${{ matrix.block }}
+          NAMESPACE: ${{ matrix.namespace }}
+          BLOCK_SHARDS: ${{ matrix.shards }}
+          OPENBLAS_NUM_THREADS: '2'
+          OMP_NUM_THREADS: '2'
+          MKL_NUM_THREADS: '2'
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -p /tmp/replay-pristine
+          cp /tmp/lab/tests/next/run-p1-v2-dev.cjs /tmp/replay-pristine/runner.cjs
+          cp /tmp/lab/index.html /tmp/replay-pristine/index.html
+          cp /tmp/lab/src/coach/phoenix-coach.mjs /tmp/replay-pristine/coach.mjs
+          (cd /tmp/lab && python3 -m http.server 8788 --bind 127.0.0.1 >/tmp/http-log 2>&1) &
+          sleep 2
+          if /tmp/feature-venv/bin/python -u regression/handoff/research-cloud/compute_6990_worker.py >/tmp/compute-private.log 2>&1; then
+            grep '^COMPUTE6990 ' /tmp/compute-private.log
+          else
+            grep '^COMPUTE6990 ' /tmp/compute-private.log || true
+            grep -E '^[A-Za-z]+Error:' /tmp/compute-private.log | cut -d: -f1 | tail -1 || true
+            grep -E '^  File ".+", line [0-9]+, in ' /tmp/compute-private.log | tail -8 || true
+            exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: compute6990-block-${{ matrix.block }}
+          path: compute-only/
+          if-no-files-found: error
+          retention-days: 3
+          compression-level: 0
+      - name: Remove temporary replay, features and aggregate files
+        if: always()
+        run: rm -rf /tmp/corpus-stage /tmp/development /tmp/corpus-batch.zip /tmp/corpus-run.log corpus-output /tmp/mlab_private /tmp/allseat_candidates /tmp/mlab_feature_v3 /tmp/private-feature.log /tmp/private-collect.log /tmp/compute-private.log /tmp/cloud-feature-results.zip cloud-feature-output compute-only /tmp/replay-pristine /tmp/independent-wheel /tmp/feature-venv /tmp/cloud-identities /tmp/cloud-code.zip /mnt/data/mahjong_allseat_dev /mnt/data/mahjong_round_ev_dev_20261126
+  bulk:
+    needs: [plan, pilot]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix: ${{ fromJSON(needs.plan.outputs.bulk) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.namespace == 'initial' && 'ec66466a127f2aca6a9b46e81d504c8f3e9f692d' || '4899af2abba1d7ba38ec6d21a4978b5e19117eb2' }}
+      - uses: actions/checkout@v4
+        with:
+          ref: 75c87e621b85bc411ef92152f84918a1802dbd2b
+          path: lab
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.4'
+      - uses: actions/download-artifact@v4
+        with:
+          name: corrected-encoder
+          run-id: 44673093075
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: /tmp/fixed-encoder
+      - uses: actions/download-artifact@v4
+        with:
+          name: p1-outer-locked-manifest
+          run-id: 44717123756
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: /tmp/prior-outer
+      - name: Prepare pinned development environment
+        run: |
+          set -euo pipefail
+          cp /tmp/fixed-encoder/encoder-pkg/encoder* lab/assets/mortal/
+          echo '886cb7abb09034dcdf348039d651d63a83cd7edb87d3337a452722c960b9d97a  lab/assets/mortal/encoder.js' | sha256sum -c -
+          echo '0e9dcc57545afb5769d42f372bbd82be5c26941d1e352245b225d62ce0c611bf  lab/assets/mortal/encoder_bg.wasm' | sha256sum -c -
+          mv lab /tmp/lab
+          node --test /tmp/lab/tests/mortal-cpu.test.mjs
+          curl --fail --location --retry 1 --silent --show-error --max-time 160 'https://huggingface.co/xzhe121/Mortal-S42-onnx/resolve/main/model.onnx' -o /tmp/lab/tests/mortal/model.onnx
+          echo '30381bf21389e2d25d3edf48fed11bf772336ef3daeee67d1bdae7fb9dd30cb4  /tmp/lab/tests/mortal/model.onnx' | sha256sum -c -
+          mkdir -p /tmp/probe
+          cd /tmp/probe
+          npm init -y >/dev/null
+          npm install --ignore-scripts --no-audit --no-fund playwright@1.57.0 >/dev/null
+          npx playwright install chromium
+      - uses: actions/download-artifact@v4
+        with:
+          name: cloud-development-identity-manifest-v1
+          run-id: 46334883746
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: /tmp/cloud-identities
+      - uses: actions/checkout@v4
+        with:
+          ref: 65d69389f045929d989e3c8a523c351e04f1b2fc
+          path: cloud
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.namespace == 'initial' && 'f51acb9cb2852ad2a829eb1ac956595ab522c4f6' || '5c97244e22136c45d6c9a032931ccebacd86bfef' }}
+          path: batch
+      - uses: actions/checkout@v4
+        with:
+          path: regression
+      - name: Restore code-only bundle and compile pinned feature modules
+        run: |
+          set -euo pipefail
+          umask 077
+          # Hosted Linux runners do not permit unprivileged creation under /mnt.
+          # Preserve the pinned modules' absolute paths without changing feature code.
+          sudo install -d -m 0700 -o "$(id -u)" -g "$(id -g)" /mnt/data
+          mkdir -p /tmp/mlab_feature_v3 /mnt/data/mahjong_allseat_dev /mnt/data/mahjong_round_ev_dev_20261126
+          cat cloud/handoff/research-cloud/code-{1,2,3,4}.b64 | base64 -d > /tmp/cloud-code.zip
+          echo 'fbe260eec2ddd3e730eb64ef13d1394b10bd1fc39779506d220d681156bd3bd1  /tmp/cloud-code.zip' | sha256sum -c -
+          unzip -q /tmp/cloud-code.zip -d /tmp/mlab_feature_v3
+          cp /tmp/mlab_feature_v3/dependencies/mahjong_allseat_dev/* /mnt/data/mahjong_allseat_dev/
+          cp /tmp/mlab_feature_v3/dependencies/dev_fold_manifest.json /mnt/data/mahjong_round_ev_dev_20261126/
+          python3 -m venv /tmp/feature-venv
+          /tmp/feature-venv/bin/pip install --disable-pip-version-check --quiet numpy==2.3.5 orjson==3.11.9
+          /tmp/feature-venv/bin/pip download --no-deps --only-binary=:all: mahjong==1.4.0 -d /tmp/independent-wheel
+          echo '26e1c487973917b3e17358a75809277fc3d868db03f9c4126fc9fa22f142cafe  /tmp/independent-wheel/mahjong-1.4.0-py3-none-any.whl' | sha256sum -c -
+          /tmp/feature-venv/bin/pip install --no-deps /tmp/independent-wheel/mahjong-1.4.0-py3-none-any.whl
+          cd /tmp/mlab_feature_v3
+          g++ -O3 -std=c++17 -shared -fPIC shape_cache.cpp -o shape_cache.so
+          g++ -O3 -std=c++17 -shared -fPIC shape_fast.cpp -o shape_fast2.so
+          g++ -O3 -std=c++17 -shared -fPIC shape_v5_fast.cpp -o shape_group_v5_fast.so
+          g++ -O3 -std=c++17 -shared -fPIC /mnt/data/mahjong_allseat_dev/shanten.cpp -o /mnt/data/mahjong_allseat_dev/shanten.so
+      - name: Compute frozen block, no model fit
+        env:
+          BLOCK: ${{ matrix.block }}
+          NAMESPACE: ${{ matrix.namespace }}
+          BLOCK_SHARDS: ${{ matrix.shards }}
+          OPENBLAS_NUM_THREADS: '2'
+          OMP_NUM_THREADS: '2'
+          MKL_NUM_THREADS: '2'
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -p /tmp/replay-pristine
+          cp /tmp/lab/tests/next/run-p1-v2-dev.cjs /tmp/replay-pristine/runner.cjs
+          cp /tmp/lab/index.html /tmp/replay-pristine/index.html
+          cp /tmp/lab/src/coach/phoenix-coach.mjs /tmp/replay-pristine/coach.mjs
+          (cd /tmp/lab && python3 -m http.server 8788 --bind 127.0.0.1 >/tmp/http-log 2>&1) &
+          sleep 2
+          if /tmp/feature-venv/bin/python -u regression/handoff/research-cloud/compute_6990_worker.py >/tmp/compute-private.log 2>&1; then
+            grep '^COMPUTE6990 ' /tmp/compute-private.log
+          else
+            grep '^COMPUTE6990 ' /tmp/compute-private.log || true
+            grep -E '^[A-Za-z]+Error:' /tmp/compute-private.log | cut -d: -f1 | tail -1 || true
+            grep -E '^  File ".+", line [0-9]+, in ' /tmp/compute-private.log | tail -8 || true
+            exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: compute6990-block-${{ matrix.block }}
+          path: compute-only/
+          if-no-files-found: error
+          retention-days: 3
+          compression-level: 0
+      - name: Remove temporary replay, features and aggregate files
+        if: always()
+        run: rm -rf /tmp/corpus-stage /tmp/development /tmp/corpus-batch.zip /tmp/corpus-run.log corpus-output /tmp/mlab_private /tmp/allseat_candidates /tmp/mlab_feature_v3 /tmp/private-feature.log /tmp/private-collect.log /tmp/compute-private.log /tmp/cloud-feature-results.zip cloud-feature-output compute-only /tmp/replay-pristine /tmp/independent-wheel /tmp/feature-venv /tmp/cloud-identities /tmp/cloud-code.zip /mnt/data/mahjong_allseat_dev /mnt/data/mahjong_round_ev_dev_20261126
+  reconcile:
+    needs: [plan, pilot, bulk]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: cloud-development-identity-manifest-v1
+          run-id: 46334883746
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: /tmp/cloud-identities
+      - name: Pool and verify all computed blocks, without fitting
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OPENBLAS_NUM_THREADS: '1'
+        run: |
+          set -euo pipefail
+          umask 077
+          python3 -m venv /tmp/pool-env
+          /tmp/pool-env/bin/pip install --quiet numpy==2.3.5
+          /tmp/pool-env/bin/python handoff/research-cloud/compute_6990_reconcile.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: compute6990-pooled-linear-moments
+          path: pooled-compute/
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+      - name: Clean pooled intermediate
+        if: always()
+        run: rm -rf pooled-compute /tmp/pool-env /tmp/cloud-identities
