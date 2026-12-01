@@ -49,6 +49,10 @@ jobs:
            names=z.namelist()
            print('SOURCE_MODULES',','.join(n for n in names if n.endswith('.py')))
            for n in names:
+            if pathlib.PurePosixPath(n).name in ('join_selected_v5.py','join_candidate_v5.py','audit_all_candidates_v6.py','observed_outcome.py'):
+             print('PINNED_SOURCE_BEGIN',n)
+             print(z.read(n).decode())
+             print('PINNED_SOURCE_END',n)
             if pathlib.PurePosixPath(n).name not in ('audit_all_candidates_v6.py','observed_outcome.py','extract_candidates.py','timeline_v4.py','run_targets_exact.py','candidate_public_v5.py','selected_role_v5_batched.py'):continue
             src=z.read(n).decode();tree=ast.parse(src);print('MODULE',n)
             for node in tree.body:
