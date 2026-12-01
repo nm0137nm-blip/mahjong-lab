@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "Clean-session runtime probe before materializing large files. If successful, materialize one part at a time, verify SHA/CRC and remove verified temporary part, then authorized private key check and PR123 offline intake. If not, continue safe cloud replay/audit design without private keys and escalate runtime issue. PR123 synthetic test PASS only.",
+    "next": "Clean runtime initial probe passed; ~399MB single Library file reproducibly causes ClientError. Check PR124 synthetic CI then recover via frozen original artifact 15340097721 (555100 bytes) on a working private runtime, one original at a time. Verify index, SHA/CRC/CMS and private key custody offline; no confirmation access, no model training until independent plaintext feature audit passes. Keep Library backup readback unverified.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -5723,6 +5723,50 @@
         "conclusion": "failure before local command execution; not feature code error",
         "rootCause": "unconfirmed; possible conversation-specific runtime allocation/bootstrap or attached-file capacity; no internal logs",
         "next": "Try clean chat with no prior large attachments, first trivial Python probe; then materialize just one Library part and hash; distinguish environment bootstrap from large-file pressure. Verify key availability without exposing key; no plaintext or private key to GitHub."
+      },
+      "cleanSessionRuntimeDiagnosis": {
+        "status": "CLEAN_RUNTIME_PASS_SMALL_INDEX_PASS_LARGE_PART_REPRODUCES_CLIENT_ERROR",
+        "observed": "2026-12-01 JST",
+        "python": "Python 3.13.5 trivial calculation PASS; numpy/pandas/statsmodels/sklearn available; pyarrow unavailable",
+        "container": "echo, df and openssl location PASS before transfer",
+        "smallIndex": {
+          "libraryId": "libfile_b498b8e197cc81919ccd35dd53906a66",
+          "bytes": 667,
+          "zipReadable": true,
+          "entries": 6,
+          "matches": 6990,
+          "archives": 244
+        },
+        "part01": {
+          "libraryId": "libfile_999e01dd9b548191baef09c52c0205cb",
+          "materializedOuterBytes": 398841951,
+          "expectedInnerBytes": 398841773,
+          "expectedOuterSHA256": "1f618637056bfda08551f952a705ddd7932b3f39f6b3ab1f8b4909102cbd991b",
+          "expectedInnerSHA256": "1d14adf255be64b5ea3a14e10c3948ce23c2e9800ae131c27df5f09aeed83ebc",
+          "actualSHA256": null,
+          "actualCRC": null
+        },
+        "afterTransfer": "container and Python minimal probes ClientError; no additional large files requested",
+        "diagnosis": "large transfer associated runtime failure reproducible in clean session; root cause and threshold not established; no data corruption evidence",
+        "privateKeyChecked": false,
+        "realIntake": false,
+        "regression": false
+      },
+      "singleArchiveIntake": {
+        "pr": 124,
+        "branch": "fix/research-single-archive-intake-20261201",
+        "head": "b43a21387dbc3c5e5cc1a09c68c1fcc890a6ef24",
+        "run": 46572314257,
+        "status": "DRAFT_SYNTHETIC_CI_QUEUED_REAL_INTAKE_PENDING",
+        "scope": "Direct one existing frozen encrypted original at a time instead of 400MB wrapper; SHA/CRC/CMS receipt, offline-only decrypt, local record and byte recheck; no private key or plaintext hosted; no holdout; no model certification",
+        "firstProbe": {
+          "artifactId": 15340097721,
+          "run": 46336901428,
+          "name": "cloud-feature-initial-1-2",
+          "bytes": 555100,
+          "sha256": "8ac12603bb81aafd2735dc84fe42b1ee614c2bdc68fd8476e6fcfe28cf78766f"
+        },
+        "next": "Check synthetic CI; on clean private runtime retrieve small frozen identity and ledger artifacts, then only first 555100-byte original. Verify expected raw original digest before any decryption, no 400MB materialization. Verify key custody offline without revealing key. If small file succeeds proceed one original at a time; if runtime unavailable do not claim real audit or regression. Library six-part readback remains pending."
       }
     }
   },
