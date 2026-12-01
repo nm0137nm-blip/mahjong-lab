@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "User changed order: prioritize complete analysis-ready 6990 feature computation, then regression, then final audit. Existing PR128 300 parallel feasibility running; preserve integrity gates and use its transport results; no further small-sample model tuning. Solve cross-job analysis-ready persistence without raw/key publication before launching bulk, do not duplicate old inaccessible ciphertext-only sweep. Report actual stage progress and uncertainty.",
+    "next": "PR129 compute-first 6990 continuous pipeline initiated; automatic plan and 100-match aggregate transport gate then eight-way bulk remaining 6890 and coverage reconciliation. Monitor and recover without intermediate user approval. No regression until full compute gate. Existing PR128 not a substitute for this computation.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -6004,6 +6004,20 @@
         "timing": {
           "basis": "100-game actual wall 1h54m55s, 8 parallel hypothetical; 6990 full rerun arithmetic floor about 16.7h; planning 17-22h after full job starts if eight lanes available. Full multivariate training and final audit durations unverified. No 6990 new job launched yet."
         }
+      },
+      "computeFirst6990": {
+        "pr": 129,
+        "branch": "feat/research-cloud-compute-6990-20261201",
+        "head": "d40af1721523e0cfbde73b8ea0ecf51d33f4c227",
+        "run": 46599130655,
+        "status": "WORKFLOW_STARTED_OR_QUEUED",
+        "matches": 6990,
+        "blocks": 48,
+        "pilot": 100,
+        "bulk": 6890,
+        "maxParallel": 8,
+        "scope": "All frozen development replay/637 features, candidate equality, selected label join and sampled independent checks. Compute pooled full registry linear sufficient statistics only; automatic gate, no interim model fit. Aggregate-only artifacts, no raw rows/key/holdout/QA/paid runners. Exact logistic/nonlinear and Y08 remain unresolved; no full model-data readiness claim. Final regression and independent audit separate.",
+        "next": "Check PR129 workflow actual plan/pilot and bulk. On failures repair narrowly and rerun failed jobs, preserving frozen identities; no user approval needed. After all 48 blocks pooled coverage pass, start regression stage, then final independent audit, with unresolved model data constraints disclosed."
       }
     }
   },
