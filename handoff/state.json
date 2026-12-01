@@ -6010,14 +6010,14 @@
         "branch": "feat/research-cloud-compute-6990-20261201",
         "head": "d40af1721523e0cfbde73b8ea0ecf51d33f4c227",
         "run": 46599130655,
-        "status": "PILOT_100_PASS_BULK_RUNNING",
+        "status": "BULK_RUNNING_WITH_FAILED_BLOCK",
         "matches": 6990,
         "blocks": 48,
         "pilot": 100,
         "bulk": 6890,
         "maxParallel": 8,
         "scope": "All frozen development replay/637 features, candidate equality, selected label join and sampled independent checks. Compute pooled full registry linear sufficient statistics only; automatic gate, no interim model fit. Aggregate-only artifacts, no raw rows/key/holdout/QA/paid runners. Exact logistic/nonlinear and Y08 remain unresolved; no full model-data readiness claim. Final regression and independent audit separate.",
-        "next": "Continue existing bulk jobs; 3 bulk blocks verified from BLOCK_PASS, sample audit and artifact digest; full coverage gate pending; no model fit.",
+        "next": "Continue existing matrix; 8 bulk blocks verified; investigate failed replay without exposing private logs; full coverage gate pending; no model fit.",
         "pilotResult": {
           "job": 142475699277,
           "artifact": 15467468547,
@@ -6083,7 +6083,7 @@
           "completed": "2026-12-01T17:48:05+09:00",
           "independentSampleMismatch": 0
         },
-        "completedMatches": 537,
+        "completedMatches": 1263,
         "bulkResults": {
           "extension-251-456": {
             "block": "extension-251-456",
@@ -6351,6 +6351,460 @@
                 "name": "independent_score"
               }
             ]
+          },
+          "initial-391-565": {
+            "block": "initial-391-565",
+            "bytes": 3329081,
+            "counts": {
+              "decisions": 66018,
+              "matches": 145,
+              "ordinary": 730515,
+              "reach": 4569
+            },
+            "dimension": 1275,
+            "fold_counts": [
+              [
+                22,
+                10158
+              ],
+              [
+                34,
+                16094
+              ],
+              [
+                27,
+                11602
+              ],
+              [
+                33,
+                15292
+              ],
+              [
+                29,
+                12872
+              ]
+            ],
+            "identityDigest": "e86c567229cac5466cec7338fc514317f323549af4bd971e2c9b0f25a9b10f52",
+            "namespace": "initial",
+            "registry": "e49ea2c2fef6996d37fbe82f42bf06f7fd14a56a7a0b1257af7aae26d3acaebc",
+            "schema": "compute6990-moments-v1",
+            "scope": "full 637-column selected-action fixed zero+missing pooled linear moments only; no model fitted; Y08 excluded; no row-level or key export",
+            "sha256": "d316682079a3b966d783eb1146b8427959c773b47aac0b3e419147c6038f3355",
+            "targets": [
+              "net",
+              "class_0",
+              "class_1",
+              "class_2",
+              "class_3",
+              "class_4",
+              "net_times_class_0",
+              "net_times_class_1",
+              "net_times_class_2",
+              "net_times_class_3",
+              "net_times_class_4",
+              "immediate",
+              "rank_1",
+              "rank_2",
+              "rank_3",
+              "rank_4",
+              "net_rel1",
+              "net_rel2",
+              "net_rel3"
+            ],
+            "job": 142513490745,
+            "artifact": 15481966430,
+            "artifactZipSha256": "f3ee4d516eb5d4567edbe1c57f7c5427958daa3b4ad8ae4f588c31d92efecbd9",
+            "audits": [
+              {
+                "checks": {
+                  "candidate_checks": 1850,
+                  "ukeire_checks": 1850,
+                  "wait_checks": 40
+                },
+                "mismatch": 0,
+                "name": "independent_shape_v5.py"
+              },
+              {
+                "checks": {
+                  "normalized_candidates": 1849,
+                  "opponent_candidate_checks": 5547,
+                  "physical_checks": 1867
+                },
+                "mismatch": 0,
+                "name": "audit_candidate_public_v5.py"
+              },
+              {
+                "checks": 948,
+                "matches": 28,
+                "mismatch": 0,
+                "name": "independent_score"
+              }
+            ]
+          },
+          "initial-101-245": {
+            "block": "initial-101-245",
+            "bytes": 3313561,
+            "counts": {
+              "decisions": 66354,
+              "matches": 145,
+              "ordinary": 733500,
+              "reach": 4859
+            },
+            "dimension": 1275,
+            "fold_counts": [
+              [
+                27,
+                12445
+              ],
+              [
+                32,
+                14646
+              ],
+              [
+                22,
+                10484
+              ],
+              [
+                34,
+                15268
+              ],
+              [
+                30,
+                13511
+              ]
+            ],
+            "identityDigest": "11e83927da78cafa8f9df85fc9b4fa3b0b1707532f438b6830a99b8e7fc77419",
+            "namespace": "initial",
+            "registry": "e49ea2c2fef6996d37fbe82f42bf06f7fd14a56a7a0b1257af7aae26d3acaebc",
+            "schema": "compute6990-moments-v1",
+            "scope": "full 637-column selected-action fixed zero+missing pooled linear moments only; no model fitted; Y08 excluded; no row-level or key export",
+            "sha256": "68ef74b0fec1d24e62c1c7f5d64c131a1ca4eebea589f41c604d1736e1865a63",
+            "targets": [
+              "net",
+              "class_0",
+              "class_1",
+              "class_2",
+              "class_3",
+              "class_4",
+              "net_times_class_0",
+              "net_times_class_1",
+              "net_times_class_2",
+              "net_times_class_3",
+              "net_times_class_4",
+              "immediate",
+              "rank_1",
+              "rank_2",
+              "rank_3",
+              "rank_4",
+              "net_rel1",
+              "net_rel2",
+              "net_rel3"
+            ],
+            "job": 142513490795,
+            "artifact": 15482951834,
+            "artifactZipSha256": "0255e44efaccdbfcb7f7d9257eb0061bd704f4a7aa2278f00acc0c171546b5ef",
+            "audits": [
+              {
+                "checks": {
+                  "candidate_checks": 1605,
+                  "ukeire_checks": 1605,
+                  "wait_checks": 24
+                },
+                "mismatch": 0,
+                "name": "independent_shape_v5.py"
+              },
+              {
+                "checks": {
+                  "normalized_candidates": 1595,
+                  "opponent_candidate_checks": 4785,
+                  "physical_checks": 1619
+                },
+                "mismatch": 0,
+                "name": "audit_candidate_public_v5.py"
+              },
+              {
+                "checks": 710,
+                "matches": 24,
+                "mismatch": 0,
+                "name": "independent_score"
+              }
+            ]
+          },
+          "initial-711-855": {
+            "block": "initial-711-855",
+            "bytes": 3303727,
+            "counts": {
+              "decisions": 65227,
+              "matches": 145,
+              "ordinary": 719046,
+              "reach": 4671
+            },
+            "dimension": 1275,
+            "fold_counts": [
+              [
+                26,
+                10714
+              ],
+              [
+                29,
+                13582
+              ],
+              [
+                33,
+                14634
+              ],
+              [
+                33,
+                15024
+              ],
+              [
+                24,
+                11273
+              ]
+            ],
+            "identityDigest": "f0182a4a9b33a03e3e7f1d6546244fc566de7f5a05d6d1d7da181a2c98577839",
+            "namespace": "initial",
+            "registry": "e49ea2c2fef6996d37fbe82f42bf06f7fd14a56a7a0b1257af7aae26d3acaebc",
+            "schema": "compute6990-moments-v1",
+            "scope": "full 637-column selected-action fixed zero+missing pooled linear moments only; no model fitted; Y08 excluded; no row-level or key export",
+            "sha256": "a3fd240f980f51957a44a079ed3aacc79708fced73ec77143a92da45eb7349db",
+            "targets": [
+              "net",
+              "class_0",
+              "class_1",
+              "class_2",
+              "class_3",
+              "class_4",
+              "net_times_class_0",
+              "net_times_class_1",
+              "net_times_class_2",
+              "net_times_class_3",
+              "net_times_class_4",
+              "immediate",
+              "rank_1",
+              "rank_2",
+              "rank_3",
+              "rank_4",
+              "net_rel1",
+              "net_rel2",
+              "net_rel3"
+            ],
+            "job": 142513490880,
+            "artifact": 15481981379,
+            "artifactZipSha256": "70cba8172847600abcc372b9587f779d3c5f132353e9326aecf7d12ebc9056ac",
+            "audits": [
+              {
+                "checks": {
+                  "candidate_checks": 1599,
+                  "ukeire_checks": 1599,
+                  "wait_checks": 18
+                },
+                "mismatch": 0,
+                "name": "independent_shape_v5.py"
+              },
+              {
+                "checks": {
+                  "normalized_candidates": 1658,
+                  "opponent_candidate_checks": 4974,
+                  "physical_checks": 1677
+                },
+                "mismatch": 0,
+                "name": "audit_candidate_public_v5.py"
+              },
+              {
+                "checks": 946,
+                "matches": 24,
+                "mismatch": 0,
+                "name": "independent_score"
+              }
+            ]
+          },
+          "extension-11-250": {
+            "block": "extension-11-250",
+            "bytes": 3284389,
+            "counts": {
+              "decisions": 64703,
+              "matches": 146,
+              "ordinary": 713586,
+              "reach": 4551
+            },
+            "dimension": 1275,
+            "fold_counts": [
+              [
+                29,
+                11609
+              ],
+              [
+                27,
+                12061
+              ],
+              [
+                27,
+                11766
+              ],
+              [
+                28,
+                12909
+              ],
+              [
+                35,
+                16358
+              ]
+            ],
+            "identityDigest": "ed60d24f240879b5e8ff719f7ebc82280c677e073a7cb4f8e5aa177b009a234c",
+            "namespace": "extension",
+            "registry": "e49ea2c2fef6996d37fbe82f42bf06f7fd14a56a7a0b1257af7aae26d3acaebc",
+            "schema": "compute6990-moments-v1",
+            "scope": "full 637-column selected-action fixed zero+missing pooled linear moments only; no model fitted; Y08 excluded; no row-level or key export",
+            "sha256": "655e56e0e9822d4f4280135e51111ef2f1f766dad4343268fb69e64902bb8628",
+            "targets": [
+              "net",
+              "class_0",
+              "class_1",
+              "class_2",
+              "class_3",
+              "class_4",
+              "net_times_class_0",
+              "net_times_class_1",
+              "net_times_class_2",
+              "net_times_class_3",
+              "net_times_class_4",
+              "immediate",
+              "rank_1",
+              "rank_2",
+              "rank_3",
+              "rank_4",
+              "net_rel1",
+              "net_rel2",
+              "net_rel3"
+            ],
+            "job": 142513490892,
+            "artifact": 15483465709,
+            "artifactZipSha256": "83b02d7edb3feb8953e5eca9f3421f9a198df90ca971c989bcfd705cb15b5958",
+            "audits": [
+              {
+                "checks": {
+                  "candidate_checks": 1592,
+                  "ukeire_checks": 1592,
+                  "wait_checks": 24
+                },
+                "mismatch": 0,
+                "name": "independent_shape_v5.py"
+              },
+              {
+                "checks": {
+                  "normalized_candidates": 1603,
+                  "opponent_candidate_checks": 4809,
+                  "physical_checks": 1632
+                },
+                "mismatch": 0,
+                "name": "audit_candidate_public_v5.py"
+              },
+              {
+                "checks": 650,
+                "matches": 24,
+                "mismatch": 0,
+                "name": "independent_score"
+              }
+            ]
+          },
+          "initial-566-710": {
+            "block": "initial-566-710",
+            "bytes": 3283101,
+            "counts": {
+              "decisions": 66580,
+              "matches": 145,
+              "ordinary": 736250,
+              "reach": 4745
+            },
+            "dimension": 1275,
+            "fold_counts": [
+              [
+                31,
+                12804
+              ],
+              [
+                30,
+                15044
+              ],
+              [
+                27,
+                12546
+              ],
+              [
+                28,
+                12594
+              ],
+              [
+                29,
+                13592
+              ]
+            ],
+            "identityDigest": "a566c56b11360b26359a38f82d43fd1f8d6500c5c37fa669ae4ec1607476dc47",
+            "namespace": "initial",
+            "registry": "e49ea2c2fef6996d37fbe82f42bf06f7fd14a56a7a0b1257af7aae26d3acaebc",
+            "schema": "compute6990-moments-v1",
+            "scope": "full 637-column selected-action fixed zero+missing pooled linear moments only; no model fitted; Y08 excluded; no row-level or key export",
+            "sha256": "98d085a9b47b8e8085164a14fb0af645c53669698274c578797a30cc54f59b2a",
+            "targets": [
+              "net",
+              "class_0",
+              "class_1",
+              "class_2",
+              "class_3",
+              "class_4",
+              "net_times_class_0",
+              "net_times_class_1",
+              "net_times_class_2",
+              "net_times_class_3",
+              "net_times_class_4",
+              "immediate",
+              "rank_1",
+              "rank_2",
+              "rank_3",
+              "rank_4",
+              "net_rel1",
+              "net_rel2",
+              "net_rel3"
+            ],
+            "job": 142513490895,
+            "artifact": 15482295585,
+            "artifactZipSha256": "db5c54a1def044189979ef735b697d56fee7fdbb3ac1aa3c3d6df639cb7e1e5e",
+            "audits": [
+              {
+                "checks": {
+                  "candidate_checks": 1593,
+                  "ukeire_checks": 1593,
+                  "wait_checks": 31
+                },
+                "mismatch": 0,
+                "name": "independent_shape_v5.py"
+              },
+              {
+                "checks": {
+                  "normalized_candidates": 1626,
+                  "opponent_candidate_checks": 4878,
+                  "physical_checks": 1650
+                },
+                "mismatch": 0,
+                "name": "audit_candidate_public_v5.py"
+              },
+              {
+                "checks": 884,
+                "matches": 24,
+                "mismatch": 0,
+                "name": "independent_score"
+              }
+            ]
+          }
+        },
+        "failedBlocks": {
+          "extension-896-1115": {
+            "job": 142513490954,
+            "passedChunkMatches": 25,
+            "blockPass": false,
+            "error": "RuntimeError in replay/run_logged, worker lines 119/63/35; underlying private error not exposed; exit 1",
+            "next": "Inspect replay code and retry only failed job after active matrix finishes; do not count partial chunk."
           }
         }
       }
