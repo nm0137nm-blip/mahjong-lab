@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "Clean runtime initial probe passed; ~399MB single Library file reproducibly causes ClientError. Check PR124 synthetic CI then recover via frozen original artifact 15340097721 (555100 bytes) on a working private runtime, one original at a time. Verify index, SHA/CRC/CMS and private key custody offline; no confirmation access, no model training until independent plaintext feature audit passes. Keep Library backup readback unverified.",
+    "next": "PR124 synthetic CI PASS; local runtime still ClientError after ~399MB transfer. On clean private runtime recover via frozen original artifact 15340097721 (555100 bytes), one original at a time. Verify index, SHA/CRC/CMS and key custody offline; no confirmation access or model training until independent plaintext feature audit passes.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -5757,7 +5757,7 @@
         "branch": "fix/research-single-archive-intake-20261201",
         "head": "b43a21387dbc3c5e5cc1a09c68c1fcc890a6ef24",
         "run": 46572314257,
-        "status": "DRAFT_SYNTHETIC_CI_QUEUED_REAL_INTAKE_PENDING",
+        "status": "SYNTHETIC_CI_PASS_REAL_INTAKE_PENDING",
         "scope": "Direct one existing frozen encrypted original at a time instead of 400MB wrapper; SHA/CRC/CMS receipt, offline-only decrypt, local record and byte recheck; no private key or plaintext hosted; no holdout; no model certification",
         "firstProbe": {
           "artifactId": 15340097721,
@@ -5766,7 +5766,8 @@
           "bytes": 555100,
           "sha256": "8ac12603bb81aafd2735dc84fe42b1ee614c2bdc68fd8476e6fcfe28cf78766f"
         },
-        "next": "Check synthetic CI; on clean private runtime retrieve small frozen identity and ledger artifacts, then only first 555100-byte original. Verify expected raw original digest before any decryption, no 400MB materialization. Verify key custody offline without revealing key. If small file succeeds proceed one original at a time; if runtime unavailable do not claim real audit or regression. Library six-part readback remains pending."
+        "next": "On clean private runtime, retrieve small frozen identity and ledger artifacts, then only first 555100-byte original; verify SHA/CRC/CMS and private key custody offline. Library part readback remains pending.",
+        "job": 142386192690
       }
     }
   },
