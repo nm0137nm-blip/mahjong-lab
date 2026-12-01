@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "Cloud-only redesign approved. PR126 ten-match feasibility workflow run 46575073159 started; inspect actual gates and logs. No local data materialization required. Preserve previous 6990 ciphertext audit; do not count repeated replay as new corpus. No confirmation access, paid resources, production change, or full feature regression certification.",
+    "next": "User approved moving to main research if no problem; infrastructure passes, model accuracy not established (10-match logistic worse than frequency). Stage 100 on single runner sequential chunks; do not certify full feature semantics or use holdout.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -5839,7 +5839,7 @@
         "branch": "feat/research-cloud-regression-pilot-20261201",
         "head": "99e301e6794fcf1f6b4b79acee1073e03899e98e",
         "run": 46575073159,
-        "status": "RUNNING_TEN_MATCH_CLOUD_ONLY_FEASIBILITY",
+        "status": "PASS_TEN_MATCH_TRANSPORT_SMOKE_NOT_FULL_SEMANTIC_OR_MODEL_GATE",
         "userApproved": "2026-12-01 JST: user approved proposed GitHub Actions replay-to-regression redesign",
         "plannedMatches": 10,
         "shards": [
@@ -5856,7 +5856,38 @@
         ],
         "source": "65d69389f045929d989e3c8a523c351e04f1b2fc",
         "scope": "Exact deterministic replay, actual 637-column registry, full candidate equality for ten matches, sampled independent public/shape/scoring audit then exploratory group OOF model transport only. Selected observed labels only. Y08 omitted pending verified registry. No holdout, no private key, no plaintext/model upload, no extra paid resources, no main change.",
-        "next": "Inspect run 46575073159; fix only transport or audit issues with evidence, preserve frozen data and semantics. Do not scale or certify before successful gate. After pilot, design memory-bounded 100/300/970/6990 analysis with safe aggregate-only cross-job protocols and full independent feature/label checks."
+        "next": "User approved moving to main research if no problem; infrastructure passes, model accuracy not established (10-match logistic worse than frequency). Stage 100 on single runner sequential chunks; do not certify full feature semantics or use holdout.",
+        "job": 142395404962,
+        "results": {
+          "matches": 10,
+          "hands": 98,
+          "rows": 4263,
+          "columns": 637,
+          "ordinary": 46994,
+          "reach": 383,
+          "independentShape": 422,
+          "independentUkeire": 422,
+          "independentWait": 4,
+          "independentPublic": 419,
+          "independentOpponent": 1257,
+          "independentPhysical": 427,
+          "independentScore": 222,
+          "mismatch": 0,
+          "registrySha256": "e49ea2c2fef6996d37fbe82f42bf06f7fd14a56a7a0b1257af7aae26d3acaebc",
+          "foldCounts": [
+            1,
+            1,
+            4,
+            1,
+            3
+          ],
+          "frequencyLogloss": 1.5567756293879227,
+          "logisticLogloss": 2.2864118951024004,
+          "evRmse": 5032.986340639178,
+          "directRmse": 5594.15903582529,
+          "immediateBrier": 0.012745421219048998,
+          "fourthBrier": 0.24877802681254726
+        }
       }
     }
   },
