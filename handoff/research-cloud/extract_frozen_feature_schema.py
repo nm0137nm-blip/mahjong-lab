@@ -38,7 +38,10 @@ class Resolver:
     for n in ast.walk(expr):
      if not isinstance(n,safe):raise ValueError(f'unsupported schema expression {ident}: {type(n).__name__}')
      if isinstance(n,ast.Attribute) and n.attr.startswith('_'):raise ValueError('private attribute')
-     if isinstance(n,ast.Call) and (not isinstance(n.func,ast.Name) or n.func.id not in ('range','len','list','tuple','set','dict','str','int','sorted','enumerate','zip','sum')):raise ValueError(f'unsupported call {ident}')
+     if isinstance(n,ast.Call):
+      plain=isinstance(n.func,ast.Name) and n.func.id in ('range','len','list','tuple','set','dict','str','int','sorted','enumerate','zip','sum')
+      string_method=isinstance(n.func,ast.Attribute) and n.func.attr in ('startswith','endswith','replace','split','join','format')
+      if not (plain or string_method):raise ValueError(f'unsupported call {ident}: {ast.unparse(n)}')
     env={'__builtins__':{},'range':range,'len':len,'list':list,'tuple':tuple,'set':set,'dict':dict,'str':str,'int':int,'sorted':sorted,'enumerate':enumerate,'zip':zip,'sum':sum}
     obj=compile(ast.Expression(expr),'<schema>','eval')
     for _ in range(100):
