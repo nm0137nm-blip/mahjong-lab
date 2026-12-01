@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "PR125 real ciphertext sequential smoke PASS (3 archives, 29 matches); local Python/container minimal probes still ClientError. PR125 source-only schema inspection completed; followup run 46573583214 checks exact selected join. Recover on clean private runtime with small original 15340097721, never materialize 399MB wrapper first; private key custody check and independent real feature audit before full regression. Do not open holdout or duplicate 244 archive receipt audit.",
+    "next": "Actual encrypted sequential recovery smoke PASS (29 development matches, 3 archives), local Python/container still ClientError before new transfer; no decryption or regression. PR125 source-read PASS; strict static registry extraction fails closed. On clean private runtime verify frozen small original and key custody; exact schema and independent feature checks before new full-feature regression. Avoid ~400MB transfer, no holdout access or paid resources.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -5812,9 +5812,27 @@
           "scope": "Observed outcome 52 columns, selected base NAMES and metadata separation, array layouts; full allowlist not certified",
           "followupHead": "ce9ce35b65b311b7dede8fc8a4c88efe290aa980",
           "followupRun": 46573583214,
-          "followupStatus": "in_progress"
+          "followupStatus": "SOURCE_READ_PASS_STATIC_REGISTRY_EXTRACTION_NOT_PASSED",
+          "followupJob": 142390401428,
+          "staticExtraction": {
+            "status": "FAILED_CLOSED",
+            "run": 46574113445,
+            "job": 142392202225,
+            "reason": "Restricted static evaluator reaches exact 637/52 length-and-uniqueness assertion but it fails; actual counts not yet logged. Likely incomplete static interpretation, not demonstrated corpus defect. Do not use inferred column registry or claim independent feature gate.",
+            "priorFailures": [
+              "candidate_public_v5 COMMON unsupported string predicate",
+              "candidate_public_v5 COMMON unsupported any; fixed"
+            ]
+          },
+          "observations": [
+            "Pinned join_selected_v5 explicitly separates IDs and does not read observed_outcome labels; candidate join uses explicit lists and no teacher directly, but reach_v4 is sliced from target_exact and requires independent public-only validation.",
+            "Observed_outcome uses separate IDs and 52 named columns; exact static X registry not certified.",
+            "Missing-stage errors and selected-to-candidate equality checks exist; neither proves all feature semantics or absence of future information."
+          ]
         },
-        "next": "Private runtime recovery remains required; use smallest original only, authenticate key locally, no data uploads. Continue pinned source-only schema/gates and synthetic tests while blocked; no full regression or independent real feature verification asserted."
+        "next": "Resume private runtime with small frozen original only. Use existing real encrypted smoke PASS, no repeat of prior 244 receipt audit; recover/verify key custody without exposure; independently validate actual 637-column construction, source registry and public reach masks before regression. Static source registry evaluator needs exact diagnostic counts and top-level mutation handling; no fabricated schema.",
+        "latestHead": "e82b465e0c6e8b5c3be20492030b1a1d328f39d1",
+        "localProbeFinal": "container echo ClientError again; no further files materialized"
       }
     }
   },
