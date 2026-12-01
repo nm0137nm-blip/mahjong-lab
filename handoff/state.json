@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "Scale transport with parallel batch computation, pooled aggregate regression feasibility. 100-game full registry performs worse than basic; no final selection. Y08/semantic/leak/causal gates remain.",
+    "next": "100-game pass confirmed; PR128 parallel 300-game aggregate-only ridge feasibility started (see cloudRegression300). Continue on actual gate success without intermediate user approval. No full637 regression or final completion ETA certified; do not claim 6990 run started.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -5976,6 +5976,21 @@
           "fullFeatureApproxSecondsFor10": 50,
           "scaleArchitecture": "Parallel replay plus aggregate-only cross-job training design not yet validated; final ETA not fixed."
         }
+      },
+      "cloudRegression300": {
+        "pr": 128,
+        "branch": "feat/research-cloud-regression-300-20261201",
+        "head": "ef53aaca0fd022a6965338d5bf851cef028def5b",
+        "run": 46597574583,
+        "status": "RUNNING_OR_QUEUED_300_GAME_PARALLEL_MOMENT_PILOT",
+        "plannedMatches": 300,
+        "blocks": [
+          1,
+          101,
+          201
+        ],
+        "scope": "Three parallel 100-game replay/feature/sample audits; aggregate-only fold moments of fixed basic40 + missingness, pooled exact linear ridge and unbounded score MSE only; not full637 regression or logistic probabilities. No raw row/model export, holdout, QA, key, paid compute or main change.",
+        "next": "Inspect run, fix any failures. Validate aggregate transfer and broader full-feature/target methodology before scaling. User authorizes through 6990 without intermediate approval. Prior ETA based on 8 parallel not established; actual 100-game runtime 114m55s, 6990 replay alone at 8 parallel ~16.7h; full model and gate timing unknown."
       }
     }
   },
