@@ -6010,14 +6010,80 @@
         "branch": "feat/research-cloud-compute-6990-20261201",
         "head": "d40af1721523e0cfbde73b8ea0ecf51d33f4c227",
         "run": 46599130655,
-        "status": "WORKFLOW_STARTED_OR_QUEUED",
+        "status": "PILOT_100_PASS_BULK_RUNNING",
         "matches": 6990,
         "blocks": 48,
         "pilot": 100,
         "bulk": 6890,
         "maxParallel": 8,
         "scope": "All frozen development replay/637 features, candidate equality, selected label join and sampled independent checks. Compute pooled full registry linear sufficient statistics only; automatic gate, no interim model fit. Aggregate-only artifacts, no raw rows/key/holdout/QA/paid runners. Exact logistic/nonlinear and Y08 remain unresolved; no full model-data readiness claim. Final regression and independent audit separate.",
-        "next": "Check PR129 workflow actual plan/pilot and bulk. On failures repair narrowly and rerun failed jobs, preserving frozen identities; no user approval needed. After all 48 blocks pooled coverage pass, start regression stage, then final independent audit, with unresolved model data constraints disclosed."
+        "next": "Bulk jobs observed in progress; monitor logs and artifacts, repair failures narrowly; no model fit until full coverage gate.",
+        "pilotResult": {
+          "job": 142475699277,
+          "artifact": 15467468547,
+          "artifactZipSha256": "f7d813e8c962723d573e8658e742757f06080d583d9de09c55c40bc40771cf07",
+          "block": "initial-1-100",
+          "bytes": 3214646,
+          "counts": {
+            "decisions": 46740,
+            "matches": 100,
+            "ordinary": 516657,
+            "reach": 3394
+          },
+          "dimension": 1275,
+          "fold_counts": [
+            [
+              24,
+              11551
+            ],
+            [
+              16,
+              7299
+            ],
+            [
+              22,
+              9791
+            ],
+            [
+              16,
+              7450
+            ],
+            [
+              22,
+              10649
+            ]
+          ],
+          "identityDigest": "f9e2dbde0ae4640704fb66ee02c101cf84abe35137363d62647622606df61279",
+          "namespace": "initial",
+          "registry": "e49ea2c2fef6996d37fbe82f42bf06f7fd14a56a7a0b1257af7aae26d3acaebc",
+          "schema": "compute6990-moments-v1",
+          "scope": "full 637-column selected-action fixed zero+missing pooled linear moments only; no model fitted; Y08 excluded; no row-level or key export",
+          "sha256": "ca8989f0f4ac65060c98f8c8a2124831a2252415b0525f8c4cfe9a3825d72e11",
+          "targets": [
+            "net",
+            "class_0",
+            "class_1",
+            "class_2",
+            "class_3",
+            "class_4",
+            "net_times_class_0",
+            "net_times_class_1",
+            "net_times_class_2",
+            "net_times_class_3",
+            "net_times_class_4",
+            "immediate",
+            "rank_1",
+            "rank_2",
+            "rank_3",
+            "rank_4",
+            "net_rel1",
+            "net_rel2",
+            "net_rel3"
+          ],
+          "completed": "2026-12-01T17:48:05+09:00",
+          "independentSampleMismatch": 0
+        },
+        "completedMatches": 100
       }
     }
   },
