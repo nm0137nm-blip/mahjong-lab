@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "Feature backup all 6 encrypted parts + index saved to Library. Verify readback hashes, then establish authorized private local intake/key availability and independent content checks and leak-safe model code; never upload key to GitHub. No paid API/main change or holdout research.",
+    "next": "Retry local SHA256/CRC for the seven successfully materialized Library files against original GitHub artifact metadata; if runtime capacity is the issue, materialize and verify one part at a time. Check authorized private key availability; implement independent feature checks and leak-safe model code. No keys on GitHub, paid API, holdout research or main changes.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -5673,7 +5673,7 @@
         "head": "cfb1d62b372799dd52d6988c9fca127a039cffc3",
         "branch": "feat/research-feature-archive-backup-20261201",
         "run": 46565674915,
-        "status": "ALL_SIX_PARTS_AND_INDEX_LIBRARY_UPLOADS_SUCCEEDED",
+        "status": "ALL_LIBRARY_FILES_READBACK_SIZE_MATCH_HASH_PENDING_RUNTIME_ERROR",
         "matches": 6990,
         "archives": 244,
         "parts": 6,
@@ -5689,7 +5689,19 @@
         ],
         "indexLibraryId": "libfile_b498b8e197cc81919ccd35dd53906a66",
         "uploadsSucceeded": 7,
-        "readbackVerified": false
+        "readbackVerified": false,
+        "readbackFiles": 7,
+        "readbackSizes": [
+          398841951,
+          398796813,
+          398788391,
+          398865006,
+          398853933,
+          398855249,
+          667
+        ],
+        "readbackSizeVerified": true,
+        "readbackBlocker": "All seven Library files materialized with sizes identical to original artifact metadata; local execution environment returned ClientError before SHA/CRC check; no hash pass asserted."
       }
     }
   },
