@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "100-game pass confirmed; PR128 parallel 300-game aggregate-only ridge feasibility started (see cloudRegression300). Continue on actual gate success without intermediate user approval. No full637 regression or final completion ETA certified; do not claim 6990 run started.",
+    "next": "User changed order: prioritize complete analysis-ready 6990 feature computation, then regression, then final audit. Existing PR128 300 parallel feasibility running; preserve integrity gates and use its transport results; no further small-sample model tuning. Solve cross-job analysis-ready persistence without raw/key publication before launching bulk, do not duplicate old inaccessible ciphertext-only sweep. Report actual stage progress and uncertainty.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -5991,6 +5991,19 @@
         ],
         "scope": "Three parallel 100-game replay/feature/sample audits; aggregate-only fold moments of fixed basic40 + missingness, pooled exact linear ridge and unbounded score MSE only; not full637 regression or logistic probabilities. No raw row/model export, holdout, QA, key, paid compute or main change.",
         "next": "Inspect run, fix any failures. Validate aggregate transfer and broader full-feature/target methodology before scaling. User authorizes through 6990 without intermediate approval. Prior ETA based on 8 parallel not established; actual 100-game runtime 114m55s, 6990 replay alone at 8 parallel ~16.7h; full model and gate timing unknown."
+      },
+      "phaseOrderUser20261201": {
+        "status": "USER_DIRECTED_FEATURE_COMPUTATION_FIRST",
+        "date": "2026-12-01 JST",
+        "order": [
+          "Complete analysis-ready feature computation for all frozen 6990 development matches before further substantive model comparison or selection",
+          "Run full regression analysis",
+          "Run final independent model/results audit"
+        ],
+        "constraints": "Do not defer prerequisite identity, fold, schema, label join, public-only/leak checks; stop on mismatch. Existing encrypted 6990 feature sweep is already complete but old private intake blocked. New cloud computation must retain analysis-ready intermediate data or adequate statistics without publishing raw rows or keys. Do not merely repeat encrypted sweep; do not represent basic40 pooled moments as full637 multinomial/conditional analysis. Keep no holdout/QA, no paid resources, no main change. Existing PR128 300 pilot already running; no new small-sample model trials, use its result only for parallel transport feasibility.",
+        "timing": {
+          "basis": "100-game actual wall 1h54m55s, 8 parallel hypothetical; 6990 full rerun arithmetic floor about 16.7h; planning 17-22h after full job starts if eight lanes available. Full multivariate training and final audit durations unverified. No 6990 new job launched yet."
+        }
       }
     }
   },
