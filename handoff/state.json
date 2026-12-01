@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "Check PR123 synthetic CI; retry local runtime with one backup part, SHA256/CRC all seven readbacks, locate authorized private key only in private environment, obtain audited identity and archive index; then execute offline intake and independent semantic/legality/target audits. Build exact 637-column public allowlist from pinned source and grouped regression implementation. No raw keys/rows on GitHub, holdout, paid API or main changes.",
+    "next": "Clean-session runtime probe before materializing large files. If successful, materialize one part at a time, verify SHA/CRC and remove verified temporary part, then authorized private key check and PR123 offline intake. If not, continue safe cloud replay/audit design without private keys and escalate runtime issue. PR123 synthetic test PASS only.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -5708,9 +5708,21 @@
         "head": "95295081727625eed92fd0cea486eb70e77053f8",
         "branch": "feat/research-private-intake-validation-20261201",
         "run": 46569944091,
-        "status": "in_progress",
+        "status": "SYNTHETIC_TEST_PASS_REAL_INTAKE_BLOCKED",
         "scope": "offline-only CMS authenticated intake, exact 6990 development identities and 244 ledger entries, plaintext member SHA/CRC and receipt provenance. Hosted CI synthetic tests only. Independent semantic/model gates not passed.",
-        "blocker": "Both local Python and container runtime ClientError; local backup SHA and private key availability remain unverified. No real decryption or learning launched."
+        "blocker": "Both local Python and container runtime ClientError; local backup SHA and private key availability remain unverified. No real decryption or learning launched.",
+        "syntheticJob": 142378301822
+      },
+      "runtimeDiagnosis": {
+        "observed": "2026-12-01T12:42:00+09:00",
+        "pythonMinimal": "1+1 -> ClientError",
+        "containerMinimal": "/bin/echo runtime-probe -> ClientError",
+        "github": "working",
+        "libraryReadback": "7/7 materialization and size match",
+        "hostedCI": "PR123 synthetic tests passed",
+        "conclusion": "failure before local command execution; not feature code error",
+        "rootCause": "unconfirmed; possible conversation-specific runtime allocation/bootstrap or attached-file capacity; no internal logs",
+        "next": "Try clean chat with no prior large attachments, first trivial Python probe; then materialize just one Library part and hash; distinguish environment bootstrap from large-file pressure. Verify key availability without exposing key; no plaintext or private key to GitHub."
       }
     }
   },
