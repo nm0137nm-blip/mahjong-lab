@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "Check PR121 audit-only run 46535475785; all 6990 feature jobs saved, no replay needed. Verify receipt and exact coverage before secure feature intake and independent content audit, leakage-safe modeling. No paid API, holdout or main change.",
+    "next": "Check PR122 backup run 46565674915 and securely save verified parts in Library, verify readback. In parallel establish authorized private local intake/key availability and implement independent feature checks and leak-safe model code; never upload key to GitHub. PR121 receipt audit passed; no need to recalculate. No paid API/main change or holdout research.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -5667,6 +5667,17 @@
         "batchReportedMismatch": 0,
         "indexSha256": "7bf72820ed09ec80c4caa7e15dd242569382e8b156699734d4e8ddd1cc56c54e",
         "limitations": "No independent plaintext audit, durable feature backup/readback, merge or model certification."
+      },
+      "featureBackup": {
+        "pr": 122,
+        "head": "cfb1d62b372799dd52d6988c9fca127a039cffc3",
+        "branch": "feat/research-feature-archive-backup-20261201",
+        "run": 46565674915,
+        "status": "in_progress",
+        "matches": 6990,
+        "archives": 244,
+        "parts": 6,
+        "scope": "encrypted results only; temporary packaging; durable Library transfer and independent readback pending; no decryption or model training"
       }
     }
   },
