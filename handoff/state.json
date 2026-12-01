@@ -5918,6 +5918,18 @@
         "runner": "single standard public ubuntu-24.04; 180min cap; sequential same ephemeral filesystem",
         "scope": "Exact replay and full candidate equality, independent sampled checks; frozen 637/52 registry digest, selected-only label alignment and group OOF; frequency/basic40/full637 exploratory comparison, conditional/direct EV, immediate and rank, clustered bias and supported exact-turn summaries. Y08 and full semantic/causal gates pending. No row/model artifact export, key, confirmation/QA, paid compute, main modification.",
         "next": "Check actual run 46576636219 logs; correct failures before scaling. On 100 completion assess compute/memory and compare performance, then 300/970/6990 scalable design (aggregate-only inter-job, no raw data upload). Do not declare production model approved on execution alone."
+      },
+      "scaleAuthorization": {
+        "status": "USER_AUTHORIZED_CONTINUOUS_SCALE_TO_6990",
+        "date": "2026-12-01 JST",
+        "scope": "Proceed to 6990 without intermediate user approval; existing integrity, privacy, no paid compute and holdout gates unchanged. Only report actionable problems or completion; user asks for completion estimate.",
+        "timingEvidence": {
+          "tenMatchRun": 46575073159,
+          "wallSeconds": 517,
+          "replayApproxSecondsPerMatch": 43,
+          "fullFeatureApproxSecondsFor10": 50,
+          "scaleArchitecture": "Parallel replay plus aggregate-only cross-job training design not yet validated; final ETA not fixed."
+        }
       }
     }
   },
