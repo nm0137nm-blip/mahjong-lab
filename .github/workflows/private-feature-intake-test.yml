@@ -1,0 +1,14 @@
+name: Synthetic private feature intake guards
+on:
+  pull_request:
+    branches: [project-handoff]
+    paths: ['handoff/research-cloud/private_feature_intake.py','handoff/research-cloud/test_private_feature_intake.py','.github/workflows/private-feature-intake-test.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Synthetic only; no keys or corpus
+        run: python3 handoff/research-cloud/test_private_feature_intake.py
