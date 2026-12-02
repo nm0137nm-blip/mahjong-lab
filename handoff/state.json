@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "User directs actual Mortal Q decomposition via pretrained post-Mish 1024 latent and Q-effective <=46-dimensional subspace; direct regression comparator only. Phase1 public synthetic run 46992582546 in progress; audit job logs and actual rank/head/ONNX parity before Phase2. Then inspect dev-only source for exact observations/full event stream; pilot latent capture with exact recorded Q/mask parity and bounded encrypted output, obtain any required separate private replay/quota approval. No sealed confirmation/QA, paid overage, new original AI, or public private rows. Existing absolute LightGBM deferred.",
+    "next": "Phase1 actual pinned trained S42 passed 100 fictional scenes/1376 legal Q, native/WASM obs exact, PyTorch/ONNX max 5.722e-6, projected head max 1.776e-14, effective rank 46 and contrast rank45, all argmax match. Phase2 inspect dev-only full event source and recorded masks/Q; compact packets do not justify reconstructing missing history. Plan bounded encrypted real latent pilot, separate approval for real private replay and included quota if necessary. No confirmation/QA/paid overage or original AI training.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -5349,7 +5349,7 @@
       "fix": "Create private runner-owned /mnt/data with sudo install; preserve pinned feature sources and hash; clean temporary paths",
       "replayIdentityRun": 46326622369,
       "scope": "Initial development shards 1 and 2 only, no QA or confirmation, no bulk launch, no paid API or main change",
-      "next": "User directs actual Mortal Q decomposition via pretrained post-Mish 1024 latent and Q-effective <=46-dimensional subspace; direct regression comparator only. Phase1 public synthetic run 46992582546 in progress; audit job logs and actual rank/head/ONNX parity before Phase2. Then inspect dev-only source for exact observations/full event stream; pilot latent capture with exact recorded Q/mask parity and bounded encrypted output, obtain any required separate private replay/quota approval. No sealed confirmation/QA, paid overage, new original AI, or public private rows. Existing absolute LightGBM deferred.",
+      "next": "Phase1 actual pinned trained S42 passed 100 fictional scenes/1376 legal Q, native/WASM obs exact, PyTorch/ONNX max 5.722e-6, projected head max 1.776e-14, effective rank 46 and contrast rank45, all argmax match. Phase2 inspect dev-only full event source and recorded masks/Q; compact packets do not justify reconstructing missing history. Plan bounded encrypted real latent pilot, separate approval for real private replay and included quota if necessary. No confirmation/QA/paid overage or original AI training.",
       "observed": "2026-12-01T06:49:00+09:00",
       "pilotResult": {
         "run": 46333405336,
@@ -7508,7 +7508,7 @@
           }
         },
         "qDistillation20261202": {
-          "status": "INTERNAL_REPRESENTATION_PRIMARY_PHASE1_SYNTHETIC_HEAD_AUDIT_RUNNING",
+          "status": "INTERNAL_REPRESENTATION_PHASE1_PASS_PHASE2_SOURCE_INSPECTION",
           "userDecision": "2026-12-02 21:27 JST user approves Q-value distillation as primary research; existing outcome prediction results retained as auxiliary; no unnecessary new outcome tuning",
           "sourceEvidence": {
             "focalPublic970": 143864,
@@ -7760,7 +7760,7 @@
             "qa": 10,
             "features": "Existing authenticated 244 feature archives and fixed five-fold identities; no replay.",
             "source": "Mixed extension encrypted originals preserved in Library and source Actions. Previously separated local development/confirmation files were not durably saved; current runtime lacks prior directories and exact-title Library/conversation recovery-key search returned no results. Local Python works. Existing hosted key permission is development-only, so mixed decrypt in research runner is not authorized.",
-            "next": "User directs actual Mortal Q decomposition via pretrained post-Mish 1024 latent and Q-effective <=46-dimensional subspace; direct regression comparator only. Phase1 public synthetic run 46992582546 in progress; audit job logs and actual rank/head/ONNX parity before Phase2. Then inspect dev-only source for exact observations/full event stream; pilot latent capture with exact recorded Q/mask parity and bounded encrypted output, obtain any required separate private replay/quota approval. No sealed confirmation/QA, paid overage, new original AI, or public private rows. Existing absolute LightGBM deferred.",
+            "next": "Phase1 actual pinned trained S42 passed 100 fictional scenes/1376 legal Q, native/WASM obs exact, PyTorch/ONNX max 5.722e-6, projected head max 1.776e-14, effective rank 46 and contrast rank45, all argmax match. Phase2 inspect dev-only full event source and recorded masks/Q; compact packets do not justify reconstructing missing history. Plan bounded encrypted real latent pilot, separate approval for real private replay and included quota if necessary. No confirmation/QA/paid overage or original AI training.",
             "design": "Reuse initial970 fixed baseline, retain ridge355 and LightGBM355/637; prefer decision-aligned batch/memmap; 7.2x pilot scale requires disk and memory preflight, compare learning curves and match-block paired uncertainty before model selection. No sealed confirmation usage.",
             "localSplit20261202": {
               "keyStatus": "Recovery zip SHA matches frozen prior audit; certificate SHA and private/public key correspondence verified locally. No new secret uploaded to GitHub. Temporary extracted key deleted; uploaded original remains in this chat.",
@@ -8269,7 +8269,7 @@
                   "cleanup": "success"
                 }
               },
-              "next": "User directs actual Mortal Q decomposition via pretrained post-Mish 1024 latent and Q-effective <=46-dimensional subspace; direct regression comparator only. Phase1 public synthetic run 46992582546 in progress; audit job logs and actual rank/head/ONNX parity before Phase2. Then inspect dev-only source for exact observations/full event stream; pilot latent capture with exact recorded Q/mask parity and bounded encrypted output, obtain any required separate private replay/quota approval. No sealed confirmation/QA, paid overage, new original AI, or public private rows. Existing absolute LightGBM deferred.",
+              "next": "Phase1 actual pinned trained S42 passed 100 fictional scenes/1376 legal Q, native/WASM obs exact, PyTorch/ONNX max 5.722e-6, projected head max 1.776e-14, effective rank 46 and contrast rank45, all argmax match. Phase2 inspect dev-only full event source and recorded masks/Q; compact packets do not justify reconstructing missing history. Plan bounded encrypted real latent pilot, separate approval for real private replay and included quota if necessary. No confirmation/QA/paid overage or original AI training.",
               "absoluteTree": {
                 "status": "DEFERRED_USER_DIRECTED_INTERPRETABILITY_FIRST",
                 "helperCommit": "47a25b251dc9636fc1efa5d515f10025e706e20e",
@@ -9188,7 +9188,7 @@
                 }
               },
               "internalRepresentation20261203": {
-                "status": "PHASE1_PUBLIC_SYNTHETIC_HEAD_AUDIT_RUNNING",
+                "status": "PHASE1_PASS_PHASE2_SOURCE_INSPECTION",
                 "userDirection": "2026-12-03 JST user explicitly prioritizes decomposing Mortal Q into interpretable mahjong variables via the actual pretrained internal representation. Do not develop an original strong AI as the primary goal. Retain direct absolute-Q regressions only as comparison.",
                 "source": {
                   "upstream": "Equim-chan/Mortal",
@@ -9206,9 +9206,96 @@
                   "workflow": ".github/workflows/s42-internal-head-audit.yml",
                   "workflowCommit": "7c98e98ba829b35641b79ff34440be692d8b968c",
                   "run": 46992582546,
-                  "runStatus": "in_progress verified via GitHub API",
+                  "runStatus": "completed success all steps",
                   "localMathTest": "Independent NumPy reproduction, random matrices and masks including singleton and rank-deficient case: 71 synthetic rows, ranks 46/1/46, maximum Q error 3.268496584496461e-13, argmax all equal. Actual trained checkpoint not yet loaded locally; hosted test pending.",
-                  "scope": "Public fictional fixtures only, standard public ubuntu runner, no secrets, no private data, no deployed main merge. Pinned checkpoint SHA; native/WASM observation and mask, PyTorch/ONNX Q parity, explicit head formula and row-space projection parity, original argmax, actual effective rank and singular values. Report aggregates only."
+                  "scope": "Public fictional fixtures only, standard public ubuntu runner, no secrets, no private data, no deployed main merge. Pinned checkpoint SHA; native/WASM observation and mask, PyTorch/ONNX Q parity, explicit head formula and row-space projection parity, original argmax, actual effective rank and singular values. Report aggregates only.",
+                  "result": {
+                    "schema": "s42-internal-head-synthetic-v1",
+                    "scope": "Fictional fixture observations only; no private data or actual corpus replay. Post-Mish representation, not preactivation. Rank is algebraic head dimension, not number of independent semantic concepts.",
+                    "counts": {
+                      "scenes": 100,
+                      "decisions": 100,
+                      "legal_q_values": 1376,
+                      "mismatches": 0
+                    },
+                    "errors": {
+                      "obs": 0,
+                      "head": 0.000004010455111114197,
+                      "projected_head": 1.7763568394002505e-14,
+                      "value_mean": 2.6645352591003757e-15,
+                      "pytorch_onnx": 0.0000057220458984375,
+                      "projected_value": 6.217248937900877e-15
+                    },
+                    "latent_width": 1024,
+                    "head_outputs": 47,
+                    "effective_rank": 46,
+                    "contrast_rank": 45,
+                    "effective_singular_values": [
+                      5.459746472475971,
+                      1.686520165574707,
+                      1.2847785580682554,
+                      1.267033582703477,
+                      1.2075800299141393,
+                      1.0333351566355855,
+                      1.0229752130009229,
+                      1.0178965738249113,
+                      0.9931631882267933,
+                      0.9592423996360576,
+                      0.9553812086859088,
+                      0.9024995522025614,
+                      0.8645274430594833,
+                      0.844675465194914,
+                      0.8277917563233672,
+                      0.8160766678697744,
+                      0.8080103274574107,
+                      0.8009129294681131,
+                      0.7940259306653178,
+                      0.7691658608134001,
+                      0.7643204032447112,
+                      0.7554130035974802,
+                      0.7486019161587317,
+                      0.7407998179789983,
+                      0.7393235247546014,
+                      0.7320669557273591,
+                      0.7145901028589686,
+                      0.7105016554357779,
+                      0.7064047588842427,
+                      0.6976692988874519,
+                      0.6958752634144478,
+                      0.6839139773426937,
+                      0.6619968174857537,
+                      0.6489272940631046,
+                      0.6413707618037787,
+                      0.6268247131750189,
+                      0.6147107508144598,
+                      0.5782108124446445,
+                      0.5175986155969696,
+                      0.5146178483417021,
+                      0.5081817873079811,
+                      0.46905620029203815,
+                      0.4222195521394311,
+                      0.38580323556670054,
+                      0.3347105823565899,
+                      0.13975175546578647
+                    ],
+                    "synthetic_latent_sd_quantiles": [
+                      0.004518744144340626,
+                      0.07603716281821825,
+                      0.11921061731892596,
+                      0.17872203584219343,
+                      0.8643624764154357
+                    ],
+                    "synthetic_projected_sd_quantiles": [
+                      0.1613480288500079,
+                      0.2924494383509214,
+                      0.4741779079592184,
+                      0.6360185318637662,
+                      1.2911637204724282
+                    ],
+                    "auditPath": "reports/2026-12-03-s42-internal-head-audit.json",
+                    "auditCommit": "56e76c52a872d654b397b187f14e9e97be44c1d8",
+                    "job": 143863282756
+                  }
                 },
                 "phases": [
                   {
