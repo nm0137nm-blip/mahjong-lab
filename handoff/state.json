@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "User requests all models. PR131 launched full coverage block-local OOF benchmark as partial solution to private row data obstacle; exact global logistic/nonlinear still blocked. Preserve PR130 linear results, final independent audit after model comparisons; update actual job evidence, no intermediate approval needed.",
+    "next": "Prioritize recovery of private compute and safe small-archive streaming intake, verify key availability privately and SHA/CRC/identities/joins, then fit all model families globally on fixed grouped folds. Do not launch additional redundant replay or treat block-local benchmark as equivalent. PR131 already running; connector exposes no cancellation action; monitor existing workflow, do not claim it is cancelled. If private intake remains blocked, report concrete obstacle rather than repeat large replay.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -6903,6 +6903,11 @@
         "variants": 11,
         "scope": "All requested families fixed-hyperparameter block-local 5-fold OOF; 40/637 frequency ridge logit/multinomial conditional EV LightGBM direct/two-stage. Evaluation all 6990, each model fit only ~80–120 local training halfgames, not globally pooled fitting; no raw rows/coefficients/key/holdout export. Calibrated probability verification and Y08/causal/final independent audit remain pending. Local container ClientError confirmed again; no large transfer attempted.",
         "next": "Inspect actual job logs; repair narrowly, retain identities/folds and no paid resources. Reconcile complete corpus before comparison. Continue to investigate private row access or approved secure distributed training route for global exact models, no misleading equivalence. User requests all models and measured timing."
+      },
+      "reuseExistingFeatures20261202": {
+        "status": "PREFER_EXISTING_6990_FEATURE_ARCHIVES_PRIVATE_INTAKE_BLOCKED",
+        "reason": "User correctly questions redundant replay. Existing encrypted 244 archives cover 6990 matches/3205698 decisions/637 features; six Library backup parts and index exist, size readback only, private decryption and complete row-level join not yet verified. Current minimal local container and Python probes failed ClientError again without new large transfers. Do not send offline key to GitHub.",
+        "next": "Prioritize recovery of private compute and safe small-archive streaming intake, verify key availability privately and SHA/CRC/identities/joins, then fit all model families globally on fixed grouped folds. Do not launch additional redundant replay or treat block-local benchmark as equivalent. PR131 already running; connector exposes no cancellation action; monitor existing workflow, do not claim it is cancelled. If private intake remains blocked, report concrete obstacle rather than repeat large replay."
       }
     }
   },
