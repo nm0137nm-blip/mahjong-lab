@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "Global6990 run failed before extension intake because private_token argument omitted; repaired commit 1b9a4d336a2010008874df5ab18e7db4cec06729. New intake synthetic gate and extension-first order. User fresh private main dispatch only after included quota check. Verify complete extension/initial join and 10 global fold-model results. No paid overage or holdout.",
+    "next": "6990 global Ridge all10 PASS; compact top1 65.4804%, top2 86.7947%, RMSE 1.68467. Next prepare global compact LightGBM 355 fixed folds, bounded memory and synthetic parity before key; do not rerun Ridge. Keep holdout sealed and no paid overage.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -5349,7 +5349,7 @@
       "fix": "Create private runner-owned /mnt/data with sudo install; preserve pinned feature sources and hash; clean temporary paths",
       "replayIdentityRun": 46326622369,
       "scope": "Initial development shards 1 and 2 only, no QA or confirmation, no bulk launch, no paid API or main change",
-      "next": "Global6990 run failed before extension intake because private_token argument omitted; repaired commit 1b9a4d336a2010008874df5ab18e7db4cec06729. New intake synthetic gate and extension-first order. User fresh private main dispatch only after included quota check. Verify complete extension/initial join and 10 global fold-model results. No paid overage or holdout.",
+      "next": "6990 global Ridge all10 PASS; compact top1 65.4804%, top2 86.7947%, RMSE 1.68467. Next prepare global compact LightGBM 355 fixed folds, bounded memory and synthetic parity before key; do not rerun Ridge. Keep holdout sealed and no paid overage.",
       "observed": "2026-12-01T06:49:00+09:00",
       "pilotResult": {
         "run": 46333405336,
@@ -7508,7 +7508,7 @@
           }
         },
         "qDistillation20261202": {
-          "status": "GLOBAL_RIDGE6990_TOKEN_ARGUMENT_FIXED_NEW_DISPATCH_REQUIRED",
+          "status": "GLOBAL_RIDGE6990_ALL10_PASS_LOG_AUDITED_NEXT_TREE",
           "userDecision": "2026-12-02 21:27 JST user approves Q-value distillation as primary research; existing outcome prediction results retained as auxiliary; no unnecessary new outcome tuning",
           "sourceEvidence": {
             "focalPublic970": 143864,
@@ -7753,14 +7753,14 @@
             }
           },
           "expansion6990": {
-            "status": "ALL6020_SPLIT_PASS_GLOBAL_INTAKE_RETRY_REQUIRED",
+            "status": "GLOBAL_DEVELOPMENT_JOIN_AND_RIDGE_PASS",
             "target": 6990,
             "extension": 6020,
             "holdout": 3000,
             "qa": 10,
             "features": "Existing authenticated 244 feature archives and fixed five-fold identities; no replay.",
             "source": "Mixed extension encrypted originals preserved in Library and source Actions. Previously separated local development/confirmation files were not durably saved; current runtime lacks prior directories and exact-title Library/conversation recovery-key search returned no results. Local Python works. Existing hosted key permission is development-only, so mixed decrypt in research runner is not authorized.",
-            "next": "Global6990 run failed before extension intake because private_token argument omitted; repaired commit 1b9a4d336a2010008874df5ab18e7db4cec06729. New intake synthetic gate and extension-first order. User fresh private main dispatch only after included quota check. Verify complete extension/initial join and 10 global fold-model results. No paid overage or holdout.",
+            "next": "6990 global Ridge all10 PASS; compact top1 65.4804%, top2 86.7947%, RMSE 1.68467. Next prepare global compact LightGBM 355 fixed folds, bounded memory and synthetic parity before key; do not rerun Ridge. Keep holdout sealed and no paid overage.",
             "design": "Reuse initial970 fixed baseline, retain ridge355 and LightGBM355/637; prefer decision-aligned batch/memmap; 7.2x pilot scale requires disk and memory preflight, compare learning curves and match-block paired uncertainty before model selection. No sealed confirmation usage.",
             "localSplit20261202": {
               "keyStatus": "Recovery zip SHA matches frozen prior audit; certificate SHA and private/public key correspondence verified locally. No new secret uploaded to GitHub. Temporary extracted key deleted; uploaded original remains in this chat.",
@@ -7902,13 +7902,13 @@
               }
             },
             "globalRidge": {
-              "status": "TOKEN_WIRING_FIXED_SYNTHETIC_INTAKE_GATE_ADDED_REAL_UNVERIFIED",
+              "status": "ALL10_PASS_LOG_AUDITED",
               "codeCommit": "871d73689aba9fcb1f338ef55cdc2ef43ba65e55",
               "workflowCommit": "fa512597606b149d781f3155b3f78956dbc01d8b",
               "workflow": ".github/workflows/mortal-qdist-6990-ridge.yml",
               "scope": "Private main-only manual gate. Pin four encrypted extension artifacts and authenticate internal/external manifests and hashes, global exact 6020 dev union. Reuse initial raw Q and 244 existing feature archives; require 6990 fixed match folds, 1398 each, all previous pilot counts. Global exact Ridge 39/355 columns alpha 1000 with per-fold sufficient statistics, local compressed blocks (no row/model output), five held-out fold evaluations each. Dense parity synthetic before key. No LightGBM in first full-scale workflow to avoid runner memory failure; later compare trees separately. No replay or confirmation/QA access.",
-              "blockers": "New repair code inspected after commit, not executed in real runner. Full-size join and runtime/disk performance unverified.",
-              "next": "Global6990 run failed before extension intake because private_token argument omitted; repaired commit 1b9a4d336a2010008874df5ab18e7db4cec06729. New intake synthetic gate and extension-first order. User fresh private main dispatch only after included quota check. Verify complete extension/initial join and 10 global fold-model results. No paid overage or holdout.",
+              "blockers": "Ridge complete. Independent artifact bytes not read, metrics log-audited. Model coefficients not exported; no final confirmation or full-policy score.",
+              "next": "6990 global Ridge all10 PASS; compact top1 65.4804%, top2 86.7947%, RMSE 1.68467. Next prepare global compact LightGBM 355 fixed folds, bounded memory and synthetic parity before key; do not rerun Ridge. Keep holdout sealed and no paid overage.",
               "failedRun": {
                 "run": 46905759474,
                 "job": 143547374224,
@@ -7933,6 +7933,92 @@
                 "contentSha": "15cdd27f4bc702faedb89d9ee334fefc16d4130b",
                 "scope": "Explicit keyword-only source/private token routing through ingest_packets; extension first before initial raw re-fetch. Add synthetic four-chunk archive intake using real reader, mocked transport and decryption, production manifest/hash/identity/Q checks, wrong-token and wrong-identity rejection, static main-call signature binding. Suppress synthetic progress labels. Retain pinned CHUNKS totals and 6020 exact development identity set; explicit main check 893504 Q records. Existing synthetic numerical checks passed; newly added intake test not yet executed.",
                 "next": "Manual new main dispatch, not rerun old SHA, only within included quota and approved development key. Audit QDIST_EXTENSION_INTAKE_SYNTHETIC_PASS then QDIST_EXT_CHUNK_PASS, global raw/join/10 fold receipts. No holdout/QA/replay/paid overage."
+              },
+              "result": {
+                "run": 46941622652,
+                "job": 143677460911,
+                "schema": "mortal-ordinary-qdist-6990-ridge-v1",
+                "matches": 6990,
+                "counts": {
+                  "matched": 802237,
+                  "native_groups_exact_concrete": 8690238,
+                  "ordinary_groups": 802236,
+                  "ordinary_rows": 8695153,
+                  "nonordinary_best": 14669,
+                  "reaction": 227217,
+                  "non_discard_turn": 7914,
+                  "native_groups_engine_normal_five_alias": 4916,
+                  "ordinary_single": 1
+                },
+                "cohorts": {
+                  "initial": {
+                    "matched": 111187,
+                    "native_groups_exact_concrete": 1204657,
+                    "ordinary_groups": 111187,
+                    "ordinary_rows": 1205351,
+                    "nonordinary_best": 2023,
+                    "reaction": 31590,
+                    "non_discard_turn": 1087,
+                    "native_groups_engine_normal_five_alias": 694
+                  },
+                  "extension": {
+                    "reaction": 195627,
+                    "matched": 691050,
+                    "native_groups_exact_concrete": 7485581,
+                    "ordinary_groups": 691049,
+                    "ordinary_rows": 7489802,
+                    "nonordinary_best": 12646,
+                    "non_discard_turn": 6827,
+                    "native_groups_engine_normal_five_alias": 4222,
+                    "ordinary_single": 1
+                  }
+                },
+                "seconds": 1794.6,
+                "scope": "Exact global ridge on all 6990 fixed development folds, same pilot 39/355 features and alpha 1000. Ordinary native Q only; no replay, confirmation, QA, point EV, production model or LightGBM fit.",
+                "summary": {
+                  "ridge_basic": {
+                    "folds": [
+                      0,
+                      1,
+                      2,
+                      3,
+                      4
+                    ],
+                    "decisions": 802236,
+                    "rows": 8695153,
+                    "top1": 0.5526952168688516,
+                    "top2": 0.7958032299722276,
+                    "regret": 1.1016800297257228,
+                    "norm": 0.12060456481985501,
+                    "rmse": 2.021423733860828
+                  },
+                  "ridge_compact": {
+                    "folds": [
+                      0,
+                      1,
+                      2,
+                      3,
+                      4
+                    ],
+                    "decisions": 802236,
+                    "rows": 8695153,
+                    "top1": 0.6548035740106403,
+                    "top2": 0.8679465892829541,
+                    "regret": 0.6057941876884099,
+                    "norm": 0.0684618128206855,
+                    "rmse": 1.6846726942973158
+                  }
+                },
+                "artifact": {
+                  "id": 15640782875,
+                  "bytes": 3897,
+                  "sha256": "074d6b4583de969dc912a2cff2ff620bcd4ee3193e56e863ab3fa68f28bbbe03",
+                  "readback": false
+                },
+                "cleanup": "success",
+                "auditPath": "reports/2026-12-03-qdist-global6990-ridge-log-audit.json",
+                "auditCommit": "a7a2e5e75800232a1b05f0250bb21bc602903233",
+                "auditScope": "PASS_10_LOG_RECEIPTS_WEIGHTED_METRICS_ONLY"
               }
             }
           }
