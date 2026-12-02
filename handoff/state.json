@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "Independent final audit of aggregate integrity, frozen fold partition, numerical equivalence of moment fits, feature/label/leakage semantics, and model limitations; preserve artifact before expiry. No exact logistic/nonlinear/Y08 or calibration certification; no production claim.",
+    "next": "User requests all models. PR131 launched full coverage block-local OOF benchmark as partial solution to private row data obstacle; exact global logistic/nonlinear still blocked. Preserve PR130 linear results, final independent audit after model comparisons; update actual job evidence, no intermediate approval needed.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -6889,6 +6889,20 @@
           "wallSeconds": 23.4,
           "modelLogIntervalSeconds": 1.8
         }
+      },
+      "allModelBenchmark6990": {
+        "pr": 131,
+        "branch": "feat/research-cloud-model-benchmark-6990-20261202",
+        "head": "629674ee8fdcf12531f8ea5971da05f80b9804c7",
+        "run": 46799021529,
+        "status": "STARTED_OR_QUEUED",
+        "matches": 6990,
+        "blocks": 48,
+        "maxParallel": 8,
+        "pilot": 100,
+        "variants": 11,
+        "scope": "All requested families fixed-hyperparameter block-local 5-fold OOF; 40/637 frequency ridge logit/multinomial conditional EV LightGBM direct/two-stage. Evaluation all 6990, each model fit only ~80–120 local training halfgames, not globally pooled fitting; no raw rows/coefficients/key/holdout export. Calibrated probability verification and Y08/causal/final independent audit remain pending. Local container ClientError confirmed again; no large transfer attempted.",
+        "next": "Inspect actual job logs; repair narrowly, retain identities/folds and no paid resources. Reconcile complete corpus before comparison. Continue to investigate private row access or approved secure distributed training route for global exact models, no misleading equivalence. User requests all models and measured timing."
       }
     }
   },
