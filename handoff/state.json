@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "User dispatch calibration-all6990 workflow, both checkboxes, supply run ID; do not launch superseded 3000-hand workflow. Continue independent feature-time leakage audit, report actual results; no sealed holdout access or duplicate replay.",
+    "next": "Inspect private run 46841734585 job 143323825247 and actual results after completion. Audit all five rotating folds and compare raw vs calibrated loss/Brier/ECE and conditional paired bootstrap. No duplicate dispatch or replay. Independently audit feature information timing. Report completed checks and findings, not plans. Sealed confirmation 3000 and QA10 remain untouched; no additional charges.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -6914,7 +6914,7 @@
         "head": "fb1c7b79c2c8c8c918630786307ee1d097fa1721",
         "branch": "feat/research-existing-feature-private-matrix-20261202",
         "run": 46803191108,
-        "status": "PASS_AGGREGATE_AUDIT_ALL6990_CALIBRATION_READY",
+        "status": "ALL6990_CALIBRATION_RUNNING_SYNTHETIC_GATE_PASS",
         "keyMetadata": {
           "path": "/麻雀強化ゲーム/mahjong_corpus_recovery_key.zip",
           "bytes": 4116,
@@ -6924,7 +6924,7 @@
         },
         "scope": "Existing 244 encrypted feature archives, sequential offline authenticated intake, selected 637/52 join, disk-backed float32 X/int32 Y/int64 IDs; synthetic tests only; public CI expressly prohibited real decryption. No keys/rows transferred. No new replay launched.",
         "blockers": "Fixed hyperparameter exploratory model comparison passed; full aggregate report ZIP content, calibration per subgroup, grouped uncertainty, tuning/convergence, Y08, feature ablation and independent semantic/holdout audits remain. No deployed model weights exported. Billing hard stop not independently visible.",
-        "next": "User dispatch calibration-all6990 workflow, both checkboxes, supply run ID; do not launch superseded 3000-hand workflow. Continue independent feature-time leakage audit, report actual results; no sealed holdout access or duplicate replay.",
+        "next": "Inspect private run 46841734585 job 143323825247 and actual results after completion. Audit all five rotating folds and compare raw vs calibrated loss/Brier/ECE and conditional paired bootstrap. No duplicate dispatch or replay. Independently audit feature information timing. Report completed checks and findings, not plans. Sealed confirmation 3000 and QA10 remain untouched; no additional charges.",
         "syntheticJob": 143194544817,
         "syntheticResult": "success",
         "privateRepo": {
@@ -7450,10 +7450,19 @@
           "scope": "User said 3000局, interpreted literally as 3000 distinct hand identities, selected by precommitted SHA from development fold0 only, base model trained on folds2-4 (4194 matches), evaluation fold1 (1398 matches), match-disjoint roles. No original sealed 3000 confirmation hanchan or QA10. Existing computed development archives only, no replay. Three fixed LightGBM probability heads, outcome and rank temperature, immediate Platt, coherent fourth-specific recalibration, 1000 paired match bootstrap. Initial pilot on smaller base model, not final calibrated 6990 model. Manual main dispatch required, already-approved private secret, 60 minute cap, no extra billing. Synthetic and real results unverified."
         },
         "calibrationAll6990_20261202": {
-          "status": "READY_MANUAL_DISPATCH_NOT_RUN",
+          "status": "RUNNING_ARCHIVE_ASSEMBLY_AFTER_SYNTHETIC_PASS",
           "commit": "e80d857d9446859534b567b7cc78be1436068e92",
           "workflow": ".github/workflows/calibration-all6990.yml",
-          "scope": "All 6990 development matches / 3205698 selected rows, fixed five rotations: evaluate f, calibrate (f+1)%5, train remaining three (4194 matches). Each row exactly once in calibration and evaluation, match-disjoint per rotation. Same fixed LightGBM probability heads as 3000-hand pilot, temperature/Platt, coherent rank, 1000 paired match-block bootstrap conditional on fitted crossfit predictions. Final sealed 3000 confirmation matches and QA10 untouched. No replay. Synthetic gate prior to key use; full workflow untested and not dispatched. 120-minute timeout; no additional payment."
+          "scope": "All 6990 development matches / 3205698 selected rows, fixed five rotations: evaluate f, calibrate (f+1)%5, train remaining three (4194 matches). Each row exactly once in calibration and evaluation, match-disjoint per rotation. Same fixed LightGBM probability heads as 3000-hand pilot, temperature/Platt, coherent rank, 1000 paired match-block bootstrap conditional on fitted crossfit predictions. Final sealed 3000 confirmation matches and QA10 untouched. No replay. Synthetic gate prior to key use; full workflow untested and not dispatched. 120-minute timeout; no additional payment.",
+          "run": 46841734585,
+          "job": 143323825247,
+          "actual": {
+            "environment": "success",
+            "synthetic": "success",
+            "assembly": "in_progress",
+            "calibration": "pending",
+            "liveLogs": "not available yet"
+          }
         }
       }
     }
