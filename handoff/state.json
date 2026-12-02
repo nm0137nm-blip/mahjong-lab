@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "Absolute Q primary Ridge all10 PASS, compact RMSE 2.31341, skill .56720, top1 .609457, top2 .829338, regret .826538. Gap>5 top1 .926874; gap<=.5 ~40%. Next absolute LightGBM 355 same folds raw targets, diagnostic absolute/relative SSE decomposition and margin bins. Keep centered reference; no replay/confirmation/QA/paid overage.",
+    "next": "Absolute Ridge audit complete; absolute LightGBM workflow committed with synthetic gate before key, not executed. Dispatch only after included quota and dev-only approval, all 5 folds. Compare raw/relative RMSE, Q regret, ranking and gap bins; no replay/holdout/QA/paid overage.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -5349,7 +5349,7 @@
       "fix": "Create private runner-owned /mnt/data with sudo install; preserve pinned feature sources and hash; clean temporary paths",
       "replayIdentityRun": 46326622369,
       "scope": "Initial development shards 1 and 2 only, no QA or confirmation, no bulk launch, no paid API or main change",
-      "next": "Absolute Q primary Ridge all10 PASS, compact RMSE 2.31341, skill .56720, top1 .609457, top2 .829338, regret .826538. Gap>5 top1 .926874; gap<=.5 ~40%. Next absolute LightGBM 355 same folds raw targets, diagnostic absolute/relative SSE decomposition and margin bins. Keep centered reference; no replay/confirmation/QA/paid overage.",
+      "next": "Absolute Ridge audit complete; absolute LightGBM workflow committed with synthetic gate before key, not executed. Dispatch only after included quota and dev-only approval, all 5 folds. Compare raw/relative RMSE, Q regret, ranking and gap bins; no replay/holdout/QA/paid overage.",
       "observed": "2026-12-01T06:49:00+09:00",
       "pilotResult": {
         "run": 46333405336,
@@ -7508,7 +7508,7 @@
           }
         },
         "qDistillation20261202": {
-          "status": "ABSOLUTE_Q_RIDGE6990_ALL10_PASS_NEXT_ABSOLUTE_NONLINEAR",
+          "status": "ABSOLUTE_Q_RIDGE_ALL10_PASS_ABSOLUTE_TREE_READY_MANUAL_REQUIRED",
           "userDecision": "2026-12-02 21:27 JST user approves Q-value distillation as primary research; existing outcome prediction results retained as auxiliary; no unnecessary new outcome tuning",
           "sourceEvidence": {
             "focalPublic970": 143864,
@@ -7760,7 +7760,7 @@
             "qa": 10,
             "features": "Existing authenticated 244 feature archives and fixed five-fold identities; no replay.",
             "source": "Mixed extension encrypted originals preserved in Library and source Actions. Previously separated local development/confirmation files were not durably saved; current runtime lacks prior directories and exact-title Library/conversation recovery-key search returned no results. Local Python works. Existing hosted key permission is development-only, so mixed decrypt in research runner is not authorized.",
-            "next": "Absolute Q primary Ridge all10 PASS, compact RMSE 2.31341, skill .56720, top1 .609457, top2 .829338, regret .826538. Gap>5 top1 .926874; gap<=.5 ~40%. Next absolute LightGBM 355 same folds raw targets, diagnostic absolute/relative SSE decomposition and margin bins. Keep centered reference; no replay/confirmation/QA/paid overage.",
+            "next": "Absolute Ridge audit complete; absolute LightGBM workflow committed with synthetic gate before key, not executed. Dispatch only after included quota and dev-only approval, all 5 folds. Compare raw/relative RMSE, Q regret, ranking and gap bins; no replay/holdout/QA/paid overage.",
             "design": "Reuse initial970 fixed baseline, retain ridge355 and LightGBM355/637; prefer decision-aligned batch/memmap; 7.2x pilot scale requires disk and memory preflight, compare learning curves and match-block paired uncertainty before model selection. No sealed confirmation usage.",
             "localSplit20261202": {
               "keyStatus": "Recovery zip SHA matches frozen prior audit; certificate SHA and private/public key correspondence verified locally. No new secret uploaded to GitHub. Temporary extracted key deleted; uploaded original remains in this chat.",
@@ -8269,7 +8269,16 @@
                   "cleanup": "success"
                 }
               },
-              "next": "Absolute Q primary Ridge all10 PASS, compact RMSE 2.31341, skill .56720, top1 .609457, top2 .829338, regret .826538. Gap>5 top1 .926874; gap<=.5 ~40%. Next absolute LightGBM 355 same folds raw targets, diagnostic absolute/relative SSE decomposition and margin bins. Keep centered reference; no replay/confirmation/QA/paid overage."
+              "next": "Absolute Ridge audit complete; absolute LightGBM workflow committed with synthetic gate before key, not executed. Dispatch only after included quota and dev-only approval, all 5 folds. Compare raw/relative RMSE, Q regret, ranking and gap bins; no replay/holdout/QA/paid overage.",
+              "absoluteTree": {
+                "status": "COMMITTED_SYNTHETIC_GATE_PENDING_MANUAL_DISPATCH",
+                "helperCommit": "47a25b251dc9636fc1efa5d515f10025e706e20e",
+                "entryCommit": "5e867ad53600a35ca2c31eeeb5ebaa3a3207f",
+                "workflowCommit": "b7f3765ad394ebace4a74dc398d1145b83d0328c",
+                "workflow": ".github/workflows/mortal-qdist-6990-absolute-lightgbm.yml",
+                "scope": "Reuse same exact 6990 join and 355 compact features with raw uncentered labels. Pilot LightGBM regression params, bounded block sequence; AbsoluteEval for raw/relative RMSE, MAE, train mean baseline, regret and gap bins. Same fixed folds. Synthetic dense-sequence prediction parity and raw-target metric parity gate before secret. New mode not yet executed; hosted full-scale memory/time unverified. No holdout, QA, replay, production export or paid overage.",
+                "next": "Manual fresh main dispatch after included Actions quota and dev-only key approvals, tree_folds=all; audit complete 5 fold metrics, compare absolute Ridge on exact same candidates."
+              }
             }
           }
         }
