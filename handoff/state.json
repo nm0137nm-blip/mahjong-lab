@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "Recommended sequence 2→conditional 3→1; preserve sealed confirmation. Finish independent feature-time semantics and label/score objective audit, compare limited development-only learning curves and fixed feature groups, bounded model/decision-oriented calibration improvements. No repeat of completed calibration, no final holdout access, no paid overage. User requested recommendation not new large compute this turn; no additional full job started.",
+    "next": "Check private PR3 synthetic gate actual logs; fix any code-only failures without approval. If passed, real phaseb-targeted workflow requires user dispatch (connector cannot invoke workflow_dispatch). Do not ask for other intermediate approvals. Continue source audit of timeline/project_public_v5.cjs and scoring paths, no sealed confirmation, no replay, no paid overage. Report actual work only. Calibration artifact exact hash verified in PR2.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -6924,7 +6924,7 @@
         },
         "scope": "Existing 244 encrypted feature archives, sequential offline authenticated intake, selected 637/52 join, disk-backed float32 X/int32 Y/int64 IDs; synthetic tests only; public CI expressly prohibited real decryption. No keys/rows transferred. No new replay launched.",
         "blockers": "Fixed hyperparameter exploratory model comparison passed; full aggregate report ZIP content, calibration per subgroup, grouped uncertainty, tuning/convergence, Y08, feature ablation and independent semantic/holdout audits remain. No deployed model weights exported. Billing hard stop not independently visible.",
-        "next": "Recommended sequence 2→conditional 3→1; preserve sealed confirmation. Finish independent feature-time semantics and label/score objective audit, compare limited development-only learning curves and fixed feature groups, bounded model/decision-oriented calibration improvements. No repeat of completed calibration, no final holdout access, no paid overage. User requested recommendation not new large compute this turn; no additional full job started.",
+        "next": "Check private PR3 synthetic gate actual logs; fix any code-only failures without approval. If passed, real phaseb-targeted workflow requires user dispatch (connector cannot invoke workflow_dispatch). Do not ask for other intermediate approvals. Continue source audit of timeline/project_public_v5.cjs and scoring paths, no sealed confirmation, no replay, no paid overage. Report actual work only. Calibration artifact exact hash verified in PR2.",
         "syntheticJob": 143194544817,
         "syntheticResult": "success",
         "privateRepo": {
@@ -7476,6 +7476,34 @@
               "Outcome temperature improves logloss and Brier in every fold. Immediate Platt improves logloss and ECE but worsens Brier in every fold; not adopt as default. Fourth calibration improves pooled logloss and ECE but fourth Brier CI includes zero and ECE worsens in one fold; high-risk bins still biased. Conditional bootstrap does not include training variation.",
               "Recommendation: 2 first, improve models on fixed development data and finish independent feature availability/leakage audit; use development-only learning curves, objective-specific feature groups and bounded tuning, probability and decision-oriented risk metrics. 3 only if learning curves or rare-stratum support indicate benefit, use only additional eligible 8667 development matches from 20k, independent plaintext audit first. 1 after freeze; original 3000 confirmation matches untouched. Not final model or evidence of candidate causal gain."
             ]
+          }
+        },
+        "phaseB20261202": {
+          "status": "SOURCE_AND_CALIBRATION_ARTIFACT_AUDIT_PASS_TARGETED_SYNTHETIC_PENDING",
+          "userInstruction": "12/2 20:59-21:05 JST: prioritize usable probabilities, continue without mid-approval. Report actual completed checks and ongoing jobs, not mere intentions; report only genuine blocker, waiting on actual job, or completion.",
+          "sourceAudit": {
+            "pr": 2,
+            "head": "253d4358a24f36ab35b5428c02166625fd10b24a",
+            "run": 46877877792,
+            "job": 143448763817,
+            "sourceRegistryHash": "e49ea2c2fef6996d37fbe82f42bf06f7fd14a56a7a0b1257af7aae26d3acaebc",
+            "columns": 637,
+            "labels": 52,
+            "scope": "Registry, direct join X-only, reviewed exact e.replay source, win class0, eventual deal-in class1, immediate subset; e uses future terminal outcome only in label and acceptance at next event; feature producers rely on public own-hand states, static review incomplete for timeline and scoring JS dependency. post_discard_temporary_furiten is hardcoded zero when tenpai; not certified as independently meaningful; compact variant excludes it and raw bitsets.",
+            "calibrationArtifact": {
+              "status": "PASS_EXACT_SHA_AND_20_METRICS_AND_BIN_COVERAGE",
+              "id": 15589701208,
+              "sha256": "a3c7761148d474a7f371de5698801f318026d09071f9ea0a2c9a37f3531333ed",
+              "reportSha256": "5d916e14321c4f4e69b1364940b032e22bbc715694acdd5e039e9c05bff6ce45"
+            }
+          },
+          "targeted": {
+            "mainCommit": "c334e23e383d0f1438783dbbb89c788142fd7a7c",
+            "workflow": ".github/workflows/phaseb-targeted.yml",
+            "syntheticPR": 3,
+            "syntheticHead": "0c66b1107c12e7309df8086268426f9c5b5b9367",
+            "status": "SYNTHETIC_PR_OPENED_MANUAL_REAL_RUN_NOT_STARTED",
+            "scope": "6 settings (basic40, compact, safety full training; full637 1000,2000,4194 nested matches), 32/96 rounds from same model, five-class outcomes, immediate, rank; explicitly verify class0 win/1 eventual deal-in against all mask labels; raw/temp/Platt/isotonic, probability metrics including win and eventual deal-in separately. Train folds2-4, calibrate0, exploratory evaluate1; not final or holdout; no replay, no key export. 180-minute hard cap, partial aggregate artifact. Actual real run requires manual user dispatch with existing private secret and confirmed included credits/no paid overage."
           }
         }
       }
