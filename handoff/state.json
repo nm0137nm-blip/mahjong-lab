@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "Phase1 actual pinned trained S42 passed 100 fictional scenes/1376 legal Q, native/WASM obs exact, PyTorch/ONNX max 5.722e-6, projected head max 1.776e-14, effective rank 46 and contrast rank45, all argmax match. Phase2 inspect dev-only full event source and recorded masks/Q; compact packets do not justify reconstructing missing history. Plan bounded encrypted real latent pilot, separate approval for real private replay and included quota if necessary. No confirmation/QA/paid overage or original AI training.",
+    "next": "User explicitly requests nonstop through Phase5, communicate only when manual workflow required. Phase1 PASS; Phase2 private initial32/4633 pilot committed, source prefixes audited locally (actual Q/latent parity pending). Dispatch fresh main s42-latent-development-pilot.yml with both approval checks after included quota check. Audit all real Q/mask and encrypted receipt, then expand dev-only latent capture and prepare state-aligned interpretable regression, block ablation and frozen head Q reconstruction. No sealed confirmation/QA, no mixed source paipu without separately approved opaque split, no paid overage or original AI training. No phase approval pauses.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -5349,7 +5349,7 @@
       "fix": "Create private runner-owned /mnt/data with sudo install; preserve pinned feature sources and hash; clean temporary paths",
       "replayIdentityRun": 46326622369,
       "scope": "Initial development shards 1 and 2 only, no QA or confirmation, no bulk launch, no paid API or main change",
-      "next": "Phase1 actual pinned trained S42 passed 100 fictional scenes/1376 legal Q, native/WASM obs exact, PyTorch/ONNX max 5.722e-6, projected head max 1.776e-14, effective rank 46 and contrast rank45, all argmax match. Phase2 inspect dev-only full event source and recorded masks/Q; compact packets do not justify reconstructing missing history. Plan bounded encrypted real latent pilot, separate approval for real private replay and included quota if necessary. No confirmation/QA/paid overage or original AI training.",
+      "next": "User explicitly requests nonstop through Phase5, communicate only when manual workflow required. Phase1 PASS; Phase2 private initial32/4633 pilot committed, source prefixes audited locally (actual Q/latent parity pending). Dispatch fresh main s42-latent-development-pilot.yml with both approval checks after included quota check. Audit all real Q/mask and encrypted receipt, then expand dev-only latent capture and prepare state-aligned interpretable regression, block ablation and frozen head Q reconstruction. No sealed confirmation/QA, no mixed source paipu without separately approved opaque split, no paid overage or original AI training. No phase approval pauses.",
       "observed": "2026-12-01T06:49:00+09:00",
       "pilotResult": {
         "run": 46333405336,
@@ -7508,7 +7508,7 @@
           }
         },
         "qDistillation20261202": {
-          "status": "INTERNAL_REPRESENTATION_PHASE1_PASS_PHASE2_SOURCE_INSPECTION",
+          "status": "INTERNAL_REPRESENTATION_PHASE2_PILOT_READY_MANUAL_REQUIRED",
           "userDecision": "2026-12-02 21:27 JST user approves Q-value distillation as primary research; existing outcome prediction results retained as auxiliary; no unnecessary new outcome tuning",
           "sourceEvidence": {
             "focalPublic970": 143864,
@@ -7760,7 +7760,7 @@
             "qa": 10,
             "features": "Existing authenticated 244 feature archives and fixed five-fold identities; no replay.",
             "source": "Mixed extension encrypted originals preserved in Library and source Actions. Previously separated local development/confirmation files were not durably saved; current runtime lacks prior directories and exact-title Library/conversation recovery-key search returned no results. Local Python works. Existing hosted key permission is development-only, so mixed decrypt in research runner is not authorized.",
-            "next": "Phase1 actual pinned trained S42 passed 100 fictional scenes/1376 legal Q, native/WASM obs exact, PyTorch/ONNX max 5.722e-6, projected head max 1.776e-14, effective rank 46 and contrast rank45, all argmax match. Phase2 inspect dev-only full event source and recorded masks/Q; compact packets do not justify reconstructing missing history. Plan bounded encrypted real latent pilot, separate approval for real private replay and included quota if necessary. No confirmation/QA/paid overage or original AI training.",
+            "next": "User explicitly requests nonstop through Phase5, communicate only when manual workflow required. Phase1 PASS; Phase2 private initial32/4633 pilot committed, source prefixes audited locally (actual Q/latent parity pending). Dispatch fresh main s42-latent-development-pilot.yml with both approval checks after included quota check. Audit all real Q/mask and encrypted receipt, then expand dev-only latent capture and prepare state-aligned interpretable regression, block ablation and frozen head Q reconstruction. No sealed confirmation/QA, no mixed source paipu without separately approved opaque split, no paid overage or original AI training. No phase approval pauses.",
             "design": "Reuse initial970 fixed baseline, retain ridge355 and LightGBM355/637; prefer decision-aligned batch/memmap; 7.2x pilot scale requires disk and memory preflight, compare learning curves and match-block paired uncertainty before model selection. No sealed confirmation usage.",
             "localSplit20261202": {
               "keyStatus": "Recovery zip SHA matches frozen prior audit; certificate SHA and private/public key correspondence verified locally. No new secret uploaded to GitHub. Temporary extracted key deleted; uploaded original remains in this chat.",
@@ -8269,7 +8269,7 @@
                   "cleanup": "success"
                 }
               },
-              "next": "Phase1 actual pinned trained S42 passed 100 fictional scenes/1376 legal Q, native/WASM obs exact, PyTorch/ONNX max 5.722e-6, projected head max 1.776e-14, effective rank 46 and contrast rank45, all argmax match. Phase2 inspect dev-only full event source and recorded masks/Q; compact packets do not justify reconstructing missing history. Plan bounded encrypted real latent pilot, separate approval for real private replay and included quota if necessary. No confirmation/QA/paid overage or original AI training.",
+              "next": "User explicitly requests nonstop through Phase5, communicate only when manual workflow required. Phase1 PASS; Phase2 private initial32/4633 pilot committed, source prefixes audited locally (actual Q/latent parity pending). Dispatch fresh main s42-latent-development-pilot.yml with both approval checks after included quota check. Audit all real Q/mask and encrypted receipt, then expand dev-only latent capture and prepare state-aligned interpretable regression, block ablation and frozen head Q reconstruction. No sealed confirmation/QA, no mixed source paipu without separately approved opaque split, no paid overage or original AI training. No phase approval pauses.",
               "absoluteTree": {
                 "status": "DEFERRED_USER_DIRECTED_INTERPRETABILITY_FIRST",
                 "helperCommit": "47a25b251dc9636fc1efa5d515f10025e706e20e",
@@ -9188,7 +9188,7 @@
                 }
               },
               "internalRepresentation20261203": {
-                "status": "PHASE1_PASS_PHASE2_SOURCE_INSPECTION",
+                "status": "PHASE2_AUTHENTICATED_PILOT_READY_MANUAL_REQUIRED",
                 "userDirection": "2026-12-03 JST user explicitly prioritizes decomposing Mortal Q into interpretable mahjong variables via the actual pretrained internal representation. Do not develop an original strong AI as the primary goal. Retain direct absolute-Q regressions only as comparison.",
                 "source": {
                   "upstream": "Equim-chan/Mortal",
@@ -9323,7 +9323,27 @@
                     "goal": "Prioritize unexplained Q-relevant latent directions and test missing interpretable inputs with valid matched counterfactual states; avoid blind feature expansion, original policy training or production promotion. Preserve final confirmation and QA seals."
                   }
                 ],
-                "constraints": "No paid overage/API, no private hosted real-key run without explicit included quota and approved dev scope; no public private data/key/real latents; no holdout/QA. Only existing user-approved development research; no main merge. Existing absolute LightGBM deferred."
+                "constraints": "No paid overage/API, no private hosted real-key run without explicit included quota and approved dev scope; no public private data/key/real latents; no holdout/QA. Only existing user-approved development research; no main merge. Existing absolute LightGBM deferred.",
+                "userOperatingDirection": "2026-12-03 JST: continue autonomously through Phase 5, report only when manual workflow execution required; do not request phase-by-phase approval. Retain all quota/privacy/holdout gates. User asks no independent AI training, focus Q-relevant 46-dimensional representation, deepen 1024 only as needed.",
+                "phase2": {
+                  "status": "PILOT_COMMITTED_NOT_EXECUTED",
+                  "pilot": {
+                    "sourceArtifact": 14971399453,
+                    "sourceRun": 45502831152,
+                    "sourceBytes": 4368408,
+                    "sourceSha256": "7c853001028ba2652fa0fce39502401547b3279262353ede1177c8db032f2165",
+                    "scope": "initial shards 169..200, 32 development-only matches, 4633 captured focal decisions (3615 turn,1018 reaction). No mixed archive, no confirmation/QA. Stored paipu and original public/reference only; project observer events, no selfplay regeneration, no oracle/wall/future outcomes used as inputs.",
+                    "localCheck": "Authenticated local archive bytes matched frozen backup index SHA and CMS/member hashes. Exact public-event prefix and paipu non-dora sequence and dora marker sequence, round/honba/focal seat and monotonic prefix audit passed all 4633. Direct paipu event order mismatch (20 first divergent prefixes, dora placement); use captured original Human feed event ordering, match own draw from paipu, mask other hands/draws. Temporary key/plaintext removed. Actual WASM and trained latent parity not yet run.",
+                    "encodeCommit": "dd620089c086bf15992a6c6dc6785e2c0a5c9af2",
+                    "scriptCommit": "59b9213f7cd4791f471ded70a90d7b9cda403b8b",
+                    "scriptBlob": "e221e9310bed90becc4ad9526d07d277a3f34f4e",
+                    "workflowCommit": "010c058c694b5bfab9f80c8e8827dab9755bdae7",
+                    "workflow": ".github/workflows/s42-latent-development-pilot.yml",
+                    "workflowBlob": "5b1e7561dc780a196f2b215844f0482f64319243",
+                    "gates": "Synthetic prefix poison and Phase1 head math before key. Exact original WASM mask, every saved Q <=1e-4, teacher max action within 1e-6, projected head <=1e-9, 32/4633 coverage. Aggregate 1024/46 stats and PCA; private encrypted pilot NPZ incl latent, mask, q, IDs, basis/head; exact CMS roundtrip; cleanup.",
+                    "limitations": "Pilot not representative or full corpus. No full Phase2 completion, no phase3-5 fit yet. Source artifact metadata verified live."
+                  }
+                }
               }
             }
           }
