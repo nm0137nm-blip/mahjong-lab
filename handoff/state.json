@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "Absolute Ridge audit complete; absolute LightGBM workflow committed with synthetic gate before key, not executed. Dispatch only after included quota and dev-only approval, all 5 folds. Compare raw/relative RMSE, Q regret, ranking and gap bins; no replay/holdout/QA/paid overage.",
+    "next": "User prioritizes descriptive stats before additional model learning. Local authenticated 249 sample actual Q stats persisted, nonrandom sample only. Full 6990 standalone descriptive workflow ready but unexecuted; manual dispatch only within included quota with dev-only approval. Audit exact distribution, full vs conditional recommendations, rank and margin; then absolute nonlinear and OOF residual stratification. No holdout/QA/replay/paid overage.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -5349,7 +5349,7 @@
       "fix": "Create private runner-owned /mnt/data with sudo install; preserve pinned feature sources and hash; clean temporary paths",
       "replayIdentityRun": 46326622369,
       "scope": "Initial development shards 1 and 2 only, no QA or confirmation, no bulk launch, no paid API or main change",
-      "next": "Absolute Ridge audit complete; absolute LightGBM workflow committed with synthetic gate before key, not executed. Dispatch only after included quota and dev-only approval, all 5 folds. Compare raw/relative RMSE, Q regret, ranking and gap bins; no replay/holdout/QA/paid overage.",
+      "next": "User prioritizes descriptive stats before additional model learning. Local authenticated 249 sample actual Q stats persisted, nonrandom sample only. Full 6990 standalone descriptive workflow ready but unexecuted; manual dispatch only within included quota with dev-only approval. Audit exact distribution, full vs conditional recommendations, rank and margin; then absolute nonlinear and OOF residual stratification. No holdout/QA/replay/paid overage.",
       "observed": "2026-12-01T06:49:00+09:00",
       "pilotResult": {
         "run": 46333405336,
@@ -7508,7 +7508,7 @@
           }
         },
         "qDistillation20261202": {
-          "status": "ABSOLUTE_Q_RIDGE_ALL10_PASS_ABSOLUTE_TREE_READY_MANUAL_REQUIRED",
+          "status": "ABSOLUTE_RIDGE_PASS_DESCRIPTIVE_LOCAL249_PASS_FULL6990_PRIORITY",
           "userDecision": "2026-12-02 21:27 JST user approves Q-value distillation as primary research; existing outcome prediction results retained as auxiliary; no unnecessary new outcome tuning",
           "sourceEvidence": {
             "focalPublic970": 143864,
@@ -7760,7 +7760,7 @@
             "qa": 10,
             "features": "Existing authenticated 244 feature archives and fixed five-fold identities; no replay.",
             "source": "Mixed extension encrypted originals preserved in Library and source Actions. Previously separated local development/confirmation files were not durably saved; current runtime lacks prior directories and exact-title Library/conversation recovery-key search returned no results. Local Python works. Existing hosted key permission is development-only, so mixed decrypt in research runner is not authorized.",
-            "next": "Absolute Ridge audit complete; absolute LightGBM workflow committed with synthetic gate before key, not executed. Dispatch only after included quota and dev-only approval, all 5 folds. Compare raw/relative RMSE, Q regret, ranking and gap bins; no replay/holdout/QA/paid overage.",
+            "next": "User prioritizes descriptive stats before additional model learning. Local authenticated 249 sample actual Q stats persisted, nonrandom sample only. Full 6990 standalone descriptive workflow ready but unexecuted; manual dispatch only within included quota with dev-only approval. Audit exact distribution, full vs conditional recommendations, rank and margin; then absolute nonlinear and OOF residual stratification. No holdout/QA/replay/paid overage.",
             "design": "Reuse initial970 fixed baseline, retain ridge355 and LightGBM355/637; prefer decision-aligned batch/memmap; 7.2x pilot scale requires disk and memory preflight, compare learning curves and match-block paired uncertainty before model selection. No sealed confirmation usage.",
             "localSplit20261202": {
               "keyStatus": "Recovery zip SHA matches frozen prior audit; certificate SHA and private/public key correspondence verified locally. No new secret uploaded to GitHub. Temporary extracted key deleted; uploaded original remains in this chat.",
@@ -8269,7 +8269,7 @@
                   "cleanup": "success"
                 }
               },
-              "next": "Absolute Ridge audit complete; absolute LightGBM workflow committed with synthetic gate before key, not executed. Dispatch only after included quota and dev-only approval, all 5 folds. Compare raw/relative RMSE, Q regret, ranking and gap bins; no replay/holdout/QA/paid overage.",
+              "next": "User prioritizes descriptive stats before additional model learning. Local authenticated 249 sample actual Q stats persisted, nonrandom sample only. Full 6990 standalone descriptive workflow ready but unexecuted; manual dispatch only within included quota with dev-only approval. Audit exact distribution, full vs conditional recommendations, rank and margin; then absolute nonlinear and OOF residual stratification. No holdout/QA/replay/paid overage.",
               "absoluteTree": {
                 "status": "COMMITTED_SYNTHETIC_GATE_PENDING_MANUAL_DISPATCH",
                 "helperCommit": "47a25b251dc9636fc1efa5d515f10025e706e20e",
@@ -8278,6 +8278,165 @@
                 "workflow": ".github/workflows/mortal-qdist-6990-absolute-lightgbm.yml",
                 "scope": "Reuse same exact 6990 join and 355 compact features with raw uncentered labels. Pilot LightGBM regression params, bounded block sequence; AbsoluteEval for raw/relative RMSE, MAE, train mean baseline, regret and gap bins. Same fixed folds. Synthetic dense-sequence prediction parity and raw-target metric parity gate before secret. New mode not yet executed; hosted full-scale memory/time unverified. No holdout, QA, replay, production export or paid overage.",
                 "next": "Manual fresh main dispatch after included Actions quota and dev-only key approvals, tree_folds=all; audit complete 5 fold metrics, compare absolute Ridge on exact same candidates."
+              },
+              "descriptive20261203": {
+                "status": "LOCAL249_ACTUAL_STATS_PASS_FULL6990_WORKFLOW_READY_MANUAL_REQUIRED",
+                "localSample": {
+                  "schema": "mortal-q-descriptive-local-part16-v1",
+                  "scope": "Authenticated nonrandom 249 extension development matches in existing local encrypted part16. No holdout/QA parsed, no new fit. Original packet/inner ZIP digest and manifest coverage verified; temporary key/plaintext deleted. All-legal and ordinary conditional kept distinct.",
+                  "source": {
+                    "bundleSha256": "ddd2305dbc6ea9190520a9744fab3a25101ffe7bc39c4b52e5e2804a220d8692",
+                    "cipherSha256": "980b922f9f202653e3150905f339c539aa55f69b21dfb7e3e464e0716ec5c038",
+                    "plainSha256": "fed14d34ac7d6c40950c63e60554a991e626cd1ad39e302bf713f3370827e967"
+                  },
+                  "matches": 249,
+                  "all_decisions": 37226,
+                  "all_legal_rows": 333569,
+                  "ordinary_decisions": 28782,
+                  "ordinary_rows": 312747,
+                  "ordinary_candidates_rec_lt_05": 280254,
+                  "stat_columns": [
+                    "min",
+                    "p01",
+                    "p05",
+                    "p25",
+                    "median",
+                    "p75",
+                    "p95",
+                    "p99",
+                    "max",
+                    "mean",
+                    "sd"
+                  ],
+                  "stats": {
+                    "all_legal_q": [
+                      -15.287001609802246,
+                      -11.347971954345702,
+                      -10.515638732910157,
+                      -8.719036102294922,
+                      -6.862545013427734,
+                      -2.6285831928253174,
+                      0.2270947456359862,
+                      0.5279888820648199,
+                      3.494070053100586,
+                      -5.803315733366615,
+                      3.597733284315974
+                    ],
+                    "all_best_q": [
+                      -1.6377713680267334,
+                      -0.48100003600120544,
+                      -0.1673470139503479,
+                      0.03160041570663452,
+                      0.18329066038131714,
+                      0.341405987739563,
+                      0.6259424984455109,
+                      0.9982844591140747,
+                      3.494070053100586,
+                      0.19656297306335085,
+                      0.2712856788505611
+                    ],
+                    "ordinary_q": [
+                      -15.287001609802246,
+                      -11.362383937835693,
+                      -10.548484992980956,
+                      -8.777717590332031,
+                      -7.044765472412109,
+                      -3.0491994619369507,
+                      0.20727040767669713,
+                      0.5025566482543942,
+                      2.6088616847991943,
+                      -5.9818194974736425,
+                      3.5201198524738704
+                    ],
+                    "ordinary_best_q": [
+                      -8.319476127624512,
+                      -1.5466557741165161,
+                      -0.1730784773826599,
+                      0.06945931911468506,
+                      0.21233296394348145,
+                      0.3589796721935272,
+                      0.6184869706630706,
+                      0.9156911140680307,
+                      2.6088616847991943,
+                      0.18075891582048215,
+                      0.48074759475976847
+                    ],
+                    "ordinary_worst_q": [
+                      -15.287001609802246,
+                      -11.887623844146729,
+                      -11.291022300720215,
+                      -10.126352071762085,
+                      -9.185955047607422,
+                      -8.256620407104492,
+                      -6.574065017700199,
+                      -4.8208008098602315,
+                      -0.1195746660232544,
+                      -9.105917613098846,
+                      1.4545352669370177
+                    ],
+                    "ordinary_mean_q": [
+                      -11.01618762811025,
+                      -9.570614529613293,
+                      -8.672058186644598,
+                      -7.110252582109892,
+                      -5.982467174530029,
+                      -4.824720480850527,
+                      -3.090430065492791,
+                      -1.9610535223856578,
+                      -0.07962661981582642,
+                      -5.947050299164759,
+                      1.6780341338953253
+                    ],
+                    "ordinary_range": [
+                      0.010024785995483398,
+                      5.056739601045847,
+                      6.7800245732069016,
+                      8.479648411273956,
+                      9.380498051643372,
+                      10.285423398017883,
+                      11.373472511768341,
+                      11.94028175592422,
+                      15.26290512084961,
+                      9.28667652891933,
+                      1.421303846799124
+                    ],
+                    "ordinary_margin": [
+                      0.000016927719116210938,
+                      0.021907551288604738,
+                      0.11590090990066529,
+                      0.6377469897270203,
+                      1.5150659084320068,
+                      2.978489711880684,
+                      6.80303585529327,
+                      9.557785170078274,
+                      11.327854633331299,
+                      2.171915655550488,
+                      2.10736253342856
+                    ],
+                    "ordinary_best_rec": [
+                      0.31674630801483367,
+                      0.5443351708740599,
+                      0.7545908404010556,
+                      0.998199384023849,
+                      0.9999997317221622,
+                      0.9999999999998742,
+                      1,
+                      1,
+                      1,
+                      0.9698730306729575,
+                      0.08924271502593162
+                    ]
+                  },
+                  "reportCommit": "328b39ca2eb30646b90de9110d014b8f50f828ec",
+                  "reportPath": "reports/2026-12-03-q-descriptive-local249.json"
+                },
+                "full": {
+                  "codeCommit": "b330c29d87c0baca7c04b24b29b73eac7bf5986e",
+                  "auditLogPatch": "a7b97dbf14d513250a1260f7c29da49f7df5218e",
+                  "workflowCommit": "80aacf50160648dc0cf6d09d69fd899985db5dd0",
+                  "workflow": ".github/workflows/qdist-descriptive-6990.yml",
+                  "scope": "Raw packets only; exact fixed 6990 identities and parity to prior 1037368 captured decisions, 802236 ordinary decisions, 8695153 ordinary rows, 14669 nonordinary-best contexts and 1 ordinary single. Full legal vs ordinary conditional recommendation separate; exact percentiles, histograms, skew/kurtosis, rank1-5, action-wise Q distributions, margin/range, cohort and phase, turn/threat/rank/honor/count subgroups. All aggregate receipts logged and artifact only; no feature reconstruction, fit, replay, holdout/QA. Synthetic gate not yet run; exact full-corpus values pending. Model residuals by Q/rank require separate OOF prediction evaluation."
+                }
               }
             }
           }
