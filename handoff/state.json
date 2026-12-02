@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "Implement full sequential archive intake and global grouped model benchmarking, verify memory bounds. Manual dispatch only, no paid overage, no holdout or plaintext export.",
+    "next": "User dispatch single workflow with both approvals; obtain /actions/runs/id. Verify synthetic gate, real complete matrix, all 11 models five-fold coverage; repair narrow failures, retain aggregate partial reports. Assess numerical convergence, calibration and heldout semantics independently before selection. Remove secret when finished.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -6914,7 +6914,7 @@
         "head": "fb1c7b79c2c8c8c918630786307ee1d097fa1721",
         "branch": "feat/research-existing-feature-private-matrix-20261202",
         "run": 46803191108,
-        "status": "PASS_REAL_PRIVATE_SELECTED_JOIN",
+        "status": "PASS_PRIVATE_JOIN_FULL_GLOBAL_WORKFLOW_READY_NOT_STARTED",
         "keyMetadata": {
           "path": "/麻雀強化ゲーム/mahjong_corpus_recovery_key.zip",
           "bytes": 4116,
@@ -6924,7 +6924,7 @@
         },
         "scope": "Existing 244 encrypted feature archives, sequential offline authenticated intake, selected 637/52 join, disk-backed float32 X/int32 Y/int64 IDs; synthetic tests only; public CI expressly prohibited real decryption. No keys/rows transferred. No new replay launched.",
         "blockers": "Private real 2-game probe passed. Need full streaming join and bounded memory model fitting on standard private runner; 12.04 GiB disk preflight, billing hard stop not independently visible. Do not retain plaintext artifacts; no holdout; user manually dispatches approved workflows. No additional payment beyond current included credits.",
-        "next": "Implement full sequential archive intake and global grouped model benchmarking, verify memory bounds. Manual dispatch only, no paid overage, no holdout or plaintext export.",
+        "next": "User dispatch single workflow with both approvals; obtain /actions/runs/id. Verify synthetic gate, real complete matrix, all 11 models five-fold coverage; repair narrow failures, retain aggregate partial reports. Assess numerical convergence, calibration and heldout semantics independently before selection. Remove secret when finished.",
         "syntheticJob": 143194544817,
         "syntheticResult": "success",
         "privateRepo": {
@@ -6988,6 +6988,14 @@
               "diskFreeGiB": 11.98,
               "completed": "2026-12-02T05:31:30.5533516Z"
             }
+          },
+          "globalBenchmark": {
+            "commit": "52dda84f282181fa620686e51c252bf3c6ab7c34",
+            "workflow": ".github/workflows/global-6990-models.yml",
+            "status": "MANUAL_DISPATCH_REQUIRED",
+            "scope": "One private standard runner, 300 minute hard job timeout, synthetic all-model and matrix gate before secret, sequential authenticated 244 existing development archives and row-level selected/observed label join, lossless float32 X and integer IDs/labels memmap, exact 6990/3205698/637/fold counts, 5-fold global training with fixed hyperparameters: frequency, ridge40/637, stochastic softmax logistic/multinomial40/637 and conditional ridge EV, LightGBM direct and conditional EV40/637. All full four training folds; not block-local. Fixed 4-epoch stochastic solver (not exact maximum-likelihood or convergence certification), 32 boosting rounds, no tuning/holdout/Y08/causal claim. Aggregate metrics and partial results only; no keys/raw rows/model coefficients artifacts. Actual synthetic/full runtime and memory still unverified.",
+            "budget": "owner check included quota and stop overage; no paid overage; manual main only",
+            "next": "User dispatch single workflow with both approvals; obtain /actions/runs/id. Verify synthetic gate, real complete matrix, all 11 models five-fold coverage; repair narrow failures, retain aggregate partial reports. Assess numerical convergence, calibration and heldout semantics independently before selection. Remove secret when finished."
           }
         },
         "ownerDecision20261202": {
