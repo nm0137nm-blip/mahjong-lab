@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "Tree run 46949845657 failed on HTTPError in initial raw source acquisition after full extension and synthetic gates passed. Diagnose safe HTTP reason first. User asks interpretation/direction; prioritized shared-fold OOF error/regret/margin/subgroup diagnostics and ranking objective comparisons recorded in interpretation20261203. Do not blindly redispatch or expand corpus, no paid overage/confirmation/QA.",
+    "next": "User explicitly chooses raw Q response A as primary. Absolute Ridge 6990 committed, exact helper local 30 parity checks PASS; HTTP bounded retry and safe diagnostics added, all 36 initial artifacts metadata available. Fresh manual private workflow mortal-qdist-6990-absolute.yml only after included quota and dev-only key approval. Audit 10 folds, absolute and relative error, ranking/regret and margin bins. Retain centered Ridge comparator; defer centered tree and investigate absolute nonlinear later. No sealed confirmation/QA/replay/paid overage.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -5349,7 +5349,7 @@
       "fix": "Create private runner-owned /mnt/data with sudo install; preserve pinned feature sources and hash; clean temporary paths",
       "replayIdentityRun": 46326622369,
       "scope": "Initial development shards 1 and 2 only, no QA or confirmation, no bulk launch, no paid API or main change",
-      "next": "Tree run 46949845657 failed on HTTPError in initial raw source acquisition after full extension and synthetic gates passed. Diagnose safe HTTP reason first. User asks interpretation/direction; prioritized shared-fold OOF error/regret/margin/subgroup diagnostics and ranking objective comparisons recorded in interpretation20261203. Do not blindly redispatch or expand corpus, no paid overage/confirmation/QA.",
+      "next": "User explicitly chooses raw Q response A as primary. Absolute Ridge 6990 committed, exact helper local 30 parity checks PASS; HTTP bounded retry and safe diagnostics added, all 36 initial artifacts metadata available. Fresh manual private workflow mortal-qdist-6990-absolute.yml only after included quota and dev-only key approval. Audit 10 folds, absolute and relative error, ranking/regret and margin bins. Retain centered Ridge comparator; defer centered tree and investigate absolute nonlinear later. No sealed confirmation/QA/replay/paid overage.",
       "observed": "2026-12-01T06:49:00+09:00",
       "pilotResult": {
         "run": 46333405336,
@@ -7508,7 +7508,7 @@
           }
         },
         "qDistillation20261202": {
-          "status": "GLOBAL_RIDGE_PASS_TREE_INTAKE_HTTP_BLOCKED_INTERPRETATION_PLAN",
+          "status": "ABSOLUTE_Q_PRIMARY_USER_DIRECTED_6990_RIDGE_READY_MANUAL_REQUIRED",
           "userDecision": "2026-12-02 21:27 JST user approves Q-value distillation as primary research; existing outcome prediction results retained as auxiliary; no unnecessary new outcome tuning",
           "sourceEvidence": {
             "focalPublic970": 143864,
@@ -7760,7 +7760,7 @@
             "qa": 10,
             "features": "Existing authenticated 244 feature archives and fixed five-fold identities; no replay.",
             "source": "Mixed extension encrypted originals preserved in Library and source Actions. Previously separated local development/confirmation files were not durably saved; current runtime lacks prior directories and exact-title Library/conversation recovery-key search returned no results. Local Python works. Existing hosted key permission is development-only, so mixed decrypt in research runner is not authorized.",
-            "next": "Tree run 46949845657 failed on HTTPError in initial raw source acquisition after full extension and synthetic gates passed. Diagnose safe HTTP reason first. User asks interpretation/direction; prioritized shared-fold OOF error/regret/margin/subgroup diagnostics and ranking objective comparisons recorded in interpretation20261203. Do not blindly redispatch or expand corpus, no paid overage/confirmation/QA.",
+            "next": "User explicitly chooses raw Q response A as primary. Absolute Ridge 6990 committed, exact helper local 30 parity checks PASS; HTTP bounded retry and safe diagnostics added, all 36 initial artifacts metadata available. Fresh manual private workflow mortal-qdist-6990-absolute.yml only after included quota and dev-only key approval. Audit 10 folds, absolute and relative error, ranking/regret and margin bins. Retain centered Ridge comparator; defer centered tree and investigate absolute nonlinear later. No sealed confirmation/QA/replay/paid overage.",
             "design": "Reuse initial970 fixed baseline, retain ridge355 and LightGBM355/637; prefer decision-aligned batch/memmap; 7.2x pilot scale requires disk and memory preflight, compare learning curves and match-block paired uncertainty before model selection. No sealed confirmation usage.",
             "localSplit20261202": {
               "keyStatus": "Recovery zip SHA matches frozen prior audit; certificate SHA and private/public key correspondence verified locally. No new secret uploaded to GitHub. Temporary extracted key deleted; uploaded original remains in this chat.",
@@ -8022,7 +8022,7 @@
               }
             },
             "globalTree": {
-              "status": "REAL_HTTP_INTAKE_BLOCKED_DIAGNOSTIC_PLAN_BEFORE_REDISPATCH",
+              "status": "CENTERED_TREE_DEPRIORITIZED_USER_DIRECTED_ABSOLUTE_FIRST",
               "helperCommit": "e01493ff810ca812e18bfd9e715793e389062468",
               "entryCommit": "d5549e04b3ca755ae43bf3e2e033b11c60be3d04",
               "workflowCommit": "d9aee5583de07557d8ae92b858fe1e3fd868aed2",
@@ -8054,6 +8054,32 @@
                 "On same folds compare supervised pairwise/listwise rank objective (ties handled, regret-sensitive weights), simple efficiency baseline and centered Q regression; retain Q regression auxiliary for severity/explanation. Compare selected regret + top1 + severe loss + subgroup metrics and paired match uncertainty, not RMSE alone. Fixed common eval cohort for learning curve. Record definitions prior to confirmation; teacher imitation is not independent strength or true point EV."
               ],
               "scope": "Conceptual plan only; new diagnostics not coded/run; previous aggregate-only Ridge outputs cannot establish conditional errors. No additional workflow started."
+            },
+            "researchPriority20261203": {
+              "userDirection": "User explicitly requests A: raw absolute Mortal Q as primary response; centered only comparison.",
+              "method": "Ordinary native Q conditional on captured discard decisions, retain exact 6990 development match folds and 802236 groups / 8695153 rows. Raw Q regression first with 39/355 features, train-only standardization and missing indicator, unpenalized intercept. No per-decision centering during fit. Use raw predicted argmax, compare relative RMSE, top1/top2, Q regret with centered baseline. Absolute Q is teacher's numeric output, not true point EV or proof of causal effects. Within-state vs between-state error decomposition. Later assess absolute nonlinear model and conditional error diagnostics/interaction before ranking alternatives. No confirmation/QA/replay/new paid usage.",
+              "absoluteRidge": {
+                "status": "COMMITTED_EXACT_LOCAL_HELPER_TEST_PASS_HOSTED_UNVERIFIED",
+                "helperCommit": "b4e9bd66c186bbdf8fe44d88d857e0e05c316c29",
+                "helperBlob": "b29cca330aa80684e9ead6c9a904733637f15d11",
+                "entryCommit": "c24eb8dadb4d4300cbfd3eb6ca26c62f3510c55b",
+                "workflowCommit": "802f15aa3b0e4623d9a30c1e9d45a5b0356ee8c1",
+                "workflow": ".github/workflows/mortal-qdist-6990-absolute.yml",
+                "localTest": "Exact Git blob hash matched local helper, numpy 2.3.5 scipy 1.17.0 sklearn 1.8.0; 3 synthetic seeds x 2 column sets x 5 folds = 30 dense Ridge coefficient/prediction and evaluation parity tests passed. Hosted full pipeline and real fit unverified.",
+                "metrics": [
+                  "Absolute Q RMSE and MAE",
+                  "OOF training-mean baseline skill, not ordinary in-sample R2",
+                  "Centered error RMSE and zero-baseline skill",
+                  "Row-weighted decision mean error RMSE and exact SSE decomposition",
+                  "Teacher ordinary top1/top2 and mean/p90 Q regret",
+                  "7 fixed best-vs-second margin bins: coverage, top1, top2 and mean/normalized regret"
+                ],
+                "httpPatch": {
+                  "commit": "713e418d1b8561bab2da9a942810d26b060aedd5",
+                  "scope": "Confirmed live metadata for all 36 initial raw artifacts, none expired. Prior exact HTTP code unknown. Bounded 3 attempts on transient HTTP 408/429/500/502/503/504 and transport timeouts, fresh metadata/signed redirect; safe artifact ID and status logs. Do not retry auth/expiry/integrity or weaken hashes. Not runtime-tested on real HTTP."
+                }
+              },
+              "next": "User explicitly chooses raw Q response A as primary. Absolute Ridge 6990 committed, exact helper local 30 parity checks PASS; HTTP bounded retry and safe diagnostics added, all 36 initial artifacts metadata available. Fresh manual private workflow mortal-qdist-6990-absolute.yml only after included quota and dev-only key approval. Audit 10 folds, absolute and relative error, ranking/regret and margin bins. Retain centered Ridge comparator; defer centered tree and investigate absolute nonlinear later. No sealed confirmation/QA/replay/paid overage."
             }
           }
         }
