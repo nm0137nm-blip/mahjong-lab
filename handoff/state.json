@@ -7508,7 +7508,7 @@
           }
         },
         "qDistillation20261202": {
-          "status": "REAL_RAW_PASS_JOIN_BLOCKED_SANITIZED_DIAGNOSTIC_PATCH_MANUAL_REQUIRED",
+          "status": "NATIVE_CONCRETE_MISMATCH_REPAIRED_REAL_RETEST_REQUIRED",
           "userDecision": "2026-12-02 21:27 JST user approves Q-value distillation as primary research; existing outcome prediction results retained as auxiliary; no unnecessary new outcome tuning",
           "sourceEvidence": {
             "focalPublic970": 143864,
@@ -7560,6 +7560,25 @@
               "scope": "Static allowlisted source filenames and line numbers only, exception type allowlist; no exception messages/locals/paths/raw data; synthetic redaction self-test; original validation gates unchanged.",
               "status": "COMMITTED_NOT_EXECUTED",
               "next": "New manual dispatch on main after owner verifies included quota and no paid overage; do not rerun old SHA. If blocked again inspect sanitized source locations; do not bypass checks. No additional paid usage."
+            },
+            "realRun2": {
+              "run": 46885511434,
+              "job": 143475509001,
+              "status": "FAIL_CONCRETE_PAYLOAD_SET_EQUALITY",
+              "rawMatches": 970,
+              "qDecisions": 143864,
+              "joinProgress": false,
+              "modelsFit": false,
+              "artifactProduced": false,
+              "cleanup": "success",
+              "failure": "mortal_qdist_initial970.py line 60: concrete legal payload mismatch; native action presence and first selected snapshot match reached; exact per-row set difference not disclosed",
+              "completed": "2026-12-02T12:55:44Z"
+            },
+            "nativeVariantPatch": {
+              "commit": "2f298a92c5b9064713322fa56c17036b156c7801",
+              "status": "COMMITTED_REAL_RETEST_PENDING",
+              "scope": "Allow source nonempty concrete subset only for same native physical tile; every source realization must exist in candidate archive, all archived same-native variants must agree on all X except is_tsumogiri, exact native mask equality and selected payload identity unchanged. Count exact/subset groups; synthetic positive and rejection tests. Inspected actual producer src/coach/s42-benchmark.mjs at 75c87e621b85bc411ef92152f84918a1802dbd2b and code bundle join_candidate_v5.py. Actual mismatch direction not yet confirmed.",
+              "next": "New manual main dispatch with both previous gates, verify included quota/paid overage blocked; inspect full join and regression, no additional paid usage, no blind bypass if mismatch persists."
             }
           }
         }
