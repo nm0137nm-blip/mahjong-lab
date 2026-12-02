@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "Actual initial970 Q distillation job requires owner manual dispatch .github/workflows/mortal-qdist-initial970.yml (both existing gates); synthetic mapping/metadata PASS. No duplicate replay, outcome tuning superseded, no final holdout or mixed archive decryption. On actual run inspect join and grouped fold metrics, repair autonomously, report actual results. Do not claim real model or wait time before owner dispatch.",
+    "next": "New manual main dispatch of mortal-qdist-initial970.yml after included quota and paid-overage check; fixed documented normal-five alias, local exhaustive test passed, hosted real join and model fit unverified. Review results and repair any remaining strict gates; no paid overage or holdout.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -7508,7 +7508,7 @@
           }
         },
         "qDistillation20261202": {
-          "status": "NATIVE_CONCRETE_MISMATCH_REPAIRED_REAL_RETEST_REQUIRED",
+          "status": "PINNED_ENGINE_NORMAL_FIVE_ALIAS_PATCH_LOCAL_TEST_PASS_REAL_RETEST_REQUIRED",
           "userDecision": "2026-12-02 21:27 JST user approves Q-value distillation as primary research; existing outcome prediction results retained as auxiliary; no unnecessary new outcome tuning",
           "sourceEvidence": {
             "focalPublic970": 143864,
@@ -7579,6 +7579,26 @@
               "status": "COMMITTED_REAL_RETEST_PENDING",
               "scope": "Allow source nonempty concrete subset only for same native physical tile; every source realization must exist in candidate archive, all archived same-native variants must agree on all X except is_tsumogiri, exact native mask equality and selected payload identity unchanged. Count exact/subset groups; synthetic positive and rejection tests. Inspected actual producer src/coach/s42-benchmark.mjs at 75c87e621b85bc411ef92152f84918a1802dbd2b and code bundle join_candidate_v5.py. Actual mismatch direction not yet confirmed.",
               "next": "New manual main dispatch with both previous gates, verify included quota/paid overage blocked; inspect full join and regression, no additional paid usage, no blind bypass if mismatch persists."
+            },
+            "realRun3": {
+              "run": 46887179649,
+              "job": 143481301988,
+              "status": "FAIL_SOURCE_CONCRETE_PAYLOAD_ABSENT",
+              "rawMatches": 970,
+              "qDecisions": 143864,
+              "joinProgress": false,
+              "modelsFit": false,
+              "artifactProduced": false,
+              "cleanup": "pending verification",
+              "failure": "mortal_qdist_initial970.py line 64 (expected<=concrete), previous source-subset hypothesis insufficient; exact affected tiles not logged",
+              "completed": "2026-12-02T13:05:36Z"
+            },
+            "normalFiveAliasPatch": {
+              "commit": "480393ea88c8df32d1e3233ba6cb032d1cdeb645",
+              "status": "COMMITTED_LOCAL_EXHAUSTIVE_TEST_PASS_REAL_PENDING",
+              "source": "Pinned index.html at 75c87e621b85bc411ef92152f84918a1802dbd2b Shoupai.get_dapai: combined red/normal five counts can permit redundant unmarked normal-five string when only normal five is drawn and red five is held. Verified code-only extract_candidates.py variants derive physical counts and exact draw; source public capture preserves drawn. This is a proven source discrepancy; exact failed real row not disclosed.",
+              "scope": "Replace generic subset rule with strict equality against independently captured hand/draw plus only this exact documented alias. Preserve selected payload, red/native masks, equal features, count alias groups. Synthetic positive/negative tests; local independent exhaustive five cases 108 comparisons, 3 expected aliases; new hosted synthetic/full real tests not run.",
+              "next": "New manual main dispatch with existing approvals; included quota and overage blocked. Inspect raw and join progress, full grouped model outputs, never bypass other mismatch. No additional paid usage."
             }
           }
         }
