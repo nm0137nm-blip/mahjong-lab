@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "Full descriptive 6990 run 46984870123 PASS, all 103 stat and 28 subgroup receipts audited, prior margin counts exact. Teacher ordinary best Q median .21814 SD .46873 vs all candidate median -7.03143 SD 3.51649; best-second margin median 1.52619, ~20.13% <=.5. Maintain user-approved raw Q response A. Next prioritize OOF residual diagnostics by true absolute Q level/rank/margin and paired matchup, with same fixed folds; then compare absolute LightGBM, avoid centered tree or blind feature expansion. Prior absolute-tree workflow exists but pending synthetic/real validation, no new run started. No holdout/QA/replay/paid overage.",
+    "next": "User directs actual Mortal Q decomposition via pretrained post-Mish 1024 latent and Q-effective <=46-dimensional subspace; direct regression comparator only. Phase1 public synthetic run 46992582546 in progress; audit job logs and actual rank/head/ONNX parity before Phase2. Then inspect dev-only source for exact observations/full event stream; pilot latent capture with exact recorded Q/mask parity and bounded encrypted output, obtain any required separate private replay/quota approval. No sealed confirmation/QA, paid overage, new original AI, or public private rows. Existing absolute LightGBM deferred.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -5349,7 +5349,7 @@
       "fix": "Create private runner-owned /mnt/data with sudo install; preserve pinned feature sources and hash; clean temporary paths",
       "replayIdentityRun": 46326622369,
       "scope": "Initial development shards 1 and 2 only, no QA or confirmation, no bulk launch, no paid API or main change",
-      "next": "Full descriptive 6990 run 46984870123 PASS, all 103 stat and 28 subgroup receipts audited, prior margin counts exact. Teacher ordinary best Q median .21814 SD .46873 vs all candidate median -7.03143 SD 3.51649; best-second margin median 1.52619, ~20.13% <=.5. Maintain user-approved raw Q response A. Next prioritize OOF residual diagnostics by true absolute Q level/rank/margin and paired matchup, with same fixed folds; then compare absolute LightGBM, avoid centered tree or blind feature expansion. Prior absolute-tree workflow exists but pending synthetic/real validation, no new run started. No holdout/QA/replay/paid overage.",
+      "next": "User directs actual Mortal Q decomposition via pretrained post-Mish 1024 latent and Q-effective <=46-dimensional subspace; direct regression comparator only. Phase1 public synthetic run 46992582546 in progress; audit job logs and actual rank/head/ONNX parity before Phase2. Then inspect dev-only source for exact observations/full event stream; pilot latent capture with exact recorded Q/mask parity and bounded encrypted output, obtain any required separate private replay/quota approval. No sealed confirmation/QA, paid overage, new original AI, or public private rows. Existing absolute LightGBM deferred.",
       "observed": "2026-12-01T06:49:00+09:00",
       "pilotResult": {
         "run": 46333405336,
@@ -7508,7 +7508,7 @@
           }
         },
         "qDistillation20261202": {
-          "status": "ABSOLUTE_RIDGE_PASS_FULL6990_DESCRIPTIVE_PASS_NEXT_ABSOLUTE_NONLINEAR_RESIDUALS",
+          "status": "INTERNAL_REPRESENTATION_PRIMARY_PHASE1_SYNTHETIC_HEAD_AUDIT_RUNNING",
           "userDecision": "2026-12-02 21:27 JST user approves Q-value distillation as primary research; existing outcome prediction results retained as auxiliary; no unnecessary new outcome tuning",
           "sourceEvidence": {
             "focalPublic970": 143864,
@@ -7760,7 +7760,7 @@
             "qa": 10,
             "features": "Existing authenticated 244 feature archives and fixed five-fold identities; no replay.",
             "source": "Mixed extension encrypted originals preserved in Library and source Actions. Previously separated local development/confirmation files were not durably saved; current runtime lacks prior directories and exact-title Library/conversation recovery-key search returned no results. Local Python works. Existing hosted key permission is development-only, so mixed decrypt in research runner is not authorized.",
-            "next": "Full descriptive 6990 run 46984870123 PASS, all 103 stat and 28 subgroup receipts audited, prior margin counts exact. Teacher ordinary best Q median .21814 SD .46873 vs all candidate median -7.03143 SD 3.51649; best-second margin median 1.52619, ~20.13% <=.5. Maintain user-approved raw Q response A. Next prioritize OOF residual diagnostics by true absolute Q level/rank/margin and paired matchup, with same fixed folds; then compare absolute LightGBM, avoid centered tree or blind feature expansion. Prior absolute-tree workflow exists but pending synthetic/real validation, no new run started. No holdout/QA/replay/paid overage.",
+            "next": "User directs actual Mortal Q decomposition via pretrained post-Mish 1024 latent and Q-effective <=46-dimensional subspace; direct regression comparator only. Phase1 public synthetic run 46992582546 in progress; audit job logs and actual rank/head/ONNX parity before Phase2. Then inspect dev-only source for exact observations/full event stream; pilot latent capture with exact recorded Q/mask parity and bounded encrypted output, obtain any required separate private replay/quota approval. No sealed confirmation/QA, paid overage, new original AI, or public private rows. Existing absolute LightGBM deferred.",
             "design": "Reuse initial970 fixed baseline, retain ridge355 and LightGBM355/637; prefer decision-aligned batch/memmap; 7.2x pilot scale requires disk and memory preflight, compare learning curves and match-block paired uncertainty before model selection. No sealed confirmation usage.",
             "localSplit20261202": {
               "keyStatus": "Recovery zip SHA matches frozen prior audit; certificate SHA and private/public key correspondence verified locally. No new secret uploaded to GitHub. Temporary extracted key deleted; uploaded original remains in this chat.",
@@ -8269,9 +8269,9 @@
                   "cleanup": "success"
                 }
               },
-              "next": "Full descriptive 6990 run 46984870123 PASS, all 103 stat and 28 subgroup receipts audited, prior margin counts exact. Teacher ordinary best Q median .21814 SD .46873 vs all candidate median -7.03143 SD 3.51649; best-second margin median 1.52619, ~20.13% <=.5. Maintain user-approved raw Q response A. Next prioritize OOF residual diagnostics by true absolute Q level/rank/margin and paired matchup, with same fixed folds; then compare absolute LightGBM, avoid centered tree or blind feature expansion. Prior absolute-tree workflow exists but pending synthetic/real validation, no new run started. No holdout/QA/replay/paid overage.",
+              "next": "User directs actual Mortal Q decomposition via pretrained post-Mish 1024 latent and Q-effective <=46-dimensional subspace; direct regression comparator only. Phase1 public synthetic run 46992582546 in progress; audit job logs and actual rank/head/ONNX parity before Phase2. Then inspect dev-only source for exact observations/full event stream; pilot latent capture with exact recorded Q/mask parity and bounded encrypted output, obtain any required separate private replay/quota approval. No sealed confirmation/QA, paid overage, new original AI, or public private rows. Existing absolute LightGBM deferred.",
               "absoluteTree": {
-                "status": "COMMITTED_SYNTHETIC_GATE_PENDING_MANUAL_DISPATCH",
+                "status": "DEFERRED_USER_DIRECTED_INTERPRETABILITY_FIRST",
                 "helperCommit": "47a25b251dc9636fc1efa5d515f10025e706e20e",
                 "entryCommit": "5e867ad53600a35ca2c31eeeb5ebaa3a3207f",
                 "workflowCommit": "b7f3765ad394ebace4a74dc398d1145b83d0328c",
@@ -9186,6 +9186,57 @@
                     }
                   }
                 }
+              },
+              "internalRepresentation20261203": {
+                "status": "PHASE1_PUBLIC_SYNTHETIC_HEAD_AUDIT_RUNNING",
+                "userDirection": "2026-12-03 JST user explicitly prioritizes decomposing Mortal Q into interpretable mahjong variables via the actual pretrained internal representation. Do not develop an original strong AI as the primary goal. Retain direct absolute-Q regressions only as comparison.",
+                "source": {
+                  "upstream": "Equim-chan/Mortal",
+                  "commit": "0cff2b52982be5b1163aa9a62fb01f03ce91e0d2",
+                  "file": "mortal/model.py",
+                  "checkpointSha256": "e5f6955b6f19007fd65315e53291b36994493046bc118b991b959e9dc596d660",
+                  "onnxSha256": "30381bf21389e2d25d3edf48fed11bf772336ef3daeee67d1bdae7fb9dd30cb4",
+                  "verifiedStructure": "v4 Brain post-Mish 1024-dimensional h(s); DQN.net linear 47 outputs, V and 46 raw advantages; legal-mask mean subtraction; no oracle input. For any legal mask Q=v+a-mean_legal(a). Span of W_V and 45 action weight contrasts has rank at most 46; contrast-only rank at most 45. Basis is exact Q-relevant linear subspace, not named semantic concepts. No claim that actual rank is known yet."
+                },
+                "phase1": {
+                  "publicBranch": "research/s42-internal-head-20261203",
+                  "script": "tests/mortal/s42-internal-head.py",
+                  "scriptCommit": "5eb63fee5809c33abbdbc14009c6e4fe761a0b1c",
+                  "scriptBlob": "2bd910d97506ed79ed516cf8f97ee1c1e86965cc",
+                  "workflow": ".github/workflows/s42-internal-head-audit.yml",
+                  "workflowCommit": "7c98e98ba829b35641b79ff34440be692d8b968c",
+                  "run": 46992582546,
+                  "runStatus": "in_progress verified via GitHub API",
+                  "localMathTest": "Independent NumPy reproduction, random matrices and masks including singleton and rank-deficient case: 71 synthetic rows, ranks 46/1/46, maximum Q error 3.268496584496461e-13, argmax all equal. Actual trained checkpoint not yet loaded locally; hosted test pending.",
+                  "scope": "Public fictional fixtures only, standard public ubuntu runner, no secrets, no private data, no deployed main merge. Pinned checkpoint SHA; native/WASM observation and mask, PyTorch/ONNX Q parity, explicit head formula and row-space projection parity, original argmax, actual effective rank and singular values. Report aggregates only."
+                },
+                "phases": [
+                  {
+                    "id": 1,
+                    "goal": "Exact trained latent/head/ONNX reconstruction and mask-aware projection parity. Gate before any actual data analysis."
+                  },
+                  {
+                    "id": 2,
+                    "goal": "Acquire actual development-only h(s) in bounded chunks, match immutable scene IDs, recorded Q vectors and masks; compare captured Q before accepting latent. Existing compact public/reference packets may lack full event timeline, so inspect authenticated source schema and reuse only dev-only existing full paipu or exact observation if present; do not synthesize missing history. If replay needed, plan separate explicit development-only replay and quota approval; never access sealed confirmation or QA. Keep latents encrypted private, no row-level logs. Pilot small development subset then decide full scale. Exact 1024 moments, quantiles, correlation/PCA; separate Q-relevant projection rank, variance and singular spectrum."
+                  },
+                  {
+                    "id": 3,
+                    "goal": "Explain latent from interpretable state variables. h is one vector per decision, not one vector per candidate. Arrange state features once and predecision legal candidate descriptors in fixed action slots or symmetric/meaningful summaries; no teacher best/chosen or future outcomes in predictors. Verify 637 registry and explicit A-G mapping; avoid selected-only data. Compare same frozen match folds; training-only scaling/PCA, regularized multivariate linear regression baseline, no need for new original AI."
+                  },
+                  {
+                    "id": 4,
+                    "goal": "Block-wise nested/leave-one-block-out refits, overlapping-variable audit, latent/projection error and Q relevance; distinguish predictive association from causal effects. Consider contribution decomposition with explicit residual and interaction terms; no semantic label assignment solely by neuron correlation."
+                  },
+                  {
+                    "id": 5,
+                    "goal": "Apply original frozen DQN weights and true legal mask to estimated h; reconstruct absolute Q, evaluate raw/relative RMSE, top1/top2, regret, teacher rank and Q-level conditional errors, identical 6990 development folds and ordinary candidates where feasible. Keep direct 39/355 Ridge and descriptive results as comparator; report full legal scope separately."
+                  },
+                  {
+                    "id": 6,
+                    "goal": "Prioritize unexplained Q-relevant latent directions and test missing interpretable inputs with valid matched counterfactual states; avoid blind feature expansion, original policy training or production promotion. Preserve final confirmation and QA seals."
+                  }
+                ],
+                "constraints": "No paid overage/API, no private hosted real-key run without explicit included quota and approved dev scope; no public private data/key/real latents; no holdout/QA. Only existing user-approved development research; no main merge. Existing absolute LightGBM deferred."
               }
             }
           }
