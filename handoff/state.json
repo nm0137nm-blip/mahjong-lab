@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "Extension split all4 success, 6020 matches/893504 Q decisions plus initial970. Global Ridge6990 workflow committed, requires fresh private manual dispatch with included quota and dev-only key approvals; no new key transfer. Verify synthetic, exact authenticated cross-chunk and 244 feature archive joins, 10 grouped fold receipts; then LightGBM. No holdout/QA/replay/paid overage.",
+    "next": "Global6990 run failed before extension intake because private_token argument omitted; repaired commit 1b9a4d336a2010008874df5ab18e7db4cec06729. New intake synthetic gate and extension-first order. User fresh private main dispatch only after included quota check. Verify complete extension/initial join and 10 global fold-model results. No paid overage or holdout.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -5349,7 +5349,7 @@
       "fix": "Create private runner-owned /mnt/data with sudo install; preserve pinned feature sources and hash; clean temporary paths",
       "replayIdentityRun": 46326622369,
       "scope": "Initial development shards 1 and 2 only, no QA or confirmation, no bulk launch, no paid API or main change",
-      "next": "Extension split all4 success, 6020 matches/893504 Q decisions plus initial970. Global Ridge6990 workflow committed, requires fresh private manual dispatch with included quota and dev-only key approvals; no new key transfer. Verify synthetic, exact authenticated cross-chunk and 244 feature archive joins, 10 grouped fold receipts; then LightGBM. No holdout/QA/replay/paid overage.",
+      "next": "Global6990 run failed before extension intake because private_token argument omitted; repaired commit 1b9a4d336a2010008874df5ab18e7db4cec06729. New intake synthetic gate and extension-first order. User fresh private main dispatch only after included quota check. Verify complete extension/initial join and 10 global fold-model results. No paid overage or holdout.",
       "observed": "2026-12-01T06:49:00+09:00",
       "pilotResult": {
         "run": 46333405336,
@@ -7508,7 +7508,7 @@
           }
         },
         "qDistillation20261202": {
-          "status": "INITIAL970_PASS_EXTENSION_SPLIT_ALL4_PASS_GLOBAL_RIDGE6990_PREPARED_MANUAL_REQUIRED",
+          "status": "GLOBAL_RIDGE6990_TOKEN_ARGUMENT_FIXED_NEW_DISPATCH_REQUIRED",
           "userDecision": "2026-12-02 21:27 JST user approves Q-value distillation as primary research; existing outcome prediction results retained as auxiliary; no unnecessary new outcome tuning",
           "sourceEvidence": {
             "focalPublic970": 143864,
@@ -7753,14 +7753,14 @@
             }
           },
           "expansion6990": {
-            "status": "ALL6020_SPLIT_LOG_AND_ARTIFACT_METADATA_PASS_GLOBAL_JOIN_PENDING",
+            "status": "ALL6020_SPLIT_PASS_GLOBAL_INTAKE_RETRY_REQUIRED",
             "target": 6990,
             "extension": 6020,
             "holdout": 3000,
             "qa": 10,
             "features": "Existing authenticated 244 feature archives and fixed five-fold identities; no replay.",
             "source": "Mixed extension encrypted originals preserved in Library and source Actions. Previously separated local development/confirmation files were not durably saved; current runtime lacks prior directories and exact-title Library/conversation recovery-key search returned no results. Local Python works. Existing hosted key permission is development-only, so mixed decrypt in research runner is not authorized.",
-            "next": "Extension split all4 success, 6020 matches/893504 Q decisions plus initial970. Global Ridge6990 workflow committed, requires fresh private manual dispatch with included quota and dev-only key approvals; no new key transfer. Verify synthetic, exact authenticated cross-chunk and 244 feature archive joins, 10 grouped fold receipts; then LightGBM. No holdout/QA/replay/paid overage.",
+            "next": "Global6990 run failed before extension intake because private_token argument omitted; repaired commit 1b9a4d336a2010008874df5ab18e7db4cec06729. New intake synthetic gate and extension-first order. User fresh private main dispatch only after included quota check. Verify complete extension/initial join and 10 global fold-model results. No paid overage or holdout.",
             "design": "Reuse initial970 fixed baseline, retain ridge355 and LightGBM355/637; prefer decision-aligned batch/memmap; 7.2x pilot scale requires disk and memory preflight, compare learning curves and match-block paired uncertainty before model selection. No sealed confirmation usage.",
             "localSplit20261202": {
               "keyStatus": "Recovery zip SHA matches frozen prior audit; certificate SHA and private/public key correspondence verified locally. No new secret uploaded to GitHub. Temporary extracted key deleted; uploaded original remains in this chat.",
@@ -7902,13 +7902,38 @@
               }
             },
             "globalRidge": {
-              "status": "COMMITTED_HOSTED_SYNTHETIC_AND_REAL_UNVERIFIED_MANUAL_REQUIRED",
+              "status": "TOKEN_WIRING_FIXED_SYNTHETIC_INTAKE_GATE_ADDED_REAL_UNVERIFIED",
               "codeCommit": "871d73689aba9fcb1f338ef55cdc2ef43ba65e55",
               "workflowCommit": "fa512597606b149d781f3155b3f78956dbc01d8b",
               "workflow": ".github/workflows/mortal-qdist-6990-ridge.yml",
               "scope": "Private main-only manual gate. Pin four encrypted extension artifacts and authenticate internal/external manifests and hashes, global exact 6020 dev union. Reuse initial raw Q and 244 existing feature archives; require 6990 fixed match folds, 1398 each, all previous pilot counts. Global exact Ridge 39/355 columns alpha 1000 with per-fold sufficient statistics, local compressed blocks (no row/model output), five held-out fold evaluations each. Dense parity synthetic before key. No LightGBM in first full-scale workflow to avoid runner memory failure; later compare trees separately. No replay or confirmation/QA access.",
-              "blockers": "No hosted or local execution of new code yet; synthetic parity and full-scale disk/time not verified. Explicitly check included quota and key approval. If any gate fails do not fit or relax.",
-              "next": "User manual dispatch fresh main on private workflow; audit complete 10 fold-model receipts and exact global joins; then evaluate scaling and compare LightGBM separately."
+              "blockers": "New repair code inspected after commit, not executed in real runner. Full-size join and runtime/disk performance unverified.",
+              "next": "Global6990 run failed before extension intake because private_token argument omitted; repaired commit 1b9a4d336a2010008874df5ab18e7db4cec06729. New intake synthetic gate and extension-first order. User fresh private main dispatch only after included quota check. Verify complete extension/initial join and 10 global fold-model results. No paid overage or holdout.",
+              "failedRun": {
+                "run": 46905759474,
+                "job": 143547374224,
+                "synthetic": [
+                  "QDIST_SYNTHETIC_PASS",
+                  "QDIST_STREAMED_RIDGE_SYNTHETIC_PASS",
+                  "QDIST_GLOBAL_MOMENTS_SYNTHETIC_PASS"
+                ],
+                "initialRaw": {
+                  "matches": 970,
+                  "qDecisions": 143864
+                },
+                "error": "TypeError at mortal_qdist_6990.py:138, missing private_token parameter at extension_packets invocation",
+                "extensionIntake": "not started",
+                "join": "not started",
+                "fit": "not started",
+                "cleanup": "success",
+                "report": "none"
+              },
+              "repair": {
+                "commit": "1b9a4d336a2010008874df5ab18e7db4cec06729",
+                "contentSha": "15cdd27f4bc702faedb89d9ee334fefc16d4130b",
+                "scope": "Explicit keyword-only source/private token routing through ingest_packets; extension first before initial raw re-fetch. Add synthetic four-chunk archive intake using real reader, mocked transport and decryption, production manifest/hash/identity/Q checks, wrong-token and wrong-identity rejection, static main-call signature binding. Suppress synthetic progress labels. Retain pinned CHUNKS totals and 6020 exact development identity set; explicit main check 893504 Q records. Existing synthetic numerical checks passed; newly added intake test not yet executed.",
+                "next": "Manual new main dispatch, not rerun old SHA, only within included quota and approved development key. Audit QDIST_EXTENSION_INTAKE_SYNTHETIC_PASS then QDIST_EXT_CHUNK_PASS, global raw/join/10 fold receipts. No holdout/QA/replay/paid overage."
+              }
             }
           }
         }
