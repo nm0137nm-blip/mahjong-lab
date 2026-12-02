@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "User prioritizes descriptive stats before additional model learning. Local authenticated 249 sample actual Q stats persisted, nonrandom sample only. Full 6990 standalone descriptive workflow ready but unexecuted; manual dispatch only within included quota with dev-only approval. Audit exact distribution, full vs conditional recommendations, rank and margin; then absolute nonlinear and OOF residual stratification. No holdout/QA/replay/paid overage.",
+    "next": "User prioritizes teacher Q descriptive stats. Run 46980559203 stopped on synthetic rank IndexError before key. Fixed 71bafa1c9ac241792a479b037c3b3390869f64ac and locally passed synthetic and authenticated 249 actual match aggregate tests. Fresh main dispatch qdist-descriptive-6990.yml only after included quota check and development-only key approval; not rerun old SHA. Audit complete 6990 coverage and all aggregate logs. No holdout/QA/replay/paid overage.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -5349,7 +5349,7 @@
       "fix": "Create private runner-owned /mnt/data with sudo install; preserve pinned feature sources and hash; clean temporary paths",
       "replayIdentityRun": 46326622369,
       "scope": "Initial development shards 1 and 2 only, no QA or confirmation, no bulk launch, no paid API or main change",
-      "next": "User prioritizes descriptive stats before additional model learning. Local authenticated 249 sample actual Q stats persisted, nonrandom sample only. Full 6990 standalone descriptive workflow ready but unexecuted; manual dispatch only within included quota with dev-only approval. Audit exact distribution, full vs conditional recommendations, rank and margin; then absolute nonlinear and OOF residual stratification. No holdout/QA/replay/paid overage.",
+      "next": "User prioritizes teacher Q descriptive stats. Run 46980559203 stopped on synthetic rank IndexError before key. Fixed 71bafa1c9ac241792a479b037c3b3390869f64ac and locally passed synthetic and authenticated 249 actual match aggregate tests. Fresh main dispatch qdist-descriptive-6990.yml only after included quota check and development-only key approval; not rerun old SHA. Audit complete 6990 coverage and all aggregate logs. No holdout/QA/replay/paid overage.",
       "observed": "2026-12-01T06:49:00+09:00",
       "pilotResult": {
         "run": 46333405336,
@@ -7508,7 +7508,7 @@
           }
         },
         "qDistillation20261202": {
-          "status": "ABSOLUTE_RIDGE_PASS_DESCRIPTIVE_LOCAL249_PASS_FULL6990_PRIORITY",
+          "status": "DESCRIPTIVE_RANK_BOUNDARY_FIXED_REAL249_PASS_MANUAL_REQUIRED",
           "userDecision": "2026-12-02 21:27 JST user approves Q-value distillation as primary research; existing outcome prediction results retained as auxiliary; no unnecessary new outcome tuning",
           "sourceEvidence": {
             "focalPublic970": 143864,
@@ -7760,7 +7760,7 @@
             "qa": 10,
             "features": "Existing authenticated 244 feature archives and fixed five-fold identities; no replay.",
             "source": "Mixed extension encrypted originals preserved in Library and source Actions. Previously separated local development/confirmation files were not durably saved; current runtime lacks prior directories and exact-title Library/conversation recovery-key search returned no results. Local Python works. Existing hosted key permission is development-only, so mixed decrypt in research runner is not authorized.",
-            "next": "User prioritizes descriptive stats before additional model learning. Local authenticated 249 sample actual Q stats persisted, nonrandom sample only. Full 6990 standalone descriptive workflow ready but unexecuted; manual dispatch only within included quota with dev-only approval. Audit exact distribution, full vs conditional recommendations, rank and margin; then absolute nonlinear and OOF residual stratification. No holdout/QA/replay/paid overage.",
+            "next": "User prioritizes teacher Q descriptive stats. Run 46980559203 stopped on synthetic rank IndexError before key. Fixed 71bafa1c9ac241792a479b037c3b3390869f64ac and locally passed synthetic and authenticated 249 actual match aggregate tests. Fresh main dispatch qdist-descriptive-6990.yml only after included quota check and development-only key approval; not rerun old SHA. Audit complete 6990 coverage and all aggregate logs. No holdout/QA/replay/paid overage.",
             "design": "Reuse initial970 fixed baseline, retain ridge355 and LightGBM355/637; prefer decision-aligned batch/memmap; 7.2x pilot scale requires disk and memory preflight, compare learning curves and match-block paired uncertainty before model selection. No sealed confirmation usage.",
             "localSplit20261202": {
               "keyStatus": "Recovery zip SHA matches frozen prior audit; certificate SHA and private/public key correspondence verified locally. No new secret uploaded to GitHub. Temporary extracted key deleted; uploaded original remains in this chat.",
@@ -8269,7 +8269,7 @@
                   "cleanup": "success"
                 }
               },
-              "next": "User prioritizes descriptive stats before additional model learning. Local authenticated 249 sample actual Q stats persisted, nonrandom sample only. Full 6990 standalone descriptive workflow ready but unexecuted; manual dispatch only within included quota with dev-only approval. Audit exact distribution, full vs conditional recommendations, rank and margin; then absolute nonlinear and OOF residual stratification. No holdout/QA/replay/paid overage.",
+              "next": "User prioritizes teacher Q descriptive stats. Run 46980559203 stopped on synthetic rank IndexError before key. Fixed 71bafa1c9ac241792a479b037c3b3390869f64ac and locally passed synthetic and authenticated 249 actual match aggregate tests. Fresh main dispatch qdist-descriptive-6990.yml only after included quota check and development-only key approval; not rerun old SHA. Audit complete 6990 coverage and all aggregate logs. No holdout/QA/replay/paid overage.",
               "absoluteTree": {
                 "status": "COMMITTED_SYNTHETIC_GATE_PENDING_MANUAL_DISPATCH",
                 "helperCommit": "47a25b251dc9636fc1efa5d515f10025e706e20e",
@@ -8280,7 +8280,7 @@
                 "next": "Manual fresh main dispatch after included Actions quota and dev-only key approvals, tree_folds=all; audit complete 5 fold metrics, compare absolute Ridge on exact same candidates."
               },
               "descriptive20261203": {
-                "status": "LOCAL249_ACTUAL_STATS_PASS_FULL6990_WORKFLOW_READY_MANUAL_REQUIRED",
+                "status": "DESCRIPTIVE_RANK_BOUNDARY_FIXED_LOCAL_SYNTHETIC_AND_REAL249_PASS_NEW_DISPATCH_REQUIRED",
                 "localSample": {
                   "schema": "mortal-q-descriptive-local-part16-v1",
                   "scope": "Authenticated nonrandom 249 extension development matches in existing local encrypted part16. No holdout/QA parsed, no new fit. Original packet/inner ZIP digest and manifest coverage verified; temporary key/plaintext deleted. All-legal and ordinary conditional kept distinct.",
@@ -8435,7 +8435,23 @@
                   "auditLogPatch": "a7b97dbf14d513250a1260f7c29da49f7df5218e",
                   "workflowCommit": "80aacf50160648dc0cf6d09d69fd899985db5dd0",
                   "workflow": ".github/workflows/qdist-descriptive-6990.yml",
-                  "scope": "Raw packets only; exact fixed 6990 identities and parity to prior 1037368 captured decisions, 802236 ordinary decisions, 8695153 ordinary rows, 14669 nonordinary-best contexts and 1 ordinary single. Full legal vs ordinary conditional recommendation separate; exact percentiles, histograms, skew/kurtosis, rank1-5, action-wise Q distributions, margin/range, cohort and phase, turn/threat/rank/honor/count subgroups. All aggregate receipts logged and artifact only; no feature reconstruction, fit, replay, holdout/QA. Synthetic gate not yet run; exact full-corpus values pending. Model residuals by Q/rank require separate OOF prediction evaluation."
+                  "scope": "Raw packets only; exact fixed 6990 identities and parity to prior 1037368 captured decisions, 802236 ordinary decisions, 8695153 ordinary rows, 14669 nonordinary-best contexts and 1 ordinary single. Full legal vs ordinary conditional recommendation separate; exact percentiles, histograms, skew/kurtosis, rank1-5, action-wise Q distributions, margin/range, cohort and phase, turn/threat/rank/honor/count subgroups. All aggregate receipts logged and artifact only; no feature reconstruction, fit, replay, holdout/QA. Synthetic gate not yet run; exact full-corpus values pending. Model residuals by Q/rank require separate OOF prediction evaluation.",
+                  "failedRun": {
+                    "run": 46980559203,
+                    "job": 143820123075,
+                    "head": "328b39ca2eb30646b90de9110d014b8f50f828ec",
+                    "failure": "IndexError qdist_descriptive.py:46, fifth rank indexed on four-column synthetic matrix",
+                    "stage": "synthetic before key",
+                    "realIntake": "skipped",
+                    "cleanup": "success",
+                    "report": "none"
+                  },
+                  "repair": {
+                    "commit": "71bafa1c9ac241792a479b037c3b3390869f64ac",
+                    "blob": "02d6e084e0ed31a11405ad0e998c525e96939a1a",
+                    "scope": "Limit ranked metrics to min(5,max legal count) and guard best-second computation for singleton. Explicit nonempty shape. Add 1,2,3,4,5,6,37,46-column varying legal-count tests; 46-action packet tests ordinary/riichi/reaction/ordinary-single, full legal vs ordinary denominator, histogram conservation. Matching Stats and selftest executed locally with numpy 2.3.5; synthetic PASS. Actual authenticated encrypted local part16 249 dev matches parsed with same Stats, 37,226 captured decisions/333,569 legal rows; 28,782 ordinary decisions/312,747 rows; 100 statistics and 28 subgroups, all histogram counts and prior median exact, JSON finite. Temporary local key/plaintext deleted. Full runner integration not executed after repair."
+                  },
+                  "next": "User prioritizes teacher Q descriptive stats. Run 46980559203 stopped on synthetic rank IndexError before key. Fixed 71bafa1c9ac241792a479b037c3b3390869f64ac and locally passed synthetic and authenticated 249 actual match aggregate tests. Fresh main dispatch qdist-descriptive-6990.yml only after included quota check and development-only key approval; not rerun old SHA. Audit complete 6990 coverage and all aggregate logs. No holdout/QA/replay/paid overage."
                 }
               }
             }
