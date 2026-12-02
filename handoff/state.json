@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "Priority main Q expansion: isolated split workflow committed; live 151 raw artifact metadata SHA matches audited original index. Await owner explicit mixed-ciphertext opaque split authorization and zero-paid verification via manual workflow inputs. Stop legacy run via owner UI if still active. Audit chunk outputs, then scale Q model without replay; no confirmation/QA content access.",
+    "next": "Extension split all4 success, 6020 matches/893504 Q decisions plus initial970. Global Ridge6990 workflow committed, requires fresh private manual dispatch with included quota and dev-only key approvals; no new key transfer. Verify synthetic, exact authenticated cross-chunk and 244 feature archive joins, 10 grouped fold receipts; then LightGBM. No holdout/QA/replay/paid overage.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -5349,7 +5349,7 @@
       "fix": "Create private runner-owned /mnt/data with sudo install; preserve pinned feature sources and hash; clean temporary paths",
       "replayIdentityRun": 46326622369,
       "scope": "Initial development shards 1 and 2 only, no QA or confirmation, no bulk launch, no paid API or main change",
-      "next": "Priority main Q expansion: isolated split workflow committed; live 151 raw artifact metadata SHA matches audited original index. Await owner explicit mixed-ciphertext opaque split authorization and zero-paid verification via manual workflow inputs. Stop legacy run via owner UI if still active. Audit chunk outputs, then scale Q model without replay; no confirmation/QA content access.",
+      "next": "Extension split all4 success, 6020 matches/893504 Q decisions plus initial970. Global Ridge6990 workflow committed, requires fresh private manual dispatch with included quota and dev-only key approvals; no new key transfer. Verify synthetic, exact authenticated cross-chunk and 244 feature archive joins, 10 grouped fold receipts; then LightGBM. No holdout/QA/replay/paid overage.",
       "observed": "2026-12-01T06:49:00+09:00",
       "pilotResult": {
         "run": 46333405336,
@@ -7508,7 +7508,7 @@
           }
         },
         "qDistillation20261202": {
-          "status": "INITIAL970_PASS_EXTENSION_SPLIT_PRIVATE_WORKFLOW_READY_EXPLICIT_APPROVAL_REQUIRED",
+          "status": "INITIAL970_PASS_EXTENSION_SPLIT_ALL4_PASS_GLOBAL_RIDGE6990_PREPARED_MANUAL_REQUIRED",
           "userDecision": "2026-12-02 21:27 JST user approves Q-value distillation as primary research; existing outcome prediction results retained as auxiliary; no unnecessary new outcome tuning",
           "sourceEvidence": {
             "focalPublic970": 143864,
@@ -7753,14 +7753,14 @@
             }
           },
           "expansion6990": {
-            "status": "ISOLATED_HOSTED_SPLIT_PREPARED_AWAITING_EXPLICIT_MIXED_ARCHIVE_CONSENT",
+            "status": "ALL6020_SPLIT_LOG_AND_ARTIFACT_METADATA_PASS_GLOBAL_JOIN_PENDING",
             "target": 6990,
             "extension": 6020,
             "holdout": 3000,
             "qa": 10,
             "features": "Existing authenticated 244 feature archives and fixed five-fold identities; no replay.",
             "source": "Mixed extension encrypted originals preserved in Library and source Actions. Previously separated local development/confirmation files were not durably saved; current runtime lacks prior directories and exact-title Library/conversation recovery-key search returned no results. Local Python works. Existing hosted key permission is development-only, so mixed decrypt in research runner is not authorized.",
-            "next": "Priority main Q expansion: isolated split workflow committed; live 151 raw artifact metadata SHA matches audited original index. Await owner explicit mixed-ciphertext opaque split authorization and zero-paid verification via manual workflow inputs. Stop legacy run via owner UI if still active. Audit chunk outputs, then scale Q model without replay; no confirmation/QA content access.",
+            "next": "Extension split all4 success, 6020 matches/893504 Q decisions plus initial970. Global Ridge6990 workflow committed, requires fresh private manual dispatch with included quota and dev-only key approvals; no new key transfer. Verify synthetic, exact authenticated cross-chunk and 244 feature archive joins, 10 grouped fold receipts; then LightGBM. No holdout/QA/replay/paid overage.",
             "design": "Reuse initial970 fixed baseline, retain ridge355 and LightGBM355/637; prefer decision-aligned batch/memmap; 7.2x pilot scale requires disk and memory preflight, compare learning curves and match-block paired uncertainty before model selection. No sealed confirmation usage.",
             "localSplit20261202": {
               "keyStatus": "Recovery zip SHA matches frozen prior audit; certificate SHA and private/public key correspondence verified locally. No new secret uploaded to GitHub. Temporary extracted key deleted; uploaded original remains in this chat.",
@@ -7803,7 +7803,7 @@
               }
             },
             "hostedSplit": {
-              "status": "COMMITTED_NOT_RUN",
+              "status": "SUCCESS_ALL4_LOG_AND_ARTIFACT_METADATA_AUDITED",
               "codeCommit": "fbe03161f7589cc1bed68b58c91d8011004f7be4",
               "workflowCommit": "f0064415a51c877f1be3b40f61efbb71c723e3c5",
               "workflow": ".github/workflows/qdist-extension-split.yml",
@@ -7817,14 +7817,98 @@
               "gate": "Owner must explicitly check approve_opaque_mixed_archive_split AND verify included Actions quota/no paid overage. Prior approval only covered dev-only archives. Do not assume consent, auto-trigger, or read holdout.",
               "legacy": {
                 "run": 46799021529,
-                "status": "in_progress_at_last_check",
-                "jobs": {
-                  "success": 31,
-                  "failure": 10,
-                  "in_progress": 8
+                "status": "completed",
+                "conclusion": "cancelled"
+              },
+              "result": {
+                "run": 46901740436,
+                "totals": {
+                  "development": 6020,
+                  "confirmationExcluded": 3000,
+                  "qaExcluded": 10,
+                  "qDecisions": 893504,
+                  "archives": 151
                 },
-                "recommendation": "Stop stale block-local benchmark; connector exposes no cancel action. Owner UI Cancel workflow if still running; no rerun."
+                "chunks": [
+                  {
+                    "chunk": 0,
+                    "job": 143532917670,
+                    "development": 1510,
+                    "confirmationExcluded": 734,
+                    "qaExcluded": 4,
+                    "qDecisions": 222606,
+                    "archives": 38,
+                    "artifact": {
+                      "id": 15615902213,
+                      "bytes": 34823781,
+                      "digest": "sha256:121749ae7ec75885eb46bfe711e6f8e93496621b9316a9cfb5cf468d00bc4c05",
+                      "expires": "2026-12-16T14:25:03Z"
+                    }
+                  },
+                  {
+                    "chunk": 1,
+                    "job": 143532916927,
+                    "development": 1566,
+                    "confirmationExcluded": 738,
+                    "qaExcluded": 2,
+                    "qDecisions": 232527,
+                    "archives": 38,
+                    "artifact": {
+                      "id": 15615997138,
+                      "bytes": 36362325,
+                      "digest": "sha256:1f74248de23b9321703c81decf35754ffe8d1b2617a1e041fc3cd3e9509c84e7",
+                      "expires": "2026-12-16T14:24:58Z"
+                    }
+                  },
+                  {
+                    "chunk": 2,
+                    "job": 143532917584,
+                    "development": 1487,
+                    "confirmationExcluded": 810,
+                    "qaExcluded": 2,
+                    "qDecisions": 222380,
+                    "archives": 38,
+                    "artifact": {
+                      "id": 15615149965,
+                      "bytes": 34788806,
+                      "digest": "sha256:45bfbaf6006c66f323f5adbee217ff29042c2adca6d10281906b848d6024a5b4",
+                      "expires": "2026-12-16T14:29:27Z"
+                    }
+                  },
+                  {
+                    "chunk": 3,
+                    "job": 143532917329,
+                    "development": 1457,
+                    "confirmationExcluded": 718,
+                    "qaExcluded": 2,
+                    "qDecisions": 215991,
+                    "archives": 37,
+                    "artifact": {
+                      "id": 15617855099,
+                      "bytes": 33833639,
+                      "digest": "sha256:5db11a0c154bbe658974cdfb9ba6ac11e5221b777a8a08da8adcc6b7ebc483fe",
+                      "expires": "2026-12-16T14:29:04Z"
+                    }
+                  }
+                ],
+                "cleanup": "all 4 successful",
+                "synthetic": "all 4 successful",
+                "artifactReadback": "not yet; exact per-packet hash and cross-chunk identity coverage verified in next join before any fitting",
+                "scope": "No confirmation or QA packet read according to audited code and successful exclusion synthetic gate; no claim of independent runtime proof.",
+                "combinedRaw": {
+                  "matches": 6990,
+                  "qDecisions": 1037368
+                }
               }
+            },
+            "globalRidge": {
+              "status": "COMMITTED_HOSTED_SYNTHETIC_AND_REAL_UNVERIFIED_MANUAL_REQUIRED",
+              "codeCommit": "871d73689aba9fcb1f338ef55cdc2ef43ba65e55",
+              "workflowCommit": "fa512597606b149d781f3155b3f78956dbc01d8b",
+              "workflow": ".github/workflows/mortal-qdist-6990-ridge.yml",
+              "scope": "Private main-only manual gate. Pin four encrypted extension artifacts and authenticate internal/external manifests and hashes, global exact 6020 dev union. Reuse initial raw Q and 244 existing feature archives; require 6990 fixed match folds, 1398 each, all previous pilot counts. Global exact Ridge 39/355 columns alpha 1000 with per-fold sufficient statistics, local compressed blocks (no row/model output), five held-out fold evaluations each. Dense parity synthetic before key. No LightGBM in first full-scale workflow to avoid runner memory failure; later compare trees separately. No replay or confirmation/QA access.",
+              "blockers": "No hosted or local execution of new code yet; synthetic parity and full-scale disk/time not verified. Explicitly check included quota and key approval. If any gate fails do not fit or relax.",
+              "next": "User manual dispatch fresh main on private workflow; audit complete 10 fold-model receipts and exact global joins; then evaluate scaling and compare LightGBM separately."
             }
           }
         }
