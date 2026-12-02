@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "Initial970 25/25 PASS, log aggregate audit persisted. Next full 6990: recover separated development-only Q source or perform isolated opaque split with private recovery key; existing local split unavailable. No mixed raw decryption in research job, no holdout, no paid overage.",
+    "next": "Recovery key verified; first isolated split 249 extension matches/37226 Q decisions saved encrypted and Library readback SHA verified; part1 timed out before output, cleanup done. Resume per-original-archive checkpoint splitting in private local session with attachment; no new user action now; no holdout access or paid overage.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -5349,7 +5349,7 @@
       "fix": "Create private runner-owned /mnt/data with sudo install; preserve pinned feature sources and hash; clean temporary paths",
       "replayIdentityRun": 46326622369,
       "scope": "Initial development shards 1 and 2 only, no QA or confirmation, no bulk launch, no paid API or main change",
-      "next": "Initial970 25/25 PASS, log aggregate audit persisted. Next full 6990: recover separated development-only Q source or perform isolated opaque split with private recovery key; existing local split unavailable. No mixed raw decryption in research job, no holdout, no paid overage.",
+      "next": "Recovery key verified; first isolated split 249 extension matches/37226 Q decisions saved encrypted and Library readback SHA verified; part1 timed out before output, cleanup done. Resume per-original-archive checkpoint splitting in private local session with attachment; no new user action now; no holdout access or paid overage.",
       "observed": "2026-12-01T06:49:00+09:00",
       "pilotResult": {
         "run": 46333405336,
@@ -7508,7 +7508,7 @@
           }
         },
         "qDistillation20261202": {
-          "status": "INITIAL970_ALL25_MODELS_FOLDS_PASS_LOG_AUDITED_EXPANSION_INTAKE_BLOCKED",
+          "status": "INITIAL970_PASS_EXPANSION_LOCAL_SPLIT_STARTED",
           "userDecision": "2026-12-02 21:27 JST user approves Q-value distillation as primary research; existing outcome prediction results retained as auxiliary; no unnecessary new outcome tuning",
           "sourceEvidence": {
             "focalPublic970": 143864,
@@ -7753,15 +7753,55 @@
             }
           },
           "expansion6990": {
-            "status": "BLOCKED_DEVELOPMENT_ONLY_RAW_Q_INTAKE",
+            "status": "RECOVERY_KEY_VERIFIED_LOCAL_ISOLATED_SPLIT_PART16_PASS_DURABLY_SAVED_PART1_TIMEOUT",
             "target": 6990,
             "extension": 6020,
             "holdout": 3000,
             "qa": 10,
             "features": "Existing authenticated 244 feature archives and fixed five-fold identities; no replay.",
             "source": "Mixed extension encrypted originals preserved in Library and source Actions. Previously separated local development/confirmation files were not durably saved; current runtime lacks prior directories and exact-title Library/conversation recovery-key search returned no results. Local Python works. Existing hosted key permission is development-only, so mixed decrypt in research runner is not authorized.",
-            "next": "Recover original key in private isolated splitter (not research training job) or obtain separately encrypted development-only Q packets; verify original archive digests, split commitments, identities and selected member hashes; never parse confirmation or QA; then scale out disk-bounded group-fold pipeline. Do not launch redundant initial970 or paid overage.",
-            "design": "Reuse initial970 fixed baseline, retain ridge355 and LightGBM355/637; prefer decision-aligned batch/memmap; 7.2x pilot scale requires disk and memory preflight, compare learning curves and match-block paired uncertainty before model selection. No sealed confirmation usage."
+            "next": "Resume private isolated splitting in the same user-authorized conversation with recovery attachment; checkpoint per individual original archive rather than 90MB part, never parse confirmation or QA, only encrypted development packets persisted. Remaining 6741 development matches including prior 970 pilot not yet compact-exported; all 6020 extension minus 249 = 5771 extension matches remain. Verify per-part archive coverage across 187, compare frozen feature identities, then local or private hosted development-only join/fit. Key must never be written to GitHub or Library. No new paid compute, no mixed raw decryption in hosted research.",
+            "design": "Reuse initial970 fixed baseline, retain ridge355 and LightGBM355/637; prefer decision-aligned batch/memmap; 7.2x pilot scale requires disk and memory preflight, compare learning curves and match-block paired uncertainty before model selection. No sealed confirmation usage.",
+            "localSplit20261202": {
+              "keyStatus": "Recovery zip SHA matches frozen prior audit; certificate SHA and private/public key correspondence verified locally. No new secret uploaded to GitHub. Temporary extracted key deleted; uploaded original remains in this chat.",
+              "backupIndex": {
+                "sha256": "c8ae81b5af1da11cd18e04791169fa972834500ffaf8611fc6c32c76e7ce9699",
+                "auditMetadataSha256": "3d398695fc8c592bdab785a5234735f1580b8b2c635089eacfdf87baa82695cc",
+                "archives": 187,
+                "parts": 16,
+                "split": {
+                  "development": 6990,
+                  "confirmation": 3000,
+                  "qa": 10
+                },
+                "receiptCoverage": "All 10000 partition identities checked from pinned metadata; recomputed deterministic holdout; duplicate seed/logHash/identity rejected."
+              },
+              "part16": {
+                "status": "PASS_CMS_ROUNDTRIP_AND_LIBRARY_READBACK_SHA",
+                "originalPartSha256": "1ff6efbf38ec180405d802925c856f6ba29754c9625ee9b390a1fa238840523c",
+                "archives": 10,
+                "development": 249,
+                "confirmationExcluded": 145,
+                "qaExcluded": 0,
+                "qDecisions": 37226,
+                "encryptedBytes": 5758311,
+                "encryptedSha256": "980b922f9f202653e3150905f339c539aa55f69b21dfb7e3e464e0716ec5c038",
+                "plainZipSha256": "fed14d34ac7d6c40950c63e60554a991e626cd1ad39e302bf713f3370827e967",
+                "libraryId": "libfile_8e4fd875fadc8191b16dfc9d96d746f3",
+                "libraryFileId": "file_00000000c4d88206b1b455ff4eb4275b",
+                "libraryPath": "/麻雀LAB/Q値開発用分離20261202/q-development-16.zip",
+                "libraryZipBytes": 5913364,
+                "libraryZipSha256": "ddd2305dbc6ea9190520a9744fab3a25101ffe7bc39c4b52e5e2804a220d8692",
+                "scriptSha256": "a0f292e66fb1dd603ab18f789ce19f7f2a7c0ad5d68587fa05e3ca01528b9cce",
+                "confirmationParsed": false,
+                "qaParsed": false,
+                "scope": "Local isolated splitter decrypts mixed original archive as opaque ZIP, reads only development public/reference entries, verifies recorded SHA and Q mask/argmax, compacts only join-required fields and re-encrypts. Does not parse or extract confirmation/QA members, no training."
+              },
+              "part1": {
+                "status": "TIMEOUT_NO_COMPLETED_OUTPUT",
+                "cleanup": "aborted temporary plaintext directory removed; extracted key removed"
+              }
+            }
           }
         }
       }
