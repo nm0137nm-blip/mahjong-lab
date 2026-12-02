@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "6990 compute gate PASS, PR130 linear regression initiated; inspect actual logs, verify results before final independent audit. Exact logistic/nonlinear/Y08 remain unresolved.",
+    "next": "Independent final audit of aggregate integrity, frozen fold partition, numerical equivalence of moment fits, feature/label/leakage semantics, and model limitations; preserve artifact before expiry. No exact logistic/nonlinear/Y08 or calibration certification; no production claim.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -6848,10 +6848,47 @@
         "branch": "feat/research-cloud-regression-6990-linear-20261202",
         "head": "61ab9ce00f807dc0364e18f6737beea122876e4c",
         "run": 46797959393,
-        "status": "STARTED",
+        "status": "PASS_LINEAR_NESTED_GROUP_OOF_EXECUTION_NOT_FINAL_CERTIFICATION",
         "inputArtifact": 15558439169,
         "scope": "Pooled selected-action linear/ridge: nested group-fold alpha tuning, intercept/basic40/full637, direct EV, class raw scores, joint net contributions, immediate/rank raw scores, opponent net. Not calibrated probability, conditional means, logistic/nonlinear, Y08, row-wise calibration, causal or independent audit.",
-        "next": "Check actual logs and report artifact, fix failures narrowly. Continue final independent validation, and solve remaining model data constraints. No user approval required, no paid compute, raw row/model/key export or holdout."
+        "next": "Independent final audit of aggregate integrity, frozen fold partition, numerical equivalence of moment fits, feature/label/leakage semantics, and model limitations; preserve artifact before expiry. No exact logistic/nonlinear/Y08 or calibration certification; no production claim.",
+        "job": 143176650502,
+        "report": {
+          "artifact": 15564597313,
+          "bytes": 3769,
+          "archiveSha256": "0a3b9f7d8800ca900008da9fabad24107e6188221bbca03ac7cdc93f625b2738",
+          "inputMomentsSha256": "41b895534676b825248eb48722fed9ab90b4fc8b6c42869d5aa4f39b0b7ea977",
+          "foldRows": [
+            634215,
+            638270,
+            642646,
+            642619,
+            647948
+          ],
+          "models": {
+            "intercept": {
+              "evRmse": 4503.565418957272,
+              "outcomeRawMse": 0.7880134348087717,
+              "immediateRawMse": 0.009658746908612882,
+              "fourthRawMse": 0.18727472648270713
+            },
+            "basic40": {
+              "evRmse": 4399.9688666452175,
+              "outcomeRawMse": 0.7515884821384524,
+              "immediateRawMse": 0.00942531296199992,
+              "fourthRawMse": 0.15110990828566281
+            },
+            "full637": {
+              "evRmse": 4352.467286062069,
+              "outcomeRawMse": 0.7390492285850487,
+              "immediateRawMse": 0.009335994124133554,
+              "fourthRawMse": 0.1427297257996406
+            }
+          },
+          "completed": "2026-12-02T02:50:01Z",
+          "wallSeconds": 23.4,
+          "modelLogIntervalSeconds": 1.8
+        }
       }
     }
   },
