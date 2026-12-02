@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "Implement and test streaming source archive reader and frozen registry join in private runner; validate real 2-match matrix and resource needs before full 244 archive intake and global model suite; avoid repeat replay. Use manual dispatch and existing Secrets only in approved private main scope, remove secret at end. No paid overage.",
+    "next": "Owner dispatch join probe with existing secret and two verified inputs. No new key registration. Inspect actual logs, repair any join format issue. Then combine sequential 244-archive full intake and global model suite in same isolated run (disk/memory budgeting, grouped splits, aggregate metrics), no redundant replay or paid overage.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -6914,7 +6914,7 @@
         "head": "fb1c7b79c2c8c8c918630786307ee1d097fa1721",
         "branch": "feat/research-existing-feature-private-matrix-20261202",
         "run": 46803191108,
-        "status": "PASS_REAL_PRIVATE_DECRYPT_PROBE",
+        "status": "PASS_REAL_DECRYPT_JOIN_PROBE_READY",
         "keyMetadata": {
           "path": "/麻雀強化ゲーム/mahjong_corpus_recovery_key.zip",
           "bytes": 4116,
@@ -6924,7 +6924,7 @@
         },
         "scope": "Existing 244 encrypted feature archives, sequential offline authenticated intake, selected 637/52 join, disk-backed float32 X/int32 Y/int64 IDs; synthetic tests only; public CI expressly prohibited real decryption. No keys/rows transferred. No new replay launched.",
         "blockers": "Private real 2-game probe passed. Need full streaming join and bounded memory model fitting on standard private runner; 12.04 GiB disk preflight, billing hard stop not independently visible. Do not retain plaintext artifacts; no holdout; user manually dispatches approved workflows. No additional payment beyond current included credits.",
-        "next": "Implement and test streaming source archive reader and frozen registry join in private runner; validate real 2-match matrix and resource needs before full 244 archive intake and global model suite; avoid repeat replay. Use manual dispatch and existing Secrets only in approved private main scope, remove secret at end. No paid overage.",
+        "next": "Owner dispatch join probe with existing secret and two verified inputs. No new key registration. Inspect actual logs, repair any join format issue. Then combine sequential 244-archive full intake and global model suite in same isolated run (disk/memory budgeting, grouped splits, aggregate metrics), no redundant replay or paid overage.",
         "syntheticJob": 143194544817,
         "syntheticResult": "success",
         "privateRepo": {
@@ -6972,6 +6972,12 @@
               "completed": "2026-12-02T05:25:43.9098539Z",
               "scope": "Authenticated frozen development archive and member hashes only; not full corpus intake, row join or model validation."
             }
+          },
+          "joinProbe": {
+            "commit": "9093fbdd47cc39142b389da63c82bd78cbc9c508",
+            "workflow": ".github/workflows/existing-feature-join-probe.yml",
+            "status": "MANUAL_NOT_STARTED",
+            "scope": "Restore pinned code-only bundle, use existing approved secret, download and authenticate only frozen two-game original, join 637 features/52 labels to exact ids, verify fixed fold/candidate receipts/settlement and lossless float32 disk write; delete plaintext and key; no replay. Full streaming code created but full mode not activated and global non-linear fitting unimplemented."
           }
         },
         "ownerDecision20261202": {
