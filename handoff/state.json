@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "After user registers secret and dispatches probe, fetch actual run/job logs; verify synthetic and real pass, then bounded streaming no-replay full corpus model comparison. Preserve holdout and no output secrets, no paid overage. Delete secret after completed analysis. Do not restart replay.",
+    "next": "Implement and test streaming source archive reader and frozen registry join in private runner; validate real 2-match matrix and resource needs before full 244 archive intake and global model suite; avoid repeat replay. Use manual dispatch and existing Secrets only in approved private main scope, remove secret at end. No paid overage.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -6914,7 +6914,7 @@
         "head": "fb1c7b79c2c8c8c918630786307ee1d097fa1721",
         "branch": "feat/research-existing-feature-private-matrix-20261202",
         "run": 46803191108,
-        "status": "HOSTED_KEY_SCOPE_APPROVED_PROBE_READY_AWAITING_SECRET_AND_DISPATCH",
+        "status": "PASS_REAL_PRIVATE_DECRYPT_PROBE",
         "keyMetadata": {
           "path": "/麻雀強化ゲーム/mahjong_corpus_recovery_key.zip",
           "bytes": 4116,
@@ -6923,8 +6923,8 @@
           "matchVerified": false
         },
         "scope": "Existing 244 encrypted feature archives, sequential offline authenticated intake, selected 637/52 join, disk-backed float32 X/int32 Y/int64 IDs; synthetic tests only; public CI expressly prohibited real decryption. No keys/rows transferred. No new replay launched.",
-        "blockers": "Connector cannot set Actions secret, inspect billing hard stop or manually dispatch. User must add corpus PEM directly to private repo secret, never send it in chat/commit, verify budget stop and run manual workflow. Actual key match unverified; no real data decrypted. Current credit only, no paid overage.",
-        "next": "After user registers secret and dispatches probe, fetch actual run/job logs; verify synthetic and real pass, then bounded streaming no-replay full corpus model comparison. Preserve holdout and no output secrets, no paid overage. Delete secret after completed analysis. Do not restart replay.",
+        "blockers": "Private real 2-game probe passed. Need full streaming join and bounded memory model fitting on standard private runner; 12.04 GiB disk preflight, billing hard stop not independently visible. Do not retain plaintext artifacts; no holdout; user manually dispatches approved workflows. No additional payment beyond current included credits.",
+        "next": "Implement and test streaming source archive reader and frozen registry join in private runner; validate real 2-match matrix and resource needs before full 244 archive intake and global model suite; avoid repeat replay. Use manual dispatch and existing Secrets only in approved private main scope, remove secret at end. No paid overage.",
         "syntheticJob": 143194544817,
         "syntheticResult": "success",
         "privateRepo": {
@@ -6960,7 +6960,18 @@
             "workflow": ".github/workflows/private-decrypt-probe.yml",
             "secretName": "CORPUS_DECRYPT_KEY",
             "scope": "manual-only private main; synthetic CMS tamper rejection required before real two-game probe; verify pinned public certificate, key match, frozen ledger and CMS/manifest/member hashes, aggregate receipts only; no key/rows output or upload; no model fitting",
-            "status": "NOT_STARTED_OWNER_SECRET_AND_DISPATCH_REQUIRED"
+            "status": "PASS",
+            "run": 46816981669,
+            "syntheticJob": 143240961548,
+            "realJob": 143241015141,
+            "result": {
+              "matches": 2,
+              "decisions": 704,
+              "columns": 637,
+              "verifiedFiles": 29,
+              "completed": "2026-12-02T05:25:43.9098539Z",
+              "scope": "Authenticated frozen development archive and member hashes only; not full corpus intake, row join or model validation."
+            }
           }
         },
         "ownerDecision20261202": {
