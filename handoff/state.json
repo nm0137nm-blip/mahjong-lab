@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "Check PR4 actual synthetic/metadata gate logs; fix code-only failures autonomously. Manual main dispatch mortal-qdist-initial970.yml required for actual native Q alignment and models, existing approved private key and included quota. Do not run prior outcome-tuning workflow or replay. If join failure, diagnose aggregate-only, never expose packet rows or key. Preserve 3000 sealed and QA10; extension mixed originals not decrypted without safe separation plan. Report actual progress and precise blocker.",
+    "next": "Actual initial970 Q distillation job requires owner manual dispatch .github/workflows/mortal-qdist-initial970.yml (both existing gates); synthetic mapping/metadata PASS. No duplicate replay, outcome tuning superseded, no final holdout or mixed archive decryption. On actual run inspect join and grouped fold metrics, repair autonomously, report actual results. Do not claim real model or wait time before owner dispatch.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -6924,7 +6924,7 @@
         },
         "scope": "Existing 244 encrypted feature archives, sequential offline authenticated intake, selected 637/52 join, disk-backed float32 X/int32 Y/int64 IDs; synthetic tests only; public CI expressly prohibited real decryption. No keys/rows transferred. No new replay launched.",
         "blockers": "Fixed hyperparameter exploratory model comparison passed; full aggregate report ZIP content, calibration per subgroup, grouped uncertainty, tuning/convergence, Y08, feature ablation and independent semantic/holdout audits remain. No deployed model weights exported. Billing hard stop not independently visible.",
-        "next": "Check PR4 actual synthetic/metadata gate logs; fix code-only failures autonomously. Manual main dispatch mortal-qdist-initial970.yml required for actual native Q alignment and models, existing approved private key and included quota. Do not run prior outcome-tuning workflow or replay. If join failure, diagnose aggregate-only, never expose packet rows or key. Preserve 3000 sealed and QA10; extension mixed originals not decrypted without safe separation plan. Report actual progress and precise blocker.",
+        "next": "Actual initial970 Q distillation job requires owner manual dispatch .github/workflows/mortal-qdist-initial970.yml (both existing gates); synthetic mapping/metadata PASS. No duplicate replay, outcome tuning superseded, no final holdout or mixed archive decryption. On actual run inspect join and grouped fold metrics, repair autonomously, report actual results. Do not claim real model or wait time before owner dispatch.",
         "syntheticJob": 143194544817,
         "syntheticResult": "success",
         "privateRepo": {
@@ -7508,7 +7508,7 @@
           }
         },
         "qDistillation20261202": {
-          "status": "INITIAL970_PIPELINE_IMPLEMENTED_SYNTHETIC_GATE_PR_OPEN",
+          "status": "SYNTHETIC_AND_RAW_METADATA_PASS_REAL_MANUAL_REQUIRED",
           "userDecision": "2026-12-02 21:27 JST user approves Q-value distillation as primary research; existing outcome prediction results retained as auxiliary; no unnecessary new outcome tuning",
           "sourceEvidence": {
             "focalPublic970": 143864,
@@ -7531,7 +7531,17 @@
             "workflowCommit": "fc5598d591d6d3f600ece37f696c63c20165ae0d",
             "syntheticPR": 4,
             "syntheticHead": "35fd05f1f4056cccee4dc44ea160dfed5b526a1c",
-            "scope": "Read exact existing initial970 originals (all development, no mixed holdout archive), compare public/ref masks and max-Q, match observed own-turn snapshot round/honba/seat/turn/score/hand and payload to existing candidate feature arrays, fail closed on mismatch. Collapse physical native ordinary tile variants only if features agree after neutralizing tsumogiri. Exclude already-riichi/no-Q/non-discard/reaction, do not assign reach37 Q to tile candidates. Center Q per decision, five fixed match folds; basic and compact ridge, basic compact full tree; RMSE, tied top1/top2, raw and normalized Q regret, feature importance. Conditional ordinary discard only; counts report excluded best>=37; no rank-point/EV or internal causal interpretation. No actual real run yet, synthetic and archive metadata check via PR4."
+            "scope": "Read exact existing initial970 originals (all development, no mixed holdout archive), compare public/ref masks and max-Q, match observed own-turn snapshot round/honba/seat/turn/score/hand and payload to existing candidate feature arrays, fail closed on mismatch. Collapse physical native ordinary tile variants only if features agree after neutralizing tsumogiri. Exclude already-riichi/no-Q/non-discard/reaction, do not assign reach37 Q to tile candidates. Center Q per decision, five fixed match folds; basic and compact ridge, basic compact full tree; RMSE, tied top1/top2, raw and normalized Q regret, feature importance. Conditional ordinary discard only; counts report excluded best>=37; no rank-point/EV or internal causal interpretation. No actual real run yet, synthetic and archive metadata check via PR4.",
+            "syntheticRun": 46882365376,
+            "syntheticJob": 143464499641,
+            "syntheticResult": {
+              "status": "success",
+              "nativeMapping": "PASS",
+              "rawArchives": 36,
+              "archiveBytes": 135979563,
+              "expired": 0,
+              "actualJoinNotRun": true
+            }
           }
         }
       }
