@@ -42,7 +42,7 @@ def multiclass(y,p):
 def bins(y,p):
  a=[]
  for k in range(10):
-  ix=(np.minimum(9,(p*10).astype(int))==k);a.append([int(ix.sum()),float(y[ix].sum()),float(p[ix].sum())])
+  ix=(np.minimum(9,(p*10).astype(int))==k);a.append([int(ix.sum()),float(y[ix].sum()),float(p[ix].sum())] if ix.sum()>=200 else None)
  return a
 def evaluate(net,cls,imm,rank,ev,pc,pi,pr,groups,turns):
  n=len(net);req(np.isfinite(ev).all(),'ev finite')
