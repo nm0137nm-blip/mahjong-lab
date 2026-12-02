@@ -7508,7 +7508,7 @@
           }
         },
         "qDistillation20261202": {
-          "status": "SYNTHETIC_AND_RAW_METADATA_PASS_REAL_MANUAL_REQUIRED",
+          "status": "REAL_RAW_PASS_JOIN_BLOCKED_SANITIZED_DIAGNOSTIC_PATCH_MANUAL_REQUIRED",
           "userDecision": "2026-12-02 21:27 JST user approves Q-value distillation as primary research; existing outcome prediction results retained as auxiliary; no unnecessary new outcome tuning",
           "sourceEvidence": {
             "focalPublic970": 143864,
@@ -7541,6 +7541,25 @@
               "archiveBytes": 135979563,
               "expired": 0,
               "actualJoinNotRun": true
+            },
+            "realRun": {
+              "run": 46884168139,
+              "job": 143470808791,
+              "status": "FAIL_VALUEERROR_AFTER_RAW_PASS",
+              "rawMatches": 970,
+              "qDecisions": 143864,
+              "joinProgress": false,
+              "modelsFit": false,
+              "artifactProduced": false,
+              "cleanup": "success",
+              "failure": "First feature archive intake or alignment, exact check suppressed by previous exception logger",
+              "completed": "2026-12-02T12:47:36Z"
+            },
+            "diagnosticPatch": {
+              "commit": "bf9d2e49ceaa6b44007a273ac1f7dbdba1df9590",
+              "scope": "Static allowlisted source filenames and line numbers only, exception type allowlist; no exception messages/locals/paths/raw data; synthetic redaction self-test; original validation gates unchanged.",
+              "status": "COMMITTED_NOT_EXECUTED",
+              "next": "New manual dispatch on main after owner verifies included quota and no paid overage; do not rerun old SHA. If blocked again inspect sanitized source locations; do not bypass checks. No additional paid usage."
             }
           }
         }
