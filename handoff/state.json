@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "Read original aggregate report (artifact15579258743, expires Dec16) and preserve exact verified bytes; local runtime currently unavailable. Audit calibration/turn tables, feature semantic leakage and robust group-level comparison; no duplicate successful benchmark or replay. Report each completed verification with measured findings and scope, not plans. No new paid usage or holdout access.",
+    "next": "User dispatch calibration-3000-hands workflow (both verified checkboxes) and supply run ID. No duplicate completed audit or benchmark; no sealed confirmation access. Continue independent feature-time leakage audit and subgroup robust comparisons; actual calibration metrics with match bootstrap; report actual findings each time. No additional charges.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -6914,7 +6914,7 @@
         "head": "fb1c7b79c2c8c8c918630786307ee1d097fa1721",
         "branch": "feat/research-existing-feature-private-matrix-20261202",
         "run": 46803191108,
-        "status": "PASS_FULL_GLOBAL_6990_FIXED_BENCHMARK_PENDING_INDEPENDENT_AUDIT",
+        "status": "PASS_ORIGINAL_AGGREGATE_AUDIT_CALIBRATION_3000_HANDS_READY",
         "keyMetadata": {
           "path": "/麻雀強化ゲーム/mahjong_corpus_recovery_key.zip",
           "bytes": 4116,
@@ -6924,7 +6924,7 @@
         },
         "scope": "Existing 244 encrypted feature archives, sequential offline authenticated intake, selected 637/52 join, disk-backed float32 X/int32 Y/int64 IDs; synthetic tests only; public CI expressly prohibited real decryption. No keys/rows transferred. No new replay launched.",
         "blockers": "Fixed hyperparameter exploratory model comparison passed; full aggregate report ZIP content, calibration per subgroup, grouped uncertainty, tuning/convergence, Y08, feature ablation and independent semantic/holdout audits remain. No deployed model weights exported. Billing hard stop not independently visible.",
-        "next": "Read original aggregate report (artifact15579258743, expires Dec16) and preserve exact verified bytes; local runtime currently unavailable. Audit calibration/turn tables, feature semantic leakage and robust group-level comparison; no duplicate successful benchmark or replay. Report each completed verification with measured findings and scope, not plans. No new paid usage or holdout access.",
+        "next": "User dispatch calibration-3000-hands workflow (both verified checkboxes) and supply run ID. No duplicate completed audit or benchmark; no sealed confirmation access. Continue independent feature-time leakage audit and subgroup robust comparisons; actual calibration metrics with match bootstrap; report actual findings each time. No additional charges.",
         "syntheticJob": 143194544817,
         "syntheticResult": "success",
         "privateRepo": {
@@ -7426,6 +7426,28 @@
             "byteHashVerified": false,
             "limitation": "Artifact obtained via connector and materialized, but local Python/container execution failed. Report contents not opened, so calibration and subgroup tables not independently read."
           }
+        },
+        "aggregateAudit20261202": {
+          "status": "PASS_EXACT_ARTIFACT_HASH_ALL_METRICS_TURN_CALIBRATION_BINS",
+          "pr": 1,
+          "repo": "nm0137nm-blip/mahjong-lab-research",
+          "head": "a5657786c3c5186de4742358b66591a4eedb7359",
+          "run": 46840928617,
+          "job": 143321049859,
+          "originalZipSha256": "e8daba21fefff79797773c88797a1f385af73441c859073e830591a910f8fb44",
+          "originalReportSha256": "c73f7d494d35ceb439a10dca24273997008cf967603256fb7a0407d775697c35",
+          "auditedArtifact": 15584476096,
+          "artifactSha256": "701fad539e45da3c4b9c4405588e0ef201902d0b90033e98aaa68d6ebf8d97d7",
+          "artifactExpires": "2027-01-01T08:24:22Z",
+          "persistedAudit": "reports/2026-12-02-global6990-aggregate-audit.json",
+          "persistedCommit": "3d1b86328a48ac7425fde552477b72c75fb3dcf5",
+          "findings": "All 55 metric aggregates and exact bytes pass. 3205245/3205698 turn rows retained (453 suppressed). LightGBM637 fourth calibration 5.15% predicted/2.88% actual (874442 rows), 84.48%/90.39% (77508), ECE 1.3036 percentage points. Immediate ECE 0.02697pp coarse bins, 78 suppressed; rare-event finer bins required. Late EV RMSE 3397.14 vs ridge 3440.89; early 4563.02 vs 4563.73. Frequency pooled ECE nearly zero trivially, not discrimination. Independent row semantics and grouped uncertainty still incomplete."
+        },
+        "calibration3000Hands20261202": {
+          "status": "READY_MANUAL_DISPATCH_NOT_RUN",
+          "commit": "bee3e4d5b760f82e2d6c571fd8e453a722217fed",
+          "workflow": ".github/workflows/calibration-3000-hands.yml",
+          "scope": "User said 3000局, interpreted literally as 3000 distinct hand identities, selected by precommitted SHA from development fold0 only, base model trained on folds2-4 (4194 matches), evaluation fold1 (1398 matches), match-disjoint roles. No original sealed 3000 confirmation hanchan or QA10. Existing computed development archives only, no replay. Three fixed LightGBM probability heads, outcome and rank temperature, immediate Platt, coherent fourth-specific recalibration, 1000 paired match bootstrap. Initial pilot on smaller base model, not final calibrated 6990 model. Manual main dispatch required, already-approved private secret, 60 minute cap, no extra billing. Synthetic and real results unverified."
         }
       }
     }
