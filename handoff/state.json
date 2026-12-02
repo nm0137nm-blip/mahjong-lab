@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "Start regression from small pooled aggregate, verify receipt and digest, full and basic ridge OOF. Full logistic/nonlinear/Y08 unresolved; final independent audit not passed.",
+    "next": "6990 compute gate PASS, PR130 linear regression initiated; inspect actual logs, verify results before final independent audit. Exact logistic/nonlinear/Y08 remain unresolved.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -6842,6 +6842,16 @@
             1398
           ]
         }
+      },
+      "regression6990Linear": {
+        "pr": 130,
+        "branch": "feat/research-cloud-regression-6990-linear-20261202",
+        "head": "61ab9ce00f807dc0364e18f6737beea122876e4c",
+        "run": 46797959393,
+        "status": "STARTED",
+        "inputArtifact": 15558439169,
+        "scope": "Pooled selected-action linear/ridge: nested group-fold alpha tuning, intercept/basic40/full637, direct EV, class raw scores, joint net contributions, immediate/rank raw scores, opponent net. Not calibrated probability, conditional means, logistic/nonlinear, Y08, row-wise calibration, causal or independent audit.",
+        "next": "Check actual logs and report artifact, fix failures narrowly. Continue final independent validation, and solve remaining model data constraints. No user approval required, no paid compute, raw row/model/key export or holdout."
       }
     }
   },
