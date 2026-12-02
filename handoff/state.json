@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "Verify paid-usage hard stop; establish whether existing offline recipient key may be used in a restricted private runner without accessing holdout. Obtain explicit authorization if changing offline-only key policy, use GitHub Secrets (not chat/commits), test small existing ciphertext decryption, then bounded streaming matrix and global model tests. No new replay or paid resources.",
+    "next": "After user registers secret and dispatches probe, fetch actual run/job logs; verify synthetic and real pass, then bounded streaming no-replay full corpus model comparison. Preserve holdout and no output secrets, no paid overage. Delete secret after completed analysis. Do not restart replay.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -6914,7 +6914,7 @@
         "head": "fb1c7b79c2c8c8c918630786307ee1d097fa1721",
         "branch": "feat/research-existing-feature-private-matrix-20261202",
         "run": 46803191108,
-        "status": "PASS_PRIVATE_CIPHERTEXT_PREFLIGHT_REAL_DECRYPTION_PENDING",
+        "status": "HOSTED_KEY_SCOPE_APPROVED_PROBE_READY_AWAITING_SECRET_AND_DISPATCH",
         "keyMetadata": {
           "path": "/麻雀強化ゲーム/mahjong_corpus_recovery_key.zip",
           "bytes": 4116,
@@ -6923,8 +6923,8 @@
           "matchVerified": false
         },
         "scope": "Existing 244 encrypted feature archives, sequential offline authenticated intake, selected 637/52 join, disk-backed float32 X/int32 Y/int64 IDs; synthetic tests only; public CI expressly prohibited real decryption. No keys/rows transferred. No new replay launched.",
-        "blockers": "Existing private repo and cross-repo ciphertext preflight PASS. Key not verified or provisioned; prior offline-only key restriction may include confirmation data, so explicit hosted key authorization/scope check needed. Only 12.04 GiB free on preflight runner; disk-backed X alone ~7.61 GiB, plus labels/IDs, dependencies, temporary archive and model memory. Stream archive-by-archive and measure capacity; avoid storing all ciphertext together or uploading large private artifacts. Billing hard stop unverified. No real key or plaintext transferred.",
-        "next": "Verify paid-usage hard stop; establish whether existing offline recipient key may be used in a restricted private runner without accessing holdout. Obtain explicit authorization if changing offline-only key policy, use GitHub Secrets (not chat/commits), test small existing ciphertext decryption, then bounded streaming matrix and global model tests. No new replay or paid resources.",
+        "blockers": "Connector cannot set Actions secret, inspect billing hard stop or manually dispatch. User must add corpus PEM directly to private repo secret, never send it in chat/commit, verify budget stop and run manual workflow. Actual key match unverified; no real data decrypted. Current credit only, no paid overage.",
+        "next": "After user registers secret and dispatches probe, fetch actual run/job logs; verify synthetic and real pass, then bounded streaming no-replay full corpus model comparison. Preserve holdout and no output secrets, no paid overage. Delete secret after completed analysis. Do not restart replay.",
         "syntheticJob": 143194544817,
         "syntheticResult": "success",
         "privateRepo": {
@@ -6954,7 +6954,19 @@
             "includedComputeUsd": 12,
             "includedStorageGB": 0.5,
             "stopPaidUsageVerified": false
+          },
+          "decryptProbe": {
+            "commit": "d1b4778ac5efbc6e39224da07d7c258479249aed",
+            "workflow": ".github/workflows/private-decrypt-probe.yml",
+            "secretName": "CORPUS_DECRYPT_KEY",
+            "scope": "manual-only private main; synthetic CMS tamper rejection required before real two-game probe; verify pinned public certificate, key match, frozen ledger and CMS/manifest/member hashes, aggregate receipts only; no key/rows output or upload; no model fitting",
+            "status": "NOT_STARTED_OWNER_SECRET_AND_DISPATCH_REQUIRED"
           }
+        },
+        "ownerDecision20261202": {
+          "scope": "User accepts research-specific corpus confidentiality risk and current included credits only; approve private hosted key usage for research development; no public exposure or account/API secrets, no holdout access, no spend beyond remaining credits. Key identity must be verified before real decrypt.",
+          "approval": "2026-12-02 JST",
+          "additionalPaymentAuthorized": false
         }
       }
     }
