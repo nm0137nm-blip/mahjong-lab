@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "User explicitly chooses raw Q response A as primary. Absolute Ridge 6990 committed, exact helper local 30 parity checks PASS; HTTP bounded retry and safe diagnostics added, all 36 initial artifacts metadata available. Fresh manual private workflow mortal-qdist-6990-absolute.yml only after included quota and dev-only key approval. Audit 10 folds, absolute and relative error, ranking/regret and margin bins. Retain centered Ridge comparator; defer centered tree and investigate absolute nonlinear later. No sealed confirmation/QA/replay/paid overage.",
+    "next": "Absolute Q primary Ridge all10 PASS, compact RMSE 2.31341, skill .56720, top1 .609457, top2 .829338, regret .826538. Gap>5 top1 .926874; gap<=.5 ~40%. Next absolute LightGBM 355 same folds raw targets, diagnostic absolute/relative SSE decomposition and margin bins. Keep centered reference; no replay/confirmation/QA/paid overage.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -5349,7 +5349,7 @@
       "fix": "Create private runner-owned /mnt/data with sudo install; preserve pinned feature sources and hash; clean temporary paths",
       "replayIdentityRun": 46326622369,
       "scope": "Initial development shards 1 and 2 only, no QA or confirmation, no bulk launch, no paid API or main change",
-      "next": "User explicitly chooses raw Q response A as primary. Absolute Ridge 6990 committed, exact helper local 30 parity checks PASS; HTTP bounded retry and safe diagnostics added, all 36 initial artifacts metadata available. Fresh manual private workflow mortal-qdist-6990-absolute.yml only after included quota and dev-only key approval. Audit 10 folds, absolute and relative error, ranking/regret and margin bins. Retain centered Ridge comparator; defer centered tree and investigate absolute nonlinear later. No sealed confirmation/QA/replay/paid overage.",
+      "next": "Absolute Q primary Ridge all10 PASS, compact RMSE 2.31341, skill .56720, top1 .609457, top2 .829338, regret .826538. Gap>5 top1 .926874; gap<=.5 ~40%. Next absolute LightGBM 355 same folds raw targets, diagnostic absolute/relative SSE decomposition and margin bins. Keep centered reference; no replay/confirmation/QA/paid overage.",
       "observed": "2026-12-01T06:49:00+09:00",
       "pilotResult": {
         "run": 46333405336,
@@ -7508,7 +7508,7 @@
           }
         },
         "qDistillation20261202": {
-          "status": "ABSOLUTE_Q_PRIMARY_USER_DIRECTED_6990_RIDGE_READY_MANUAL_REQUIRED",
+          "status": "ABSOLUTE_Q_RIDGE6990_ALL10_PASS_NEXT_ABSOLUTE_NONLINEAR",
           "userDecision": "2026-12-02 21:27 JST user approves Q-value distillation as primary research; existing outcome prediction results retained as auxiliary; no unnecessary new outcome tuning",
           "sourceEvidence": {
             "focalPublic970": 143864,
@@ -7760,7 +7760,7 @@
             "qa": 10,
             "features": "Existing authenticated 244 feature archives and fixed five-fold identities; no replay.",
             "source": "Mixed extension encrypted originals preserved in Library and source Actions. Previously separated local development/confirmation files were not durably saved; current runtime lacks prior directories and exact-title Library/conversation recovery-key search returned no results. Local Python works. Existing hosted key permission is development-only, so mixed decrypt in research runner is not authorized.",
-            "next": "User explicitly chooses raw Q response A as primary. Absolute Ridge 6990 committed, exact helper local 30 parity checks PASS; HTTP bounded retry and safe diagnostics added, all 36 initial artifacts metadata available. Fresh manual private workflow mortal-qdist-6990-absolute.yml only after included quota and dev-only key approval. Audit 10 folds, absolute and relative error, ranking/regret and margin bins. Retain centered Ridge comparator; defer centered tree and investigate absolute nonlinear later. No sealed confirmation/QA/replay/paid overage.",
+            "next": "Absolute Q primary Ridge all10 PASS, compact RMSE 2.31341, skill .56720, top1 .609457, top2 .829338, regret .826538. Gap>5 top1 .926874; gap<=.5 ~40%. Next absolute LightGBM 355 same folds raw targets, diagnostic absolute/relative SSE decomposition and margin bins. Keep centered reference; no replay/confirmation/QA/paid overage.",
             "design": "Reuse initial970 fixed baseline, retain ridge355 and LightGBM355/637; prefer decision-aligned batch/memmap; 7.2x pilot scale requires disk and memory preflight, compare learning curves and match-block paired uncertainty before model selection. No sealed confirmation usage.",
             "localSplit20261202": {
               "keyStatus": "Recovery zip SHA matches frozen prior audit; certificate SHA and private/public key correspondence verified locally. No new secret uploaded to GitHub. Temporary extracted key deleted; uploaded original remains in this chat.",
@@ -8059,7 +8059,7 @@
               "userDirection": "User explicitly requests A: raw absolute Mortal Q as primary response; centered only comparison.",
               "method": "Ordinary native Q conditional on captured discard decisions, retain exact 6990 development match folds and 802236 groups / 8695153 rows. Raw Q regression first with 39/355 features, train-only standardization and missing indicator, unpenalized intercept. No per-decision centering during fit. Use raw predicted argmax, compare relative RMSE, top1/top2, Q regret with centered baseline. Absolute Q is teacher's numeric output, not true point EV or proof of causal effects. Within-state vs between-state error decomposition. Later assess absolute nonlinear model and conditional error diagnostics/interaction before ranking alternatives. No confirmation/QA/replay/new paid usage.",
               "absoluteRidge": {
-                "status": "COMMITTED_EXACT_LOCAL_HELPER_TEST_PASS_HOSTED_UNVERIFIED",
+                "status": "ALL10_PASS_LOG_AUDITED",
                 "helperCommit": "b4e9bd66c186bbdf8fe44d88d857e0e05c316c29",
                 "helperBlob": "b29cca330aa80684e9ead6c9a904733637f15d11",
                 "entryCommit": "c24eb8dadb4d4300cbfd3eb6ca26c62f3510c55b",
@@ -8077,9 +8077,199 @@
                 "httpPatch": {
                   "commit": "713e418d1b8561bab2da9a942810d26b060aedd5",
                   "scope": "Confirmed live metadata for all 36 initial raw artifacts, none expired. Prior exact HTTP code unknown. Bounded 3 attempts on transient HTTP 408/429/500/502/503/504 and transport timeouts, fresh metadata/signed redirect; safe artifact ID and status logs. Do not retry auth/expiry/integrity or weaken hashes. Not runtime-tested on real HTTP."
+                },
+                "result": {
+                  "schema": "mortal-absolute-qdist-6990-ridge-v1",
+                  "matches": 6990,
+                  "counts": {
+                    "matched": 802237,
+                    "native_groups_exact_concrete": 8690238,
+                    "ordinary_groups": 802236,
+                    "ordinary_rows": 8695153,
+                    "nonordinary_best": 14669,
+                    "reaction": 227217,
+                    "non_discard_turn": 7914,
+                    "native_groups_engine_normal_five_alias": 4916,
+                    "ordinary_single": 1
+                  },
+                  "seconds": 1770.3,
+                  "scope": "Uncentered native ordinary Q as response; raw candidate features, training-only standardization and missing indicators, unpenalized intercept, alpha 1000. No within-decision centering during fit. Relative errors centered only at evaluation. Same fixed development folds and exact ordinary candidate groups as centered baseline. No holdout/QA/replay/point EV or causal feature claims.",
+                  "run": 46953914231,
+                  "job": 143722694463,
+                  "summary": {
+                    "absolute_ridge_basic": {
+                      "folds": [
+                        0,
+                        1,
+                        2,
+                        3,
+                        4
+                      ],
+                      "d": 802236,
+                      "n": 8695153,
+                      "sse": 84897368.73747528,
+                      "csse": 58340697.319731094,
+                      "level": 26556671.417744156,
+                      "mae": 2.5875286910010837,
+                      "base": 107521607.63338684,
+                      "cbase": 83693095.26211219,
+                      "top1": 0.3620368569847277,
+                      "top2": 0.5839067306877278,
+                      "regret": 2.6339346731142435,
+                      "norm": 0.28440988384014293,
+                      "bins": {
+                        "<=1e-6": {
+                          "n": 1,
+                          "top1": 1,
+                          "top2": 1,
+                          "regret": 7.152557373046875e-7,
+                          "norm": 1.0438957647113229e-7
+                        },
+                        "(1e-6,0.1]": {
+                          "n": 34876,
+                          "top1": 0.26413579538937954,
+                          "top2": 0.5339201743319189,
+                          "regret": 1.702776825846207,
+                          "norm": 0.21061766514289082
+                        },
+                        "(0.1,0.5]": {
+                          "n": 126650,
+                          "top1": 0.2851559415712594,
+                          "top2": 0.5451243584682195,
+                          "regret": 1.8297071051945177,
+                          "norm": 0.22168039032077513
+                        },
+                        "(0.5,1]": {
+                          "n": 129810,
+                          "top1": 0.31599260457591866,
+                          "top2": 0.5563515907865342,
+                          "regret": 2.076924402502183,
+                          "norm": 0.24256957947511548
+                        },
+                        "(1,2]": {
+                          "n": 190034,
+                          "top1": 0.3591252091730953,
+                          "top2": 0.5916520201648127,
+                          "regret": 2.3498413657524626,
+                          "norm": 0.2616152123674184
+                        },
+                        "(2,5]": {
+                          "n": 235765,
+                          "top1": 0.39323054736708163,
+                          "top2": 0.5958602846054334,
+                          "regret": 3.218010088864777,
+                          "norm": 0.33250609898250655
+                        },
+                        ">5": {
+                          "n": 85100,
+                          "top1": 0.5068860164512339,
+                          "top2": 0.6537250293772033,
+                          "regret": 4.078370241824314,
+                          "norm": 0.3894886209556014
+                        }
+                      },
+                      "rmse": 3.1247012486526646,
+                      "crmse": 2.5902828714965174,
+                      "level_rmse": 1.7476248278630278,
+                      "skill": 0.2104157424157267,
+                      "cskill": 0.30292102189531644,
+                      "baseline_rmse": 3.516488977736955,
+                      "centered_baseline_rmse": 3.1024600711542925,
+                      "level_fraction": 0.3128091225048951
+                    },
+                    "absolute_ridge_compact": {
+                      "folds": [
+                        0,
+                        1,
+                        2,
+                        3,
+                        4
+                      ],
+                      "d": 802236,
+                      "n": 8695153,
+                      "sse": 46535317.3248813,
+                      "csse": 29647640.403939284,
+                      "level": 16887676.920942,
+                      "mae": 1.8520091704418877,
+                      "base": 107521607.63338684,
+                      "cbase": 83693095.26211219,
+                      "top1": 0.6094565688899526,
+                      "top2": 0.8293382495923892,
+                      "regret": 0.8265382723239646,
+                      "norm": 0.09276467075006371,
+                      "bins": {
+                        "<=1e-6": {
+                          "n": 1,
+                          "top1": 1,
+                          "top2": 1,
+                          "regret": 0,
+                          "norm": 0
+                        },
+                        "(1e-6,0.1]": {
+                          "n": 34876,
+                          "top1": 0.37842642504874413,
+                          "top2": 0.7203807776121115,
+                          "regret": 0.5520953935417228,
+                          "norm": 0.0710769441553712
+                        },
+                        "(0.1,0.5]": {
+                          "n": 126650,
+                          "top1": 0.4078562968811686,
+                          "top2": 0.737252270035531,
+                          "regret": 0.6619621765628282,
+                          "norm": 0.08268714819842084
+                        },
+                        "(0.5,1]": {
+                          "n": 129810,
+                          "top1": 0.47745166011863494,
+                          "top2": 0.77331484477313,
+                          "regret": 0.8096235810349928,
+                          "norm": 0.09706715256551265
+                        },
+                        "(1,2]": {
+                          "n": 190034,
+                          "top1": 0.5838165801909132,
+                          "top2": 0.8194954587073892,
+                          "regret": 0.9362912830039649,
+                          "norm": 0.10626590987476386
+                        },
+                        "(2,5]": {
+                          "n": 235765,
+                          "top1": 0.7307021822577566,
+                          "top2": 0.8825991983542935,
+                          "regret": 1.0071876356805414,
+                          "norm": 0.10554626111550935
+                        },
+                        ">5": {
+                          "n": 85100,
+                          "top1": 0.9268742655699177,
+                          "top2": 0.9709165687426558,
+                          "regret": 0.4641875578671449,
+                          "norm": 0.044528958126753705
+                        }
+                      },
+                      "rmse": 2.3134106242483226,
+                      "crmse": 1.8465303622769742,
+                      "level_rmse": 1.3936263263781574,
+                      "skill": 0.5672003204830106,
+                      "cskill": 0.6457576301714252,
+                      "baseline_rmse": 3.516488977736955,
+                      "centered_baseline_rmse": 3.1024600711542925,
+                      "level_fraction": 0.3629002205581302
+                    }
+                  },
+                  "artifact": {
+                    "id": 15648550399,
+                    "bytes": 7609,
+                    "sha256": "1d1110a43514303fc833b47a384d65054f3bbaf5fbcc0d1a720fde55cbec6e96",
+                    "readback": false
+                  },
+                  "auditPath": "reports/2026-12-03-qdist-absolute6990-ridge-log-audit.json",
+                  "auditCommit": "e6961b0a40c45a3b661534193e78ec670c9728c8",
+                  "cleanup": "success"
                 }
               },
-              "next": "User explicitly chooses raw Q response A as primary. Absolute Ridge 6990 committed, exact helper local 30 parity checks PASS; HTTP bounded retry and safe diagnostics added, all 36 initial artifacts metadata available. Fresh manual private workflow mortal-qdist-6990-absolute.yml only after included quota and dev-only key approval. Audit 10 folds, absolute and relative error, ranking/regret and margin bins. Retain centered Ridge comparator; defer centered tree and investigate absolute nonlinear later. No sealed confirmation/QA/replay/paid overage."
+              "next": "Absolute Q primary Ridge all10 PASS, compact RMSE 2.31341, skill .56720, top1 .609457, top2 .829338, regret .826538. Gap>5 top1 .926874; gap<=.5 ~40%. Next absolute LightGBM 355 same folds raw targets, diagnostic absolute/relative SSE decomposition and margin bins. Keep centered reference; no replay/confirmation/QA/paid overage."
             }
           }
         }
