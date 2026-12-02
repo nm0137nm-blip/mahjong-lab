@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "Verify rerun actual job status and all 48 artifacts; reconcile exact 6990 frozen development identities and counts. No regression before pooled computation gate.",
+    "next": "Start regression from small pooled aggregate, verify receipt and digest, full and basic ridge OOF. Full logistic/nonlinear/Y08 unresolved; final independent audit not passed.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -6010,14 +6010,14 @@
         "branch": "feat/research-cloud-compute-6990-20261201",
         "head": "d40af1721523e0cfbde73b8ea0ecf51d33f4c227",
         "run": 46599130655,
-        "status": "FAILED_JOBS_RERUN_REQUEST_ACCEPTED",
+        "status": "PASS_6990_LINEAR_MOMENT_COMPUTATION",
         "matches": 6990,
         "blocks": 48,
         "pilot": 100,
         "bulk": 6890,
         "maxParallel": 8,
         "scope": "All frozen development replay/637 features, candidate equality, selected label join and sampled independent checks. Compute pooled full registry linear sufficient statistics only; automatic gate, no interim model fit. Aggregate-only artifacts, no raw rows/key/holdout/QA/paid runners. Exact logistic/nonlinear and Y08 remain unresolved; no full model-data readiness claim. Final regression and independent audit separate.",
-        "next": "Verify rerun actual job status and all 48 artifacts; reconcile exact 6990 frozen development identities and counts. No regression before pooled computation gate.",
+        "next": "Start regression from small pooled aggregate, verify receipt and digest, full and basic ridge OOF. Full logistic/nonlinear/Y08 unresolved; final independent audit not passed.",
         "pilotResult": {
           "job": 142475699277,
           "artifact": 15467468547,
@@ -6083,7 +6083,7 @@
           "completed": "2026-12-01T17:48:05+09:00",
           "independentSampleMismatch": 0
         },
-        "completedMatches": 1263,
+        "completedMatches": 6990,
         "bulkResults": {
           "extension-251-456": {
             "block": "extension-251-456",
@@ -6818,6 +6818,29 @@
           "run": 46599130655,
           "accepted": true,
           "scope": "failed jobs only, preserve successful artifacts; underlying replay cause not established; if repeat failure use targeted diagnostics and replacement coverage without duplicate counting"
+        },
+        "completedBlocks": 48,
+        "pooled": {
+          "artifact": 15558439169,
+          "run": 46599130655,
+          "bytes": 4670984,
+          "archiveSha256": "2b71f600a17d37a269ba80ed69412d3fb66269b09c6f133ade7c949ccd6887eb",
+          "createdAt": "2026-12-02T01:27:34Z",
+          "expiresAt": "2026-12-09T01:27:34Z",
+          "scope": "successful frozen 48-block reconcile workflow and pooled artifact; independently read back before fitting",
+          "expectedCounts": {
+            "matches": 6990,
+            "decisions": 3205698,
+            "ordinary": 35435373,
+            "reach": 230946
+          },
+          "foldMatches": [
+            1398,
+            1398,
+            1398,
+            1398,
+            1398
+          ]
         }
       }
     }
