@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "Recovery key verified; first isolated split 249 extension matches/37226 Q decisions saved encrypted and Library readback SHA verified; part1 timed out before output, cleanup done. Resume per-original-archive checkpoint splitting in private local session with attachment; no new user action now; no holdout access or paid overage.",
+    "next": "Priority main Q expansion: isolated split workflow committed; live 151 raw artifact metadata SHA matches audited original index. Await owner explicit mixed-ciphertext opaque split authorization and zero-paid verification via manual workflow inputs. Stop legacy run via owner UI if still active. Audit chunk outputs, then scale Q model without replay; no confirmation/QA content access.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -5349,7 +5349,7 @@
       "fix": "Create private runner-owned /mnt/data with sudo install; preserve pinned feature sources and hash; clean temporary paths",
       "replayIdentityRun": 46326622369,
       "scope": "Initial development shards 1 and 2 only, no QA or confirmation, no bulk launch, no paid API or main change",
-      "next": "Recovery key verified; first isolated split 249 extension matches/37226 Q decisions saved encrypted and Library readback SHA verified; part1 timed out before output, cleanup done. Resume per-original-archive checkpoint splitting in private local session with attachment; no new user action now; no holdout access or paid overage.",
+      "next": "Priority main Q expansion: isolated split workflow committed; live 151 raw artifact metadata SHA matches audited original index. Await owner explicit mixed-ciphertext opaque split authorization and zero-paid verification via manual workflow inputs. Stop legacy run via owner UI if still active. Audit chunk outputs, then scale Q model without replay; no confirmation/QA content access.",
       "observed": "2026-12-01T06:49:00+09:00",
       "pilotResult": {
         "run": 46333405336,
@@ -7508,7 +7508,7 @@
           }
         },
         "qDistillation20261202": {
-          "status": "INITIAL970_PASS_EXPANSION_LOCAL_SPLIT_STARTED",
+          "status": "INITIAL970_PASS_EXTENSION_SPLIT_PRIVATE_WORKFLOW_READY_EXPLICIT_APPROVAL_REQUIRED",
           "userDecision": "2026-12-02 21:27 JST user approves Q-value distillation as primary research; existing outcome prediction results retained as auxiliary; no unnecessary new outcome tuning",
           "sourceEvidence": {
             "focalPublic970": 143864,
@@ -7753,14 +7753,14 @@
             }
           },
           "expansion6990": {
-            "status": "RECOVERY_KEY_VERIFIED_LOCAL_ISOLATED_SPLIT_PART16_PASS_DURABLY_SAVED_PART1_TIMEOUT",
+            "status": "ISOLATED_HOSTED_SPLIT_PREPARED_AWAITING_EXPLICIT_MIXED_ARCHIVE_CONSENT",
             "target": 6990,
             "extension": 6020,
             "holdout": 3000,
             "qa": 10,
             "features": "Existing authenticated 244 feature archives and fixed five-fold identities; no replay.",
             "source": "Mixed extension encrypted originals preserved in Library and source Actions. Previously separated local development/confirmation files were not durably saved; current runtime lacks prior directories and exact-title Library/conversation recovery-key search returned no results. Local Python works. Existing hosted key permission is development-only, so mixed decrypt in research runner is not authorized.",
-            "next": "Resume private isolated splitting in the same user-authorized conversation with recovery attachment; checkpoint per individual original archive rather than 90MB part, never parse confirmation or QA, only encrypted development packets persisted. Remaining 6741 development matches including prior 970 pilot not yet compact-exported; all 6020 extension minus 249 = 5771 extension matches remain. Verify per-part archive coverage across 187, compare frozen feature identities, then local or private hosted development-only join/fit. Key must never be written to GitHub or Library. No new paid compute, no mixed raw decryption in hosted research.",
+            "next": "Priority main Q expansion: isolated split workflow committed; live 151 raw artifact metadata SHA matches audited original index. Await owner explicit mixed-ciphertext opaque split authorization and zero-paid verification via manual workflow inputs. Stop legacy run via owner UI if still active. Audit chunk outputs, then scale Q model without replay; no confirmation/QA content access.",
             "design": "Reuse initial970 fixed baseline, retain ridge355 and LightGBM355/637; prefer decision-aligned batch/memmap; 7.2x pilot scale requires disk and memory preflight, compare learning curves and match-block paired uncertainty before model selection. No sealed confirmation usage.",
             "localSplit20261202": {
               "keyStatus": "Recovery zip SHA matches frozen prior audit; certificate SHA and private/public key correspondence verified locally. No new secret uploaded to GitHub. Temporary extracted key deleted; uploaded original remains in this chat.",
@@ -7800,6 +7800,30 @@
               "part1": {
                 "status": "TIMEOUT_NO_COMPLETED_OUTPUT",
                 "cleanup": "aborted temporary plaintext directory removed; extracted key removed"
+              }
+            },
+            "hostedSplit": {
+              "status": "COMMITTED_NOT_RUN",
+              "codeCommit": "fbe03161f7589cc1bed68b58c91d8011004f7be4",
+              "workflowCommit": "f0064415a51c877f1be3b40f61efbb71c723e3c5",
+              "workflow": ".github/workflows/qdist-extension-split.yml",
+              "rawLedger": {
+                "count": 151,
+                "sha256": "edfa468d75dda426f02371e19b9fd63e18a8f3408ac2244d128f011b04ab38cc",
+                "liveMetadataMatchesLocalPinnedLedger": true,
+                "expired": 0
+              },
+              "scope": "Separate private main-only manual splitter, four chunks maxParallel2, explicit authorization for opaque temporary mixed CMS decryption. Only frozen 6020 dev public/reference members read, never parse/read confirmation or QA members, no training, per-original encrypted outputs/receipts, cleanup always. Existing key remains in secret; no new secret transfer. Synthetic poison test pending hosted execution. Post-run cross-chunk dev identity union and full coverage required before Q distillation. Reprocess 249 local split matches only to obtain homogeneous hosted artifact provenance; no new replay.",
+              "gate": "Owner must explicitly check approve_opaque_mixed_archive_split AND verify included Actions quota/no paid overage. Prior approval only covered dev-only archives. Do not assume consent, auto-trigger, or read holdout.",
+              "legacy": {
+                "run": 46799021529,
+                "status": "in_progress_at_last_check",
+                "jobs": {
+                  "success": 31,
+                  "failure": 10,
+                  "in_progress": 8
+                },
+                "recommendation": "Stop stale block-local benchmark; connector exposes no cancel action. Owner UI Cancel workflow if still running; no rerun."
               }
             }
           }
