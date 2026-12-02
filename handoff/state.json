@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "6990 global Ridge all10 PASS; compact top1 65.4804%, top2 86.7947%, RMSE 1.68467. Next prepare global compact LightGBM 355 fixed folds, bounded memory and synthetic parity before key; do not rerun Ridge. Keep holdout sealed and no paid overage.",
+    "next": "Global Ridge6990 all10 success, log-audit persisted. New compact LightGBM workflow ready; helper local synthetic five-fold test PASS. User dispatch after included quota verification and development-only key approval, default tree_folds=all. Exact same global join, 5 fold metrics; 637 deferred. No confirmation or QA or paid overage.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -5349,7 +5349,7 @@
       "fix": "Create private runner-owned /mnt/data with sudo install; preserve pinned feature sources and hash; clean temporary paths",
       "replayIdentityRun": 46326622369,
       "scope": "Initial development shards 1 and 2 only, no QA or confirmation, no bulk launch, no paid API or main change",
-      "next": "6990 global Ridge all10 PASS; compact top1 65.4804%, top2 86.7947%, RMSE 1.68467. Next prepare global compact LightGBM 355 fixed folds, bounded memory and synthetic parity before key; do not rerun Ridge. Keep holdout sealed and no paid overage.",
+      "next": "Global Ridge6990 all10 success, log-audit persisted. New compact LightGBM workflow ready; helper local synthetic five-fold test PASS. User dispatch after included quota verification and development-only key approval, default tree_folds=all. Exact same global join, 5 fold metrics; 637 deferred. No confirmation or QA or paid overage.",
       "observed": "2026-12-01T06:49:00+09:00",
       "pilotResult": {
         "run": 46333405336,
@@ -7508,7 +7508,7 @@
           }
         },
         "qDistillation20261202": {
-          "status": "GLOBAL_RIDGE6990_ALL10_PASS_LOG_AUDITED_NEXT_TREE",
+          "status": "GLOBAL_RIDGE6990_ALL10_PASS_TREE355_READY_MANUAL_REQUIRED",
           "userDecision": "2026-12-02 21:27 JST user approves Q-value distillation as primary research; existing outcome prediction results retained as auxiliary; no unnecessary new outcome tuning",
           "sourceEvidence": {
             "focalPublic970": 143864,
@@ -7760,7 +7760,7 @@
             "qa": 10,
             "features": "Existing authenticated 244 feature archives and fixed five-fold identities; no replay.",
             "source": "Mixed extension encrypted originals preserved in Library and source Actions. Previously separated local development/confirmation files were not durably saved; current runtime lacks prior directories and exact-title Library/conversation recovery-key search returned no results. Local Python works. Existing hosted key permission is development-only, so mixed decrypt in research runner is not authorized.",
-            "next": "6990 global Ridge all10 PASS; compact top1 65.4804%, top2 86.7947%, RMSE 1.68467. Next prepare global compact LightGBM 355 fixed folds, bounded memory and synthetic parity before key; do not rerun Ridge. Keep holdout sealed and no paid overage.",
+            "next": "Global Ridge6990 all10 success, log-audit persisted. New compact LightGBM workflow ready; helper local synthetic five-fold test PASS. User dispatch after included quota verification and development-only key approval, default tree_folds=all. Exact same global join, 5 fold metrics; 637 deferred. No confirmation or QA or paid overage.",
             "design": "Reuse initial970 fixed baseline, retain ridge355 and LightGBM355/637; prefer decision-aligned batch/memmap; 7.2x pilot scale requires disk and memory preflight, compare learning curves and match-block paired uncertainty before model selection. No sealed confirmation usage.",
             "localSplit20261202": {
               "keyStatus": "Recovery zip SHA matches frozen prior audit; certificate SHA and private/public key correspondence verified locally. No new secret uploaded to GitHub. Temporary extracted key deleted; uploaded original remains in this chat.",
@@ -8020,6 +8020,16 @@
                 "auditCommit": "a7a2e5e75800232a1b05f0250bb21bc602903233",
                 "auditScope": "PASS_10_LOG_RECEIPTS_WEIGHTED_METRICS_ONLY"
               }
+            },
+            "globalTree": {
+              "status": "COMMITTED_LOCAL_BLOCK_SEQUENCE_SELFTEST_PASS_HOSTED_REAL_UNVERIFIED_MANUAL_REQUIRED",
+              "helperCommit": "e01493ff810ca812e18bfd9e715793e389062468",
+              "entryCommit": "d5549e04b3ca755ae43bf3e2e033b11c60be3d04",
+              "workflowCommit": "d9aee5583de07557d8ae92b858fe1e3fd868aed2",
+              "workflow": ".github/workflows/mortal-qdist-6990-lightgbm.yml",
+              "scope": "Same 6990 fixed development folds and 355 columns, centered native Q regression; reuse verified join with strict exact global row/group/alias counts. LightGBM 4.6.0, original pilot params (96 rounds, 15 leaves, max_bin31, two threads). One archive cached and batch size8192, construct only training rows, evaluate complete held-out decision groups. No Ridge refit, no replay, no holdout/QA, only aggregate metrics exported. Individual fold choice for recovery, default all five. 637 columns deferred (negligible gain in pilot).",
+              "localTest": "Ran helper synthetic on actual local LightGBM 4.6.0, four compressed blocks across five folds, exact dense row parity, predictions matched single in-memory Sequence reference, coverage pass. Direct dense Dataset and Sequence may differ in bin sampling; use same Sequence API as pilot. Hosted full-scale tree memory/time unverified; integrated hosted synthetic gate before key.",
+              "next": "Manual new main dispatch of mortal-qdist-6990-lightgbm.yml with both approval boxes checked only after included quota verification, tree_folds=all. Audit 5 fold metrics and compare with Ridge. If interrupted, use only missing fold choice rather than redo completed folds. No paid overage."
             }
           }
         }
