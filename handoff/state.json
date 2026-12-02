@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "Preserve full aggregate report before 2026-12-16 expiration and independently inspect calibration, per-turn results, fold consistency and ridge readback; assess fixed-model candidate, then plan train-only tuning/feature ablation and grouped uncertainty. No repeat replay, no holdout opening, no new paid usage. Key remains registered pending next authorized analysis; delete when no longer needed.",
+    "next": "Preserve aggregate report in private repo before artifact expiry, independently audit report bytes, exact fold coverage, calibration and subgroup robustness, convergence and fixed-hyperparameter limitations; no new replay or paid usage. No production adoption, causal claims, Y08 completion or holdout access. Assess model selection and separate final rank objective; retain key only while approved development analysis still needs it, remove afterward. No automatic rerun of successful benchmark.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -6914,7 +6914,7 @@
         "head": "fb1c7b79c2c8c8c918630786307ee1d097fa1721",
         "branch": "feat/research-existing-feature-private-matrix-20261202",
         "run": 46803191108,
-        "status": "PASS_FULL_6990_GLOBAL_FIXED_MODEL_COMPARISON",
+        "status": "PASS_FULL_GLOBAL_6990_FIXED_BENCHMARK_PENDING_INDEPENDENT_AUDIT",
         "keyMetadata": {
           "path": "/麻雀強化ゲーム/mahjong_corpus_recovery_key.zip",
           "bytes": 4116,
@@ -6924,7 +6924,7 @@
         },
         "scope": "Existing 244 encrypted feature archives, sequential offline authenticated intake, selected 637/52 join, disk-backed float32 X/int32 Y/int64 IDs; synthetic tests only; public CI expressly prohibited real decryption. No keys/rows transferred. No new replay launched.",
         "blockers": "Fixed hyperparameter exploratory model comparison passed; full aggregate report ZIP content, calibration per subgroup, grouped uncertainty, tuning/convergence, Y08, feature ablation and independent semantic/holdout audits remain. No deployed model weights exported. Billing hard stop not independently visible.",
-        "next": "Preserve full aggregate report before 2026-12-16 expiration and independently inspect calibration, per-turn results, fold consistency and ridge readback; assess fixed-model candidate, then plan train-only tuning/feature ablation and grouped uncertainty. No repeat replay, no holdout opening, no new paid usage. Key remains registered pending next authorized analysis; delete when no longer needed.",
+        "next": "Preserve aggregate report in private repo before artifact expiry, independently audit report bytes, exact fold coverage, calibration and subgroup robustness, convergence and fixed-hyperparameter limitations; no new replay or paid usage. No production adoption, causal claims, Y08 completion or holdout access. Assess model selection and separate final rank objective; retain key only while approved development analysis still needs it, remove afterward. No automatic rerun of successful benchmark.",
         "syntheticJob": 143194544817,
         "syntheticResult": "success",
         "privateRepo": {
@@ -6992,38 +6992,32 @@
           "globalBenchmark": {
             "commit": "52dda84f282181fa620686e51c252bf3c6ab7c34",
             "workflow": ".github/workflows/global-6990-models.yml",
-            "status": "PASS",
+            "status": "PASS_ALL_11_VARIANTS_ALL_5_FOLDS",
             "scope": "One private standard runner, 300 minute hard job timeout, synthetic all-model and matrix gate before secret, sequential authenticated 244 existing development archives and row-level selected/observed label join, lossless float32 X and integer IDs/labels memmap, exact 6990/3205698/637/fold counts, 5-fold global training with fixed hyperparameters: frequency, ridge40/637, stochastic softmax logistic/multinomial40/637 and conditional ridge EV, LightGBM direct and conditional EV40/637. All full four training folds; not block-local. Fixed 4-epoch stochastic solver (not exact maximum-likelihood or convergence certification), 32 boosting rounds, no tuning/holdout/Y08/causal claim. Aggregate metrics and partial results only; no keys/raw rows/model coefficients artifacts. Actual synthetic/full runtime and memory still unverified.",
             "budget": "owner check included quota and stop overage; no paid overage; manual main only",
             "next": "User dispatch single workflow with both approvals; obtain /actions/runs/id. Verify synthetic gate, real complete matrix, all 11 models five-fold coverage; repair narrow failures, retain aggregate partial reports. Assess numerical convergence, calibration and heldout semantics independently before selection. Remove secret when finished.",
             "run": 46819177802,
             "job": 143248325368,
             "actual": {
-              "sourceRun": 46819177802,
-              "sourceJob": 143248325368,
-              "artifact": {
-                "id": 15579258743,
-                "bytes": 42028,
-                "sha256": "e8daba21fefff79797773c88797a1f385af73441c859073e830591a910f8fb44",
-                "expires": "2026-12-16T07:18:58Z"
+              "matrix": {
+                "stage": "HOSTED_MATRIX_PASS",
+                "counts": {
+                  "matches": 6990,
+                  "decisions": 3205698,
+                  "ordinary": 35435373,
+                  "reach": 230946,
+                  "files": 7076
+                },
+                "fold_matches": {
+                  "0": 1398,
+                  "1": 1398,
+                  "2": 1398,
+                  "3": 1398,
+                  "4": 1398
+                },
+                "seconds": 871
               },
-              "counts": {
-                "matches": 6990,
-                "decisions": 3205698,
-                "ordinary": 35435373,
-                "reach": 230946,
-                "files": 7076
-              },
-              "foldRows": [
-                634215,
-                638270,
-                642646,
-                642619,
-                647948
-              ],
-              "foldLogCoveragePass": true,
-              "assemblySeconds": 871,
-              "summary": {
+              "benchmark": {
                 "models": {
                   "frequency": {
                     "ev_bias": -0.0021398946059260535,
@@ -7249,13 +7243,15 @@
                 "scope": "All models train on 4 full development folds and predict the same held-out fifth. Fixed-hyperparameter exploratory benchmark; stochastic joint softmax optimizer, not exact maximum-likelihood; conditional models use observed class outcomes only; no Y08, holdout, causal or final independent certification.",
                 "seconds": 4824
               },
-              "scope": "Readback of actual success logs only; aggregate report ZIP content has not been independently inspected; no holdout or causal claim.",
-              "receiptCommit": "5959a9c8940b8ae1001bc57a33dab56edb361c44",
-              "receiptPath": "results/global6990-20261202-log-receipt.json",
               "completed": "2026-12-02T07:18:57.7321632Z",
               "cleanup": "success",
-              "synthetic": "success",
-              "noReplay": true
+              "artifact": {
+                "id": 15579258743,
+                "bytes": 42028,
+                "sha256": "e8daba21fefff79797773c88797a1f385af73441c859073e830591a910f8fb44",
+                "expires": "2026-12-16T07:18:58Z",
+                "scope": "aggregate report only; archive readback pending"
+              }
             }
           }
         },
