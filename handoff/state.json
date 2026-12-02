@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "Check private PR3 synthetic gate actual logs; fix any code-only failures without approval. If passed, real phaseb-targeted workflow requires user dispatch (connector cannot invoke workflow_dispatch). Do not ask for other intermediate approvals. Continue source audit of timeline/project_public_v5.cjs and scoring paths, no sealed confirmation, no replay, no paid overage. Report actual work only. Calibration artifact exact hash verified in PR2.",
+    "next": "Check no-key synthetic run46878650054 immediately on next check, actual logs; repair if fail. Full tuning workflow phaseb-improve.yml requires owner dispatch under existing billing/private-key gate (connector lacks dispatch); do not falsely claim running. Continue all autonomous checks, no duplicate jobs, user wants status of actual execution or exact blocker, not 'will continue'. Keep 3000 sealed and QA10 untouched.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -6914,7 +6914,7 @@
         "head": "fb1c7b79c2c8c8c918630786307ee1d097fa1721",
         "branch": "feat/research-existing-feature-private-matrix-20261202",
         "run": 46803191108,
-        "status": "PASS_ALL6990_CALIBRATION_LOG_RECONCILIATION_MODEL_IMPROVEMENT_RECOMMENDED",
+        "status": "PHASE_B_SOURCE_AUDIT_AND_TUNING_SYNTHETIC_RUNNING",
         "keyMetadata": {
           "path": "/麻雀強化ゲーム/mahjong_corpus_recovery_key.zip",
           "bytes": 4116,
@@ -6924,7 +6924,7 @@
         },
         "scope": "Existing 244 encrypted feature archives, sequential offline authenticated intake, selected 637/52 join, disk-backed float32 X/int32 Y/int64 IDs; synthetic tests only; public CI expressly prohibited real decryption. No keys/rows transferred. No new replay launched.",
         "blockers": "Fixed hyperparameter exploratory model comparison passed; full aggregate report ZIP content, calibration per subgroup, grouped uncertainty, tuning/convergence, Y08, feature ablation and independent semantic/holdout audits remain. No deployed model weights exported. Billing hard stop not independently visible.",
-        "next": "Check private PR3 synthetic gate actual logs; fix any code-only failures without approval. If passed, real phaseb-targeted workflow requires user dispatch (connector cannot invoke workflow_dispatch). Do not ask for other intermediate approvals. Continue source audit of timeline/project_public_v5.cjs and scoring paths, no sealed confirmation, no replay, no paid overage. Report actual work only. Calibration artifact exact hash verified in PR2.",
+        "next": "Check no-key synthetic run46878650054 immediately on next check, actual logs; repair if fail. Full tuning workflow phaseb-improve.yml requires owner dispatch under existing billing/private-key gate (connector lacks dispatch); do not falsely claim running. Continue all autonomous checks, no duplicate jobs, user wants status of actual execution or exact blocker, not 'will continue'. Keep 3000 sealed and QA10 untouched.",
         "syntheticJob": 143194544817,
         "syntheticResult": "success",
         "privateRepo": {
@@ -7479,31 +7479,32 @@
           }
         },
         "phaseB20261202": {
-          "status": "SOURCE_AND_CALIBRATION_ARTIFACT_AUDIT_PASS_TARGETED_SYNTHETIC_PENDING",
-          "userInstruction": "12/2 20:59-21:05 JST: prioritize usable probabilities, continue without mid-approval. Report actual completed checks and ongoing jobs, not mere intentions; report only genuine blocker, waiting on actual job, or completion.",
+          "userPriority": "First usable validated win, immediate ron, eventual deal-in probabilities; do not wait for Level3. Report actual work in progress, results and concrete blocker only; no intermediate approvals.",
           "sourceAudit": {
             "pr": 2,
-            "head": "253d4358a24f36ab35b5428c02166625fd10b24a",
-            "run": 46877877792,
-            "job": 143448763817,
-            "sourceRegistryHash": "e49ea2c2fef6996d37fbe82f42bf06f7fd14a56a7a0b1257af7aae26d3acaebc",
-            "columns": 637,
-            "labels": 52,
-            "scope": "Registry, direct join X-only, reviewed exact e.replay source, win class0, eventual deal-in class1, immediate subset; e uses future terminal outcome only in label and acceptance at next event; feature producers rely on public own-hand states, static review incomplete for timeline and scoring JS dependency. post_discard_temporary_furiten is hardcoded zero when tenpai; not certified as independently meaningful; compact variant excludes it and raw bitsets.",
-            "calibrationArtifact": {
-              "status": "PASS_EXACT_SHA_AND_20_METRICS_AND_BIN_COVERAGE",
-              "id": 15589701208,
-              "sha256": "a3c7761148d474a7f371de5698801f318026d09071f9ea0a2c9a37f3531333ed",
-              "reportSha256": "5d916e14321c4f4e69b1364940b032e22bbc715694acdd5e039e9c05bff6ce45"
-            }
+            "run": 46877151509,
+            "job": 143446213148,
+            "registry": "PASS_637_52",
+            "artifact": 15601006284,
+            "sha256": "4c79d39587e2ee9456e9094add53ef4f2652696e10ab915d9bdb878e4a7520c0",
+            "localHashVerified": true,
+            "jsRun": 46878113418,
+            "jsJob": 143449591235,
+            "jsStatus": "PASS_CODE_REVIEW_PUBLIC_PACKET",
+            "findings": "Inspected actual extract_candidates.replay: terminal_class 0 win 1 deal-in 2 other tsumo 3 other ron 4 draw. Immediate subset of deal-in. Source join selects candidate-specific arrays using public state, keeps separate targets. JS projectSeat reads only own initial hand/draws and chronological public events, scoring accepts exact nine-key schema. No obvious direct future-label input in inspected paths; code review and prior poison sample, not exhaustive dynamic leak proof. self_seat_wind is dealer-relative seat, not match ID. Some labels are observed future only. No independent full rule parity."
           },
-          "targeted": {
-            "mainCommit": "c334e23e383d0f1438783dbbb89c788142fd7a7c",
-            "workflow": ".github/workflows/phaseb-targeted.yml",
-            "syntheticPR": 3,
-            "syntheticHead": "0c66b1107c12e7309df8086268426f9c5b5b9367",
-            "status": "SYNTHETIC_PR_OPENED_MANUAL_REAL_RUN_NOT_STARTED",
-            "scope": "6 settings (basic40, compact, safety full training; full637 1000,2000,4194 nested matches), 32/96 rounds from same model, five-class outcomes, immediate, rank; explicitly verify class0 win/1 eventual deal-in against all mask labels; raw/temp/Platt/isotonic, probability metrics including win and eventual deal-in separately. Train folds2-4, calibrate0, exploratory evaluate1; not final or holdout; no replay, no key export. 180-minute hard cap, partial aggregate artifact. Actual real run requires manual user dispatch with existing private secret and confirmed included credits/no paid overage."
+          "calibrationReadback": {
+            "zipShaVerified": true,
+            "reportSha256": "5d916e14321c4f4e69b1364940b032e22bbc715694acdd5e039e9c05bff6ce45"
+          },
+          "tuning": {
+            "status": "SYNTHETIC_RUNNING_REAL_MANUAL_REQUIRED",
+            "head": "07830b0634a540fa7b0d1b6e312f2079f002b147",
+            "workflow": ".github/workflows/phaseb-improve.yml",
+            "syntheticHead": "a9cad4066106f0970be5b6987631aa4b8e5ea904",
+            "syntheticRun": 46878650054,
+            "sourceRecheckRun": 46878649910,
+            "scope": "One grouped five-rotation tuning job: 40/327/637 features, 32/96 boosting rounds, raw/Platt/beta/isotonic binary and temperature multiclass; fixed fold0 curve1000/2000/4194, win/eventual deal-in/immediate/rank. Choose by calibration fold only, outer evaluation independent within rotation; no final holdout. Actual all model results not yet available. Full run manual only, 300min cap and no overage. Existing secret, existing encrypted archives, no replay."
           }
         }
       }
