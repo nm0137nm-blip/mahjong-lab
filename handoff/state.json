@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "Full Q join 970 PASS; runner killed during second model, streamed ridge fix committed and local 60 parity checks pass. New manual main dispatch after included quota/paid-overage check, audit all 25 fold-model receipts. No holdout/paid overage.",
+    "next": "Initial970 25/25 PASS, log aggregate audit persisted. Next full 6990: recover separated development-only Q source or perform isolated opaque split with private recovery key; existing local split unavailable. No mixed raw decryption in research job, no holdout, no paid overage.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -5349,7 +5349,7 @@
       "fix": "Create private runner-owned /mnt/data with sudo install; preserve pinned feature sources and hash; clean temporary paths",
       "replayIdentityRun": 46326622369,
       "scope": "Initial development shards 1 and 2 only, no QA or confirmation, no bulk launch, no paid API or main change",
-      "next": "Preserve 244 encrypted archives in durable storage, verify readback against frozen index, plan private restore/merge without original key in CI; do not replay holdout or claim plaintext audit.",
+      "next": "Initial970 25/25 PASS, log aggregate audit persisted. Next full 6990: recover separated development-only Q source or perform isolated opaque split with private recovery key; existing local split unavailable. No mixed raw decryption in research job, no holdout, no paid overage.",
       "observed": "2026-12-01T06:49:00+09:00",
       "pilotResult": {
         "run": 46333405336,
@@ -7508,7 +7508,7 @@
           }
         },
         "qDistillation20261202": {
-          "status": "REAL_JOIN_PASS_ALL_970_RIDGE_BASIC_FOLD0_PASS_RUNNER_KILLED_STREAMED_RIDGE_PATCH_PENDING",
+          "status": "INITIAL970_ALL25_MODELS_FOLDS_PASS_LOG_AUDITED_EXPANSION_INTAKE_BLOCKED",
           "userDecision": "2026-12-02 21:27 JST user approves Q-value distillation as primary research; existing outcome prediction results retained as auxiliary; no unnecessary new outcome tuning",
           "sourceEvidence": {
             "focalPublic970": 143864,
@@ -7641,7 +7641,127 @@
               "status": "COMMITTED_LOCAL_60_PARITY_CASES_PASS_HOSTED_RETEST_REQUIRED",
               "scope": "Batch max8192 rows preserving entire decision; float64 training-only scale, imputation/missing indicator, within-decision centering, sufficient statistics and Cholesky ridge alpha 1000. Removes exact zero within-decision columns, no candidate subsampling. Normal-equation residual gate. Dense cholesky reference parity local 20 seeds x 3 batch sizes (60); Python versions local differ from pinned hosted environment. Old iterative LSQR approximation replaced with exact ridge objective, so prior first-fold metrics may differ slightly. Tree settings unchanged. Per-model start marker. Full-scale runtime/memory and all 25 fits unverified.",
               "next": "New manual main dispatch after included quota/paid-overage check; inspect synthetic streamed ridge parity, join, model-start and 25 fold-model receipts. No paid usage or holdout. If runner still killed inspect last start stage and use bounded separate jobs without leaking plaintext."
+            },
+            "realRun5": {
+              "run": 46891459645,
+              "job": 143496396688,
+              "status": "SUCCESS_ALL_25",
+              "counts": {
+                "matches": 970,
+                "raw_q": 143864,
+                "ordinary_decisions": 111187,
+                "ordinary_candidates": 1205351,
+                "engine_alias": 694,
+                "nonordinary_best": 2023,
+                "reaction": 31590,
+                "non_discard_turn": 1087
+              },
+              "summary": {
+                "ridge_basic": {
+                  "folds": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "decisions": 111187,
+                  "rows": 1205351,
+                  "top1": 0.5517731389460998,
+                  "top2": 0.7960463003768427,
+                  "regret": 1.1090698206111618,
+                  "norm": 0.12142844555839513,
+                  "rmse": 2.02673137264687
+                },
+                "ridge_compact": {
+                  "folds": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "decisions": 111187,
+                  "rows": 1205351,
+                  "top1": 0.6535836023995611,
+                  "top2": 0.8672056985079191,
+                  "regret": 0.6137836405272432,
+                  "norm": 0.06926383252917877,
+                  "rmse": 1.689688575149963
+                },
+                "lightgbm_basic": {
+                  "folds": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "decisions": 111187,
+                  "rows": 1205351,
+                  "top1": 0.49731533362713265,
+                  "top2": 0.7319200985726748,
+                  "regret": 1.5251090883583582,
+                  "norm": 0.16680241752379135,
+                  "rmse": 2.2479834626163098
+                },
+                "lightgbm_compact": {
+                  "folds": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "decisions": 111187,
+                  "rows": 1205351,
+                  "top1": 0.6476206750789211,
+                  "top2": 0.8514124852725589,
+                  "regret": 0.6715661321786283,
+                  "norm": 0.07627384683467645,
+                  "rmse": 1.5966963112528412
+                },
+                "lightgbm_full": {
+                  "folds": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "decisions": 111187,
+                  "rows": 1205351,
+                  "top1": 0.648493079226888,
+                  "top2": 0.850926816984,
+                  "regret": 0.6696681743152417,
+                  "norm": 0.07607691989805591,
+                  "rmse": 1.5964893193259186
+                }
+              },
+              "seconds": 1660.3,
+              "completed": "2026-12-02T13:54:35Z",
+              "artifact": {
+                "id": 15611896513,
+                "bytes": 8758,
+                "sha256": "144c85ac22f74e243c6a1247845f821609a3750db84ce7dbc06071d9ebc76347",
+                "readback": false
+              },
+              "cleanup": "success",
+              "auditPath": "reports/2026-12-02-qdist-initial970-log-audit.json",
+              "auditCommit": "18177825c5dddb3626a7eb6970db6b3d557c369b",
+              "auditScope": "PASS_25_LOG_RECEIPTS_WEIGHTED_METRICS_ONLY"
             }
+          },
+          "expansion6990": {
+            "status": "BLOCKED_DEVELOPMENT_ONLY_RAW_Q_INTAKE",
+            "target": 6990,
+            "extension": 6020,
+            "holdout": 3000,
+            "qa": 10,
+            "features": "Existing authenticated 244 feature archives and fixed five-fold identities; no replay.",
+            "source": "Mixed extension encrypted originals preserved in Library and source Actions. Previously separated local development/confirmation files were not durably saved; current runtime lacks prior directories and exact-title Library/conversation recovery-key search returned no results. Local Python works. Existing hosted key permission is development-only, so mixed decrypt in research runner is not authorized.",
+            "next": "Recover original key in private isolated splitter (not research training job) or obtain separately encrypted development-only Q packets; verify original archive digests, split commitments, identities and selected member hashes; never parse confirmation or QA; then scale out disk-bounded group-fold pipeline. Do not launch redundant initial970 or paid overage.",
+            "design": "Reuse initial970 fixed baseline, retain ridge355 and LightGBM355/637; prefer decision-aligned batch/memmap; 7.2x pilot scale requires disk and memory preflight, compare learning curves and match-block paired uncertainty before model selection. No sealed confirmation usage."
           }
         }
       }
