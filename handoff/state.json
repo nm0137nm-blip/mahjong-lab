@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "Verify synthetic tests. Prioritize reuse over PR131 replay, do not start new replay. User-side private repo creation may be necessary; do not request key in chat or public repo. Design private execution and explicit key boundary, confirm no paid resources. Once permitted, verify small existing encrypted archive then stream full corpus and fit globally.",
+    "next": "Owner verifies zero paid Actions usage and manually starts existing-feature-preflight. Inspect actual result; if source read access denied, use narrow read-only source token via private secrets, never chat. Preserve original key offline pending explicit key boundary agreement; verify resource feasibility and full global models without redundant replay. No paid compute. Existing PR131 not required and do not relaunch.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -6914,7 +6914,7 @@
         "head": "fb1c7b79c2c8c8c918630786307ee1d097fa1721",
         "branch": "feat/research-existing-feature-private-matrix-20261202",
         "run": 46803191108,
-        "status": "SYNTHETIC_TEST_INITIATED_REAL_PRIVATE_HOST_BLOCKED",
+        "status": "PRIVATE_REPO_CONNECTED_PREFLIGHT_READY_AWAITING_BUDGET_AND_MANUAL_DISPATCH",
         "keyMetadata": {
           "path": "/麻雀強化ゲーム/mahjong_corpus_recovery_key.zip",
           "bytes": 4116,
@@ -6923,8 +6923,21 @@
           "matchVerified": false
         },
         "scope": "Existing 244 encrypted feature archives, sequential offline authenticated intake, selected 637/52 join, disk-backed float32 X/int32 Y/int64 IDs; synthetic tests only; public CI expressly prohibited real decryption. No keys/rows transferred. No new replay launched.",
-        "blockers": "Only connected repo is public; connector lacks create-private-repository, configure-secret, and cancel-workflow actions. Local container ClientError persists. Existing recipient key is offline-only and may cover confirmation corpus; do not transfer to hosted GitHub absent explicit authorization and isolated approved environment. Need private environment provisioning and verified key custody. Do not count private matrix or global non-linear models as done.",
-        "next": "Verify synthetic tests. Prioritize reuse over PR131 replay, do not start new replay. User-side private repo creation may be necessary; do not request key in chat or public repo. Design private execution and explicit key boundary, confirm no paid resources. Once permitted, verify small existing encrypted archive then stream full corpus and fit globally."
+        "blockers": "Private repo access now verified; connector cannot dispatch workflow, inspect billing or configure secrets. Original key offline-only and possibly also unlocks holdout; no transfer without separately approved secure key scope. Local runtime still ClientError. No real data or key written to private repo.",
+        "next": "Owner verifies zero paid Actions usage and manually starts existing-feature-preflight. Inspect actual result; if source read access denied, use narrow read-only source token via private secrets, never chat. Preserve original key offline pending explicit key boundary agreement; verify resource feasibility and full global models without redundant replay. No paid compute. Existing PR131 not required and do not relaunch.",
+        "syntheticJob": 143194544817,
+        "syntheticResult": "success",
+        "privateRepo": {
+          "name": "nm0137nm-blip/mahjong-lab-research",
+          "id": "1480198103",
+          "visibility": "private",
+          "admin": true,
+          "head": "e0c2456233a872bfc711a69d8283954b532e21cc",
+          "workflow": ".github/workflows/existing-feature-preflight.yml",
+          "workflowCommit": "2e13a4d5e2313d34a437b489e7c7d6631c8f4876",
+          "status": "MANUAL_ONLY_NOT_STARTED",
+          "scope": "No key or replay. Verify exact source artifact hashes, frozen development ledger, small original and private runner disk. Optional source read-only token only if standard token cannot access public source artifacts. 5 minute timeout. Owner must verify zero paid usage and dispatch."
+        }
       }
     }
   },
