@@ -1,12 +1,15 @@
 // Mahjong LAB PWA — v2.5.8: evidence-based coaching preview.
-const CACHE='mahjong-lab-iphone-s42-personal-v1';
+const CACHE='mahjong-lab-iphone-practical-dev-v3';
 const SHELL=['./','./index.html'];
 const RESOURCES=[
  './src/coach/phoenix-coach.mjs?v=258',
  './src/coach/strategy-curriculum.mjs?v=258',
  './src/coach/relative-instructions.mjs?v=258',
  './src/mortal/mjai-bridge.mjs?v=2601',
- './src/mortal/mortal-client.mjs?v=2601',
+ './src/mortal/mortal-client.mjs?v=practical2',
+ './src/practical/match-policy.mjs?v=2',
+ './src/practical/what-if.mjs?v=1',
+ './src/practical/drill.mjs?v=1',
  './src/mortal/mortal-cpu.mjs?v=2601',
  './src/mortal/sha256.mjs?v=2561',
  './src/mortal/s42-analytics.mjs?v=2561',
@@ -33,7 +36,7 @@ self.addEventListener('install',event=>{
 self.addEventListener('activate',event=>{
   event.waitUntil((async()=>{
     const keys=await caches.keys();
-    await Promise.all(keys.filter(key=>key.startsWith('mahjong-lab-iphone-')&&key!==CACHE).map(x=>caches.delete(x)));
+    await Promise.all(keys.filter(key=>key.startsWith('mahjong-lab-iphone-practical-')&&key!==CACHE).map(x=>caches.delete(x)));
     await self.clients.claim();
   })());
 });

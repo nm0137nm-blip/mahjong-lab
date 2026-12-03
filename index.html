@@ -496,7 +496,7 @@
       <div class="table-controls"><label for="tenhouRoom">評価卓 <select id="tenhouRoom"><option value="tokujou">特上卓</option><option value="houou">鳳凰卓</option></select></label><label for="tenhouDan">評価段位 <select id="tenhouDan"><option value="4">4段</option><option value="5">5段</option><option value="6" selected>6段</option><option value="7">7段</option><option value="8">8段</option><option value="9">9段</option><option value="10">10段</option></select></label></div><p class="hint">段位ptは固定段位でのローカル評価です。卓・段位でCPUの打ち方は変わりません。</p><button class="primary big" id="startBtn" type="button">対局をはじめる <span>→</span></button><div class="mortal-setup"><div class="mortal-setup-title"><span>Mortal-S42 AIコーチ</span><span id="mortalLive" class="mortal-live">準備中</span></div><div id="mortalStatus" class="mortal-help">端末内AIの準備中です</div><button id="mortalDownloadBtn" class="mortal-download" type="button">S42モデルを取得・設定（初回43.7MB）</button><input id="mortalModelFile" type="file" class="mortal-file" accept=".onnx,application/octet-stream" aria-label="S42学習済みモデルを選択"><div class="mortal-help">S42は学習済みモデルの設定後に使用可能です。上の自動取得がSafariで失敗した場合は、下の「モデル配布元」を開き、model.onnx（約43.7MB）をiPhoneの「ファイル」に保存して、このファイル選択欄から読み込んでください。モデルは端末内に保存され、次回以降はオフラインで推論します。対局情報は送信しません。モデル未設定時は対局できません。</div><div class="mortal-source">モデル配布元：<a href="https://huggingface.co/xzhe121/Mortal-S42-onnx/blob/main/model.onnx" target="_blank" rel="noopener noreferrer" style="color:#c4e988">Hugging Face / S42 ONNX</a>（取得後SHA-256を照合）。通信・容量の制限で自動取得できない場合は、配布ページからmodel.onnxをダウンロードし、手動選択してください。</div></div>
     </section>
     <section class="stat-card">
-      <button id="practicalDrillBtn" class="secondary" type="button">マイ何切る・復習</button><section id="practicalDrillArea" hidden></section>
+      <button id="practicalDrillBtn" class="secondary" type="button">マイ何切る・復習</button><section id="practicalDrillArea" hidden></section><button id="practicalHistoryBtn" class="secondary" type="button">対局別・判断種類別の参考傾向</button><section id="practicalHistoryArea" hidden></section>
       <div class="section-heading"><h2>旧版の参考成績（正式指標対象外）</h2><span>この端末だけに保存</span></div>
       <div class="stat-tabs" role="group" aria-label="対局形式別成績">
         <button id="statsEast" class="stat-tab active" type="button" aria-pressed="true">東風戦</button>
@@ -5086,7 +5086,12 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
     renderStats();
     if(gameEnded)renderS42End();
   }
-  function savePracticalLog(){if(practicalLog?.complete&&!debugUsed)try{store.save('mahjonglab-practical-last-match-v1',practicalLog);}catch(e){console.warn('対局ログ保存失敗',e);}}
+  function savePracticalLog(){if(practicalLog?.complete&&!debugUsed)try{
+    store.save('mahjonglab-practical-last-match-v1',practicalLog);
+    const history=store.read('mahjonglab-practical-reference-history-v1',[]);
+    const row={id:practicalLog.matchId,mode:practicalLog.policy.mode,length:practicalLog.policy.length,versions:practicalLog.versions,summary:practicalCore.summarize(practicalLog.decisions)};
+    store.save('mahjonglab-practical-reference-history-v1',practicalCore.upsertHistory(history,row));
+  }catch(e){console.warn('対局ログ保存失敗',e);}}
   function syncS42SavedAfterLateOpinion(){
     savePracticalLog();
     if(!matchSaved||recordMode!=='measure'||debugUsed||!recordedMatchId)return;
@@ -5467,7 +5472,7 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
     entry.mortalOpinion={...op};
     if(s42Analytics)applyS42Review(entry,op);
     if(lastFeedback===entry)redrawSoon();
-    if(gameEnded){renderS42End();renderLastDecisionReview('endLastReview',false);syncS42SavedAfterLateOpinion();}
+    if(gameEnded&&practicalLog?.complete){renderS42End();renderLastDecisionReview('endLastReview',false);syncS42SavedAfterLateOpinion();}
     if(!$('resultOverlay').classList.contains('hidden'))renderLastDecisionReview('resultDecisionReview',true);
   }
 
@@ -5557,7 +5562,7 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
   function renderInlineCoach() {
     const flash=$('coachFlash'),content=$('coachFlashMain');content.replaceChildren();
     if(!lastFeedback){flash.classList.add('hidden');return;}
-    const x=lastFeedback,op=x.s42Review?x.mortalOpinion:null;
+    const x=lastFeedback,op=x.practical?.evaluation.status==='ok'?x.mortalOpinion:null;
     flash.classList.remove('hidden');
     const row=el('div','inline-choice-row');
     const tilePair=(label,tile,kind)=>{
@@ -6164,6 +6169,14 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
   $('tenhouDan').addEventListener('change',renderStats);
   for(const node of document.querySelectorAll('input[name="recordMode"]'))node.addEventListener('change',refreshPracticalMode);
   refreshPracticalMode();
+  $('practicalHistoryBtn').addEventListener('click',()=>{
+    const area=$('practicalHistoryArea');area.hidden=false;area.replaceChildren();
+    if(!practicalCore){area.textContent='準備中';return;}
+    const rows=practicalCore.referenceCohorts(store.read('mahjonglab-practical-reference-history-v1',[]));
+    area.append(el('p','s42-analysis-note','未認証ルールの参考傾向。正式な雀力・弱点指標ではありません。モード・対局形式・各バージョンは混ぜません。'));
+    for(const group of rows){area.append(el('h3','',group.mode+' ／ '+(group.length===2?'半荘':'東風')+' ／ '+group.matches+' 対局'),el('p','s42-analysis-note',group.versions.app+' / '+group.versions.rules));for(const [type,v] of Object.entries(group.byType))area.append(el('p','',type+'：'+v.valid+'/'+v.total+' 比較可能、平均ΔQ '+qText(v.valid?v.sum/v.valid:null,5)+'、一致 '+v.agree+'件'));}
+    if(!rows.length)area.append(el('p','','参考記録なし'));
+  });
   $('practicalDrillBtn').addEventListener('click',()=>{
     const area=$('practicalDrillArea');area.hidden=false;area.replaceChildren();
     if(!practicalDrill){area.textContent='準備中';return;}
@@ -6274,6 +6287,8 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
     redrawSoon();
   }
   // Facilitate lightweight browser checks without opening a debugging interface.
+  if(['localhost','127.0.0.1','::1'].includes(location.hostname)){
+  window.MahjongLabPracticalAudit=()=>({policy:practicalSession,summary:practicalCore?.summarize(practicalLog?.decisions||[]),rounds:practicalLog?.rounds.length??0,errors:practicalLog?.decisions.reduce((a,d)=>(a[d.evaluation.status]=(a[d.evaluation.status]||0)+1,a),{})});
   window.MahjongLabReferenceAudit=()=>({
     ...mirrorAudit,
     available:!!referenceAI,
@@ -6290,6 +6305,7 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
     beginDrawPreview(data);$('drawScoresBtn').disabled=false;$('continueBtn').disabled=false;redrawSoon();
   };
   window.MahjongLabDebug = {testScenario,testKanFixture,testKanObservation:()=>game?null:mortalClient?.current,parseMeld,visibleRiver,calledDiscardNote,state:()=>({started:!!game,phase:game?game._status:null,pending:pending?.type||null,round:game?.model?.jushu,turn:game?.model?.lunban,own:ownSeat(),decisions:decisionLog.length,finished:gameEnded}),choose:p=>chooseDiscard(p),answer:p=>answer(p),testStep:(randomize=false)=>{debugUsed=true;if(pending?.type==='turn'){if(pending.win&&randomize)return answer({hule:'-'});if(randomize&&pending.gang.length&&Math.random()<0.10)return answer({gang:pending.gang[0]});const choices=pending.options;const p=randomize?choices[Math.floor(Math.random()*choices.length)]:choices[0];if(randomize&&game.allow_lizhi(p)&&Math.random()<0.25)riichiMode=true;chooseDiscard(p);}else if(pending?.type==='reaction'){if(pending.win&&randomize)return answer({hule:'-'});const melds=[...pending.gang,...pending.peng,...pending.chi];if(randomize&&melds.length&&Math.random()<0.55)return answer({fulou:melds[0]});answer({});}},testDwell:ms=>{debugUsed=true;if(game)game.dwell=ms;},testContinue:()=>{debugUsed=true;if(game&&!gameEnded){readyToNext=false;game.start();}},testPaipu:()=>game?._paipu,inspect:()=>({latestDiscard,lastFeedback,hasReaction:!$('callTray').classList.contains('hidden'),speed:game?._dwell})};
+  }
 })();
 
 </script>
