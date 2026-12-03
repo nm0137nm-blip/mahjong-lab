@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "Forward group Shapley exact numerical PASS but attribution convention dependence confirmed (4 material sign reversals); prioritize coherent event-level paired comparisons and explicitly retain interactions/reference gap. Public legal factorial run 47044129906 in progress. No user action; no paid overage, sealed/QA or additional private run without approval.",
+    "next": "User priority: walk backward from actual single-state Q through original computation to known input. Prior legal factorial 32/32 exact but auxiliary. Public single-state algebraic trace run 47045411540 in progress; audit all layer offset conservation and distinguish observed-gate conditional decomposition from semantic/causal attribution. No user action, no paid overage or sealed/QA access.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -9188,7 +9188,7 @@
                 }
               },
               "internalRepresentation20261203": {
-                "status": "FORWARD_NUMERICAL_PASS_METHOD_DEPENDENCE_CONFIRMED_LEGAL_FACTORIAL_RUNNING",
+                "status": "DIRECT_SINGLE_STATE_ALGEBRAIC_BACKWARD_TRACE_RUNNING",
                 "userDirection": "2026-12-03 JST user explicitly prioritizes decomposing Mortal Q into interpretable mahjong variables via the actual pretrained internal representation. Do not develop an original strong AI as the primary goal. Retain direct absolute-Q regressions only as comparison.",
                 "source": {
                   "upstream": "Equim-chan/Mortal",
@@ -9856,14 +9856,35 @@
                   "audit": "Live logs independently aggregated; artifact metadata only, archive bytes not independently verified. Both methods are valid convention-specific decompositions, no unique causal interpretation."
                 },
                 "legalFactorial20261203": {
-                  "status": "PUBLIC_FICTIONAL_WORKFLOW_RUNNING",
+                  "status": "NUMERICAL_PASS_AUXILIARY_ONLY",
                   "run": 47044129906,
                   "script": "tests/mortal/s42-legal-factorial.py",
                   "scriptCommit": "25a046bff233b1aaf2805714fe44f9d8423601cc",
                   "workflow": ".github/workflows/s42-legal-factorial.yml",
                   "workflowCommit": "767478f69a0c59d4ce01f41f2a7200558da3515b",
                   "design": "32 factorial comparisons from 96 coherent synthetic initial-turn event fixtures. Fixed target actual top-two actions, common legal across four corners; retain baseline gap, score effect at East, round effect at equal scores and explicit joint interaction. All native/WASM/ONNX and actual network replay verified; no hybrid tensors, no fitting. Repeated corners and same hand limit independence. Not complete explanation of baseline gap.",
-                  "next": "Audit closure, eligibility, conditional score/round effects and interaction. Seek diverse hand and defense scenarios with physically valid paired edits before real data scale; no independent surrogate, no private run without scope/quota."
+                  "next": "Audit closure, eligibility, conditional score/round effects and interaction. Seek diverse hand and defense scenarios with physically valid paired edits before real data scale; no independent surrogate, no private run without scope/quota.",
+                  "job": 144039566757,
+                  "result": {
+                    "eligible": 32,
+                    "attempted": 32,
+                    "maxClosure": 0,
+                    "meanAbsInteraction": 0.22345689684152603,
+                    "maxAbsInteraction": 1.2240891456604004,
+                    "maskEqual": 32
+                  },
+                  "audit": "Live aggregate logs verified. Comparisons not explanation of baseline Q; supplementary only."
+                },
+                "userDirection20261203Direct": "User explicitly emphasizes known input and output and asks to walk backward through the actual network from Q to input. Main research is exact single-state algebraic trace, not perturbation, not regression, not surrogate, not numerical path integral. Preserve semantic limitations of each operator decomposition.",
+                "singleStateBackward20261203": {
+                  "status": "PUBLIC_FICTIONAL_WORKFLOW_RUNNING",
+                  "run": 47045411540,
+                  "script": "tests/mortal/s42-backward-single.py",
+                  "scriptCommit": "bcf5043064ed8704e88cfbc51ea9c1a6e9028e08",
+                  "workflow": ".github/workflows/s42-backward-single.yml",
+                  "workflowCommit": "b6c2dec68bf9e431cb9a9efe44e1104b1cfdbdf4",
+                  "design": "Trace V, top Q, and top-two gap at a single actual input. Actual forward gates Mish=x*tanh(softplus(x)) and channel attention carrier*gate, input-conditioned affine representation; explicit local affine offsets obtained by zero carrier under observed gates, no synthetic reference state or residual allocation. Reverse coefficients through all 48 operator cuts with double arithmetic; enforce local/global conservation and original float Q parity. Retain 1012 source-mapped input sums, layer offsets and head bias. Deterministic 12 initial-round fixtures plus other existing fixtures; 100 replay parity. Gate calculation dependence not attributed separately under carrier convention, coefficients vary per input, not unique semantic or causal explanation.",
+                  "next": "Audit exact conservation, all layer and input sums, cancellation magnitudes, gate-path convention. If passes investigate explicitly gate-producing computation and alternate interaction allocation without misrepresenting semantics. Then bounded private actual decision validation only with quota/approval. No new surrogate or perturbation as primary."
                 }
               }
             }
