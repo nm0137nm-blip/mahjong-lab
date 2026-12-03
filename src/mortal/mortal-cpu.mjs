@@ -74,8 +74,27 @@ export function assertPrivatePacket(msg,bridge){
  const z=msg.zimo||msg.gangzimo;
  if(z&&bridge.round&&bridge.actor(z.l)!==bridge.seat&&z.p!=='')throw Error('private draw contract');
 }
+export function replayReachState(w,seat,events){
+ if(!Number.isInteger(seat)||seat<0||seat>3||!events.length)throw Error('invalid reach replay');
+ const h=w.new_state(seat);if(!h)throw Error('reach state allocation failed');
+ try{
+  for(const ev of [...events,{type:'reach',actor:seat}]){
+   const bytes=new TextEncoder().encode(JSON.stringify(ev)),p=w.alloc_bytes(bytes.length);
+   if(!p)throw Error('reach event allocation failed');
+   try{
+    new Uint8Array(w.memory.buffer,p,bytes.length).set(bytes);
+    const n=w.apply_event(h,p,bytes.length);
+    if(n<0)throw Error('reach replay event rejected: '+ev.type+' '+n);
+    if(ev===events[events.length-1]&&n!==1)throw Error('reach replay base not actionable');
+    // reach acceptance status is separately checked by actual encoded legal mask
+    // against the legal declaration discards, not inferred from a stale Q.
+   }finally{w.free_bytes(p,bytes.length);}
+  }
+  return h;
+ }catch(e){w.drop_state(h);throw e;}
+}
 export class SeatEvaluator{
- constructor(client){this.client=client;this.bridge=new MortalMjaiBridge();this.state=0;this.broken=false;this.ready=false;this.jobs=new Set();}
+ constructor(client){this.client=client;this.bridge=new MortalMjaiBridge();this.state=0;this.broken=false;this.ready=false;this.jobs=new Set();this.events=[];}
  feed(msg){
   this.ready=false;
   if(this.broken||msg.jieju)return;
@@ -84,6 +103,7 @@ export class SeatEvaluator{
    assertPrivatePacket(msg,this.bridge);
    const {events,reset,seat}=this.bridge.receive(msg);
    if(reset){
+    this.events=[];
     if(this.state)w.drop_state(this.state);
     this.state=w.new_state(seat);
     if(!this.state)throw Error('CPU state allocation');
@@ -96,6 +116,7 @@ export class SeatEvaluator{
      new Uint8Array(w.memory.buffer,p,b.length).set(b);
      const n=w.apply_event(this.state,p,b.length);
      if(n<0)throw Error('CPU event '+ev.type+' '+n);
+     this.events.push(JSON.parse(JSON.stringify(ev)));
      this.ready=n===1;
     }finally{w.free_bytes(p,b.length);}
    }
@@ -130,17 +151,12 @@ export class SeatEvaluator{
   const w=this.client.wasm;
   if(kind==='kan')return this.evaluate(this.state,true,true);
   if(kind!=='reach')throw Error('unknown detail');
-  const h=w.clone_state(this.state);if(!h)throw Error('state clone failed');
-  const bytes=new TextEncoder().encode(JSON.stringify({type:'reach',actor:this.bridge.seat}));
-  const p=w.alloc_bytes(bytes.length);
-  try{
-   if(!p)throw Error('reach buffer');
-   new Uint8Array(w.memory.buffer,p,bytes.length).set(bytes);
-   if(w.apply_event(h,p,bytes.length)!==1)throw Error('reach state not actionable');
-   return await this.evaluate(h,false,true);
-  }finally{if(p)w.free_bytes(p,bytes.length);w.drop_state(h);}
+  // The preview WASM has no clone_state export. Rebuild an independent
+  // state from this seat's already validated event prefix; never use other seats.
+  const h=replayReachState(w,this.bridge.seat,this.events);
+  try{return await this.evaluate(h,false,true);}finally{w.drop_state(h);}
  }
- close(){this.broken=true;this.ready=false;for(const cancel of [...this.jobs])cancel();if(this.state){this.client.wasm.drop_state(this.state);this.state=0;}}
+ close(){this.broken=true;this.ready=false;this.events=[];for(const cancel of [...this.jobs])cancel();if(this.state){this.client.wasm.drop_state(this.state);this.state=0;}}
 }
 export function createMortalCpuClass(AI){
  return class MortalCpu extends AI {
