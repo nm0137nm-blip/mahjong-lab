@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "Rich fictional generation succeeded 8 games/88 rounds/6268 eligible/1679 selected. Native/WASM exact equality failed first at event 100; magnitude unknown. Diagnostic run 47074571126 queued, records all mismatch channels plus independent native encoder/raw ledger and retains strict gate. Audit and fix root cause. No user action.",
+    "next": "Rich native encoder and raw event ledger pass 1679/1679; native/WASM differences 3540 cells in 9 river decay channels, max 7.45e-9, masks exact. Public integrated run 47081196708 running, verify every difference one ULP and source formula plus all original/deployed Q and argmax, link selected actual event-to-Q graph. Exact mismatch remains explicitly recorded; no production changes or user action.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -9188,7 +9188,7 @@
                 }
               },
               "internalRepresentation20261203": {
-                "status": "RICH_ENCODER_NATIVE_WASM_MISMATCH_DIAGNOSTIC_RUNNING",
+                "status": "RICH_NATIVE_LEDGER_PASS_DECAY_ULP_Q_INTEGRATION_RUNNING",
                 "userDirection": "2026-12-03 JST user explicitly prioritizes decomposing Mortal Q into interpretable mahjong variables via the actual pretrained internal representation. Do not develop an original strong AI as the primary goal. Retain direct absolute-Q regressions only as comparison.",
                 "source": {
                   "upstream": "Equim-chan/Mortal",
@@ -10076,7 +10076,7 @@
                   "audit": "Live aggregate logs and artifact metadata checked, full archive bytes not independently retrieved. All cells/mask exact on initial-turn synthetic cases, only 125 channels actually nonzero. Remaining 887 not positively exercised."
                 },
                 "richEncoder20261203": {
-                  "status": "NATIVE_WASM_MISMATCH_DIAGNOSTIC_QUEUED",
+                  "status": "RAW_AND_NATIVE_ENCODER_PASS_EXACT_WASM_DECAY_MISMATCH",
                   "run": 47072289701,
                   "script": "tests/mortal/s42-rich-encoder.py",
                   "scriptCommit": "59e11e85774d51c8149f0087a2cffa6eda0341bc",
@@ -10115,7 +10115,54 @@
                   },
                   "diagnosticRun": 47074571126,
                   "diagnosticCommit": "0c2432929b4d1a46f098ef2453b7e319f166c6a5",
-                  "diagnosticDesign": "Persist native observation/mask independently, compare to WASM at every selected decision, log max difference and per-channel examples, retain exact native/WASM gate; independently compare Python reconstruction against native and separately check raw ledger; aggregate failures instead of aborting at first numerical mismatch. Report retained even if diagnostic gate fails. No tolerance relaxation or production change."
+                  "diagnosticDesign": "Persist native observation/mask independently, compare to WASM at every selected decision, log max difference and per-channel examples, retain exact native/WASM gate; independently compare Python reconstruction against native and separately check raw ledger; aggregate failures instead of aborting at first numerical mismatch. Report retained even if diagnostic gate fails. No tolerance relaxation or production change.",
+                  "diagnosticJob": 144142334673,
+                  "artifact": {
+                    "id": 15703781093,
+                    "bytes": 32379,
+                    "sha256": "831c955065ff7f6b3376d01bb5b7fc2ab5309caadcb79630594552768d40cfd8"
+                  },
+                  "report": "reports/2026-12-03-s42-rich-encoder-diagnostic-audit.json",
+                  "reportCommit": "23a820a7af7387d52a21f84c3787872937224b40",
+                  "result": {
+                    "decisions": 1679,
+                    "scalarChecks": 57771032,
+                    "maskChecks": 77234,
+                    "rawPass": 1679,
+                    "encoderPass": 1679,
+                    "nativeEncoderMaxError": 5.960464477539063e-8,
+                    "nonzeroChannels": 817,
+                    "zeroOnlyChannels": 195,
+                    "nativeWasmExactDecisions": 1226,
+                    "nativeWasmDiffDecisions": 453,
+                    "nativeWasmMaxError": 7.450580596923828e-9,
+                    "nativeWasmDifferingCells": 3540,
+                    "nativeWasmMaskDiffs": 0,
+                    "parityChannels": [
+                      131,
+                      324,
+                      325,
+                      326,
+                      519,
+                      520,
+                      521,
+                      714,
+                      715
+                    ],
+                    "fallbacks": 80,
+                    "nonzeroMaskBits": 45
+                  },
+                  "audit": "Live logs and artifact metadata verified; ZIP not independently fetched. Differences limited to 9 river exponential-decay channels and consistent with one ULP; strict exact equality remains failed, no independent Q confirmation yet."
+                },
+                "integratedEntry20261203": {
+                  "status": "PUBLIC_FICTIONAL_WORKFLOW_RUNNING",
+                  "run": 47081196708,
+                  "script": "tests/mortal/s42-integrated-entry.py",
+                  "scriptCommit": "ac69d7b71cb653c6b624459931794d72646f2c5c",
+                  "workflow": ".github/workflows/s42-integrated-entry.yml",
+                  "workflowCommit": "894555d11015255e6c2e3bbca5b14810f6760b2d",
+                  "design": "Rerun raw ledger and independent native encoder reconstruction on all 1679 identical fictional decisions; retain exact bit-level mismatch statistics. Allow only 9 preidentified decay channels with mutually one binary32 ULP and both consistent with rounded source exponential; no other discrepancies or mask differences. Compare original pinned checkpoint on native/WASM input and deployed ONNX for all legal Q, require max error <=1e-4 and exact argmax; connect selected middle/late raw event/state/encoder records to actual operator DAG. No production change or private data. Narrow numerical exception deliberately chosen and disclosed; does not prove universal exact parity or all SP/derived legality branches.",
+                  "next": "Audit actual results, repair failures rather than bypass. If passed, document integrated trace and focus on faithful explanation of actual computations, not exhaustive zero-channel testing unless material. No paid/private compute."
                 }
               }
             }
