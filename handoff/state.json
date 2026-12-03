@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "Actual development Q replay PASS (32/4633/40920, max 1.10e-5); attribution partial (gap121/128,V104/128,A123/128,absolute101/128). Public numerical refinement and group stability workflow 47033043761 running; audit results and retain explicit numerical failures. No user action currently. No private re-run until scope/quota approval, no paid overage or sealed/QA access.",
+    "next": "Synthetic GL refinement pass 30/30 targets, 27 distinct targets; private pilot still partial. Public exact forward Shapley versus gradients workflow 47035750872 in progress. Audit method differences and order interactions before further private compute. No user action at present; no paid overage or sealed/QA access.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -9188,7 +9188,7 @@
                 }
               },
               "internalRepresentation20261203": {
-                "status": "DEV_FROZEN_Q_REPLAY_PASS_ATTRIBUTION_PARTIAL_NUMERICAL_REFINEMENT_RUNNING",
+                "status": "SYNTHETIC_CONVERGENCE_PASS_FORWARD_COMPARISON_RUNNING",
                 "userDirection": "2026-12-03 JST user explicitly prioritizes decomposing Mortal Q into interpretable mahjong variables via the actual pretrained internal representation. Do not develop an original strong AI as the primary goal. Retain direct absolute-Q regressions only as comparison.",
                 "source": {
                   "upstream": "Equim-chan/Mortal",
@@ -9798,14 +9798,44 @@
                   "next": "Numerical closure and independent group convergence must be improved before wider corpus scaling; avoid declaring relative group magnitudes universal importance."
                 },
                 "convergence20261203": {
-                  "status": "PUBLIC_FICTIONAL_WORKFLOW_RUNNING",
+                  "status": "SYNTHETIC_NUMERICAL_PASS",
                   "run": 47033043761,
                   "script": "tests/mortal/s42-circuit-convergence.py",
                   "scriptCommit": "d68e068a9dcc99f3330366e551862bf2515f2279",
                   "workflow": ".github/workflows/s42-circuit-convergence.yml",
                   "workflowCommit": "96acc2417ce93f6f61bb4573a607a4088247a66c",
                   "design": "Gauss-Legendre integration of true frozen input gradients, exact latent endpoint linear contributions, orders 16,32,64,128,256; independent L1 group stability between refinements in addition to total closure with existing absolute/relative tolerance. Ten synthetic legal endpoint pairs (7 previous + 3 compounds), 30 targets; no residual allocation, no private data. Report nonclosure as such; execution success not equal numerical pass.",
-                  "next": "Audit closure and group stability from public run; compare against baseline where available, fix technical faults; if evidence supports, prepare gated private rerun of same 128 frozen pairs with comparison and explicit failure counts before considering scale. User approval/quota needed for any new private run."
+                  "next": "Audit closure and group stability from public run; compare against baseline where available, fix technical faults; if evidence supports, prepare gated private rerun of same 128 frozen pairs with comparison and explicit failure counts before considering scale. User approval/quota needed for any new private run.",
+                  "job": 144002339974,
+                  "artifact": {
+                    "id": 15684451733,
+                    "bytes": 2265,
+                    "sha256": "0d923ffc7fe9af4d3238212e7ccdf2293698495ef2bd6163b492362346ff901d"
+                  },
+                  "report": "reports/2026-12-03-s42-circuit-convergence-audit.json",
+                  "reportCommit": "ad7753008871a22583cd3d88e30f34ad9400434f",
+                  "result": {
+                    "pairs": 10,
+                    "targets": 30,
+                    "closedStable": 30,
+                    "distinctPairs": 9,
+                    "distinctTargets": 27,
+                    "duplicate": "compound_0_4 equals concealed_tile",
+                    "maxOrder": 256,
+                    "uniquePairsOrder32": 8,
+                    "uniquePairsOrder256": 1
+                  },
+                  "audit": "Live logs and metadata verified, ZIP bytes not independently fetched. Real development pilot still partial; synthetic pass not real-data pass."
+                },
+                "forwardAttribution20261203": {
+                  "status": "PUBLIC_FICTIONAL_WORKFLOW_RUNNING",
+                  "run": 47035750872,
+                  "script": "tests/mortal/s42-circuit-forward.py",
+                  "scriptCommit": "ea0e6ad279714d176c7b608a73cf6d7ecf5fa135",
+                  "workflow": ".github/workflows/s42-circuit-forward.yml",
+                  "workflowCommit": "1acea819ed6b9d0a5625b748c6b11be56f624314",
+                  "design": "Nine distinct fictional endpoint pairs; enumerate all subsets of changed source-defined groups (up to 10 active groups), exact group Shapley finite differences, marginal min/max by change order, compare to previously converged straight-path integration using identical actions and masks. Separate legal-mask mean shift for absolute Q. Exact completeness does not imply unique or causal explanation; intermediate hybrids may be inconsistent or illegal. No private data or training.",
+                  "next": "Audit forward closure, group-method differences, marginal ranges and computation cost; avoid choosing an attribution method based solely on sum closure. Decide bounded real-data comparison on same 128 frozen pairs only after evidence and approval/quota check. Consider actual event-level legal endpoints and same-state action-gap decomposition, not only inter-turn transitions."
                 }
               }
             }
