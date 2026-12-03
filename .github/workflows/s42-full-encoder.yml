@@ -1,0 +1,53 @@
+name: S42 full original observation encoder provenance (fictional only)
+on:
+  push:
+    branches: ['research/s42-internal-head-20261203']
+    paths:
+      - 'tests/mortal/s42-full-encoder.py'
+      - '.github/workflows/s42-full-encoder.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: s42-full-encoder
+  cancel-in-progress: false
+jobs:
+  source-entry:
+    if: github.repository == 'nm0137nm-blip/mahjong-lab' && github.event.repository.private == false && github.ref == 'refs/heads/research/s42-internal-head-20261203'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare fictional events and pinned native source
+        run: |
+          python -m pip install numpy==2.2.6
+          python -m py_compile tests/mortal/s42-source-entry.py tests/mortal/s42-full-encoder.py
+          node tests/mortal/s42-sp-recursion-fixtures.mjs /tmp/s42-scenes.json
+          git clone https://github.com/Equim-chan/Mortal.git /tmp/Mortal
+          git -C /tmp/Mortal checkout 0cff2b52982be5b1163aa9a62fb01f03ce91e0d2
+          python tests/mortal/s42-full-encoder.py patch
+          cd /tmp/Mortal
+          PYO3_PYTHON="$(which python)" cargo build -p libriichi --lib --release --locked
+          cp target/release/libriichi.so /tmp/libriichi.so
+      - name: Reconstruct every encoder cell and legal action bit from actual operands
+        env:
+          PYTHONPATH: /tmp
+        run: python -u tests/mortal/s42-full-encoder.py verify /tmp/s42-scenes.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: s42-full-encoder-fictional-report
+          path: s42-full-encoder-report.json
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Cleanup public fixtures
+        if: always()
+        run: rm -rf /tmp/Mortal /tmp/libriichi.so /tmp/s42-scenes.json /tmp/s42-raw-replay.json
