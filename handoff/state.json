@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "Read-only VA detail PASS, source archive verified. User wants uniform decomposition of all terms. All-source hierarchy run 47112514720 triggered. all 22 groups, 1012 rows, 34408 cells, all 400 targets including six gaps; no new simulations or user action.",
+    "next": "Uniform all-source hierarchy PASS: 22 groups, 1220 hierarchy nodes, all 1012 channels and 34408 cells per target, 400 targets across six existing same-round fictional decisions, 13,763,200 cell terms, max closure 5.33e-15. User requested uniform decomposition, completed within existing cases. Next research should test applicability across genuinely varied cases and quantify dependence on interacting original source information without arbitrary causal shares; no further workflow launched in this turn.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -9188,7 +9188,7 @@
                 }
               },
               "internalRepresentation20261203": {
-                "status": "VA_DETAIL_PASS_ALL_SOURCE_HIERARCHY_RUNNING",
+                "status": "ALL_SOURCE_HIERARCHY_PASS",
                 "userDirection": "2026-12-03 JST user explicitly prioritizes decomposing Mortal Q into interpretable mahjong variables via the actual pretrained internal representation. Do not develop an original strong AI as the primary goal. Retain direct absolute-Q regressions only as comparison.",
                 "source": {
                   "upstream": "Equim-chan/Mortal",
@@ -10471,7 +10471,7 @@
                   }
                 },
                 "vaAllDetail20261203": {
-                  "status": "PUBLIC_READ_ONLY_WORKFLOW_TRIGGERED",
+                  "status": "UNIFORM_ALL_SOURCE_HIERARCHY_PASS",
                   "run": 47112514720,
                   "script": "tests/mortal/s42-va-all-detail.py",
                   "scriptCommit": "24313a645a76041e6f3fbc1646aba32bc8928df9",
@@ -10479,7 +10479,28 @@
                   "workflowCommit": "1853840b28ac7420894600bbe6e4f6c3a7fb539a",
                   "userDirection": "User explicitly notes all source terms need decomposition, not just largest terms in current case. Expand every group uniformly wherever original formula permits.",
                   "design": "Reuse original verified 75MB V/A coefficients for six fictional cases. All 22 groups, semantic subgroups, all 1012 channels, every 34408 coordinate per target, all layer-offset terms. All 282 raw plus 112 legal derived and 6 gap targets; verify exact sums and subgroup partitions, scalar broadcast rows not independent tile facts. Source references point to actual state/SP boundaries; gate dependencies preserved in original DAG. No new model or allocation, no new games, private/paid compute, production change. Untested until run.",
-                  "next": "Audit full hierarchy outputs and repair failures. Make general per-source decomposition available across all cases, distinguish exact conditional accounting from independent explanation. Raw event dependencies of derived fields must not be misrepresented as unique additive components."
+                  "next": "Audit full hierarchy outputs and repair failures. Make general per-source decomposition available across all cases, distinguish exact conditional accounting from independent explanation. Raw event dependencies of derived fields must not be misrepresented as unique additive components.",
+                  "job": 144274708919,
+                  "artifact": {
+                    "id": 15723431761,
+                    "bytes": 13204231,
+                    "sha256": "daf60eb17f3bbdfd17748a56c38dcf0ffee16415b0656e1da6ed445420be519c"
+                  },
+                  "report": "reports/2026-12-03-s42-va-all-detail-audit.json",
+                  "reportCommit": "224f1e87af6f55de0f6ab03046cc37f6fb0e4a30",
+                  "result": {
+                    "cases": 6,
+                    "targetsIncludingGaps": 400,
+                    "groups": 22,
+                    "hierarchyNodes": 1220,
+                    "channels": 1012,
+                    "cellsPerTarget": 34408,
+                    "cellTermsChecked": 13763200,
+                    "maxClosure": 5.329070518200751e-15,
+                    "maxHierarchyError": 6.661338147750939e-16,
+                    "archiveVerified": true
+                  },
+                  "audit": "All 400 targets close using the same original input-conditioned coefficient expressions, at every semantic partition and all 34408 cells. Prior coefficient archive verified; new artifact metadata and logs verified, output archive not independently downloaded. Group decomposition is not a unique causal attribution; underlying observed event dependencies overlap and gate coefficients depend on full input."
                 }
               }
             }
