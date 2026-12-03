@@ -10568,7 +10568,7 @@
       }
     },
     "practicalLab20261203": {
-      "status": "THREE_REVIEWER_CONSENSUS_ADOPTED_PHASE0_STARTED",
+      "status": "PHASE1_TO_4_IMPLEMENTED_IN_PART_NATIVE_ENCODER_INTEGRATED_RELEASE_BLOCKED",
       "branch": "product/lab-practical-phase0-20261203",
       "policy": "reports/2026-12-03-lab-practical-consensus-v1.md",
       "policyCommit": "f1ab758652a5abf2affcf325f0501b2507c7970e",
@@ -10721,9 +10721,44 @@
             ]
           }
         },
-        "exitCriteria": "Policy A-F. Reuse previous audit; no private dataset/secret in public workflows. Real iPhone remains untested, prepare measurement, public release gated by device test/licensing. No paid API or production merge."
+        "exitCriteria": "Policy A-F. Reuse previous audit; no private dataset/secret in public workflows. Real iPhone remains untested, prepare measurement, public release gated by device test/licensing. No paid API or production merge.",
+        "ruleCrosscheck": {
+          "commit": "138dcb7dc7854ac20a89778fd0af6028d39cd9cd",
+          "report": "reports/2026-12-04-lab-arena-rule-crosscheck.md",
+          "status": "UPSTREAM_STATIC_ALIGNMENT_PARTIAL_NOT_TRAINING_CERTIFICATION",
+          "difference": "upstream arena allows triple ron; LAB Tenhou profile aborts triple ron"
+        }
       },
-      "next": "Phase0 pinned model reward and hanchan confirmed. Audit actual preview v2 rule/terminal behavior and license/NOTICE/corresponding source; source distribution not yet cleared. Bounded remaining parity/importance/device preparation. No long basic research. Do not require user operation until real iPhone measurement or necessary decision."
+      "next": "Continue on latest product branch. Native encoder integrated with source/lock and actual CPU/human detail Q test. Remaining: full WebKit/offline/PWA and persistence/drill browser verification, expanded action/terminal fixture coverage, bounded rule/provenance and calibration (no formal rating while unknown), license/actual iPhone final gate. Do not wait on release blockers or repeatedly monitor; do independent work. No user operation until integrated device test. No paid API, research state or production changes. Four report rules apply.",
+      "product": {
+        "branch": "product/lab-practical-phase1-20261204",
+        "head": "d31c26a6e2f39d108f50212d604de082f7f1ea86",
+        "nativeRun": 47229967431,
+        "foundationRun": 47229967533,
+        "browserRun": 47229967366,
+        "encoderSha256": "8aca9da1586ab801496ee49dc3572c3efdbcb19d5afe621350188efec84d0c31",
+        "evidence": {
+          "syntheticHanchanRounds": 11,
+          "humanValid": 137,
+          "humanTotal": 137,
+          "cpuModel": 431,
+          "cpuForced": 6,
+          "cpuFallback": 0,
+          "threeModeHumanValid": 24,
+          "reachDetail": "real inference pass",
+          "kanDetail": "real inference pass",
+          "whatif": "score swap real inference pass",
+          "syntheticPersistence": "excluded"
+        },
+        "reports": [
+          "reports/2026-12-04-lab-native-integrated.md",
+          "reports/2026-12-04-lab-native-integration-plan.md",
+          "reports/2026-12-04-lab-archive-identity.md",
+          "reports/2026-12-04-lab-raw-distribution.md"
+        ],
+        "release": false,
+        "formalEligible": false
+      }
     }
   },
   "previous_runs": [
