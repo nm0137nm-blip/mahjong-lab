@@ -1,0 +1,371 @@
+{
+  "run": 47111560039,
+  "job": 144271364081,
+  "artifact": {
+    "id": 15721404194,
+    "bytes": 738478,
+    "sha256": "453733424aab6b7140715c843386e2dd2ad87c71a2315ed2b795d84b97e86a4e"
+  },
+  "source": "Live job logs and artifact metadata; previous V/A archive SHA verified by workflow.",
+  "audit": {
+    "cases": 6,
+    "raw_targets": 282,
+    "archive_verified": true,
+    "max_error": 3.552713678800501e-15
+  },
+  "first": {
+    "actions": [
+      "4s",
+      "7s"
+    ],
+    "gap": 1.2563057593526676,
+    "visible_top": [
+      {
+        "tile": "4s",
+        "visible_count": 2,
+        "visible_input": 0.5,
+        "V_visible_term": -0.16472720495327697,
+        "A_first_visible_term": 0.8491352022403001,
+        "A_second_visible_term": 0.029824971065799604,
+        "gap_visible_term": 0.8193102311745005
+      },
+      {
+        "tile": "3s",
+        "visible_count": 3,
+        "visible_input": 0.75,
+        "V_visible_term": -0.06461955370221481,
+        "A_first_visible_term": 0.3969376127334506,
+        "A_second_visible_term": 0.030474202813356433,
+        "gap_visible_term": 0.36646340992009413
+      },
+      {
+        "tile": "7s",
+        "visible_count": 1,
+        "visible_input": 0.25,
+        "V_visible_term": -0.022601234470515062,
+        "A_first_visible_term": 0.03941929324484866,
+        "A_second_visible_term": 0.36153807567896634,
+        "gap_visible_term": -0.3221187824341177
+      },
+      {
+        "tile": "1s",
+        "visible_count": 3,
+        "visible_input": 0.75,
+        "V_visible_term": -0.015757234444281176,
+        "A_first_visible_term": 0.10105298617283201,
+        "A_second_visible_term": -0.04885197444868636,
+        "gap_visible_term": 0.14990496062151837
+      },
+      {
+        "tile": "5s",
+        "visible_count": 2,
+        "visible_input": 0.5,
+        "V_visible_term": -0.019103007992441527,
+        "A_first_visible_term": 0.2884388179186794,
+        "A_second_visible_term": 0.14930097895008365,
+        "gap_visible_term": 0.13913783896859577
+      },
+      {
+        "tile": "2s",
+        "visible_count": 2,
+        "visible_input": 0.5,
+        "V_visible_term": -0.01226909479306508,
+        "A_first_visible_term": 0.06939216868516668,
+        "A_second_visible_term": -0.015513690962475811,
+        "gap_visible_term": 0.0849058596476425
+      },
+      {
+        "tile": "E",
+        "visible_count": 3,
+        "visible_input": 0.75,
+        "V_visible_term": -0.004295906927467258,
+        "A_first_visible_term": -0.001126955178713754,
+        "A_second_visible_term": 0.03789846733726589,
+        "gap_visible_term": -0.03902542251597964
+      },
+      {
+        "tile": "9s",
+        "visible_count": 1,
+        "visible_input": 0.25,
+        "V_visible_term": 0.001188268701769939,
+        "A_first_visible_term": -0.007308925166371803,
+        "A_second_visible_term": 0.03156832995941754,
+        "gap_visible_term": -0.03887725512578934
+      }
+    ],
+    "candidate_visible": [
+      {
+        "tile": "4s",
+        "visible_count": 2,
+        "visible_input": 0.5,
+        "V_visible_term": -0.16472720495327697,
+        "A_first_visible_term": 0.8491352022403001,
+        "A_second_visible_term": 0.029824971065799604,
+        "gap_visible_term": 0.8193102311745005
+      },
+      {
+        "tile": "7s",
+        "visible_count": 1,
+        "visible_input": 0.25,
+        "V_visible_term": -0.022601234470515062,
+        "A_first_visible_term": 0.03941929324484866,
+        "A_second_visible_term": 0.36153807567896634,
+        "gap_visible_term": -0.3221187824341177
+      }
+    ],
+    "river": [
+      {
+        "relative_seat": 1,
+        "channels": 208,
+        "V": -0.0013265643819563924,
+        "A_first": -0.021800675029690027,
+        "A_second": -0.1616600929272804,
+        "gap_term": 0.13985941789759035,
+        "subgroups": [
+          {
+            "kind": "first",
+            "channels": 48,
+            "gap_term": -0.0286285508208488
+          },
+          {
+            "kind": "decayed",
+            "channels": 3,
+            "gap_term": -0.038115271428351805
+          },
+          {
+            "kind": "river_overview",
+            "channels": 7,
+            "gap_term": 0.1342211495979171
+          },
+          {
+            "kind": "last_tedashi",
+            "channels": 3,
+            "gap_term": -0.0010177355446747641
+          },
+          {
+            "kind": "riichi_discard",
+            "channels": 3,
+            "gap_term": 0
+          }
+        ]
+      },
+      {
+        "relative_seat": 2,
+        "channels": 208,
+        "V": -0.1176681687706015,
+        "A_first": 0.6487357270388524,
+        "A_second": 0.24202901383558745,
+        "gap_term": 0.40670671320326485,
+        "subgroups": [
+          {
+            "kind": "first",
+            "channels": 48,
+            "gap_term": 0.06771308871356768
+          },
+          {
+            "kind": "decayed",
+            "channels": 3,
+            "gap_term": -0.03653727277871555
+          },
+          {
+            "kind": "river_overview",
+            "channels": 7,
+            "gap_term": 0.36565512494250263
+          },
+          {
+            "kind": "last_tedashi",
+            "channels": 3,
+            "gap_term": -0.008648372290500016
+          },
+          {
+            "kind": "riichi_discard",
+            "channels": 3,
+            "gap_term": 0
+          }
+        ]
+      },
+      {
+        "relative_seat": 3,
+        "channels": 208,
+        "V": -0.04351743877452396,
+        "A_first": 0.028195316359111433,
+        "A_second": -0.24152826934428112,
+        "gap_term": 0.26972358570339255,
+        "subgroups": [
+          {
+            "kind": "first",
+            "channels": 48,
+            "gap_term": -0.04726799296881815
+          },
+          {
+            "kind": "decayed",
+            "channels": 3,
+            "gap_term": 0.15799762544828574
+          },
+          {
+            "kind": "river_overview",
+            "channels": 7,
+            "gap_term": 0.23787781529278262
+          },
+          {
+            "kind": "last_tedashi",
+            "channels": 3,
+            "gap_term": -0.0000031990255005352308
+          },
+          {
+            "kind": "riichi_discard",
+            "channels": 3,
+            "gap_term": 0
+          }
+        ]
+      }
+    ],
+    "largest_input_terms": [
+      {
+        "channel": 995,
+        "label": "scaled_ev.future_turn_0",
+        "group": "single_player_table",
+        "tile_coordinate": "4s",
+        "input": 1,
+        "V_coefficient": -0.3381314064893126,
+        "V_term": -0.3381314064893126,
+        "A_first_coefficient": 1.7283814565410067,
+        "A_second_coefficient": -0.8168476178201105,
+        "gap_term": 2.5452290743611172
+      },
+      {
+        "channel": 995,
+        "label": "scaled_ev.future_turn_0",
+        "group": "single_player_table",
+        "tile_coordinate": "7s",
+        "input": 1,
+        "V_coefficient": 0.02875176314673611,
+        "V_term": 0.02875176314673611,
+        "A_first_coefficient": -0.37738053219674017,
+        "A_second_coefficient": 1.949711679174166,
+        "gap_term": -2.327092211370906
+      },
+      {
+        "channel": 996,
+        "label": "scaled_ev.future_turn_1",
+        "group": "single_player_table",
+        "tile_coordinate": "4s",
+        "input": 0.8032006621360779,
+        "V_coefficient": -0.21481018075071828,
+        "V_term": -0.1725356794125475,
+        "A_first_coefficient": 1.0995199870825332,
+        "A_second_coefficient": -0.5842963809710465,
+        "gap_term": 1.3524424217362012
+      },
+      {
+        "channel": 996,
+        "label": "scaled_ev.future_turn_1",
+        "group": "single_player_table",
+        "tile_coordinate": "7s",
+        "input": 0.8032006621360779,
+        "V_coefficient": 0.027997403598051928,
+        "V_term": 0.02248753310804632,
+        "A_first_coefficient": -0.2898862170016294,
+        "A_second_coefficient": 1.2639465997962334,
+        "gap_term": -1.2480395473008103
+      },
+      {
+        "channel": 835,
+        "label": "tiles_seen_count_div4",
+        "group": "visible_tiles",
+        "tile_coordinate": "4s",
+        "input": 0.5,
+        "V_coefficient": -0.32945440990655395,
+        "V_term": -0.16472720495327697,
+        "A_first_coefficient": 1.6982704044806003,
+        "A_second_coefficient": 0.05964994213159921,
+        "gap_term": 0.8193102311745005
+      },
+      {
+        "channel": 997,
+        "label": "scaled_ev.future_turn_2",
+        "group": "single_player_table",
+        "tile_coordinate": "4s",
+        "input": 0.6167593598365784,
+        "V_coefficient": -0.14006698366333295,
+        "V_term": -0.0863876231784377,
+        "A_first_coefficient": 0.7101149785933609,
+        "A_second_coefficient": -0.408315704956526,
+        "gap_term": 0.689802592407815
+      },
+      {
+        "channel": 997,
+        "label": "scaled_ev.future_turn_2",
+        "group": "single_player_table",
+        "tile_coordinate": "7s",
+        "input": 0.6167593598365784,
+        "V_coefficient": 0.025253064300702233,
+        "V_term": 0.01557506377201306,
+        "A_first_coefficient": -0.21184646314502836,
+        "A_second_coefficient": 0.8295869372016048,
+        "gap_term": -0.6423137973102205
+      },
+      {
+        "channel": 0,
+        "label": "concealed.count_ge_1",
+        "group": "hand",
+        "tile_coordinate": "5s",
+        "input": 1,
+        "V_coefficient": 0.054490163035108036,
+        "V_term": 0.054490163035108036,
+        "A_first_coefficient": -0.4938773644044658,
+        "A_second_coefficient": -0.08396781434708722,
+        "gap_term": -0.40990955005737856
+      },
+      {
+        "channel": 835,
+        "label": "tiles_seen_count_div4",
+        "group": "visible_tiles",
+        "tile_coordinate": "3s",
+        "input": 0.75,
+        "V_coefficient": -0.08615940493628642,
+        "V_term": -0.06461955370221481,
+        "A_first_coefficient": 0.5292501503112674,
+        "A_second_coefficient": 0.04063227041780858,
+        "gap_term": 0.36646340992009413
+      },
+      {
+        "channel": 998,
+        "label": "scaled_ev.future_turn_3",
+        "group": "single_player_table",
+        "tile_coordinate": "4s",
+        "input": 0.44437140226364136,
+        "V_coefficient": -0.09239662532889209,
+        "V_term": -0.04105841796182806,
+        "A_first_coefficient": 0.46919253135690925,
+        "A_second_coefficient": -0.2795710486871317,
+        "gap_term": 0.3327291220281147
+      },
+      {
+        "channel": 835,
+        "label": "tiles_seen_count_div4",
+        "group": "visible_tiles",
+        "tile_coordinate": "7s",
+        "input": 0.25,
+        "V_coefficient": -0.09040493788206025,
+        "V_term": -0.022601234470515062,
+        "A_first_coefficient": 0.15767717297939465,
+        "A_second_coefficient": 1.4461523027158654,
+        "gap_term": -0.3221187824341177
+      },
+      {
+        "channel": 998,
+        "label": "scaled_ev.future_turn_3",
+        "group": "single_player_table",
+        "tile_coordinate": "7s",
+        "input": 0.44437140226364136,
+        "V_coefficient": 0.018619529125785177,
+        "V_term": 0.008273986267113871,
+        "A_first_coefficient": -0.144501213637207,
+        "A_second_coefficient": 0.5568971695208474,
+        "gap_term": -0.31168138306939547
+      }
+    ]
+  },
+  "limits": "Read-only conditional algebra on six same-round fictional decisions. Output artifact not independently fetched."
+}
