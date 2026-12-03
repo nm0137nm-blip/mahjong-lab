@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "Semantic riichi pilot finished successfully as a workflow but research NO-GO: 148 matched fictional pairs, validation 88; 64 latent units leave A gap 90.34% and V 71.54% relative L1 error, no compact candidate. Stop this exploratory route; return to preserved all-source V/A hierarchy checkpoint for LAB work. Other semantic topics not yet tested; no new workflow launched.",
+    "next": "Three reviewer consensus adopted with both Opus amendments. Product Phase0 started on separate branch, policy/exit criteria fixed. Provenance run 47124719077 triggered. Audit exact checkpoint reward/rules/licensing and preview source; reuse prior parity, prepare bounded outstanding validation. No private/paid compute, no production merge; no old semantic research.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -10566,6 +10566,49 @@
           }
         }
       }
+    },
+    "practicalLab20261203": {
+      "status": "THREE_REVIEWER_CONSENSUS_ADOPTED_PHASE0_STARTED",
+      "branch": "product/lab-practical-phase0-20261203",
+      "policy": "reports/2026-12-03-lab-practical-consensus-v1.md",
+      "policyCommit": "f1ab758652a5abf2affcf325f0501b2507c7970e",
+      "agreement": {
+        "gemini": "合意、必須修正なし、着手可",
+        "opus": "条件付き合意、必須2点採用、着手可",
+        "chatgpt": "合意・修正採用",
+        "source": "user-provided reviewer replies 2026-12-03"
+      },
+      "mandatory": [
+        "Formal skill measures only unassisted real-match mode with S42 training-compatible rules; coach/free match separate.",
+        "What-if compares within-state fixed legal action gaps and rankings, not absolute Q or V across states."
+      ],
+      "optionalAdopted": [
+        "ΔQ bands/important mismatch frequency primary; agreement auxiliary",
+        "sample counts",
+        "versioned event log and Q/V cache, unknown V null",
+        "persistent conditional algebra disclaimer",
+        "tiered valid What-if templates",
+        "bounded Phase0 exit criteria"
+      ],
+      "baseline": {
+        "research": "checkpoint/s42-va-all-detail-20261203",
+        "handoff": "checkpoint/s42-handoff-20261203",
+        "previewSource": "25b01ddb371cc1d6c7890c92821ec8492b8798c8",
+        "previewIndexBlob": "41216efd1bdb1eebe416a327f2cbe7fe782dd667",
+        "productionUnchanged": true
+      },
+      "phase0": {
+        "status": "IN_PROGRESS",
+        "provenance": {
+          "run": 47124719077,
+          "workflowCommit": "a339cf19cc3371805e1dc263da800be4718b8291",
+          "status": "RUN_TRIGGERED",
+          "workflow": ".github/workflows/lab-practical-phase0-provenance.yml",
+          "initialPublicEvidence": "Published S42 card: four-player hanchan, relative action scores, Apache-2.0 weights. Published training_config env pts [6,4,2,0], GRP. ONNX graph and runtime AGPL-derived, pinned Mortal LICENSE blob verified. Exact pinned docs verification pending; distribution compliance not established. Source preview v2 already Tenhou rule profile with rank point display and S42 capture/replay; actual match contract requires audit."
+        },
+        "exitCriteria": "Policy A-F. Reuse previous audit; no private dataset/secret in public workflows. Real iPhone remains untested, prepare measurement, public release gated by device test/licensing. No paid API or production merge."
+      },
+      "next": "Audit provenance run and actual app rule implementation vs pinned training config. Prepare bounded development-only stratified parity/importance audit and iPhone diagnostic, no new basic research. Do not continue the closed semantic pilot or old surrogate phases."
     }
   },
   "previous_runs": [
