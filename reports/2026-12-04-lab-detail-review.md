@@ -1,0 +1,2 @@
+# 2026-12-04 detail action heads
+Added terminal/archived on-demand exact conditional reach and native multi-kan detail evaluations. Original Q and legal mask must reproduce before detail encoding; private event prefix verified; selected branch only gets a personal gap, other branch displays conditional rankings. Never adds detail Q to parent action Q or counts twice. Existing encoder cannot supply native kan, so it is explicitly disabled until candidate integrated. Synthetic actual reach fixture and unit validation added. No product release, no research changes.

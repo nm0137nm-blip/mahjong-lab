@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {detailPlans} from '../../src/practical/detail-review.mjs';
+const round={seat:0,events:[{type:'start_game'},{type:'start_kyoku',tehais:[Array(13).fill('1m'),Array(13).fill('?'),Array(13).fill('?'),Array(13).fill('?')]},{type:'tsumo',actor:0,pai:'5s'}]};
+const row={seat:0,eventCount:3,coreLegal:[0,37,42],chosen:37,chosenDetail:'s5_',legalChoices:{phase:'turn',riichiDiscards:['s5_','z1'],kan:['m1111','p2222']},evaluation:{status:'ok'}};
+test('separate reach and kan plans use the same private prefix; no absolute cross-state comparison',()=>{const before=JSON.stringify(round),p=detailPlans(round,row);assert.deepEqual(p.map(x=>x.legal),[[22,27],[0,10]]);assert.deepEqual(p[0].events.at(-1),{type:'reach',actor:0});assert.equal(p[0].chosen,22);assert.equal(p[1].chosen,null);assert.equal(JSON.stringify(round),before);});
+test('hidden tile and mismatched choice fail closed',()=>{const bad=structuredClone(round);bad.events[1].tehais[1][0]='2m';assert.deepEqual(detailPlans(bad,row),[]);assert.equal(detailPlans(round,{...row,chosenDetail:'m9'})[0].kind,'kan');});

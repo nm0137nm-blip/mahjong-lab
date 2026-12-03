@@ -44,6 +44,7 @@ const assert=require('node:assert/strict');
  assert.ok((await page.locator('#s42ReviewBody').innerText()).includes('ΔQ'));
  const wf=await page.evaluate(()=>MahjongLabWhatifFixture());console.log('REAL_WHATIF='+JSON.stringify(wf));
  assert.deepEqual(wf.scoresBefore,[25000,15000,30000,30000]);assert.deepEqual(wf.scoresAfter,[25000,30000,30000,15000]);assert.ok(Number.isFinite(wf.before.gap)&&Number.isFinite(wf.after.gap));
+ const reach=await page.evaluate(()=>MahjongLabReachFixture());console.log('NATIVE_REACH_REAL='+JSON.stringify(reach));assert.equal(reach.status,'ok');assert.deepEqual(reach.legal,[22,27]);assert.equal(reach.chosen,22);assert.ok(Number.isFinite(reach.gap));
  const kan=await page.evaluate(()=>MahjongLabKanFixture());console.log('NATIVE_KAN_REAL='+JSON.stringify(kan));
  if(process.env.LAB_REQUIRE_NATIVE_KAN==='1')assert.equal(kan.supported,true);
  if(kan.supported){assert.deepEqual(kan.detailLegal,[0,10]);assert.equal(kan.payload.gang,kan.detailBest===0?'m1111':'p2222');}

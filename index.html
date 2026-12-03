@@ -4902,7 +4902,8 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
   const S42_REVIEW_KEY='mahjonglab-s42-reviews-last-v2';
   let recordMode = 'real', statsMode = 1, debugUsed = false;
   let practicalCore=null, practicalSession=null, practicalLog=null;
-  let practicalRound=null,practicalWhatif=null,practicalDrill=null;
+  let practicalRound=null,practicalWhatif=null,practicalDrill=null,practicalDetail=null;
+  import('./src/practical/detail-review.mjs?v=1').then(m=>practicalDetail=m).catch(console.warn);
   import('./src/practical/what-if.mjs?v=3').then(m=>practicalWhatif=m).catch(console.warn);
   import('./src/practical/drill.mjs?v=2').then(m=>practicalDrill=m).catch(console.warn);
   import('./src/practical/match-policy.mjs?v=4').then(m=>{practicalCore=m;refreshPracticalMode();}).catch(e=>{$('cpuSetupStatus').textContent='対局モード初期化失敗';console.error(e);});
@@ -5763,8 +5764,21 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
     target.append(el('p','s42-info','あなた '+s42ActionLabel(v.chosen)+' ／ S42 '+s42ActionLabel(v.recommended)+' ／ 順位 '+v.rank+' ／ ΔQ '+qText(v.gap,5)));
     const t=el('table','s42-data-table'),head=el('tr','');for(const s of ['順位','合法行動','Q値','最良との差'])head.append(el('th','',s));t.append(head);
     for(const a of practicalCore.rankActions(v)){const row=el('tr',a.index===v.chosen?'selected':a.index===v.recommended?'best':'');for(const s of [a.rank,s42ActionLabel(a.index),qText(a.q,5),qText(a.gap,5)])row.append(el('td','',String(s)));t.append(row);}
-    target.append(t,el('p','s42-analysis-note','Q差は同じ局面内のモデル評価差。点棒・確率・重大さではありません。立直牌・複数カン等の詳細は別評価未実装。Vは未取得。乖離の理由は未特定。'));
+    target.append(t,el('p','s42-analysis-note','Q差は同じ局面内のモデル評価差。点棒・確率・重大さではありません。立直牌・複数カンの個別評価は別の条件付き推論です。Vは未取得。乖離の理由は未特定。'));
     if(!source?.complete||(!gameEnded&&!x.archiveLog))return;
+    if(practicalDetail&&source.versions.encoderSha256&&mortalClient?.encoderSha256===source.versions.encoderSha256&&mortalClient?.workerReady){
+      const round=source.rounds[x.practical.round];
+      for(const plan of practicalDetail.detailPlans(round,x.practical)){
+        const btn=el('button','secondary',plan.kind==='reach'?'立直宣言牌の個別Qを実測':'複数カン候補の個別Qを実測'),out=el('div','s42-analysis-note');btn.type='button';
+        const show=d=>{out.replaceChildren();out.append(el('p','','条件付き別推論（'+(d.kind==='reach'?'立直を選択した場合':'カンを選択した場合')+'）。元の行動Qに加算しません。'));
+          for(const a of practicalCore.rankActions(d))out.append(el('p','',d.options[a.index].join(' / ')+'：Q '+qText(a.q,5)+' · 順位 '+a.rank+(a.index===d.recommended?'（S42）':'')+(a.index===d.chosen?'（自分）':'')));
+          if(d.chosen!==null)out.append(el('p','','自分の個別ΔQ '+qText(d.gap,5)));};
+        if(x.practical.details?.[plan.kind])show(x.practical.details[plan.kind]);
+        if(plan.kan&&!mortalClient.encoderKanSupported){btn.disabled=true;out.textContent='ネイティブ複数カン評価用のエンコーダ未導入';}
+        btn.addEventListener('click',async()=>{btn.disabled=true;out.textContent='再推論中';try{const d=await practicalDetail.runDetailReview(mortalClient,round,x.practical,plan.kind);(x.practical.details??={})[plan.kind]=d;show(d);if(!source.synthetic){if(source===practicalLog)savePracticalLog();else if(store.read('mahjonglab-practical-last-match-v1',null)?.matchId===source.matchId&&!store.save('mahjonglab-practical-last-match-v1',source))out.append(el('p','','保存失敗'));}}catch(e){out.textContent='比較不可：'+e.message;}finally{btn.disabled=false;}});
+        target.append(btn,out);
+      }
+    }
     if(practicalWhatif&&source.versions.encoderSha256&&mortalClient?.encoderSha256===source.versions.encoderSha256&&mortalClient?.workerReady){const round=source.rounds[x.practical.round];try{practicalWhatif.scoreSwap(round,x.practical);const btn=el('button','secondary','What-if：他家点数を入れ替えて実測');const out=el('p','s42-analysis-note');btn.type='button';btn.addEventListener('click',async()=>{btn.disabled=true;out.textContent='再推論中';try{const v=await practicalWhatif.runSwap(mortalClient,round,x.practical);out.textContent='点数（MJAI席順） '+v.scoresBefore.join('/')+' → '+v.scoresAfter.join('/')+'。固定行動 '+v.actions.map(s42ActionLabel).join(' 対 ')+' の符号付きQ差 '+qText(v.before.gap,5)+' → '+qText(v.after.gap,5)+'。順位 '+v.before.ranks.join('/')+' → '+v.after.ranks.join('/')+'。他家点数交換の仮想反応であり因果理由・一般法則ではありません。';}catch(e){out.textContent='比較不可：'+e.message;}finally{btn.disabled=false;}});target.append(btn,out);}catch(e){target.append(el('p','s42-analysis-note','What-if対象外：'+e.message));}}
     if(practicalDrill&&!source.synthetic){const btn=el('button','secondary','マイ何切るに追加');btn.type='button';btn.addEventListener('click',()=>{const card=practicalDrill.makeCard(source.matchId,x.practical,x.scene);if(!card)return;const deck=store.read('mahjonglab-practical-drills-v1',[]);if(!deck.some(c=>c.id===card.id)){deck.push(card);if(!store.save('mahjonglab-practical-drills-v1',deck)){btn.textContent='保存失敗';return;}}btn.textContent='追加済み';btn.disabled=true;});target.append(btn);}
   }
@@ -6306,6 +6320,7 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
     const {runSyntheticWhatif}=await import('./tests/practical/what-if-real-fixture.mjs');
     return runSyntheticWhatif(mortalClient);
   };
+  window.MahjongLabReachFixture=async()=>{if(!gameEnded||!practicalLog?.synthetic)throw Error('synthetic completed game required');const {runSyntheticReach}=await import('./tests/practical/what-if-real-fixture.mjs');return runSyntheticReach(mortalClient);};
   window.MahjongLabKanFixture=async()=>{if(!gameEnded||!practicalLog?.synthetic)throw Error('synthetic completed game required');const {runSyntheticKan}=await import('./tests/practical/what-if-real-fixture.mjs');return runSyntheticKan(mortalClient);};
   window.MahjongLabPracticalAudit=()=>({policy:practicalSession,complete:practicalLog?.complete===true,synthetic:practicalLog?.synthetic===true,summary:practicalCore?.summarize(practicalLog?.decisions||[]),rounds:practicalLog?.rounds.length??0,errors:practicalLog?.decisions.reduce((a,d)=>(a[d.evaluation.status]=(a[d.evaluation.status]||0)+1,a),{})});
   window.MahjongLabReferenceAudit=()=>({
