@@ -1,0 +1,73 @@
+name: LAB practical Phase 0 provenance and rule audit
+on:
+  push:
+    branches: ['product/lab-practical-phase0-20261203']
+    paths: ['.github/workflows/lab-practical-phase0-provenance.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  provenance:
+    if: github.repository == 'nm0137nm-blip/mahjong-lab' && github.event.repository.private == false && github.ref == 'refs/heads/product/lab-practical-phase0-20261203'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Retrieve public model documentation from exact inference revision
+        run: |
+          mkdir -p /tmp/lab-phase0
+          for f in README.md training_config.json model-identity.json LICENSE NOTICE; do
+            curl -fsSL --retry 1 --max-time 45 "https://huggingface.co/haor/Mortal-S42/resolve/524981f21a929e3c3b269f65af79b84163bd02ca/$f" -o "/tmp/lab-phase0/$f" || rm -f "/tmp/lab-phase0/$f"
+          done
+          git fetch --no-tags --depth=1 origin 25b01ddb371cc1d6c7890c92821ec8492b8798c8
+          git show 25b01ddb371cc1d6c7890c92821ec8492b8798c8:index.html > /tmp/lab-phase0/preview-index.html
+          test "$(git hash-object /tmp/lab-phase0/preview-index.html)" = 41216efd1bdb1eebe416a327f2cbe7fe782dd667
+          git ls-tree -r --name-only 25b01ddb371cc1d6c7890c92821ec8492b8798c8 > /tmp/lab-phase0/preview-files.txt
+          git clone --depth=1 https://github.com/Equim-chan/Mortal.git /tmp/lab-phase0/mortal
+          git -C /tmp/lab-phase0/mortal fetch --depth=1 origin 0cff2b52982be5b1163aa9a62fb01f03ce91e0d2
+          git -C /tmp/lab-phase0/mortal checkout --detach 0cff2b52982be5b1163aa9a62fb01f03ce91e0d2
+          test "$(git -C /tmp/lab-phase0/mortal hash-object LICENSE)" = 0ad25db4bd1d86c452db3f9602ccdbe172438f52
+      - name: Record provenance, reward and rule evidence without claiming release compliance
+        run: |
+          python - <<'PY'
+          import json, hashlib, re
+          from pathlib import Path
+          p=Path('/tmp/lab-phase0')
+          files={}
+          for name in ('README.md','training_config.json','model-identity.json','LICENSE','NOTICE'):
+              f=p/name
+              files[name]={'available':f.exists(),'sha256':hashlib.sha256(f.read_bytes()).hexdigest() if f.exists() else None}
+          config=json.loads((p/'training_config.json').read_text()) if files['training_config.json']['available'] else {}
+          found=[]
+          def scan(x,path=''):
+              if isinstance(x,dict):
+                  for k,v in x.items():
+                      q=path+'/'+k
+                      if k in ('pts','gamma','training_reward_model'):found.append({'path':q,'value':v})
+                      scan(v,q)
+              elif isinstance(x,list):
+                  for i,v in enumerate(x):scan(v,path+'/'+str(i))
+          scan(config)
+          readme=(p/'README.md').read_text() if files['README.md']['available'] else ''
+          identity=json.loads((p/'model-identity.json').read_text()) if files['model-identity.json']['available'] else None
+          code=(p/'preview-index.html').read_text()
+          lines=code.splitlines()
+          keys=['RULE_PROFILE','function tenhouRankPt','matchProfile','function captureS42Scene','function renderS42QDetails','function renderS42Replay','mortalOpinion','function initMortalClient','jushu','hanchan']
+          hits={}
+          for k in keys:
+              ix=[i for i,l in enumerate(lines) if k in l]
+              hits[k]=[{'line':i+1,'text':lines[i][:400]} for i in ix[:8]]
+          paths=(p/'preview-files.txt').read_text().splitlines()
+          license_paths=[v for v in paths if re.search(r'(^|/)(license|notice|copying|third.party)',v,re.I)]
+          runtime_paths=[v for v in paths if re.search(r'(mortal|onnx|libriichi|wasm)',v,re.I) and not v.startswith(('reports/','tests/'))]
+          result={'status':'EVIDENCE_COLLECTED_NOT_RELEASE_GATE','model_revision':'524981f21a929e3c3b269f65af79b84163bd02ca','model_documents':files,'training_reward_fields':found,'identity':identity,'hanchan_documented':bool(re.search(r'trained for four-player hanchan',readme,re.I)),'model_card_evidence':[l[:500] for l in readme.splitlines() if re.search(r'hanchan|license|probabilit|rule variant',l,re.I)][:18],'mortal_license_blob':'0ad25db4bd1d86c452db3f9602ccdbe172438f52','preview_source':'25b01ddb371cc1d6c7890c92821ec8492b8798c8','preview_index_blob':'41216efd1bdb1eebe416a327f2cbe7fe782dd667','preview_evidence':hits,'license_paths':license_paths,'runtime_paths':runtime_paths[:150],'limits':'Static provenance only; not full rules parity, licensing compliance, or device performance. Unknown/missing docs remain open; no production change.'}
+          Path('lab-practical-phase0-provenance.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
+          print('LAB_PHASE0_PROVENANCE '+json.dumps({k:result[k] for k in ('status','model_documents','training_reward_fields','hanchan_documented','identity','license_paths')},ensure_ascii=False),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lab-practical-phase0-provenance
+          path: lab-practical-phase0-provenance.json
+          retention-days: 30
