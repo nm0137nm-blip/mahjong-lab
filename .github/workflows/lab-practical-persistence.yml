@@ -1,0 +1,31 @@
+name: LAB practical persisted decision review
+on:
+  push:
+    branches: ['product/lab-practical-phase1-20261204']
+    paths: ['.github/workflows/lab-practical-persistence.yml','tests/practical/ui-persistence.cjs','tests/practical/device-diagnostics.html','src/practical/diagnostics.mjs']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  persisted-review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verified model and browser tools
+        run: |
+          curl --fail --location --retry 2 --silent --show-error --max-time 160 'https://huggingface.co/xzhe121/Mortal-S42-onnx/resolve/main/model.onnx' -o /tmp/lab-model.onnx
+          echo '30381bf21389e2d25d3edf48fed11bf772336ef3daeee67d1bdae7fb9dd30cb4  /tmp/lab-model.onnx' | sha256sum --check
+          npm install --prefix /tmp/probe --ignore-scripts --no-audit --no-fund playwright-core@1.57.0
+      - name: Normal UI to archived review and drill
+        run: |
+          set -euo pipefail
+          python3 -m http.server 8788 --bind 127.0.0.1 >/tmp/lab-http.log 2>&1 &
+          SERVER=$!
+          trap 'kill "$SERVER" || true' EXIT
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8788/index.html -o /dev/null && break; sleep 1; done
+          curl -fsS http://127.0.0.1:8788/index.html -o /dev/null
+          node --test tests/practical/diagnostics.test.mjs
+          node tests/practical/ui-persistence.cjs

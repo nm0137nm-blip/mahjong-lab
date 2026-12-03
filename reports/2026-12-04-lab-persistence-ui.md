@@ -1,0 +1,2 @@
+# Phase 2–4 normal UI persistence check
+Preserve parallel a0a0c21 WebKit/offline workflow; add independent ordinary UI-driven isolated free match and actual local record/reload/archived review/drill/cohort verification. No debug flag bypass, no external test data, no formal score. Temporary context is closed and not reused. Port Phase0 diagnostics and unit tests into product home, fictional-fixture scope only. Pending new CI, not a release.
