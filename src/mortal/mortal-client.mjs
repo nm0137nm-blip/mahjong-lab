@@ -64,8 +64,8 @@ async function putStored(bytes){
   });}finally{db.close();}
 }
 export class MortalClient {
-  constructor({onStatus=()=>{},onOpinion=()=>{}}={}){
-    this.onStatus=onStatus;this.onOpinion=onOpinion;
+  constructor({onStatus=()=>{},onOpinion=()=>{},onVisibleEvents=()=>{}}={}){
+    this.onStatus=onStatus;this.onOpinion=onOpinion;this.onVisibleEvents=onVisibleEvents;
     this.bridge=new MortalMjaiBridge();this.wasm=null;this.state=0;
     this.worker=null;this.workerReady=false;this.pending=new Map();
     this.serial=0;this.decision=0;this.current=null;this.currentPhase=null;this.lastEligiblePhase=null;
@@ -85,7 +85,11 @@ export class MortalClient {
   _feed(packet){
     if(this.broken)return;
     try{
+      if(packet.qipai&&(!Array.isArray(packet.qipai.shoupai)||packet.qipai.shoupai.length!==4||packet.qipai.shoupai.filter(x=>typeof x==='string'&&x.length>0).length!==1||packet.qipai.shoupai.some(x=>typeof x!=='string')))throw Error('private hand contract');
+      const draw=packet.zimo||packet.gangzimo;
+      if(draw&&this.bridge.round&&this.bridge.actor(draw.l)!==this.bridge.seat&&draw.p!=='')throw Error('private draw contract');
       const {events,reset,seat}=this.bridge.receive(packet);
+      this.onVisibleEvents({events,reset,seat});
       if(reset){
         if(this.state)this.wasm.drop_state(this.state);
         this.state=this.wasm.new_state(seat);
@@ -234,7 +238,7 @@ export class MortalClient {
         if(!legal[best])return;
         const opinion={id:info.decision,best,label:labelAction(best),tile:actionToMajiangTile(best),
           qBest:Number(q[best]),elapsed,source:'Mortal-S42',
-          qLegal:q.map((v,i)=>legal[i]&&Number.isFinite(Number(v))?Number(v):null)};
+          qLegal:q.map((v,i)=>legal[i]&&Number.isFinite(v)?v:null)};
         this.current=opinion;this.onOpinion(opinion);
       }
     };
