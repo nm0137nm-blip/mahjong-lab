@@ -1,0 +1,19 @@
+{
+  "run": 47057717200,
+  "job": 144085172835,
+  "artifact": {
+    "id": 15695827333,
+    "bytes": 147223,
+    "sha256": "6dd7c821255d0d3906cc486c17ba14e69d30fcbba400bfe9ae3685cd82b830c5"
+  },
+  "source": "live job log and artifact metadata; archive not independently downloaded",
+  "audit": {
+    "decisions": 101,
+    "scalar_checks": 3475208,
+    "mask_checks": 4646,
+    "max_error": 0,
+    "nonzero_channels": 125,
+    "zero_only_channels": 887
+  },
+  "limits": "101 early-turn synthetic cases. All observation cells/mask bits matched, but only 125 channels ever nonzero; 887 zero-only. Raw event ledger bounded to start_kyoku/tsumo/dahai."
+}
