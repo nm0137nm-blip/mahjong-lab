@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "User priority: walk backward from actual single-state Q through original computation to known input. Prior legal factorial 32/32 exact but auxiliary. Public single-state algebraic trace run 47045411540 in progress; audit all layer offset conservation and distinguish observed-gate conditional decomposition from semantic/causal attribution. No user action, no paid overage or sealed/QA access.",
+    "next": "Direct Q-to-input single-state trace PASS 48/48 on 16 scenes, max closure 6.66e-15; conditional on observed gates. Public full gate computation trace 47046024752 running to explicitly follow gate-producing paths and compare local multiplication rules. No user action, no paid overage or sealed/QA access.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -9188,7 +9188,7 @@
                 }
               },
               "internalRepresentation20261203": {
-                "status": "DIRECT_SINGLE_STATE_ALGEBRAIC_BACKWARD_TRACE_RUNNING",
+                "status": "SINGLE_STATE_BACKWARD_EXACT_PASS_FULL_GATE_TRACE_RUNNING",
                 "userDirection": "2026-12-03 JST user explicitly prioritizes decomposing Mortal Q into interpretable mahjong variables via the actual pretrained internal representation. Do not develop an original strong AI as the primary goal. Retain direct absolute-Q regressions only as comparison.",
                 "source": {
                   "upstream": "Equim-chan/Mortal",
@@ -9877,14 +9877,41 @@
                 },
                 "userDirection20261203Direct": "User explicitly emphasizes known input and output and asks to walk backward through the actual network from Q to input. Main research is exact single-state algebraic trace, not perturbation, not regression, not surrogate, not numerical path integral. Preserve semantic limitations of each operator decomposition.",
                 "singleStateBackward20261203": {
-                  "status": "PUBLIC_FICTIONAL_WORKFLOW_RUNNING",
+                  "status": "EXACT_CONDITIONAL_ALGEBRA_PASS",
                   "run": 47045411540,
                   "script": "tests/mortal/s42-backward-single.py",
                   "scriptCommit": "bcf5043064ed8704e88cfbc51ea9c1a6e9028e08",
                   "workflow": ".github/workflows/s42-backward-single.yml",
                   "workflowCommit": "b6c2dec68bf9e431cb9a9efe44e1104b1cfdbdf4",
                   "design": "Trace V, top Q, and top-two gap at a single actual input. Actual forward gates Mish=x*tanh(softplus(x)) and channel attention carrier*gate, input-conditioned affine representation; explicit local affine offsets obtained by zero carrier under observed gates, no synthetic reference state or residual allocation. Reverse coefficients through all 48 operator cuts with double arithmetic; enforce local/global conservation and original float Q parity. Retain 1012 source-mapped input sums, layer offsets and head bias. Deterministic 12 initial-round fixtures plus other existing fixtures; 100 replay parity. Gate calculation dependence not attributed separately under carrier convention, coefficients vary per input, not unique semantic or causal explanation.",
-                  "next": "Audit exact conservation, all layer and input sums, cancellation magnitudes, gate-path convention. If passes investigate explicitly gate-producing computation and alternate interaction allocation without misrepresenting semantics. Then bounded private actual decision validation only with quota/approval. No new surrogate or perturbation as primary."
+                  "next": "Audit exact conservation, all layer and input sums, cancellation magnitudes, gate-path convention. If passes investigate explicitly gate-producing computation and alternate interaction allocation without misrepresenting semantics. Then bounded private actual decision validation only with quota/approval. No new surrogate or perturbation as primary.",
+                  "job": 144043854698,
+                  "artifact": {
+                    "id": 15690238792,
+                    "bytes": 123489,
+                    "sha256": "da6f9c920da555181bbb00f2512bd7c6f1ae5e9f5f1485c9934fa2eeab094358"
+                  },
+                  "report": "reports/2026-12-03-s42-backward-single-audit.json",
+                  "reportCommit": "e08c3f9f94b8450e66eb9faf8014181ca043641b",
+                  "result": {
+                    "scenes": 16,
+                    "targets": 48,
+                    "maxClosure": 6.661338147750939e-15,
+                    "maxLayerError": 3.1086244689504383e-15,
+                    "maxGroupSumError": 8.881784197001252e-16,
+                    "maxDoubleCutError": 2.1316282072803006e-14
+                  },
+                  "audit": "Live aggregate log independently audited; full channel/layer artifact bytes not independently retrieved. All targets numerically exact for observed-gate carrier convention. No claim of unique semantics or causal importance."
+                },
+                "fullGateTrace20261203": {
+                  "status": "PUBLIC_FICTIONAL_WORKFLOW_RUNNING",
+                  "run": 47046024752,
+                  "script": "tests/mortal/s42-gate-trace.py",
+                  "scriptCommit": "046d4a6a1cf7187e3037d73ad532f7e8f562def6",
+                  "workflow": ".github/workflows/s42-gate-trace.yml",
+                  "workflowCommit": "e0007f9dd2c0c3f48fa53b41925571aaf513d221",
+                  "design": "Continue user-directed actual single-state reverse computation into gate-generating paths: Mish softplus/tanh, 40 attention sigmoid gates, both mean/max pooling branches and both shared MLP evaluations. Observed scalar secants and explicit offsets; product carrier shares 1,.75,.5 are deliberate allocation conventions, not learned parameters or causal facts. Compare carrier-only against previous exact trace and all variants for conservation, group stability and offsets. 16 fictional inputs, 144 variant targets expected. No input perturbation, numerical integration or surrogate.",
+                  "next": "Audit actual gate graph counts, conservation and convention dependence. Quantify what is exact and what depends on chosen rule; pursue structural expressions and stable semantics, not forced unique causal importance. No private scale until validated and quota/approval confirmed."
                 }
               }
             }
