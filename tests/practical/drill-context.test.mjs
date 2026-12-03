@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {makeCard,dueCards} from '../../src/practical/drill.mjs';
+test('drill preserves the public decision context and drops unknown old schema',()=>{
+ const row={sequence:0,legalChoices:{phase:'reaction',from:1,tile:'p3'},coreLegal:[38,45],evaluation:{status:'ok',q:Array(46).fill(null),recommended:38}};
+ const scene={hand:['m1'],drawn:null,ownWind:'東',ownSeat:0,activeSeat:1,latestDiscard:{seat:1,tile:'p3_'},rivers:[{name:'A',wind:'東',tiles:['p3'],discards:[{tile:'p3',tsumogiri:true,riichi:false,called:false}],melds:[],riichi:false}],dora:['s9'],scores:[{name:'A',wind:'東',points:25000,rank:1}],round:'東1',honba:0,kyotaku:0,remaining:50,selfMelds:[],opponentHand:['secret']};
+ const card=makeCard('m',row,scene,0);assert.equal(card.choices.tile,'p3');assert.equal(card.rivers[0].discards[0].tsumogiri,true);assert.equal(card.ownWind,'東');assert.equal(card.opponentHand,undefined);assert.equal(dueCards([card,{due:0}],0).length,1);
+});

@@ -16,7 +16,7 @@ export function scoreSwap(round,record){
 }
 export function compareSwap(spec,baseline,changed,logged){
  const ids=spec.legal.slice().sort((a,b)=>a-b),valid=r=>Array.isArray(r.legal)&&r.legal.length===46&&Array.isArray(r.q)&&r.q.length===46&&JSON.stringify(r.legal.flatMap((v,i)=>v?[i]:[]))===JSON.stringify(ids)&&ids.every(i=>Number.isFinite(r.q[i]));
- if(!valid(baseline)||!valid(changed)||!ids.every(i=>Math.abs(baseline.q[i]-logged.q[i])<=1e-4))throw Error('合法マスク又は元Qの再現不一致');
+ if(!valid(baseline)||!valid(changed)||!ids.every(i=>Number.isFinite(logged.q[i])&&Math.abs(baseline.q[i]-logged.q[i])<=1e-4))throw Error('合法マスク又は元Qの再現不一致');
  const [a,b]=spec.actions,calc=r=>({gap:r.q[a]-r.q[b],ranks:[a,b].map(i=>1+ids.filter(j=>r.q[j]>r.q[i]).length)});
  return {before:calc(baseline),after:calc(changed),swapped:spec.swapped};
 }

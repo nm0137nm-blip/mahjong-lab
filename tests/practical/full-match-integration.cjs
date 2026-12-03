@@ -42,6 +42,8 @@ const assert=require('node:assert/strict');
  await page.locator('#allReviewBtn').click();
  await page.locator('#s42ReviewOverlay:not(.hidden)').waitFor();
  assert.ok((await page.locator('#s42ReviewBody').innerText()).includes('ΔQ'));
+ const wf=await page.evaluate(()=>MahjongLabWhatifFixture());console.log('REAL_WHATIF='+JSON.stringify(wf));
+ assert.deepEqual(wf.scoresBefore,[25000,15000,30000,30000]);assert.deepEqual(wf.scoresAfter,[25000,30000,30000,15000]);assert.ok(Number.isFinite(wf.before.gap)&&Number.isFinite(wf.after.gap));
  assert.deepEqual(errors,[]);assert.deepEqual(origins,[]);
  }finally{await browser.close();}
 })().catch(e=>{console.error(e.stack||e);process.exit(1)});

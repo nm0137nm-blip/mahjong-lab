@@ -18,7 +18,7 @@ export function validatedDecision({coreLegal,op,chosen}) {
  return {status:'ok',mask,q:op.qLegal.slice(),v:null,chosen,recommended:op.best,gap:bestQ-chosenQ,rank:1+coreLegal.filter(i=>op.qLegal[i]>chosenQ).length};
 }
 
-export const VERSIONS=Object.freeze({app:'practical-dev-2',rules:'tenhou-target-4p-red-v1-unverified',reward:'S42-rank-6-4-2-0-GRP',modelSha256:'30381bf21389e2d25d3edf48fed11bf772336ef3daeee67d1bdae7fb9dd30cb4',encoder:'libriichi-v4-preview-25b01ddb',encoderSha256:null});
+export const VERSIONS=Object.freeze({app:'practical-dev-3',rules:'tenhou-target-4p-red-v1-unverified',reward:'S42-rank-6-4-2-0-GRP',modelSha256:'30381bf21389e2d25d3edf48fed11bf772336ef3daeee67d1bdae7fb9dd30cb4',encoder:'libriichi-v4-preview-25b01ddb',encoderSha256:null});
 export function rankActions(v){if(v?.status!=='ok')return [];return v.q.flatMap((q,index)=>Number.isFinite(q)?[{index,q,gap:v.q[v.recommended]-q,rank:1+v.q.filter(a=>Number.isFinite(a)&&a>q).length}]:[]).sort((a,b)=>a.rank-b.rank||a.index-b.index);}
 export function priorityDecisions(rows){const seen=new Set();return rows.filter(x=>x.evaluation?.status==='ok'&&x.coreLegal.length>1).sort((a,b)=>b.evaluation.gap-a.evaluation.gap||a.sequence-b.sequence).filter(x=>{const k=x.round+':'+x.eventCount;if(seen.has(k))return false;seen.add(k);return true;}).slice(0,5);}
 export function summarize(rows){const byType={};let valid=0;for(const row of rows){const v=byType[row.type]??={total:0,valid:0,sum:0,agree:0,mean:null};v.total++;if(row.evaluation?.status!=='ok'||row.coreLegal.length<2)continue;valid++;v.valid++;v.sum+=row.evaluation.gap;v.agree+=Number(row.evaluation.chosen===row.evaluation.recommended);v.mean=v.sum/v.valid;}return {total:rows.length,valid,byType};}

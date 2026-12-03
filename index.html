@@ -4903,9 +4903,9 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
   let recordMode = 'real', statsMode = 1, debugUsed = false;
   let practicalCore=null, practicalSession=null, practicalLog=null;
   let practicalRound=null,practicalWhatif=null,practicalDrill=null;
-  import('./src/practical/what-if.mjs?v=1').then(m=>practicalWhatif=m).catch(console.warn);
-  import('./src/practical/drill.mjs?v=1').then(m=>practicalDrill=m).catch(console.warn);
-  import('./src/practical/match-policy.mjs?v=2').then(m=>{practicalCore=m;refreshPracticalMode();}).catch(e=>{$('cpuSetupStatus').textContent='対局モード初期化失敗';console.error(e);});
+  import('./src/practical/what-if.mjs?v=2').then(m=>practicalWhatif=m).catch(console.warn);
+  import('./src/practical/drill.mjs?v=2').then(m=>practicalDrill=m).catch(console.warn);
+  import('./src/practical/match-policy.mjs?v=3').then(m=>{practicalCore=m;refreshPracticalMode();}).catch(e=>{$('cpuSetupStatus').textContent='対局モード初期化失敗';console.error(e);});
   function refreshPracticalMode(){const selected=document.querySelector('input[name="recordMode"]:checked')?.value||'real';const free=selected==='free';for(const node of document.querySelectorAll('input[name="length"]')){node.disabled=!free;if(!free)node.checked=node.value==='2';} $('practicalCoachSettings').hidden=selected!=='coach';}
   function coachPre(){return practicalSession?.preHint===true;}
   function coachPost(){return practicalSession?.postReview===true;}
@@ -5724,10 +5724,10 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
       return;
     }
     target.append(el('p','s42-analysis-note','自分の打牌・S42の打牌・牌効率上位の候補について、向聴数を改善する牌と推定残枚数を表示します。安全度・手役・順位判断は牌効率に含まれません。'));
-    const rows=x.candidates||lastCandidateInfo||[];
+    const rows=(x.candidates||[]).filter(v=>Number.isFinite(v.shanten)&&Number.isFinite(v.ukeire));
     const sameTile=(v,p)=>v&&p&&v.p.slice(0,2)===p.slice(0,2);
     const own=rows.find(v=>v.p===x.discard)||rows.find(v=>sameTile(v,x.discard));
-    const ai=x.s42Review&&x.mortalOpinion?.tile?rows.find(v=>sameTile(v,x.mortalOpinion.tile)):null;
+    const ai=x.practical?.evaluation.status==='ok'&&x.mortalOpinion?.tile?rows.find(v=>sameTile(v,x.mortalOpinion.tile)):null;
     const ranked=rows.slice().sort((a,b)=>a.shanten-b.shanten||b.ukeire-a.ukeire);
     const viewed=[],seen=new Set();
     function put(v,label){
@@ -5739,9 +5739,9 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
     }
     put(own,'あなたの選択');
     if(ai)put(ai,'S42の選択');
-    if(x.mortalOpinion&&!x.mortalOpinion.tile){
+    if(x.practical?.evaluation.status==='ok'&&x.mortalOpinion&&!x.mortalOpinion.tile){
       target.append(el('p','s42-info','S42の推奨は「'+x.mortalOpinion.label+'」です。リーチ等は切り牌とは別の行動なので、S42の受け入れ欄は作りません。'));
-    }else if(x.mortalOpinion?.tile&&!ai){
+    }else if(x.practical?.evaluation.status==='ok'&&x.mortalOpinion?.tile&&!ai){
       target.append(el('p','s42-analysis-note','S42の切り牌は、打牌前に記録した候補から特定できませんでした。受け入れ枚数は推測して補いません。'));
     }
     const efficiencySeen=new Set();
@@ -6146,7 +6146,7 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
 
   function showEnd(paipu) {
     $('resultOverlay').classList.add('hidden');
-    $('endTitle').textContent=`${paipu.rank[0]}着 · ${fmt(paipu.defen[0])}点 · ${signedPt(tenhouRankPt(matchProfile.room,matchProfile.dan,Number(mode),paipu.rank[0]))}`;
+    $('endTitle').textContent=`${paipu.rank[0]}着 · ${fmt(paipu.defen[0])}点`;
     const rows=paipu.defen.map((score,id)=>({id,score,rank:paipu.rank[id]})).sort((a,b)=>a.rank-b.rank);
     $('endScores').replaceChildren();
     for(const x of rows) {
@@ -6184,10 +6184,11 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
     if(!practicalDrill){area.textContent='準備中';return;}
     const deck=store.read('mahjonglab-practical-drills-v1',[]),card=practicalDrill.dueCards(deck)[0];
     if(!card){area.textContent='復習期限の問題なし（登録 '+deck.length+' 件）';return;}
-    area.append(el('h3','','マイ何切る：'+card.round+' '+card.honba+'本場 供託 '+card.kyotaku+'、残り '+card.remaining+'枚'),s42TilesRow(card.hand));
+    area.append(el('h3','','復習：'+card.round+' '+card.honba+'本場 供託 '+card.kyotaku+'、残り '+card.remaining+'枚'),el('p','','自風 '+card.ownWind+' ／ ツモ '+(card.drawn?tileName(card.drawn):'なし')+' ／ '+(card.choices.phase==='reaction'?'他家の打牌・カンへの反応':'自分の手番')),s42TilesRow(card.hand));
+    if(card.choices.phase==='reaction')area.append(el('p','', '対象：'+(card.rivers[card.choices.from]?.name||'他家')+' の '+tileName(card.choices.tile)+'。鳴きの種類を選択してください（個別の赤牌・カン詳細は採点対象外）。'));
     if(card.selfMelds.length)area.append(el('p','','副露 '+card.selfMelds.join(' / ')));
     area.append(el('p','','ドラ表示牌'),s42TilesRow(card.dora),el('p','',card.scores.map(s=>s.name+' '+s.points).join(' / ')));
-    for(const river of card.rivers){area.append(el('p','',river.name+(river.riichi?' リーチ':'')+' 副露 '+river.melds.join(' / ')),s42TilesRow(river.tiles));}
+    for(const river of card.rivers){area.append(el('p','',river.name+' '+river.wind+(river.riichi?' リーチ':'')+' 副露 '+river.melds.join(' / ')),s42TilesRow(river.tiles),el('p','s42-analysis-note',river.discards.map(d=>tileName(d.tile)+(d.tsumogiri?'●':'')+(d.riichi?'立直':'')+(d.called?'（鳴）':'')).join(' ')));}
     const options=el('div','actions'),result=el('p','s42-analysis-note');
     for(const action of card.legal){const btn=el('button','action-btn',s42ActionLabel(action));btn.type='button';btn.addEventListener('click',()=>{const ans=practicalDrill.answerCard(card,action);deck[deck.findIndex(c=>c.id===card.id)]=ans.card;store.save('mahjonglab-practical-drills-v1',deck);for(const node of options.querySelectorAll('button'))node.disabled=true;result.textContent='S42 '+s42ActionLabel(card.recommended)+' ／ ΔQ '+qText(ans.gap,5)+'。次の復習 '+new Date(ans.card.due).toLocaleString('ja-JP')+'。正式成績には含めません。';});options.append(btn);}
     area.append(options,result);
@@ -6290,6 +6291,11 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
   }
   // Facilitate lightweight browser checks without opening a debugging interface.
   if(['localhost','127.0.0.1','::1'].includes(location.hostname)){
+  window.MahjongLabWhatifFixture=async()=>{
+    if(!gameEnded||!practicalLog?.synthetic)throw Error('synthetic completed game required');
+    const {runSyntheticWhatif}=await import('./tests/practical/what-if-real-fixture.mjs');
+    return runSyntheticWhatif(mortalClient);
+  };
   window.MahjongLabPracticalAudit=()=>({policy:practicalSession,complete:practicalLog?.complete===true,synthetic:practicalLog?.synthetic===true,summary:practicalCore?.summarize(practicalLog?.decisions||[]),rounds:practicalLog?.rounds.length??0,errors:practicalLog?.decisions.reduce((a,d)=>(a[d.evaluation.status]=(a[d.evaluation.status]||0)+1,a),{})});
   window.MahjongLabReferenceAudit=()=>({
     ...mirrorAudit,
