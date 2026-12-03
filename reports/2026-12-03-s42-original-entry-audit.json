@@ -1,0 +1,17 @@
+{
+  "run": 47047630270,
+  "job": 144051247151,
+  "artifact": {
+    "id": 15691141996,
+    "bytes": 137795,
+    "sha256": "2df3e6d7c9c63e207ad58508f5221dcd90cb98aba42168433cb6ad279530f822"
+  },
+  "source": "live job log and artifact metadata; archive not independently downloaded",
+  "audit": {
+    "decisions": 100,
+    "sp_success": 100,
+    "scalar_group_checks": 4100,
+    "max_error": 5.960464477539063e-8
+  },
+  "scope": "100 fictional histories, complete native/WASM parity, selected encoding checks, SP input/output boundary only."
+}
