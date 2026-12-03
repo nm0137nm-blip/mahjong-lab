@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "Synthetic GL refinement pass 30/30 targets, 27 distinct targets; private pilot still partial. Public exact forward Shapley versus gradients workflow 47035750872 in progress. Audit method differences and order interactions before further private compute. No user action at present; no paid overage or sealed/QA access.",
+    "next": "Forward group Shapley exact numerical PASS but attribution convention dependence confirmed (4 material sign reversals); prioritize coherent event-level paired comparisons and explicitly retain interactions/reference gap. Public legal factorial run 47044129906 in progress. No user action; no paid overage, sealed/QA or additional private run without approval.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -9188,7 +9188,7 @@
                 }
               },
               "internalRepresentation20261203": {
-                "status": "SYNTHETIC_CONVERGENCE_PASS_FORWARD_COMPARISON_RUNNING",
+                "status": "FORWARD_NUMERICAL_PASS_METHOD_DEPENDENCE_CONFIRMED_LEGAL_FACTORIAL_RUNNING",
                 "userDirection": "2026-12-03 JST user explicitly prioritizes decomposing Mortal Q into interpretable mahjong variables via the actual pretrained internal representation. Do not develop an original strong AI as the primary goal. Retain direct absolute-Q regressions only as comparison.",
                 "source": {
                   "upstream": "Equim-chan/Mortal",
@@ -9828,14 +9828,42 @@
                   "audit": "Live logs and metadata verified, ZIP bytes not independently fetched. Real development pilot still partial; synthetic pass not real-data pass."
                 },
                 "forwardAttribution20261203": {
-                  "status": "PUBLIC_FICTIONAL_WORKFLOW_RUNNING",
+                  "status": "NUMERICAL_PASS_METHOD_DEPENDENCE_CONFIRMED",
                   "run": 47035750872,
                   "script": "tests/mortal/s42-circuit-forward.py",
                   "scriptCommit": "ea0e6ad279714d176c7b608a73cf6d7ecf5fa135",
                   "workflow": ".github/workflows/s42-circuit-forward.yml",
                   "workflowCommit": "1acea819ed6b9d0a5625b748c6b11be56f624314",
                   "design": "Nine distinct fictional endpoint pairs; enumerate all subsets of changed source-defined groups (up to 10 active groups), exact group Shapley finite differences, marginal min/max by change order, compare to previously converged straight-path integration using identical actions and masks. Separate legal-mask mean shift for absolute Q. Exact completeness does not imply unique or causal explanation; intermediate hybrids may be inconsistent or illegal. No private data or training.",
-                  "next": "Audit forward closure, group-method differences, marginal ranges and computation cost; avoid choosing an attribution method based solely on sum closure. Decide bounded real-data comparison on same 128 frozen pairs only after evidence and approval/quota check. Consider actual event-level legal endpoints and same-state action-gap decomposition, not only inter-turn transitions."
+                  "next": "Audit forward closure, group-method differences, marginal ranges and computation cost; avoid choosing an attribution method based solely on sum closure. Decide bounded real-data comparison on same 128 frozen pairs only after evidence and approval/quota check. Consider actual event-level legal endpoints and same-state action-gap decomposition, not only inter-turn transitions.",
+                  "job": 144011383645,
+                  "artifact": {
+                    "id": 15686270882,
+                    "bytes": 6325,
+                    "sha256": "87a43a0fc952d0d54200a268b2d6c181028b7e0643ae90630a88a2279b25aec6"
+                  },
+                  "report": "reports/2026-12-03-s42-circuit-forward-audit.json",
+                  "reportCommit": "caedb8d6c85bef620c229645edd225793aff5bf0",
+                  "result": {
+                    "pairs": 9,
+                    "targets": 27,
+                    "subsets": 348,
+                    "maxShapleyClosure": 1.3322676295501878e-15,
+                    "maxEndpointDifference": 0.0000012883777424921306,
+                    "maxMethodL1Difference": 0.3936081476205979,
+                    "substantialSignReversals": 4
+                  },
+                  "audit": "Live logs independently aggregated; artifact metadata only, archive bytes not independently verified. Both methods are valid convention-specific decompositions, no unique causal interpretation."
+                },
+                "legalFactorial20261203": {
+                  "status": "PUBLIC_FICTIONAL_WORKFLOW_RUNNING",
+                  "run": 47044129906,
+                  "script": "tests/mortal/s42-legal-factorial.py",
+                  "scriptCommit": "25a046bff233b1aaf2805714fe44f9d8423601cc",
+                  "workflow": ".github/workflows/s42-legal-factorial.yml",
+                  "workflowCommit": "767478f69a0c59d4ce01f41f2a7200558da3515b",
+                  "design": "32 factorial comparisons from 96 coherent synthetic initial-turn event fixtures. Fixed target actual top-two actions, common legal across four corners; retain baseline gap, score effect at East, round effect at equal scores and explicit joint interaction. All native/WASM/ONNX and actual network replay verified; no hybrid tensors, no fitting. Repeated corners and same hand limit independence. Not complete explanation of baseline gap.",
+                  "next": "Audit closure, eligibility, conditional score/round effects and interaction. Seek diverse hand and defense scenarios with physically valid paired edits before real data scale; no independent surrogate, no private run without scope/quota."
                 }
               }
             }
