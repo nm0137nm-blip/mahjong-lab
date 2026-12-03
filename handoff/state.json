@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "User requests individual V/A expansion. Exact all V and A source factorization run 47110431158 triggered. Six existing fictional decisions, 282 raw targets plus legal centered A/Q, preserve gate dependencies and source groups, verify exact closure. No new self-play, paid/private compute or user action.",
+    "next": "All V/A source factorization PASS 282 raw plus 112 legal derived targets, 22 groups, max closure 5.33e-15. Existing artifact detail run 47111560039 triggered. Read-only source tile and opponent-specific terms, verify archive. No new simulation or user action.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -9188,7 +9188,7 @@
                 }
               },
               "internalRepresentation20261203": {
-                "status": "ALL_V_A_SOURCE_FACTORIZATION_RUNNING",
+                "status": "VA_SOURCE_FACTORIZATION_PASS_DETAIL_RUNNING",
                 "userDirection": "2026-12-03 JST user explicitly prioritizes decomposing Mortal Q into interpretable mahjong variables via the actual pretrained internal representation. Do not develop an original strong AI as the primary goal. Retain direct absolute-Q regressions only as comparison.",
                 "source": {
                   "upstream": "Equim-chan/Mortal",
@@ -10418,7 +10418,7 @@
                   "audit": "All 1095 prehead nodes covered through actual coefficient and gate expression paths, exact closure 4.44e-16. 4s seen twice, 7s seen once, upper seat discarded 4s on its fourth discard, neither open opponent discarded either. Seven differing tile-column channels. Safety is plausible, not proven; no explicit opponent risk probability input. Prior integrated archive and original weights verified; new artifact metadata only."
                 },
                 "vaSource20261203": {
-                  "status": "PUBLIC_EXISTING_TRACE_WORKFLOW_TRIGGERED",
+                  "status": "ALL_V_A_EXACT_PASS",
                   "run": 47110431158,
                   "script": "tests/mortal/s42-va-source.py",
                   "scriptCommit": "dff26c5df225335b1fa63e628c84165d66241656",
@@ -10426,7 +10426,35 @@
                   "workflowCommit": "de46be67aaada396d1d6cb5bc7b041a952a00659",
                   "userDirection": "User explicitly requested expansion of V and A individually through the already known original computation to source information, with interactions retained. No new explanatory model.",
                   "design": "Reuse six existing fictional decisions from integrated artifact 15706566991, original checkpoint and pinned native observable encoder. Replay observable event histories and compare actual stored graph outputs, first case all stored tensor values. Backward factor every original head row V+46 raw A using actual checkpoint operators, coefficients C(X), gate-dependent offsets O(X), head bias; preserve all original gate-expression nodes, and independently close every raw output and legal centered A/Q. Aggregate input terms by original semantic registry with explicit splits for scores/rank, round, winds, honba, kyotaku, remaining wall, shanten, waits and own riichi. Save full coefficients and graph/offset references. Group terms are exact conditional algebra, not unique causal shares or population explained variance; interactions are not allocated. No new games, paid/private data, production changes. Unverified until run.",
-                  "next": "Audit logs/artifacts and exact closure. Present first case V/A4s/A7s and gap by actual source group, keep gate-dependent offset and bias separate, distinguish direct conditional accounting from independent causal influence. Verify errors before proceeding, use existing audit results not invent new regressions."
+                  "next": "Audit logs/artifacts and exact closure. Present first case V/A4s/A7s and gap by actual source group, keep gate-dependent offset and bias separate, distinguish direct conditional accounting from independent causal influence. Verify errors before proceeding, use existing audit results not invent new regressions.",
+                  "job": 144267446306,
+                  "artifact": {
+                    "id": 15722830260,
+                    "bytes": 74942722,
+                    "sha256": "b5f53c2f4a1129ea3dc81980cc0dae625912cb97d211976d3454af5891b83962"
+                  },
+                  "report": "reports/2026-12-03-s42-va-source-audit.json",
+                  "reportCommit": "097ba01cafa9d45c816a10234cffefd8712463b2",
+                  "result": {
+                    "cases": 6,
+                    "rawTargets": 282,
+                    "derivedLegalTargets": 112,
+                    "groups": 22,
+                    "maxClosure": 5.329070518200751e-15,
+                    "maxLocalError": 3.552713678800501e-15,
+                    "maxForwardError": 2.6645352591003757e-15
+                  },
+                  "limits": "Same fictional round, six cases. Conditional group terms not unique causal shares; offsets/gates input-dependent. Actual legal A/Q verified. Output archive metadata verified, not yet bytes."
+                },
+                "vaDetail20261203": {
+                  "status": "PUBLIC_READ_ONLY_WORKFLOW_TRIGGERED",
+                  "run": 47111560039,
+                  "script": "tests/mortal/s42-va-detail.py",
+                  "scriptCommit": "175abe069754828898e23d91bb969b64d196d26d",
+                  "workflow": ".github/workflows/s42-va-detail.yml",
+                  "workflowCommit": "03a3f55ae5ae000ca50d26e4ef5447e821e4221b",
+                  "design": "Read existing 75MB public fictional V/A artifact, verify SHA and all group terms independently from stored coefficients. Split river by opponent and visible counts by tile; expose channel/cell input values, coefficients and actual gap terms. No new model, allocation, simulation, private/paid data. Still conditional accounting, not causal or universal. Untested until run.",
+                  "next": "Audit result; report concrete source detail in plain Japanese, avoid inferring independent risk probability. Preserve original formula. Do not expand large private computation merely for numerical closure."
                 }
               }
             }
