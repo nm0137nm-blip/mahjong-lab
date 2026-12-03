@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "Direct Q-to-input single-state trace PASS 48/48 on 16 scenes, max closure 6.66e-15; conditional on observed gates. Public full gate computation trace 47046024752 running to explicitly follow gate-producing paths and compare local multiplication rules. No user action, no paid overage or sealed/QA access.",
+    "next": "Full gate arithmetic PASS 144/144; analyst multiplication allocation is nonunique (49 sign reversals >.005, max group L1 difference 13.62). Preserve actual products and dependency graph instead of arbitrarily allocating. Public exact operator graph run 47046705596 queued; audit output. No user action or new paid/private compute.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -9188,7 +9188,7 @@
                 }
               },
               "internalRepresentation20261203": {
-                "status": "SINGLE_STATE_BACKWARD_EXACT_PASS_FULL_GATE_TRACE_RUNNING",
+                "status": "FULL_GATE_NUMERICAL_PASS_ALLOCATION_NONUNIQUE_EXACT_GRAPH_RUNNING",
                 "userDirection": "2026-12-03 JST user explicitly prioritizes decomposing Mortal Q into interpretable mahjong variables via the actual pretrained internal representation. Do not develop an original strong AI as the primary goal. Retain direct absolute-Q regressions only as comparison.",
                 "source": {
                   "upstream": "Equim-chan/Mortal",
@@ -9904,14 +9904,43 @@
                   "audit": "Live aggregate log independently audited; full channel/layer artifact bytes not independently retrieved. All targets numerically exact for observed-gate carrier convention. No claim of unique semantics or causal importance."
                 },
                 "fullGateTrace20261203": {
-                  "status": "PUBLIC_FICTIONAL_WORKFLOW_RUNNING",
+                  "status": "NUMERICAL_PASS_ALLOCATION_NONUNIQUE",
                   "run": 47046024752,
                   "script": "tests/mortal/s42-gate-trace.py",
                   "scriptCommit": "046d4a6a1cf7187e3037d73ad532f7e8f562def6",
                   "workflow": ".github/workflows/s42-gate-trace.yml",
                   "workflowCommit": "e0007f9dd2c0c3f48fa53b41925571aaf513d221",
                   "design": "Continue user-directed actual single-state reverse computation into gate-generating paths: Mish softplus/tanh, 40 attention sigmoid gates, both mean/max pooling branches and both shared MLP evaluations. Observed scalar secants and explicit offsets; product carrier shares 1,.75,.5 are deliberate allocation conventions, not learned parameters or causal facts. Compare carrier-only against previous exact trace and all variants for conservation, group stability and offsets. 16 fictional inputs, 144 variant targets expected. No input perturbation, numerical integration or surrogate.",
-                  "next": "Audit actual gate graph counts, conservation and convention dependence. Quantify what is exact and what depends on chosen rule; pursue structural expressions and stable semantics, not forced unique causal importance. No private scale until validated and quota/approval confirmed."
+                  "next": "Audit actual gate graph counts, conservation and convention dependence. Quantify what is exact and what depends on chosen rule; pursue structural expressions and stable semantics, not forced unique causal importance. No private scale until validated and quota/approval confirmed.",
+                  "job": 144045883475,
+                  "artifact": {
+                    "id": 15689319110,
+                    "bytes": 529232,
+                    "sha256": "81f7babb63c8f3614d771540140a01bca123e6e05e06520146b1ec3922b440b0"
+                  },
+                  "report": "reports/2026-12-03-s42-full-gate-trace-audit.json",
+                  "reportCommit": "f891e0b49eaf75a16234c47789877e6aae7ce509",
+                  "result": {
+                    "scenes": 16,
+                    "targets": 144,
+                    "maxClosure": 7.549516567451064e-15,
+                    "maxLayerError": 2.886579864025407e-15,
+                    "maxGroupSumError": 1.7763568394002505e-15,
+                    "maxGroupL1Difference": 13.618760337076074,
+                    "maxCarrierEquivalence": 5.10702591327572e-15,
+                    "signReversalsAbove005": 49
+                  },
+                  "audit": "Live aggregate logs audited, full ZIP bytes not independently fetched. Allocation shares are analyst conventions; same exact output with materially different allocations. Do not present either as the network's intrinsic feature contribution."
+                },
+                "exactOperatorGraph20261203": {
+                  "status": "PUBLIC_FICTIONAL_WORKFLOW_QUEUED",
+                  "run": 47046705596,
+                  "script": "tests/mortal/s42-exact-graph.py",
+                  "scriptCommit": "7863d4af8c077e9ca03a750fabcfe07ec216414a",
+                  "workflow": ".github/workflows/s42-exact-graph.yml",
+                  "workflowCommit": "1d52bef434b83f018ab5320df78756dd4f84e30e",
+                  "design": "Interaction-preserving actual tensor DAG with scalar operand coordinates, original checkpoint parameter keys, all Mish/attention gates, max/mean, residual, masked DQN head. No allocation of products, no perturbation or fitting. 16 synthetic traces, sample 3 scalar cells per operator, compare all original stage tensors and target Q. Export complete observed tensor values and graph metadata for two fictional cases (discard and call); parameter bytes remain referenced to pinned original model. This is exact expression tracing, not proof of unique semantic explanation. After success inspect graph and develop compact faithful explanation, retaining joint expressions. Private validation only within existing scope and quota authorization.",
+                  "next": "Audit graph node reachability and operator counts, scalar formula error, stage parity, artifact metadata and example expression; fix any run faults before scale. No new private computation or user action now."
                 }
               }
             }
