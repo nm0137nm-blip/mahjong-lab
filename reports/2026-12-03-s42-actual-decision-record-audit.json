@@ -1,0 +1,789 @@
+{
+  "run": 47083090324,
+  "job": 144171864678,
+  "artifact": {
+    "id": 15706752697,
+    "bytes": 5158,
+    "sha256": "f5957d9bb5506fe93c1c829a8e8b4867747b4a46d11bafaea1b84c07ecedf1f8"
+  },
+  "source": "Live logs; prior integrated archive SHA256 verified by workflow. New decision record ZIP metadata only.",
+  "audit": {
+    "cases": 6,
+    "artifact_sha_verified": true,
+    "stored_graph_audit": {
+      "checked_nodes": 412,
+      "operator_counts": {
+        "multiply": 203,
+        "mean_last": 40,
+        "max_last": 40,
+        "add": 82,
+        "unsqueeze_last": 40,
+        "flatten": 1,
+        "select": 3,
+        "subtract": 3
+      },
+      "max_error": 1.7763568394002505e-15,
+      "head_formula_error": 8.881784197001252e-16
+    }
+  },
+  "rows": [
+    {
+      "scene": "84173_126031_a.json-0-seat0",
+      "index": 1,
+      "seat": 0,
+      "round": {
+        "wind": "E",
+        "number": 1,
+        "honba": 0,
+        "kyotaku": 0
+      },
+      "relative_scores": [
+        25000,
+        25000,
+        25000,
+        25000
+      ],
+      "rank": 1,
+      "own_turn": 10,
+      "tiles_left": 35,
+      "hand": [
+        "4m",
+        "5m",
+        "6m",
+        "8m",
+        "9m",
+        "9m",
+        "4s",
+        "5s",
+        "6s",
+        "7s",
+        "N",
+        "N",
+        "C",
+        "C"
+      ],
+      "shanten_state": 1,
+      "shanten_current": 1,
+      "dora_indicators": [
+        "3m",
+        "3p"
+      ],
+      "melds": [
+        [],
+        [
+          [
+            "5pr",
+            "5p",
+            "5p",
+            "5p"
+          ]
+        ],
+        [
+          [
+            "8p",
+            "8p",
+            "8p"
+          ],
+          [
+            "7p",
+            "7p",
+            "7p"
+          ]
+        ],
+        []
+      ],
+      "closed_kans": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "riichi": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "furiten": false,
+      "V": -4.915317766187506,
+      "actions": [
+        {
+          "action": "4s",
+          "action_id": 21,
+          "q": 0.2442391565145885,
+          "centered_advantage": 5.1595569227020945,
+          "sp_candidate": {
+            "shanten_down": false,
+            "required": [
+              [
+                "7m",
+                3
+              ],
+              [
+                "9m",
+                2
+              ],
+              [
+                "N",
+                2
+              ],
+              [
+                "C",
+                1
+              ]
+            ],
+            "required_count": 8,
+            "tenpai_probability": 0.602631688117981,
+            "win_probability": 0.0958280861377716,
+            "expected_points": 1168.9161376953125
+          },
+          "raw_advantage": 3.4189506060018884
+        },
+        {
+          "action": "7s",
+          "action_id": 24,
+          "q": -1.0120666028380791,
+          "centered_advantage": 3.9032511633494273,
+          "sp_candidate": {
+            "shanten_down": false,
+            "required": [
+              [
+                "7m",
+                3
+              ],
+              [
+                "9m",
+                2
+              ],
+              [
+                "N",
+                2
+              ],
+              [
+                "C",
+                1
+              ]
+            ],
+            "required_count": 8,
+            "tenpai_probability": 0.602631688117981,
+            "win_probability": 0.0958280861377716,
+            "expected_points": 1168.9161376953125
+          },
+          "raw_advantage": 2.162644846649221
+        }
+      ],
+      "gap": 1.2563057593526676,
+      "graph_node_count": 1105,
+      "note": "SP quantities are actual model inputs, not proven contributions to Q. Q and V are model evaluation units, not points.",
+      "legal_advantage_mean": -1.7406063167002055,
+      "legal_actions": [
+        "4m",
+        "5m",
+        "6m",
+        "8m",
+        "9m",
+        "4s",
+        "5s",
+        "6s",
+        "7s",
+        "N",
+        "C"
+      ],
+      "head_formula": "Q(a)=V+A(a)-mean(A over legal actions)",
+      "gap_formula": "Q(a)-Q(b)=A(a)-A(b)"
+    },
+    {
+      "scene": "84173_126031_a.json-0-seat0",
+      "index": 2,
+      "seat": 0,
+      "round": {
+        "wind": "E",
+        "number": 1,
+        "honba": 0,
+        "kyotaku": 0
+      },
+      "relative_scores": [
+        25000,
+        25000,
+        25000,
+        25000
+      ],
+      "rank": 1,
+      "own_turn": 13,
+      "tiles_left": 23,
+      "hand": [
+        "4m",
+        "5m",
+        "6m",
+        "8m",
+        "9m",
+        "9m",
+        "5s",
+        "6s",
+        "7s",
+        "9s",
+        "N",
+        "N",
+        "C",
+        "C"
+      ],
+      "shanten_state": 1,
+      "shanten_current": 1,
+      "dora_indicators": [
+        "3m",
+        "3p"
+      ],
+      "melds": [
+        [],
+        [
+          [
+            "5pr",
+            "5p",
+            "5p",
+            "5p"
+          ]
+        ],
+        [
+          [
+            "8p",
+            "8p",
+            "8p"
+          ],
+          [
+            "7p",
+            "7p",
+            "7p"
+          ]
+        ],
+        []
+      ],
+      "closed_kans": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "riichi": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "furiten": false,
+      "V": -7.207509238692441,
+      "actions": [
+        {
+          "action": "9s",
+          "action_id": 26,
+          "q": -0.06270696241409768,
+          "centered_advantage": 7.144802276278343,
+          "sp_candidate": {
+            "shanten_down": false,
+            "required": [
+              [
+                "7m",
+                3
+              ],
+              [
+                "9m",
+                2
+              ],
+              [
+                "N",
+                1
+              ],
+              [
+                "C",
+                1
+              ]
+            ],
+            "required_count": 7,
+            "tenpai_probability": 0.4452568590641022,
+            "win_probability": 0.03469756618142128,
+            "expected_points": 447.956298828125
+          }
+        },
+        {
+          "action": "8m",
+          "action_id": 7,
+          "q": -3.947356149603308,
+          "centered_advantage": 3.260153089089133,
+          "sp_candidate": {
+            "shanten_down": false,
+            "required": [
+              [
+                "9m",
+                2
+              ],
+              [
+                "N",
+                1
+              ],
+              [
+                "C",
+                1
+              ]
+            ],
+            "required_count": 4,
+            "tenpai_probability": 0.27975448966026306,
+            "win_probability": 0.022679602727293968,
+            "expected_points": 296.02044677734375
+          }
+        }
+      ],
+      "gap": 3.8846491871892104,
+      "graph_node_count": 1105,
+      "note": "SP quantities are actual model inputs, not proven contributions to Q. Q and V are model evaluation units, not points."
+    },
+    {
+      "scene": "84173_126031_a.json-0-seat0",
+      "index": 3,
+      "seat": 0,
+      "round": {
+        "wind": "E",
+        "number": 1,
+        "honba": 0,
+        "kyotaku": 0
+      },
+      "relative_scores": [
+        25000,
+        25000,
+        25000,
+        25000
+      ],
+      "rank": 1,
+      "own_turn": 16,
+      "tiles_left": 11,
+      "hand": [
+        "4m",
+        "5m",
+        "6m",
+        "8m",
+        "9m",
+        "9m",
+        "5s",
+        "5sr",
+        "6s",
+        "7s",
+        "N",
+        "N",
+        "C",
+        "C"
+      ],
+      "shanten_state": 1,
+      "shanten_current": 1,
+      "dora_indicators": [
+        "3m",
+        "3p"
+      ],
+      "melds": [
+        [],
+        [
+          [
+            "5pr",
+            "5p",
+            "5p",
+            "5p"
+          ]
+        ],
+        [
+          [
+            "8p",
+            "8p",
+            "8p"
+          ],
+          [
+            "7p",
+            "7p",
+            "7p"
+          ]
+        ],
+        []
+      ],
+      "closed_kans": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "riichi": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "furiten": false,
+      "V": -6.5278272946953475,
+      "actions": [
+        {
+          "action": "5s",
+          "action_id": 22,
+          "q": -0.13606250458690505,
+          "centered_advantage": 6.391764790108443,
+          "sp_candidate": {
+            "shanten_down": false,
+            "required": [
+              [
+                "7m",
+                3
+              ],
+              [
+                "9m",
+                2
+              ],
+              [
+                "N",
+                1
+              ]
+            ],
+            "required_count": 6,
+            "tenpai_probability": 0.21552976965904236,
+            "win_probability": 0.002902757842093706,
+            "expected_points": 45.55738067626953
+          }
+        },
+        {
+          "action": "C",
+          "action_id": 33,
+          "q": -3.5425145995797025,
+          "centered_advantage": 2.985312695115645,
+          "sp_candidate": null
+        }
+      ],
+      "gap": 3.4064520949927974,
+      "graph_node_count": 1105,
+      "note": "SP quantities are actual model inputs, not proven contributions to Q. Q and V are model evaluation units, not points."
+    },
+    {
+      "scene": "84173_126031_a.json-0-seat1",
+      "index": 7,
+      "seat": 1,
+      "round": {
+        "wind": "E",
+        "number": 1,
+        "honba": 0,
+        "kyotaku": 0
+      },
+      "relative_scores": [
+        25000,
+        25000,
+        25000,
+        25000
+      ],
+      "rank": 2,
+      "own_turn": 9,
+      "tiles_left": 34,
+      "hand": [
+        "6m",
+        "7m",
+        "8m",
+        "1p",
+        "1p",
+        "5s",
+        "6s",
+        "7s",
+        "7s",
+        "8s",
+        "P"
+      ],
+      "shanten_state": 0,
+      "shanten_current": 0,
+      "dora_indicators": [
+        "3m",
+        "3p"
+      ],
+      "melds": [
+        [
+          [
+            "5pr",
+            "5p",
+            "5p",
+            "5p"
+          ]
+        ],
+        [
+          [
+            "8p",
+            "8p",
+            "8p"
+          ],
+          [
+            "7p",
+            "7p",
+            "7p"
+          ]
+        ],
+        [],
+        []
+      ],
+      "closed_kans": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "riichi": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "furiten": false,
+      "V": -6.145237708812026,
+      "actions": [
+        {
+          "action": "P",
+          "action_id": 31,
+          "q": 0.22681006322969877,
+          "centered_advantage": 6.372047772041725,
+          "sp_candidate": {
+            "shanten_down": false,
+            "required": [
+              [
+                "6s",
+                3
+              ],
+              [
+                "9s",
+                3
+              ]
+            ],
+            "required_count": 6,
+            "tenpai_probability": 1,
+            "win_probability": 0,
+            "expected_points": 0
+          }
+        },
+        {
+          "action": "1p",
+          "action_id": 9,
+          "q": -1.710856997250965,
+          "centered_advantage": 4.434380711561061,
+          "sp_candidate": null
+        }
+      ],
+      "gap": 1.9376670604806638,
+      "graph_node_count": 1105,
+      "note": "SP quantities are actual model inputs, not proven contributions to Q. Q and V are model evaluation units, not points."
+    },
+    {
+      "scene": "84173_126031_a.json-0-seat1",
+      "index": 8,
+      "seat": 1,
+      "round": {
+        "wind": "E",
+        "number": 1,
+        "honba": 0,
+        "kyotaku": 0
+      },
+      "relative_scores": [
+        25000,
+        25000,
+        25000,
+        25000
+      ],
+      "rank": 2,
+      "own_turn": 13,
+      "tiles_left": 18,
+      "hand": [
+        "6m",
+        "7m",
+        "8m",
+        "1p",
+        "1p",
+        "7p",
+        "5s",
+        "6s",
+        "7s",
+        "7s",
+        "8s"
+      ],
+      "shanten_state": 0,
+      "shanten_current": 0,
+      "dora_indicators": [
+        "3m",
+        "3p"
+      ],
+      "melds": [
+        [
+          [
+            "5pr",
+            "5p",
+            "5p",
+            "5p"
+          ]
+        ],
+        [
+          [
+            "8p",
+            "8p",
+            "8p"
+          ],
+          [
+            "7p",
+            "7p",
+            "7p"
+          ]
+        ],
+        [],
+        []
+      ],
+      "closed_kans": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "riichi": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "furiten": true,
+      "V": -6.880789949962016,
+      "actions": [
+        {
+          "action": "7p",
+          "action_id": 15,
+          "q": 0.03546899991757124,
+          "centered_advantage": 6.9162589498795874,
+          "sp_candidate": {
+            "shanten_down": false,
+            "required": [
+              [
+                "6s",
+                2
+              ]
+            ],
+            "required_count": 2,
+            "tenpai_probability": 1,
+            "win_probability": 0,
+            "expected_points": 0
+          }
+        },
+        {
+          "action": "1p",
+          "action_id": 9,
+          "q": -4.322435609779989,
+          "centered_advantage": 2.558354340182027,
+          "sp_candidate": null
+        }
+      ],
+      "gap": 4.3579046096975596,
+      "graph_node_count": 1105,
+      "note": "SP quantities are actual model inputs, not proven contributions to Q. Q and V are model evaluation units, not points."
+    },
+    {
+      "scene": "84173_126031_a.json-0-seat1",
+      "index": 9,
+      "seat": 1,
+      "round": {
+        "wind": "E",
+        "number": 1,
+        "honba": 0,
+        "kyotaku": 0
+      },
+      "relative_scores": [
+        25000,
+        25000,
+        25000,
+        25000
+      ],
+      "rank": 2,
+      "own_turn": 14,
+      "tiles_left": 11,
+      "hand": [
+        "6m",
+        "7m",
+        "8m",
+        "1p",
+        "1p",
+        "7s",
+        "8s",
+        "8s"
+      ],
+      "shanten_state": 0,
+      "shanten_current": 0,
+      "dora_indicators": [
+        "3m",
+        "3p"
+      ],
+      "melds": [
+        [
+          [
+            "5pr",
+            "5p",
+            "5p",
+            "5p"
+          ],
+          [
+            "6s",
+            "7s",
+            "5s"
+          ]
+        ],
+        [
+          [
+            "8p",
+            "8p",
+            "8p"
+          ],
+          [
+            "7p",
+            "7p",
+            "7p"
+          ]
+        ],
+        [],
+        []
+      ],
+      "closed_kans": [
+        [],
+        [],
+        [],
+        []
+      ],
+      "riichi": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "furiten": false,
+      "V": -4.688363951938689,
+      "actions": [
+        {
+          "action": "7s",
+          "action_id": 24,
+          "q": 0.803315785133885,
+          "centered_advantage": 5.491679737072573,
+          "sp_candidate": {
+            "shanten_down": false,
+            "required": [
+              [
+                "8s",
+                2
+              ]
+            ],
+            "required_count": 2,
+            "tenpai_probability": 1,
+            "win_probability": 0,
+            "expected_points": 0
+          }
+        },
+        {
+          "action": "1p",
+          "action_id": 9,
+          "q": -1.5959891973055922,
+          "centered_advantage": 3.0923747546330964,
+          "sp_candidate": null
+        }
+      ],
+      "gap": 2.399304982439477,
+      "graph_node_count": 1105,
+      "note": "SP quantities are actual model inputs, not proven contributions to Q. Q and V are model evaluation units, not points."
+    }
+  ],
+  "limits": "Six decisions, all from one fictional East 1 round and two seats, not independent representative cases. Actual stored tensor arithmetic audited only first case. No causal reason inferred."
+}
