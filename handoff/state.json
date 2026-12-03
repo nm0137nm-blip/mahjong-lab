@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "Integrated observable event-to-Q PASS 1679 decisions/12837 legal Q, max Q error 5.72e-6, no best-action disagreement, all decay discrepancy one ULP only, six detailed connected graphs. Public read-only actual decision record run 47083090324 running, verify original archive bytes and extract actual human-readable Q/inputs example. No additional simulation, paid/private computation or user action.",
+    "next": "Actual decision records PASS 6 cases; existing archive SHA verified; 412 stored arithmetic nodes independently verified. 4s vs 7s same SP evaluation, gap 1.256305759. Exact source-gap factorization run 47084148431 triggered. Preserve gate functions, report exact terms and factual source comparison; no causal claim or new private compute.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -9188,7 +9188,7 @@
                 }
               },
               "internalRepresentation20261203": {
-                "status": "INTEGRATED_EVENT_TO_Q_PASS_ACTUAL_DECISION_RECORD_RUNNING",
+                "status": "ACTUAL_DECISION_RECORD_PASS_SOURCE_GAP_FORMULA_PENDING",
                 "userDirection": "2026-12-03 JST user explicitly prioritizes decomposing Mortal Q into interpretable mahjong variables via the actual pretrained internal representation. Do not develop an original strong AI as the primary goal. Retain direct absolute-Q regressions only as comparison.",
                 "source": {
                   "upstream": "Equim-chan/Mortal",
@@ -10188,14 +10188,47 @@
                   "audit": "Live logs and artifact metadata verified, actual archive hash check pending. All 1679 observable ledger and native encoder checks pass, one ULP exception only for the 9 named river-decay channels, all legal Q and argmax agree. Six actual integrated traces, complete stored tensor values only for first. Not universal semantic attribution or complete independent derived predicate/SP branch proof."
                 },
                 "actualDecisionRecords20261203": {
-                  "status": "PUBLIC_READ_ONLY_EXISTING_ARTIFACT_WORKFLOW_RUNNING",
+                  "status": "ACTUAL_RECORD_AND_ARCHIVE_PASS",
                   "run": 47083090324,
                   "script": "tests/mortal/s42-decision-record.py",
                   "scriptCommit": "74c32c95410376a54d6cda4b0e349024d423aa7c",
                   "workflow": ".github/workflows/s42-decision-record.yml",
                   "workflowCommit": "f80a96aab5d6cd845e12de2d754b0db12c0300a4",
                   "design": "Reuse existing public artifact 15706566991, verify ZIP SHA256 and exact member names, inspect six actual integrated decisions. Original observable facts, hand, scores, rank, dora, shanten, legal candidates and matching SP rows, actual V and Q/gap; first stored complete tensor graph independently check root formulas V+A-legal mean and A difference, reachability, actual product operands, selected arithmetic nodes and input group coverage. No new game generation, checkpoint download, regression or arbitrary attribution. Human-readable factual computation record, not proof of semantic contribution. Untested until run.",
-                  "next": "Audit actual record output and archive hash, present concrete example in plain Japanese with real Q formula and actual inputs, clearly distinguish observed arithmetic from causal explanation. If more explanation needed trace actual dependency expressions, not invented weights. No paid/private compute or user action."
+                  "next": "Audit actual record output and archive hash, present concrete example in plain Japanese with real Q formula and actual inputs, clearly distinguish observed arithmetic from causal explanation. If more explanation needed trace actual dependency expressions, not invented weights. No paid/private compute or user action.",
+                  "job": 144171864678,
+                  "artifact": {
+                    "id": 15706752697,
+                    "bytes": 5158,
+                    "sha256": "f5957d9bb5506fe93c1c829a8e8b4867747b4a46d11bafaea1b84c07ecedf1f8"
+                  },
+                  "report": "reports/2026-12-03-s42-actual-decision-record-audit.json",
+                  "reportCommit": "6172b3004c393252f8615517f0854bf52204ece8",
+                  "result": {
+                    "cases": 6,
+                    "archiveShaVerified": true,
+                    "checkedNodes": 412,
+                    "maxError": 1.7763568394002505e-15,
+                    "headFormulaError": 8.881784197001252e-16,
+                    "firstCase": {
+                      "top": "4s",
+                      "runnerup": "7s",
+                      "gap": 1.2563057593526676,
+                      "spRequiredBoth": 8,
+                      "spEVBoth": 1168.9161376953125
+                    }
+                  },
+                  "limits": "Six cases in one fictional round, not independent representative sample. Original integrated archive digest verified in workflow; new record archive metadata only. No causal semantic conclusion."
+                },
+                "sourceGapFormula20261203": {
+                  "status": "PUBLIC_EXISTING_GRAPH_WORKFLOW_TRIGGERED",
+                  "run": 47084148431,
+                  "script": "tests/mortal/s42-source-gap-formula.py",
+                  "scriptCommit": "dc7f73fbef2873c0ff7b9b209bb2993e97289198",
+                  "workflow": ".github/workflows/s42-source-gap-formula.yml",
+                  "workflowCommit": "9d9c99c58ccfeaa66a32cfe6b02f2ae4d6b10ab7",
+                  "design": "One actual fictional 4s/7s contrast. Read existing graph archive and pinned original checkpoint, recover exact 1024 head terms, algebraically factor to source input via transposed actual linear operators, retain each nonlinear gate as a function of original graph, explicit offset and closure; no allocation of joint product or causal feature scores. Record actual candidate tile facts and differing input columns. New code unverified until run. No new simulation or private/paid compute.",
+                  "next": "Audit result, explain exact equation and actual facts without claiming source cause from coefficient factorization. If insufficient for concise faithful reason, acknowledge entangled dependency rather than inventing attribution."
                 }
               }
             }
