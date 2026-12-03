@@ -4903,10 +4903,10 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
   let recordMode = 'real', statsMode = 1, debugUsed = false;
   let practicalCore=null, practicalSession=null, practicalLog=null;
   let practicalRound=null,practicalWhatif=null,practicalDrill=null,practicalDetail=null;
-  import('./src/practical/detail-review.mjs?v=1').then(m=>practicalDetail=m).catch(console.warn);
+  import('./src/practical/detail-review.mjs?v=2').then(m=>practicalDetail=m).catch(console.warn);
   import('./src/practical/what-if.mjs?v=3').then(m=>practicalWhatif=m).catch(console.warn);
   import('./src/practical/drill.mjs?v=2').then(m=>practicalDrill=m).catch(console.warn);
-  import('./src/practical/match-policy.mjs?v=4').then(m=>{practicalCore=m;refreshPracticalMode();}).catch(e=>{$('cpuSetupStatus').textContent='対局モード初期化失敗';console.error(e);});
+  import('./src/practical/match-policy.mjs?v=5').then(m=>{practicalCore=m;refreshPracticalMode();}).catch(e=>{$('cpuSetupStatus').textContent='対局モード初期化失敗';console.error(e);});
   function refreshPracticalMode(){const selected=document.querySelector('input[name="recordMode"]:checked')?.value||'real';const free=selected==='free';for(const node of document.querySelectorAll('input[name="length"]')){node.disabled=!free;if(!free)node.checked=node.value==='2';} $('practicalCoachSettings').hidden=selected!=='coach';}
   function coachPre(){return practicalSession?.preHint===true;}
   function coachPost(){return practicalSession?.postReview===true;}
@@ -5014,7 +5014,7 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
     Object.assign(mirrorAudit,{packets:0,errors:0,matchedSelf:0,selfMismatch:0,wallAccess:0});
     pending = null; gameEnded = false; readyToNext = false;clearDrawPreview();
     riichiMode = false; candidateInfo = []; lastCandidateInfo = []; lastFeedback = null;
-    practicalLog={schema:1,matchId:recordedMatchId,policy:practicalSession,versions:{...practicalCore.VERSIONS,encoderSha256:mortalClient.encoderSha256??null,encoderKanSupported:!!mortalClient.encoderKanSupported},rounds:[],decisions:[],complete:false};practicalRound=null;
+    practicalLog={schema:1,matchId:recordedMatchId,policy:practicalSession,versions:{...practicalCore.VERSIONS,encoderSha256:mortalClient.encoderSha256??null,encoderKanSupported:!!mortalClient.encoderKanSupported},ruleConfig:JSON.parse(JSON.stringify(selectedRule)),rounds:[],decisions:[],complete:false};practicalRound=null;
     decisionLog = []; s42ReviewRows=[];s42ReplayAll=false; lastAction = ''; latestDiscard=null;calledDiscardNotes=Array.from({length:4},()=>[]);
     $('eventBanner').classList.add('hidden'); $('callTray').classList.add('hidden'); $('coachOverlay').classList.add('hidden');
     cpuAudit=cpuModule.newCpuAudit();
@@ -5092,7 +5092,7 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
   function savePracticalLog(){if(practicalLog?.complete&&!practicalLog.synthetic&&!debugUsed)try{
     practicalLog.storageStatus=store.save('mahjonglab-practical-last-match-v1',practicalLog)?'saved':'failed';
     const history=store.read('mahjonglab-practical-reference-history-v1',[]);
-    const row={id:practicalLog.matchId,mode:practicalLog.policy.mode,length:practicalLog.policy.length,versions:practicalLog.versions,summary:practicalCore.summarize(practicalLog.decisions)};
+    const row={id:practicalLog.matchId,mode:practicalLog.policy.mode,length:practicalLog.policy.length,hints:{pre:practicalLog.policy.preHint,post:practicalLog.policy.postReview},versions:practicalLog.versions,ruleConfig:practicalLog.ruleConfig,summary:practicalCore.summarize(practicalLog.decisions)};
     practicalLog.historyStorageStatus=store.save('mahjonglab-practical-reference-history-v1',practicalCore.upsertHistory(history,row))?'saved':'failed';
   }catch(e){console.warn('対局ログ保存失敗',e);}}
   function syncS42SavedAfterLateOpinion(){
@@ -5398,6 +5398,7 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
     const legal=entry.legalChoices;let coreLegal=[],action=null;
     try{const map=legal.phase==='reaction'?cpuModule.reactionOptions([...legal.chi,...legal.pon,...legal.kan],legal.ron):cpuModule.turnOptions(legal.discards,legal.riichiDiscards,legal.kan,legal.tsumo,legal.nine);coreLegal=[...map.keys()].sort((a,b)=>a-b);action=entry.type==='discard'?s42Analytics.actionForDiscard(entry.discard,entry.riichi):entry.action;}catch(e){console.warn('合法手の変換失敗',e);}
     const record={sequence:practicalLog.decisions.length,at:new Date().toISOString(),review:practicalCore.reviewSnapshot(entry),round:practicalLog.rounds.length-1,eventCount:practicalRound?.events.length??0,seat:practicalRound?.seat??null,type:entry.type,legalChoices:legal,coreLegal,chosen:action,choiceLabel:entry.choiceLabel,chosenDetail:entry.chosenMeld||entry.discard||null,decisionId:entry.mortalDecision,hints:{pre:coachPre(),post:coachPost()},evaluation:practicalCore.validatedDecision({coreLegal,op:entry.mortalOpinion,chosen:action})};
+    const failure=mortalClient?.decisionFailure(entry.mortalDecision);if(failure)record.evaluation={status:'inference-failed',reason:failure,q:null,v:null};
     entry.practical=record;practicalLog.decisions.push(record);
   }
   function applyS42Review(entry,op){
@@ -5469,6 +5470,7 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
     const selected=practicalCore?.priorityDecisions(practicalLog?.decisions||[])||[];
     return selected.map(v=>decisionLog.find(x=>x.practical===v)).filter(Boolean);
   }
+  function attachS42Failure(f){const entry=decisionLog.find(x=>x.mortalDecision===f.id);if(!entry?.practical)return;entry.practical.evaluation={status:'inference-failed',reason:f.reason,q:null,v:null};if(gameEnded&&practicalLog?.complete){savePracticalLog();renderS42End();}else if(lastFeedback===entry)redrawSoon();}
   function attachS42Opinion(op){
     const entry=decisionLog.find(x=>x.mortalDecision===op.id);
     if(!entry)return;
@@ -6104,11 +6106,12 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
     $('resultOverlay').classList.remove('hidden');
   }
 
+  function renderPracticalDistribution(root,byContext){for(const [kind,v] of Object.entries(byContext||{})){root.append(el('h4','',kind+'：比較 '+v.valid+'/'+v.total+'件、強制 '+v.forced+'、未評価 '+v.missing),el('p','s42-analysis-note','平均ΔQ '+qText(v.mean,5)+' ／ 一致 '+v.agree+'件'));if(v.valid)root.append(el('p','s42-analysis-note',practicalCore.GAP_BINS.map((label,i)=>label+'：'+v.bins[i]).join(' / ')));}root.append(el('p','s42-analysis-note','上記は生ΔQの記述的な区間別件数であり、重要度・期待損失を表しません。'));}
   function renderS42End(){
     const root=$('s42EndSummary');if(!root)return;root.replaceChildren();
     const s=practicalCore.summarize(practicalLog?.decisions||[]);
-    root.append(el('h3','','S42 対局内の参考評価（正式集計外）'),el('p','','全 '+s.total+' 判断 ／ 比較可能 '+s.valid+' ／ 未評価 '+(s.total-s.valid)));
-    for(const [kind,v] of Object.entries(s.byType))root.append(el('p','s42-analysis-note',kind+'：'+v.valid+'/'+v.total+'件、平均ΔQ '+qText(v.mean,5)+'、一致 '+v.agree+'件'));
+    root.append(el('h3','','S42 対局内の参考評価（正式集計外）'),el('p','','全 '+s.total+' 判断 ／ 比較可能 '+s.valid+' ／ 強制手 '+s.forced+' ／ 未評価 '+s.missing));
+    renderPracticalDistribution(root,s.byContext);
     root.append(el('p','s42-analysis-note','教育上の重要度は未校正。Q差は点棒・確率ではありません。'));
     if(practicalLog?.storageStatus==='failed'||practicalLog?.historyStorageStatus==='failed')root.append(el('p','s42-analysis-note','端末保存に失敗しました。対局を離れる前にログを書き出してください。'));
     $('allReviewBtn').hidden=!decisionLog.some(x=>x.scene);
@@ -6200,7 +6203,7 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
     if(!practicalCore){area.textContent='準備中';return;}
     const rows=practicalCore.referenceCohorts(store.read('mahjonglab-practical-reference-history-v1',[]));
     area.append(el('p','s42-analysis-note','未認証ルールの参考傾向。正式な雀力・弱点指標ではありません。モード・対局形式・各バージョンは混ぜません。'));
-    for(const group of rows){area.append(el('h3','',group.mode+' ／ '+(group.length===2?'半荘':'東風')+' ／ '+group.matches+' 対局'),el('p','s42-analysis-note',group.versions.app+' / '+group.versions.rules));for(const [type,v] of Object.entries(group.byType))area.append(el('p','',type+'：'+v.valid+'/'+v.total+' 比較可能、平均ΔQ '+qText(v.valid?v.sum/v.valid:null,5)+'、一致 '+v.agree+'件'));}
+    for(const group of rows){area.append(el('h3','',group.mode+' ／ '+(group.length===2?'半荘':'東風')+' ／ '+group.matches+' 対局'),el('p','s42-analysis-note',group.versions.app+' / '+group.versions.rules+' / 前ヒント '+(group.hints?.pre?'あり':'なし')+' / 後評価 '+(group.hints?.post?'あり':'なし')));renderPracticalDistribution(area,group.byContext);}
     if(!rows.length)area.append(el('p','','参考記録なし'));
   });
   $('practicalDrillBtn').addEventListener('click',()=>{
@@ -6248,7 +6251,7 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
     };
     // The page may be served before the new service worker activates. A
     // release-specific URL bypasses the older worker's unversioned cache.
-    Promise.all([import('./src/mortal/mortal-client.mjs?v=practical3'),import('./src/mortal/s42-analytics.mjs?v=2561')]).then(async ([{MortalClient},analytics])=>{
+    Promise.all([import('./src/mortal/mortal-client.mjs?v=practical4'),import('./src/mortal/s42-analytics.mjs?v=2561')]).then(async ([{MortalClient},analytics])=>{
       const required=['analyzeDecision','analyzeAction','riichiComparison','kanComparison','aggregateDecisions','combineAggregates','RATING_TEXT','PERCENT','RECOMMENDATION_TEXT'];
       if(required.some(k=>typeof analytics[k]!=='function')||analytics.RATING_VERSION!=='S42-mjai-reviewer-rating-v1'||analytics.BAD_MOVE_VERSION!=='S42-softmax-0.1-under5-v1'){
         setStatus('S42更新不整合：ページを再読み込みしてください（牌効率・対局は利用可能）');return;
@@ -6256,7 +6259,7 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
       s42Analytics=analytics;renderStats();
       const client=new MortalClient({
         onStatus:setStatus,
-        onOpinion:o=>attachS42Opinion(o),
+        onOpinion:o=>attachS42Opinion(o),onEvaluationFailure:f=>attachS42Failure(f),
         onVisibleEvents:packet=>{if(!practicalLog||!packet.events.length)return;if(packet.reset){practicalRound={seat:packet.seat,events:[]};practicalLog.rounds.push(practicalRound);}if(practicalRound)practicalRound.events.push(...JSON.parse(JSON.stringify(packet.events)));}
       });
       mortalClient=client;

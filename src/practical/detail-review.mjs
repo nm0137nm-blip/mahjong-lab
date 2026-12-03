@@ -1,6 +1,6 @@
 // Exact conditional action heads, not an approximation or additive Q decomposition.
 import {actionForDiscard} from '../mortal/s42-analytics.mjs?v=2561';
-import {validatedDecision} from './match-policy.mjs?v=4';
+import {validatedDecision} from './match-policy.mjs?v=5';
 import {evaluateEvents} from './what-if.mjs?v=3';
 export function detailPlans(round,row){
  if(row?.evaluation?.status!=='ok'||row.legalChoices?.phase!=='turn'||!Number.isInteger(row.eventCount)||row.eventCount<3)return [];

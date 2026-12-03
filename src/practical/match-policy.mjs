@@ -18,13 +18,54 @@ export function validatedDecision({coreLegal,op,chosen}) {
  return {status:'ok',mask,q:op.qLegal.slice(),v:null,chosen,recommended:op.best,gap:bestQ-chosenQ,rank:1+coreLegal.filter(i=>op.qLegal[i]>chosenQ).length};
 }
 
-export const VERSIONS=Object.freeze({app:'practical-dev-4',rules:'tenhou-target-4p-red-v1-unverified',reward:'S42-rank-6-4-2-0-GRP',modelSha256:'30381bf21389e2d25d3edf48fed11bf772336ef3daeee67d1bdae7fb9dd30cb4',encoder:'libriichi-v4-preview-25b01ddb',encoderSha256:null});
+export const VERSIONS=Object.freeze({app:'practical-dev-5',rules:'tenhou-target-4p-red-v1-unverified',reward:'S42-rank-6-4-2-0-GRP',modelSha256:'30381bf21389e2d25d3edf48fed11bf772336ef3daeee67d1bdae7fb9dd30cb4',encoder:'libriichi-v4-preview-25b01ddb',encoderSha256:null});
 export function rankActions(v){if(v?.status!=='ok')return [];return v.q.flatMap((q,index)=>Number.isFinite(q)?[{index,q,gap:v.q[v.recommended]-q,rank:1+v.q.filter(a=>Number.isFinite(a)&&a>q).length}]:[]).sort((a,b)=>a.rank-b.rank||a.index-b.index);}
-export function priorityDecisions(rows){const seen=new Set();return rows.filter(x=>x.evaluation?.status==='ok'&&x.coreLegal.length>1).sort((a,b)=>b.evaluation.gap-a.evaluation.gap||a.sequence-b.sequence).filter(x=>{const k=x.round+':'+x.eventCount;if(seen.has(k))return false;seen.add(k);return true;}).slice(0,5);}
-export function summarize(rows){const byType={};let valid=0;for(const row of rows){const v=byType[row.type]??={total:0,valid:0,sum:0,agree:0,mean:null};v.total++;if(row.evaluation?.status!=='ok'||row.coreLegal.length<2)continue;valid++;v.valid++;v.sum+=row.evaluation.gap;v.agree+=Number(row.evaluation.chosen===row.evaluation.recommended);v.mean=v.sum/v.valid;}return {total:rows.length,valid,byType};}
+export function priorityDecisions(rows){
+ const seen=new Set(),contexts=new Set(),first=[],rest=[];
+ const sorted=rows.filter(x=>x.evaluation?.status==='ok'&&x.coreLegal.length>1).sort((a,b)=>b.evaluation.gap-a.evaluation.gap||a.sequence-b.sequence);
+ for(const x of sorted){const key=x.round+':'+x.eventCount;if(seen.has(key))continue;seen.add(key);const type=decisionContext(x);if(!contexts.has(type)){contexts.add(type);first.push(x);}else rest.push(x);}
+ return [...first,...rest].slice(0,5);
+}
+// Descriptive raw-Q bins only. They are not calibrated severity thresholds.
+export const GAP_BINS=Object.freeze(['0','(0,0.1]','(0.1,0.5]','(0.5,1]','(1,2]','(2,5]','>5']);
+const emptyStats=()=>({total:0,valid:0,forced:0,missing:0,sum:0,agree:0,mean:null,bins:Array(7).fill(0)});
+const gapBin=x=>x===0?0:x<=0.1?1:x<=0.5?2:x<=1?3:x<=2?4:x<=5?5:6;
+export function decisionContext(row){
+ const legal=row.coreLegal||[];
+ if(row.type==='call')return legal.includes(43)?'ron-option':'call-option';
+ const flags=[[37,'reach'],[42,'kan'],[43,'win'],[44,'abort']].filter(([i])=>legal.includes(i)).map(([,name])=>name);
+ return flags.length?flags.join('+')+'-option':'discard-only';
+}
+function addStats(v,row){
+ v.total++;
+ const e=row.evaluation;
+ if(row.coreLegal.length===1){v.forced++;return;}
+ if(e?.status!=='ok'||!Number.isFinite(e.gap)||e.gap<0||row.coreLegal.length<2){v.missing++;return;}
+ v.valid++;v.sum+=e.gap;v.agree+=Number(e.chosen===e.recommended);v.mean=v.sum/v.valid;v.bins[gapBin(e.gap)]++;
+}
+export function summarize(rows){
+ const byType={},byContext={},all=emptyStats();
+ for(const row of rows){addStats(all,row);addStats(byType[row.type]??=emptyStats(),row);addStats(byContext[decisionContext(row)]??=emptyStats(),row);}
+ return {schema:2,total:all.total,valid:all.valid,forced:all.forced,missing:all.missing,byType,byContext,all};
+}
 
 export function upsertHistory(history,row){return [...history.filter(x=>x.id!==row.id),row].slice(-500);}
-export function referenceCohorts(history){const groups=new Map();for(const row of history){if(!row?.versions||!MODES.includes(row.mode)||![1,2].includes(row.length))continue;const key=JSON.stringify([row.mode,row.length,row.versions]);if(!groups.has(key))groups.set(key,{mode:row.mode,length:row.length,versions:row.versions,matches:0,byType:{}});const g=groups.get(key);g.matches++;for(const [type,v] of Object.entries(row.summary?.byType||{})){const a=g.byType[type]??={valid:0,total:0,sum:0,agree:0};for(const k of ['valid','total','sum','agree'])a[k]+=v[k];}}return [...groups.values()];}
+export function referenceCohorts(history){
+ const groups=new Map();
+ for(const row of history){
+  if(!row?.versions||!MODES.includes(row.mode)||![1,2].includes(row.length)||row.summary?.schema!==2)continue;
+  const key=JSON.stringify([row.mode,row.length,row.hints,row.versions,row.ruleConfig]);
+  if(!groups.has(key))groups.set(key,{mode:row.mode,length:row.length,hints:row.hints,versions:row.versions,matches:0,byType:{},byContext:{}});
+  const g=groups.get(key);g.matches++;
+  for(const scope of ['byType','byContext'])for(const [type,v] of Object.entries(row.summary[scope]||{})){
+   const a=g[scope][type]??=emptyStats();
+   for(const k of ['valid','total','forced','missing','sum','agree'])a[k]+=v[k];
+   for(let i=0;i<a.bins.length;i++)a.bins[i]+=v.bins[i];
+   a.mean=a.valid?a.sum/a.valid:null;
+  }
+ }
+ return [...groups.values()];
+}
 
 // Explicit viewpoint-only review projection; no raw game model or duplicated event prefix.
 const fields=(obj,keys)=>Object.fromEntries(keys.filter(k=>obj?.[k]!==undefined).map(k=>[k,obj[k]]));

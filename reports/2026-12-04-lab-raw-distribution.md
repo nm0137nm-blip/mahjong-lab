@@ -1,0 +1,2 @@
+# 2026-12-04 raw distribution and failure logging
+Separate actual inference errors from missing values, preserve worker decision ID on local failure, release partial allocations, record actual rule configuration and hint settings. Descriptive raw Q bins (not educational severity) by decision opportunity and mode/length/hints/rules/model/encoder versions; forced moves separate from missing. Diverse context priority shortlist. Formal gate remains false. Previous source, private research, releases unchanged. Tests/CI pending.

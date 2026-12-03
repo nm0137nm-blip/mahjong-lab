@@ -64,14 +64,16 @@ async function putStored(bytes){
   });}finally{db.close();}
 }
 export class MortalClient {
-  constructor({onStatus=()=>{},onOpinion=()=>{},onVisibleEvents=()=>{}}={}){
-    this.onStatus=onStatus;this.onOpinion=onOpinion;this.onVisibleEvents=onVisibleEvents;
+  constructor({onStatus=()=>{},onOpinion=()=>{},onVisibleEvents=()=>{},onEvaluationFailure=()=>{}}={}){
+    this.onStatus=onStatus;this.onOpinion=onOpinion;this.onVisibleEvents=onVisibleEvents;this.onEvaluationFailure=onEvaluationFailure;this.failedDecisions=new Map();
     this.bridge=new MortalMjaiBridge();this.wasm=null;this.state=0;
     this.worker=null;this.workerReady=false;this.pending=new Map();
     this.serial=0;this.decision=0;this.current=null;this.currentPhase=null;this.lastEligiblePhase=null;
     this.eventQueue=[];this.broken=false;this.encoderPromise=null;
   }
   status(msg){this.onStatus(msg);}
+  reportEvaluationFailure(decision,reason){if(!Number.isInteger(decision))return;const text=errorText(reason);this.failedDecisions.set(decision,text);if(this.failedDecisions.size>512)this.failedDecisions.delete(this.failedDecisions.keys().next().value);this.onEvaluationFailure({id:decision,reason:text});}
+  decisionFailure(id){return this.failedDecisions.get(id)||null;}
   async loadEncoder(){
     if(this.encoderPromise)return this.encoderPromise;
     this.encoderPromise=(async()=>{
@@ -235,20 +237,20 @@ export class MortalClient {
       if(typeof data?.id==='string'&&data.id.startsWith('cpu-'))return; // CPU requests have dedicated listeners
       if(data?.type==='error'){
         this.status('S42推論エラー：'+String(data.reason||'内部エラー').slice(0,120));
-        this.pending.delete(data.id);return;
+        const info=this.pending.get(data.id);this.pending.delete(data.id);if(info)this.reportEvaluationFailure(info.decision,data.reason||'worker inference error');return;
       }
       if(data?.type==='result'){
         const info=this.pending.get(data.id);this.pending.delete(data.id);
         if(!info)return;
         const {best,q,legal,elapsed}=data;
-        if(!legal[best])return;
+        if(!Array.isArray(legal)||!Array.isArray(q)||legal.length!==46||q.length!==46||!legal[best]){this.reportEvaluationFailure(info.decision,'invalid worker output');return;}
         const opinion={id:info.decision,best,label:labelAction(best),tile:actionToMajiangTile(best),
           qBest:Number(q[best]),elapsed,source:'Mortal-S42',
           qLegal:q.map((v,i)=>legal[i]&&Number.isFinite(v)?v:null)};
         this.current=opinion;this.onOpinion(opinion);
       }
     };
-    this.worker.onerror=e=>{this.workerReady=false;this.status('S42推論ワーカーの起動に失敗: '+errorText(e));console.warn('S42 worker',e);};
+    this.worker.onerror=e=>{this.workerReady=false;for(const info of this.pending.values())this.reportEvaluationFailure(info.decision,e);this.pending.clear();this.status('S42推論ワーカーの起動に失敗: '+errorText(e));console.warn('S42 worker',e);};
     const id=++this.serial;
     this.worker.postMessage({type:'init',id,model:bytes},[bytes]);
     this.status('Mortal-S42 モデルを読み込み中...');
@@ -258,27 +260,20 @@ export class MortalClient {
   }
   evaluate(phase=null){
     if(!phase||!this.state||!this.workerReady||this.broken)return null;
-    const obs=this.wasm.alloc_bytes(1012*34*4),mask=this.wasm.alloc_bytes(46);
-    if(!obs||!mask)return null;
+    const decision=++this.decision,id=++this.serial;this.currentPhase=phase;this.current=null;
+    let obs=0,mask=0;
     try{
-      if(this.wasm.encode_state(this.state,obs,mask)!==0)return null;
-      const data=new Float32Array(new Float32Array(this.wasm.memory.buffer,obs,1012*34).slice());
-      const legal=new Uint8Array(new Uint8Array(this.wasm.memory.buffer,mask,46).slice());
-      if(!legal.some(x=>x))return null;
-      const id=++this.serial,decision=++this.decision;
-      this.currentPhase=phase;
-      this.current=null;
+      obs=this.wasm.alloc_bytes(1012*34*4);mask=this.wasm.alloc_bytes(46);
+      if(!obs||!mask)throw Error('encoder allocation failed');
+      if(this.wasm.encode_state(this.state,obs,mask)!==0)throw Error('encoder rejected state');
+      const data=new Float32Array(this.wasm.memory.buffer,obs,1012*34).slice();
+      const legal=new Uint8Array(this.wasm.memory.buffer,mask,46).slice();
+      if(!legal.some(x=>x))throw Error('empty legal mask');
+      if(this.pending.size>=192)throw Error('evaluation queue full');
       this.pending.set(id,{decision});
-      // Allow a full half-game's worth of queued decision reviews to complete.
-      // Never erase already queued decisions: losing those would bias the final metrics.
-      if(this.pending.size>192){
-        this.pending.delete(id);this.currentPhase=null;
-        this.status('S42評価の待機列が満杯です。一部の判断は評価対象外になります');
-        return null;
-      }
       this.worker.postMessage({type:'eval',id,obs:data,mask:legal},[data.buffer,legal.buffer]);
-      return decision;
-    }catch(e){this.status('S42局面評価に失敗しました');return null;}
-    finally{this.wasm.free_bytes(obs,1012*34*4);this.wasm.free_bytes(mask,46);}
+    }catch(e){this.pending.delete(id);this.reportEvaluationFailure(decision,e);this.status('S42局面評価に失敗しました');}
+    finally{if(obs)this.wasm.free_bytes(obs,1012*34*4);if(mask)this.wasm.free_bytes(mask,46);}
+    return decision;
   }
 }
