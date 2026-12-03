@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "Full gate arithmetic PASS 144/144; analyst multiplication allocation is nonunique (49 sign reversals >.005, max group L1 difference 13.62). Preserve actual products and dependency graph instead of arbitrarily allocating. Public exact operator graph run 47046705596 queued; audit output. No user action or new paid/private compute.",
+    "next": "User clarified true entry is original observable Mortal event information. Operator DAG pass 16 cases, all 1105 tensor nodes reachable, 52752 scalar checks max 2.66e-15. Public original entry provenance run 47047630270 queued. Audit actual state and SP calculator boundaries then trace remaining state and SP internals. No new private computation or user action.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -9188,7 +9188,7 @@
                 }
               },
               "internalRepresentation20261203": {
-                "status": "FULL_GATE_NUMERICAL_PASS_ALLOCATION_NONUNIQUE_EXACT_GRAPH_RUNNING",
+                "status": "OPERATOR_GRAPH_PASS_ORIGINAL_MORTAL_ENTRY_PROVENANCE_RUNNING",
                 "userDirection": "2026-12-03 JST user explicitly prioritizes decomposing Mortal Q into interpretable mahjong variables via the actual pretrained internal representation. Do not develop an original strong AI as the primary goal. Retain direct absolute-Q regressions only as comparison.",
                 "source": {
                   "upstream": "Equim-chan/Mortal",
@@ -9933,14 +9933,42 @@
                   "audit": "Live aggregate logs audited, full ZIP bytes not independently fetched. Allocation shares are analyst conventions; same exact output with materially different allocations. Do not present either as the network's intrinsic feature contribution."
                 },
                 "exactOperatorGraph20261203": {
-                  "status": "PUBLIC_FICTIONAL_WORKFLOW_QUEUED",
+                  "status": "EXACT_GRAPH_PASS",
                   "run": 47046705596,
                   "script": "tests/mortal/s42-exact-graph.py",
                   "scriptCommit": "7863d4af8c077e9ca03a750fabcfe07ec216414a",
                   "workflow": ".github/workflows/s42-exact-graph.yml",
                   "workflowCommit": "1d52bef434b83f018ab5320df78756dd4f84e30e",
                   "design": "Interaction-preserving actual tensor DAG with scalar operand coordinates, original checkpoint parameter keys, all Mish/attention gates, max/mean, residual, masked DQN head. No allocation of products, no perturbation or fitting. 16 synthetic traces, sample 3 scalar cells per operator, compare all original stage tensors and target Q. Export complete observed tensor values and graph metadata for two fictional cases (discard and call); parameter bytes remain referenced to pinned original model. This is exact expression tracing, not proof of unique semantic explanation. After success inspect graph and develop compact faithful explanation, retaining joint expressions. Private validation only within existing scope and quota authorization.",
-                  "next": "Audit graph node reachability and operator counts, scalar formula error, stage parity, artifact metadata and example expression; fix any run faults before scale. No new private computation or user action now."
+                  "next": "Audit graph node reachability and operator counts, scalar formula error, stage parity, artifact metadata and example expression; fix any run faults before scale. No new private computation or user action now.",
+                  "job": 144048161749,
+                  "artifact": {
+                    "id": 15690598794,
+                    "bytes": 52574668,
+                    "sha256": "878cbe0f311be9abd1c25853c076dc1cbc45ce8e4055b1b10d5ebb9679e67de3"
+                  },
+                  "report": "reports/2026-12-03-s42-exact-operator-graph-audit.json",
+                  "reportCommit": "2e535ad4e675e4e9e77051324aaa37128be35b99",
+                  "result": {
+                    "scenes": 16,
+                    "nodesPerScene": 1105,
+                    "allReachable": true,
+                    "scalarChecks": 52752,
+                    "maxScalarError": 2.6645352591003757e-15,
+                    "maxHeadError": 1.7763568394002505e-15
+                  },
+                  "audit": "Live logs and artifact metadata; full archive not independently retrieved. Tensor graph has all actual operators; selected scalar checks, not exhaustive scalar expansion. Encoder input reached, original observable MJAI events not yet fully traced."
+                },
+                "userEntryDefinition20261203": "User defines entry as the actual original observable mahjong information Mortal first consumes, not the 1012x34 encoded matrix, nor the precomputed SP tables. Follow original update/event processing, derived shanten, legal actions, SP calculation through to the original observed events and explicit constants. Explanation must arise from actual computation; no invented semantic weights or arbitrary additive allocation.",
+                "originalEntryTrace20261203": {
+                  "status": "PUBLIC_FICTIONAL_WORKFLOW_QUEUED",
+                  "run": 47047630270,
+                  "script": "tests/mortal/s42-source-entry.py",
+                  "scriptCommit": "6ea48532cae38a5b73cd6b09e4b58c48d1bd3b5a",
+                  "workflow": ".github/workflows/s42-source-entry.yml",
+                  "workflowCommit": "258da720c2ce22189419cd448cfbe512f799c78b",
+                  "design": "Instrument pinned original native state/obs_repr.rs and state/agent_helper.rs at actual encode and SPCalculator invocation/output boundaries; 100 fictional observable event histories, no hidden opponent tiles. Capture actual state fields, SP inputs/config and outputs, verify full native/WASM parity and selected independent event/state/encoding formulas, SP EV/probability table encoding. No model edits or learned surrogate. Does not yet trace all state derived rules or SP recursion; this run only establishes actual boundaries. Instrumentation untested until run completes.",
+                  "next": "Audit compiler/validation results, correct any errors; continue through original update.rs and algo/sp/{calc,state,candidate,tile}.rs and shanten/agari routines until raw events and constants, retaining actual dependency structure. No new private computation or user action."
                 }
               }
             }
