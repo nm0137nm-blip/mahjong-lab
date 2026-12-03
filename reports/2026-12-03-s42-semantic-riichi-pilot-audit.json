@@ -1,0 +1,457 @@
+{
+  "run": 47117805953,
+  "job": 144293433645,
+  "artifact": {
+    "id": 15726964114,
+    "bytes": 75716,
+    "sha256": "5c17cd4b9de71ecd4108f0291ea0037342f3cc2cf392d7baed68f288b8fb32ff"
+  },
+  "source": "Live job logs and artifact metadata; output archive bytes not independently retrieved.",
+  "result": {
+    "pairs": 148,
+    "discovery_count": 60,
+    "validation_count": 88,
+    "discovery_seeds": [
+      "84173_126031",
+      "97219_54117"
+    ],
+    "validation_seeds": [
+      "84174_126031",
+      "97220_54117"
+    ],
+    "decision": {
+      "A_gap": {
+        "status": "NO_COMPACT_SELECTIVE_CANDIDATE_IN_PILOT",
+        "smallest_units": null
+      },
+      "V": {
+        "status": "NO_COMPACT_SELECTIVE_CANDIDATE_IN_PILOT",
+        "smallest_units": null
+      }
+    },
+    "metrics": {
+      "A_gap": [
+        {
+          "units": 8,
+          "discovery": {
+            "n": 60,
+            "sum_abs_actual": 255.28321150473772,
+            "mae": 4.070799234402856,
+            "relative_l1_error": 0.9567724905389575,
+            "sign_agreement": 0.8666666666666667
+          },
+          "validation": {
+            "n": 88,
+            "sum_abs_actual": 384.62652324283965,
+            "mae": 4.29620848799462,
+            "relative_l1_error": 0.9829440355698735,
+            "sign_agreement": 0.8636363636363636
+          },
+          "score_control_validation": {
+            "n": 88,
+            "sum_abs_actual": 6.176970172817432,
+            "mae": 0.0688425134238328,
+            "relative_l1_error": 0.980762576441915,
+            "sign_agreement": 0.7727272727272727
+          },
+          "validation_selected_control_abs": 0.18285487964302988,
+          "validation_selected_riichi_abs": 6.7760944867456985
+        },
+        {
+          "units": 16,
+          "discovery": {
+            "n": 60,
+            "sum_abs_actual": 255.28321150473772,
+            "mae": 3.895880625461182,
+            "relative_l1_error": 0.9156608307684689,
+            "sign_agreement": 0.8666666666666667
+          },
+          "validation": {
+            "n": 88,
+            "sum_abs_actual": 384.62652324283965,
+            "mae": 4.236032360470495,
+            "relative_l1_error": 0.9691761363166553,
+            "sign_agreement": 1
+          },
+          "score_control_validation": {
+            "n": 88,
+            "sum_abs_actual": 6.176970172817432,
+            "mae": 0.0687652432823794,
+            "relative_l1_error": 0.979661749943218,
+            "sign_agreement": 0.8636363636363636
+          },
+          "validation_selected_control_abs": 0.3347644487283533,
+          "validation_selected_riichi_abs": 11.855675521436119
+        },
+        {
+          "units": 32,
+          "discovery": {
+            "n": 60,
+            "sum_abs_actual": 255.28321150473772,
+            "mae": 3.6249347540471613,
+            "relative_l1_error": 0.8519795875366181,
+            "sign_agreement": 0.9333333333333333
+          },
+          "validation": {
+            "n": 88,
+            "sum_abs_actual": 384.62652324283965,
+            "mae": 4.134479405701352,
+            "relative_l1_error": 0.9459414931507645,
+            "sign_agreement": 0.9090909090909091
+          },
+          "score_control_validation": {
+            "n": 88,
+            "sum_abs_actual": 6.176970172817432,
+            "mae": 0.067401715632215,
+            "relative_l1_error": 0.960236298652794,
+            "sign_agreement": 0.7727272727272727
+          },
+          "validation_selected_control_abs": 0.4981280256216668,
+          "validation_selected_riichi_abs": 21.059818423040408
+        },
+        {
+          "units": 64,
+          "discovery": {
+            "n": 60,
+            "sum_abs_actual": 255.28321150473772,
+            "mae": 3.1533845433042536,
+            "relative_l1_error": 0.741149688156222,
+            "sign_agreement": 1
+          },
+          "validation": {
+            "n": 88,
+            "sum_abs_actual": 384.62652324283965,
+            "mae": 3.948551149440073,
+            "relative_l1_error": 0.9034023400704078,
+            "sign_agreement": 0.9545454545454546
+          },
+          "score_control_validation": {
+            "n": 88,
+            "sum_abs_actual": 6.176970172817432,
+            "mae": 0.06616573401902322,
+            "relative_l1_error": 0.9426279277334203,
+            "sign_agreement": 0.7727272727272727
+          },
+          "validation_selected_control_abs": 0.7302003346743335,
+          "validation_selected_riichi_abs": 37.80151032092947
+        },
+        {
+          "units": 128,
+          "discovery": {
+            "n": 60,
+            "sum_abs_actual": 255.28321150473772,
+            "mae": 2.443083069530056,
+            "relative_l1_error": 0.5742053435781184,
+            "sign_agreement": 1
+          },
+          "validation": {
+            "n": 88,
+            "sum_abs_actual": 384.62652324283965,
+            "mae": 3.501049434137251,
+            "relative_l1_error": 0.8010169127352651,
+            "sign_agreement": 0.9545454545454546
+          },
+          "score_control_validation": {
+            "n": 88,
+            "sum_abs_actual": 6.176970172817432,
+            "mae": 0.06307986472289326,
+            "relative_l1_error": 0.8986651935025741,
+            "sign_agreement": 0.8181818181818182
+          },
+          "validation_selected_control_abs": 1.3296264579832855,
+          "validation_selected_riichi_abs": 76.81340276711214
+        },
+        {
+          "units": 256,
+          "discovery": {
+            "n": 60,
+            "sum_abs_actual": 255.28321150473772,
+            "mae": 1.4873028116957578,
+            "relative_l1_error": 0.349565363800233,
+            "sign_agreement": 1
+          },
+          "validation": {
+            "n": 88,
+            "sum_abs_actual": 384.62652324283965,
+            "mae": 2.745595585344809,
+            "relative_l1_error": 0.6281740777346174,
+            "sign_agreement": 1
+          },
+          "score_control_validation": {
+            "n": 88,
+            "sum_abs_actual": 6.176970172817432,
+            "mae": 0.05331539170217845,
+            "relative_l1_error": 0.7595559535706332,
+            "sign_agreement": 0.9545454545454546
+          },
+          "validation_selected_control_abs": 2.2096835106819386,
+          "validation_selected_riichi_abs": 143.01411173249647
+        },
+        {
+          "units": 512,
+          "discovery": {
+            "n": 60,
+            "sum_abs_actual": 255.28321150473772,
+            "mae": 0.5187325969111073,
+            "relative_l1_error": 0.12191932102079818,
+            "sign_agreement": 1
+          },
+          "validation": {
+            "n": 88,
+            "sum_abs_actual": 384.62652324283965,
+            "mae": 1.3868205737227628,
+            "relative_l1_error": 0.31729535825731714,
+            "sign_agreement": 1
+          },
+          "score_control_validation": {
+            "n": 88,
+            "sum_abs_actual": 6.176970172817432,
+            "mae": 0.03190645842609434,
+            "relative_l1_error": 0.454554298133453,
+            "sign_agreement": 1
+          },
+          "validation_selected_control_abs": 3.551091249472959,
+          "validation_selected_riichi_abs": 262.6274463302858
+        },
+        {
+          "units": 1024,
+          "discovery": {
+            "n": 60,
+            "sum_abs_actual": 255.28321150473772,
+            "mae": 4.411286151177289e-15,
+            "relative_l1_error": 1.0367981799920488e-15,
+            "sign_agreement": 1
+          },
+          "validation": {
+            "n": 88,
+            "sum_abs_actual": 384.62652324283965,
+            "mae": 3.234786176294206e-15,
+            "relative_l1_error": 7.400976435890904e-16,
+            "sign_agreement": 1
+          },
+          "score_control_validation": {
+            "n": 88,
+            "sum_abs_actual": 6.176970172817432,
+            "mae": 3.958323567910714e-17,
+            "relative_l1_error": 5.639212497884895e-16,
+            "sign_agreement": 1
+          },
+          "validation_selected_control_abs": 6.176970172817432,
+          "validation_selected_riichi_abs": 384.62652324283954
+        }
+      ],
+      "V": [
+        {
+          "units": 8,
+          "discovery": {
+            "n": 60,
+            "sum_abs_actual": 69.88869131567611,
+            "mae": 1.0712974715742007,
+            "relative_l1_error": 0.9197174404671453,
+            "sign_agreement": 0.7333333333333333
+          },
+          "validation": {
+            "n": 88,
+            "sum_abs_actual": 156.84832507165413,
+            "mae": 1.691429415053076,
+            "relative_l1_error": 0.9489791392842252,
+            "sign_agreement": 0.9090909090909091
+          },
+          "score_control_validation": {
+            "n": 88,
+            "sum_abs_actual": 4.304994301151259,
+            "mae": 0.045573369622709525,
+            "relative_l1_error": 0.9315823079547273,
+            "sign_agreement": 0.9090909090909091
+          },
+          "validation_selected_control_abs": 0.33638984244168657,
+          "validation_selected_riichi_abs": 8.190835675828914
+        },
+        {
+          "units": 16,
+          "discovery": {
+            "n": 60,
+            "sum_abs_actual": 69.88869131567611,
+            "mae": 1.011233896162287,
+            "relative_l1_error": 0.8681523809865355,
+            "sign_agreement": 0.8
+          },
+          "validation": {
+            "n": 88,
+            "sum_abs_actual": 156.84832507165413,
+            "mae": 1.6254739546582826,
+            "relative_l1_error": 0.9119747242731608,
+            "sign_agreement": 1
+          },
+          "score_control_validation": {
+            "n": 88,
+            "sum_abs_actual": 4.304994301151259,
+            "mae": 0.043044343735442546,
+            "relative_l1_error": 0.8798855431018731,
+            "sign_agreement": 0.9090909090909091
+          },
+          "validation_selected_control_abs": 0.5960285751500431,
+          "validation_selected_riichi_abs": 13.815955542742703
+        },
+        {
+          "units": 32,
+          "discovery": {
+            "n": 60,
+            "sum_abs_actual": 69.88869131567611,
+            "mae": 0.9353322773063133,
+            "relative_l1_error": 0.8029902346417386,
+            "sign_agreement": 0.9333333333333333
+          },
+          "validation": {
+            "n": 88,
+            "sum_abs_actual": 156.84832507165413,
+            "mae": 1.4765247323566817,
+            "relative_l1_error": 0.8284065283325738,
+            "sign_agreement": 1
+          },
+          "score_control_validation": {
+            "n": 88,
+            "sum_abs_actual": 4.304994301151259,
+            "mae": 0.03990143506138801,
+            "relative_l1_error": 0.8156401704093155,
+            "sign_agreement": 0.8636363636363636
+          },
+          "validation_selected_control_abs": 1.003499193714715,
+          "validation_selected_riichi_abs": 26.99357567962886
+        },
+        {
+          "units": 64,
+          "discovery": {
+            "n": 60,
+            "sum_abs_actual": 69.88869131567611,
+            "mae": 0.8483491503538408,
+            "relative_l1_error": 0.7283145250398088,
+            "sign_agreement": 1
+          },
+          "validation": {
+            "n": 88,
+            "sum_abs_actual": 156.84832507165413,
+            "mae": 1.2750841391777992,
+            "relative_l1_error": 0.7153879660263239,
+            "sign_agreement": 1
+          },
+          "score_control_validation": {
+            "n": 88,
+            "sum_abs_actual": 4.304994301151259,
+            "mae": 0.03519865669352116,
+            "relative_l1_error": 0.7195089173989199,
+            "sign_agreement": 0.8181818181818182
+          },
+          "validation_selected_control_abs": 1.3274861698435658,
+          "validation_selected_riichi_abs": 45.03130386780681
+        },
+        {
+          "units": 128,
+          "discovery": {
+            "n": 60,
+            "sum_abs_actual": 69.88869131567611,
+            "mae": 0.6459682865775941,
+            "relative_l1_error": 0.554568936190141,
+            "sign_agreement": 1
+          },
+          "validation": {
+            "n": 88,
+            "sum_abs_actual": 156.84832507165413,
+            "mae": 0.9944240873870954,
+            "relative_l1_error": 0.5579232016031214,
+            "sign_agreement": 1
+          },
+          "score_control_validation": {
+            "n": 88,
+            "sum_abs_actual": 4.304994301151259,
+            "mae": 0.02859538307517012,
+            "relative_l1_error": 0.5845289295602611,
+            "sign_agreement": 0.8636363636363636
+          },
+          "validation_selected_control_abs": 1.861977581881185,
+          "validation_selected_riichi_abs": 70.15227540493704
+        },
+        {
+          "units": 256,
+          "discovery": {
+            "n": 60,
+            "sum_abs_actual": 69.88869131567611,
+            "mae": 0.37650650848216494,
+            "relative_l1_error": 0.32323384632991187,
+            "sign_agreement": 1
+          },
+          "validation": {
+            "n": 88,
+            "sum_abs_actual": 156.84832507165413,
+            "mae": 0.6109477349152427,
+            "relative_l1_error": 0.34277318962749675,
+            "sign_agreement": 1
+          },
+          "score_control_validation": {
+            "n": 88,
+            "sum_abs_actual": 4.304994301151259,
+            "mae": 0.019110326865636164,
+            "relative_l1_error": 0.3906413450364506,
+            "sign_agreement": 0.8636363636363636
+          },
+          "validation_selected_control_abs": 2.734165552149779,
+          "validation_selected_riichi_abs": 103.99832031263004
+        },
+        {
+          "units": 512,
+          "discovery": {
+            "n": 60,
+            "sum_abs_actual": 69.88869131567611,
+            "mae": 0.10291360179381175,
+            "relative_l1_error": 0.08835214955933345,
+            "sign_agreement": 1
+          },
+          "validation": {
+            "n": 88,
+            "sum_abs_actual": 156.84832507165413,
+            "mae": 0.18971224004167306,
+            "relative_l1_error": 0.10643835129282052,
+            "sign_agreement": 1
+          },
+          "score_control_validation": {
+            "n": 88,
+            "sum_abs_actual": 4.304994301151259,
+            "mae": 0.007720984628657234,
+            "relative_l1_error": 0.15782753699351848,
+            "sign_agreement": 1
+          },
+          "validation_selected_control_abs": 3.7618159168852445,
+          "validation_selected_riichi_abs": 141.41602080340633
+        },
+        {
+          "units": 1024,
+          "discovery": {
+            "n": 60,
+            "sum_abs_actual": 69.88869131567611,
+            "mae": 8.067620645609471e-16,
+            "relative_l1_error": 6.926116795493546e-16,
+            "sign_agreement": 1
+          },
+          "validation": {
+            "n": 88,
+            "sum_abs_actual": 156.84832507165413,
+            "mae": 1.8943180357666733e-15,
+            "relative_l1_error": 1.0628101197211542e-15,
+            "sign_agreement": 1
+          },
+          "score_control_validation": {
+            "n": 88,
+            "sum_abs_actual": 4.304994301151259,
+            "mae": 4.179106555762308e-17,
+            "relative_l1_error": 8.542668147289646e-16,
+            "sign_agreement": 1
+          },
+          "validation_selected_control_abs": 4.304994301151261,
+          "validation_selected_riichi_abs": 156.84832507165413
+        }
+      ]
+    }
+  },
+  "decision": "NO_GO_COMPACT_FINAL_LATENT_SUBSET; stop this exploratory route per preregistered gate and retain checkpoint. Negative result for this screening method only, not proof of absence of a distributed or earlier-layer mechanism.",
+  "limits": "148 paired fictional observations from 16 fixture matches with repeated/rotated seeds; 60 discovery and 88 validation comparisons across disjoint seed groups, not 148 independent matches. Riichi vs declined same discard matched current score/deposits, not calibrated deal-in probability. Final latent selection by exact head term, no fitting."
+}
