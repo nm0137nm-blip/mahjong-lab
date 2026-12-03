@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "Phase3-5 baseline technical computation and independent fold audit PASS, no semantic completion. Do not rerun completed job. Independently verify summary ZIP if transport available; inspect residual direction Q leverage and existing feature overlap before proposing Phase6 targeted additions (shape interactions, seat-specific safety/history and score-context interactions). No additional real-key workflow until user-approved next scope and included quota check; no paid overage, sealed or QA access.",
+    "next": "Frozen S42 circuit (not imitation) now primary. Public fictional workflow 47023406079 in progress; audit replay and path closure, then exact encoder source channel map and legal paired perturbations. No additional private paid run or sealed/QA access; no user manual dispatch needed for public push-triggered workflow.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -9188,7 +9188,7 @@
                 }
               },
               "internalRepresentation20261203": {
-                "status": "PHASE3_5_BASELINE_COMPUTATION_PASS_EXPLANATION_INCOMPLETE",
+                "status": "FROZEN_NETWORK_CIRCUIT_REPLAY_RUNNING",
                 "userDirection": "2026-12-03 JST user explicitly prioritizes decomposing Mortal Q into interpretable mahjong variables via the actual pretrained internal representation. Do not develop an original strong AI as the primary goal. Retain direct absolute-Q regressions only as comparison.",
                 "source": {
                   "upstream": "Equim-chan/Mortal",
@@ -9659,6 +9659,19 @@
                     }
                   },
                   "limitations": "Ordinary discard cohort only; conditional on teacher ordinary best; associations, not causal; 49% projection variance unexplained; not a production coach or proof of exact decision explanation."
+                },
+                "userDirection20261203": "User corrected the main objective twice: first reproduce, then decompose; specifically inspect the actual S42 neural network itself, not train another regression or imitation model. Continue actual frozen network analysis.",
+                "frozenCircuit20261203": {
+                  "status": "PUBLIC_FICTIONAL_WORKFLOW_RUNNING",
+                  "branch": "research/s42-internal-head-20261203",
+                  "script": "tests/mortal/s42-frozen-circuit.py",
+                  "scriptCommit": "2b2589d1181e413923b2033e990b2898e6ffc5ee",
+                  "workflow": ".github/workflows/s42-frozen-circuit.yml",
+                  "workflowCommit": "76091f0833b9cd5fedc5f871d90f467ba052626f",
+                  "run": 47023406079,
+                  "design": "Independent functional replay of actual pinned v4 checkpoint weights, conv/BN/Mish/attention/residual/linear operations. Compare each cut with original forward hooks, native/WASM obs and mask, original DQN and deployed ONNX Q. 100 fictional cases. Three legal endpoint contrasts: same-hand score changes x2 and round wind x1, fixed legal action contrast cancels V and legal mean. Adaptive trapezoid path conductance at each cut; report closure and input channel attributions only when tolerance met. No training, secrets, private data, or production merge.",
+                  "limits": "Path interpolation may be off-manifold; closure is numerical not semantic or causal certification. Cut contributions are alternative representations, not additive across layers. Only fixed Q difference, absolute Q/value path and valid diverse hand/riichi/call variations still pending. Do not interpret failed closure. Actual execution not yet verified.",
+                  "next": "Audit public run 47023406079 logs and artifact, fix technical failures without changing thresholds; map pinned encoder channels by exact source, then test physically legal matched public state perturbations, separate absolute Q and action contrasts; retain old regression baseline as supplemental only."
                 }
               }
             }
