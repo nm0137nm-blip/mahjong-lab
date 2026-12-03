@@ -1,0 +1,118 @@
+{
+  "run": 47124719077,
+  "job": 144317825757,
+  "artifact": {
+    "id": 15729159517,
+    "bytes": 3623,
+    "sha256": "4cf927ecf741671b845dfb29a6a94b6878542eee373c7de00e1bb72eb5862b82"
+  },
+  "source": "Actual workflow logs and artifact metadata; output ZIP not independently downloaded.",
+  "audit": {
+    "status": "EVIDENCE_COLLECTED_NOT_RELEASE_GATE",
+    "model_documents": {
+      "README.md": {
+        "available": true,
+        "sha256": "3a9497ff6e7ceb61b2e5719953886a9759dc9b3bc3493c50703c9a3319c24eda"
+      },
+      "training_config.json": {
+        "available": true,
+        "sha256": "4a1d8d43c0ed9e4fe3bb1622ad454c2dabb3c4e0d3a7b24dd9c07eb1ea0c29df"
+      },
+      "model-identity.json": {
+        "available": true,
+        "sha256": "18b6cee4a6b6a4a7152fa19360dd19cbc6190293851519cebbb87cad3eaf6a7f"
+      },
+      "LICENSE": {
+        "available": false,
+        "sha256": null
+      },
+      "NOTICE": {
+        "available": true,
+        "sha256": "23724aa97bcab1e29695616c0a0ac1bdd1b28517751211c4766b9a8ea0dbf9a9"
+      }
+    },
+    "training_reward_fields": [
+      {
+        "path": "/stages/phase_s/configuration/env/gamma",
+        "value": 1
+      },
+      {
+        "path": "/stages/phase_s/configuration/env/pts",
+        "value": [
+          6,
+          4,
+          2,
+          0
+        ]
+      },
+      {
+        "path": "/stages/phase_h/configuration/env/gamma",
+        "value": 1
+      },
+      {
+        "path": "/stages/phase_h/configuration/env/pts",
+        "value": [
+          6,
+          4,
+          2,
+          0
+        ]
+      },
+      {
+        "path": "/stages/stable380/configuration/env/gamma",
+        "value": 1
+      },
+      {
+        "path": "/stages/stable380/configuration/env/pts",
+        "value": [
+          6,
+          4,
+          2,
+          0
+        ]
+      },
+      {
+        "path": "/training_reward_model",
+        "value": {
+          "type": "GRP",
+          "hidden_size": 64,
+          "num_layers": 2,
+          "selected_training_step": 20000,
+          "sha256": "62311c00b3c7a84e6d10bd304a9b0f77e82cd1c6ee2a933cf5a5ec7c4ab026bd",
+          "required_for_inference": false
+        }
+      }
+    ],
+    "hanchan_documented": true,
+    "identity": {
+      "name": "Mortal-S42",
+      "format": "pytorch-state-dicts",
+      "file": "weights/s42-inference.pth",
+      "sha256": "e5f6955b6f19007fd65315e53291b36994493046bc118b991b959e9dc596d660",
+      "bytes": 43670035,
+      "source_checkpoint_sha256": "b1acaf81cadf980525d6a5fa0231f9100545373eeeb6cb5e5f8e72936d5fb116",
+      "phase_steps": 42800,
+      "observation_version": 4,
+      "observation_shape": [
+        1012,
+        34
+      ],
+      "action_space": 46,
+      "is_oracle": false,
+      "resnet": {
+        "conv_channels": 192,
+        "num_blocks": 40
+      },
+      "inference_parameters": 10835631,
+      "tensor_entries_including_buffers": 652,
+      "tensor_equality_to_source": true,
+      "weight_license": "apache-2.0",
+      "checkpoint_name": "S42.8k"
+    },
+    "license_paths": [
+      "assets/mortal/LICENSE.AGPL",
+      "assets/ort/LICENSE.MIT"
+    ]
+  },
+  "assessment": "Pinned S42 identity matches existing SHA, all three training stages use gamma=1 and rank rewards [6,4,2,0], GRP; model card documents four-player hanchan. Do not treat Tenhou rank points or raw score as training reward. Formal mode should be hanchan with matching objective, detailed rule parity still open. Pinned model README and identity declare Apache-2.0, NOTICE retrieved, standalone LICENSE missing at exact model revision (404); runtime AGPL and ORT MIT files listed in preview source. Distribution obligations not cleared, verify corresponding source and notices before release."
+}
