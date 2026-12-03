@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "Early full encoder exact pass 101 decisions, 3,475,208 cells, 4,646 mask bits, max error zero; only 125 active and 887 zero-only channels. Rich fictional arena encoder and raw event ledger run 47072289701 running (8 fictional games, masked per-seat histories, special-action coverage). Audit and repair, then integrate original event-to-Q graph. No user action or paid/private compute.",
+    "next": "Rich fictional generation succeeded 8 games/88 rounds/6268 eligible/1679 selected. Native/WASM exact equality failed first at event 100; magnitude unknown. Diagnostic run 47074571126 queued, records all mismatch channels plus independent native encoder/raw ledger and retains strict gate. Audit and fix root cause. No user action.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -9188,7 +9188,7 @@
                 }
               },
               "internalRepresentation20261203": {
-                "status": "FULL_ENCODER_PASS_RICH_EVENT_COVERAGE_RUNNING",
+                "status": "RICH_ENCODER_NATIVE_WASM_MISMATCH_DIAGNOSTIC_RUNNING",
                 "userDirection": "2026-12-03 JST user explicitly prioritizes decomposing Mortal Q into interpretable mahjong variables via the actual pretrained internal representation. Do not develop an original strong AI as the primary goal. Retain direct absolute-Q regressions only as comparison.",
                 "source": {
                   "upstream": "Equim-chan/Mortal",
@@ -10076,7 +10076,7 @@
                   "audit": "Live aggregate logs and artifact metadata checked, full archive bytes not independently retrieved. All cells/mask exact on initial-turn synthetic cases, only 125 channels actually nonzero. Remaining 887 not positively exercised."
                 },
                 "richEncoder20261203": {
-                  "status": "PUBLIC_FICTIONAL_WORKFLOW_RUNNING",
+                  "status": "NATIVE_WASM_MISMATCH_DIAGNOSTIC_QUEUED",
                   "run": 47072289701,
                   "script": "tests/mortal/s42-rich-encoder.py",
                   "scriptCommit": "59e11e85774d51c8149f0087a2cffa6eda0341bc",
@@ -10087,7 +10087,35 @@
                   "workflow": ".github/workflows/s42-rich-encoder.yml",
                   "workflowCommit": "681b95ac121bd47e0eace4603d24144db917a18c",
                   "design": "Original public pinned Mortal arena generates eight legal fictional games using a deterministic heuristic only to generate varied observable fixtures, not a learned policy or Q explanation. Remove meta, mask all other hands/draws before native/WASM replay. Every fifth eligible decision plus special-action and call/riichi decisions, compare native and deployed WASM full cells/mask; independently reconstruct all encoder cells from actual state and SP inputs/outputs including captured SP fallback. Raw event ledger checks hand/seen/scores/rank/dora/river/meld/riichi; no new private or paid compute. Secondary kan selection, independent derived legal/shanten/wait predicates and all branch coverage remain unverified. New code untested until run.",
-                  "next": "Audit results and fix failures. Record active/zero-only channels and action masks, target remaining branches, then integrate raw events to actual Q trace rather than endless coverage expansion. Keep actual computation and interactions intact."
+                  "next": "Audit diagnostic results; identify actual differing channels/operands and whether float implementation or substantive difference. Repair root cause, not bypass parity. No user action or private/paid compute.",
+                  "failedRun": 47072289701,
+                  "failedJob": 144134506223,
+                  "fixtureResult": {
+                    "matches": 8,
+                    "rounds": 88,
+                    "seatRounds": 352,
+                    "eligibleDecisions": 6268,
+                    "selected": 1679,
+                    "eventCounts": {
+                      "pon": 156,
+                      "chi": 172,
+                      "daiminkan": 24,
+                      "kakan": 4,
+                      "ankan": 8,
+                      "reach": 48,
+                      "dora": 36
+                    }
+                  },
+                  "failure": {
+                    "stage": "native/WASM exact observation equality",
+                    "scene": "84173_126031_a.json-0-seat0",
+                    "eventIndex": 100,
+                    "context": "1-shanten, two dora indicators, 23 tiles left. Magnitude/channel unknown; do not assume rounding.",
+                    "artifact": "No report uploaded because assertion aborted."
+                  },
+                  "diagnosticRun": 47074571126,
+                  "diagnosticCommit": "0c2432929b4d1a46f098ef2453b7e319f166c6a5",
+                  "diagnosticDesign": "Persist native observation/mask independently, compare to WASM at every selected decision, log max difference and per-channel examples, retain exact native/WASM gate; independently compare Python reconstruction against native and separately check raw ledger; aggregate failures instead of aborting at first numerical mismatch. Report retained even if diagnostic gate fails. No tolerance relaxation or production change."
                 }
               }
             }
