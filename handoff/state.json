@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "Full Phase2 PASS plus independent global summary ZIP SHA/CRC and covariance readback. Canonical Phase3-5 s42-latent-explain6990.yml ready, now includes weighted aggregate and exact direct-Q comparator fold coverage (script 3d6906db6f730b2852c787155106b1459f4383ce). Dispatch main with both approvals only after included quota and storage check. Duplicate alternative workflow removed. Audit synthetic, authenticated join, fixed-fold fits and contribution closure. No phase pauses, original policy training, paid overage, mixed source, sealed data or QA access.",
+    "next": "Phase3-5 baseline technical computation and independent fold audit PASS, no semantic completion. Do not rerun completed job. Independently verify summary ZIP if transport available; inspect residual direction Q leverage and existing feature overlap before proposing Phase6 targeted additions (shape interactions, seat-specific safety/history and score-context interactions). No additional real-key workflow until user-approved next scope and included quota check; no paid overage, sealed or QA access.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -9188,7 +9188,7 @@
                 }
               },
               "internalRepresentation20261203": {
-                "status": "PHASE2_PASS_PHASE3_5_RIDGE_WORKFLOW_READY_MANUAL_REQUIRED",
+                "status": "PHASE3_5_BASELINE_COMPUTATION_PASS_EXPLANATION_INCOMPLETE",
                 "userDirection": "2026-12-03 JST user explicitly prioritizes decomposing Mortal Q into interpretable mahjong variables via the actual pretrained internal representation. Do not develop an original strong AI as the primary goal. Retain direct absolute-Q regressions only as comparison.",
                 "source": {
                   "upstream": "Equim-chan/Mortal",
@@ -9613,7 +9613,7 @@
                   }
                 },
                 "phase3to5": {
-                  "status": "IMPLEMENTED_NOT_RUN",
+                  "status": "BASELINE_TECHNICAL_PASS_NO_SEMANTIC_CERTIFICATION",
                   "script": "research/s42_latent_explain6990.py",
                   "scriptCommit": "3d6906db6f730b2852c787155106b1459f4383ce",
                   "scriptBlob": "0e748bd1e0eff7dbeacc8dcdd78c75279efae584",
@@ -9626,7 +9626,39 @@
                     "zero_paid_usage_verified",
                     "use_real_development_key"
                   ],
-                  "aggregateSummaryReadback": "Phase2 global summary independently downloaded, SHA/CRC verified"
+                  "aggregateSummaryReadback": "Phase2 global summary independently downloaded, SHA/CRC verified",
+                  "run": 47018110406,
+                  "job": 143952668028,
+                  "runHead": "fe49ccb8d97f4711138e722d61f378d6e7bf991b",
+                  "artifact": {
+                    "id": 15678149708,
+                    "bytes": 37695,
+                    "sha256": "398b3722037f5e255368b92c7019746c6a6fa73ca3a3cfd21971d091fba05c8e"
+                  },
+                  "report": "reports/2026-12-03-s42-latent-explain6990-log-audit.json",
+                  "reportCommit": "68dbbcd8ff3981b86d2298cea55a9d1256edcfa5",
+                  "audit": "Live job success; synthetic gates and all 45 fold records verified; independent count-weighted RMSE and top1 recomputation exact for all nine variants. ZIP metadata matches upload log, separate archive byte verification not yet performed.",
+                  "result": {
+                    "matches": 6990,
+                    "decisions": 802236,
+                    "candidateRows": 8695153,
+                    "columns": 1525,
+                    "projectionSkill": 0.5101650533663735,
+                    "rawRmse": 2.226442152063162,
+                    "centeredRmse": 1.8558433864121855,
+                    "top1": 0.5633192726329908,
+                    "top2": 0.796632163104124,
+                    "regret": 1.050427594832655,
+                    "unexplainedGapRmse": 2.7462203828128,
+                    "direct355": {
+                      "rawRmse": 2.3134106242483226,
+                      "centeredRmse": 1.8465303622769742,
+                      "top1": 0.6094565688899526,
+                      "top2": 0.8293382495923892,
+                      "regret": 0.8265382723239646
+                    }
+                  },
+                  "limitations": "Ordinary discard cohort only; conditional on teacher ordinary best; associations, not causal; 49% projection variance unexplained; not a production coach or proof of exact decision explanation."
                 }
               }
             }
