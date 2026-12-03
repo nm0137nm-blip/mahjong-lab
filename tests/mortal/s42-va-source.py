@@ -121,12 +121,7 @@ def factor(nodes,v,P,latent,W):
         if i in covered:continue
         covered.add(i);todo+=nodes[i]['parents']
     # Actual coefficient paths plus retained gate-expression ancestors.
-    carriers={latent,0,*[x['node'] for x in steps]};anc=set(carriers);todo=list(gates)
-    while todo:
-        i=todo.pop()
-        if i in anc and i not in carriers:continue
-        # use a separate gate visited set below to avoid skipping shared carrier parents
-        break
+    carriers={latent,0,*[x['node'] for x in steps]}
     gate_anc=set();todo=list(gates)
     while todo:
         i=todo.pop()
@@ -172,8 +167,6 @@ def main(archive,checkpoint):
         h=nodes[nodes[g['roots']['V']]['parents'][0]];hn=h['id'];latent=h['parents'][0]
         assert h['op']=='linear' and nodes[latent]['shape']==[1,1024]
         vals=forward(nodes,X,P)
-        actual=np.array([float(vals[i][0,0]) for i in g['roots'].values()])
-        recorded=np.array(list(g['actual'].values()))
         # dict order of roots and recorded is checked by names, not assumed.
         ferr=max(abs(float(vals[i][0,0])-g['actual'][k]) for k,i in g['roots'].items())
         maxforward=max(maxforward,ferr);assert ferr<=1e-8,(ei,ferr)
