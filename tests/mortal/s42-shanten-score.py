@@ -153,7 +153,7 @@ def verify(path):
             assert pending is not None;v=json.loads(line[13:]);han=sum(x['han'] for x in pending['rules']);yak=sum(x['yakuman'] for x in pending['rules'])
             assert (v is None and han==yak==0) or (v is not None and (v.get('yakuman')==yak if yak else v.get('han')==han))
             pending['result']=v;yakus.append(pending);pending=None
-        elif line.startswith('S42_AGARI '):agaris.append(json.loads(line[11:]))
+        elif line.startswith('S42_AGARI '):agaris.append(json.loads(line[10:]))
         elif line.startswith('S42_FU '):
             r=json.loads(line[7:]);assert check_fu(r)==r['fu'];fu_rows.append(r)
         elif line.startswith('S42_POINT '):
