@@ -1,0 +1,46 @@
+name: S42 V A source detail (fictional only)
+on:
+  push:
+    branches: ['research/s42-internal-head-20261203']
+    paths:
+      - 'tests/mortal/s42-va-detail.py'
+      - '.github/workflows/s42-va-detail.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: s42-va-detail
+  cancel-in-progress: false
+jobs:
+  decision-record:
+    if: github.repository == 'nm0137nm-blip/mahjong-lab' && github.event.repository.private == false && github.ref == 'refs/heads/research/s42-internal-head-20261203'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Retrieve and independently verify existing integrated archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python -m pip install numpy==2.2.6
+          python -m py_compile tests/mortal/s42-va-detail.py
+          curl -fLsS --retry 2 --max-time 180 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' https://api.github.com/repos/nm0137nm-blip/mahjong-lab/actions/artifacts/15722830260/zip -o /tmp/s42-va-existing.zip
+          echo 'b5f53c2f4a1129ea3dc81980cc0dae625912cb97d211976d3454af5891b83962  /tmp/s42-va-existing.zip' | sha256sum -c -
+      - name: Audit stored exact coefficients and split source terms by tile and opponent
+        run: python -u tests/mortal/s42-va-detail.py /tmp/s42-va-existing.zip
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: s42-va-source-detail
+          path: s42-va-detail-report.json
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Cleanup original archive
+        if: always()
+        run: rm -f /tmp/s42-va-existing.zip
