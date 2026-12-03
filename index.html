@@ -5017,7 +5017,9 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
     decisionLog = []; s42ReviewRows=[];s42ReplayAll=false; lastAction = ''; latestDiscard=null;calledDiscardNotes=Array.from({length:4},()=>[]);
     $('eventBanner').classList.add('hidden'); $('callTray').classList.add('hidden'); $('coachOverlay').classList.add('hidden');
     cpuAudit=cpuModule.newCpuAudit();
+    $('cpuSetupStatus').textContent='S42 × 3 対局中';
     mortalCpus=Array.from({length:3},()=>new MortalCpuClass(mortalClient,cpuAudit,reason=>{
+      console.error('S42 CPU stopped:',String(reason).slice(0,120));
       goHome();$('cpuSetupStatus').textContent='S42推論停止：対局を中断しました（標準CPUに代替していません）。 '+String(reason).slice(0,120);
     }));
     const players=[human,...mortalCpus];
