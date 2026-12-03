@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "All V/A source factorization PASS 282 raw plus 112 legal derived targets, 22 groups, max closure 5.33e-15. Existing artifact detail run 47111560039 triggered. Read-only source tile and opponent-specific terms, verify archive. No new simulation or user action.",
+    "next": "Read-only VA detail PASS, source archive verified. User wants uniform decomposition of all terms. All-source hierarchy run 47112514720 triggered. all 22 groups, 1012 rows, 34408 cells, all 400 targets including six gaps; no new simulations or user action.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -9188,7 +9188,7 @@
                 }
               },
               "internalRepresentation20261203": {
-                "status": "VA_SOURCE_FACTORIZATION_PASS_DETAIL_RUNNING",
+                "status": "VA_DETAIL_PASS_ALL_SOURCE_HIERARCHY_RUNNING",
                 "userDirection": "2026-12-03 JST user explicitly prioritizes decomposing Mortal Q into interpretable mahjong variables via the actual pretrained internal representation. Do not develop an original strong AI as the primary goal. Retain direct absolute-Q regressions only as comparison.",
                 "source": {
                   "upstream": "Equim-chan/Mortal",
@@ -10447,14 +10447,39 @@
                   "limits": "Same fictional round, six cases. Conditional group terms not unique causal shares; offsets/gates input-dependent. Actual legal A/Q verified. Output archive metadata verified, not yet bytes."
                 },
                 "vaDetail20261203": {
-                  "status": "PUBLIC_READ_ONLY_WORKFLOW_TRIGGERED",
+                  "status": "READ_ONLY_SOURCE_DETAIL_PASS",
                   "run": 47111560039,
                   "script": "tests/mortal/s42-va-detail.py",
                   "scriptCommit": "175abe069754828898e23d91bb969b64d196d26d",
                   "workflow": ".github/workflows/s42-va-detail.yml",
                   "workflowCommit": "03a3f55ae5ae000ca50d26e4ef5447e821e4221b",
                   "design": "Read existing 75MB public fictional V/A artifact, verify SHA and all group terms independently from stored coefficients. Split river by opponent and visible counts by tile; expose channel/cell input values, coefficients and actual gap terms. No new model, allocation, simulation, private/paid data. Still conditional accounting, not causal or universal. Untested until run.",
-                  "next": "Audit result; report concrete source detail in plain Japanese, avoid inferring independent risk probability. Preserve original formula. Do not expand large private computation merely for numerical closure."
+                  "next": "Audit result; report concrete source detail in plain Japanese, avoid inferring independent risk probability. Preserve original formula. Do not expand large private computation merely for numerical closure.",
+                  "job": 144271364081,
+                  "artifact": {
+                    "id": 15721404194,
+                    "bytes": 738478,
+                    "sha256": "453733424aab6b7140715c843386e2dd2ad87c71a2315ed2b795d84b97e86a4e"
+                  },
+                  "report": "reports/2026-12-03-s42-va-detail-audit.json",
+                  "reportCommit": "5673c6edd339d2bf406805f1e2082d9839146d26",
+                  "result": {
+                    "cases": 6,
+                    "rawTargets": 282,
+                    "archiveVerified": true,
+                    "maxError": 3.552713678800501e-15
+                  }
+                },
+                "vaAllDetail20261203": {
+                  "status": "PUBLIC_READ_ONLY_WORKFLOW_TRIGGERED",
+                  "run": 47112514720,
+                  "script": "tests/mortal/s42-va-all-detail.py",
+                  "scriptCommit": "24313a645a76041e6f3fbc1646aba32bc8928df9",
+                  "workflow": ".github/workflows/s42-va-all-detail.yml",
+                  "workflowCommit": "1853840b28ac7420894600bbe6e4f6c3a7fb539a",
+                  "userDirection": "User explicitly notes all source terms need decomposition, not just largest terms in current case. Expand every group uniformly wherever original formula permits.",
+                  "design": "Reuse original verified 75MB V/A coefficients for six fictional cases. All 22 groups, semantic subgroups, all 1012 channels, every 34408 coordinate per target, all layer-offset terms. All 282 raw plus 112 legal derived and 6 gap targets; verify exact sums and subgroup partitions, scalar broadcast rows not independent tile facts. Source references point to actual state/SP boundaries; gate dependencies preserved in original DAG. No new model or allocation, no new games, private/paid compute, production change. Untested until run.",
+                  "next": "Audit full hierarchy outputs and repair failures. Make general per-source decomposition available across all cases, distinguish exact conditional accounting from independent explanation. Raw event dependencies of derived fields must not be misrepresented as unique additive components."
                 }
               }
             }
