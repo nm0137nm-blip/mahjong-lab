@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "Three reviewer consensus adopted with both Opus amendments. Product Phase0 started on separate branch, policy/exit criteria fixed. Provenance run 47124719077 triggered. Audit exact checkpoint reward/rules/licensing and preview source; reuse prior parity, prepare bounded outstanding validation. No private/paid compute, no production merge; no old semantic research.",
+    "next": "Consensus fixed, Phase0 provenance run PASS for evidence collection, exact pinned S42 hanchan, rank utility [6,4,2,0], GRP, gamma=1 confirmed; standalone weight LICENSE at pinned revision 404, distribution gate open. Audit preview rules and dependency obligations, reuse prior parity and complete bounded remaining validation. No production change or paid API.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -10602,13 +10602,128 @@
         "provenance": {
           "run": 47124719077,
           "workflowCommit": "a339cf19cc3371805e1dc263da800be4718b8291",
-          "status": "RUN_TRIGGERED",
+          "status": "EVIDENCE_COLLECTED_PINNED_REWARD_VERIFIED_LICENSE_GATE_OPEN",
           "workflow": ".github/workflows/lab-practical-phase0-provenance.yml",
-          "initialPublicEvidence": "Published S42 card: four-player hanchan, relative action scores, Apache-2.0 weights. Published training_config env pts [6,4,2,0], GRP. ONNX graph and runtime AGPL-derived, pinned Mortal LICENSE blob verified. Exact pinned docs verification pending; distribution compliance not established. Source preview v2 already Tenhou rule profile with rank point display and S42 capture/replay; actual match contract requires audit."
+          "initialPublicEvidence": "Published S42 card: four-player hanchan, relative action scores, Apache-2.0 weights. Published training_config env pts [6,4,2,0], GRP. ONNX graph and runtime AGPL-derived, pinned Mortal LICENSE blob verified. Exact pinned docs verification pending; distribution compliance not established. Source preview v2 already Tenhou rule profile with rank point display and S42 capture/replay; actual match contract requires audit.",
+          "job": 144317825757,
+          "artifact": {
+            "id": 15729159517,
+            "bytes": 3623,
+            "sha256": "4cf927ecf741671b845dfb29a6a94b6878542eee373c7de00e1bb72eb5862b82"
+          },
+          "report": "reports/2026-12-03-lab-phase0-provenance-audit.json",
+          "reportCommit": "eb8d92adb1b4743470763b513438c34b0d6a25ab",
+          "result": {
+            "status": "EVIDENCE_COLLECTED_NOT_RELEASE_GATE",
+            "model_documents": {
+              "README.md": {
+                "available": true,
+                "sha256": "3a9497ff6e7ceb61b2e5719953886a9759dc9b3bc3493c50703c9a3319c24eda"
+              },
+              "training_config.json": {
+                "available": true,
+                "sha256": "4a1d8d43c0ed9e4fe3bb1622ad454c2dabb3c4e0d3a7b24dd9c07eb1ea0c29df"
+              },
+              "model-identity.json": {
+                "available": true,
+                "sha256": "18b6cee4a6b6a4a7152fa19360dd19cbc6190293851519cebbb87cad3eaf6a7f"
+              },
+              "LICENSE": {
+                "available": false,
+                "sha256": null
+              },
+              "NOTICE": {
+                "available": true,
+                "sha256": "23724aa97bcab1e29695616c0a0ac1bdd1b28517751211c4766b9a8ea0dbf9a9"
+              }
+            },
+            "training_reward_fields": [
+              {
+                "path": "/stages/phase_s/configuration/env/gamma",
+                "value": 1
+              },
+              {
+                "path": "/stages/phase_s/configuration/env/pts",
+                "value": [
+                  6,
+                  4,
+                  2,
+                  0
+                ]
+              },
+              {
+                "path": "/stages/phase_h/configuration/env/gamma",
+                "value": 1
+              },
+              {
+                "path": "/stages/phase_h/configuration/env/pts",
+                "value": [
+                  6,
+                  4,
+                  2,
+                  0
+                ]
+              },
+              {
+                "path": "/stages/stable380/configuration/env/gamma",
+                "value": 1
+              },
+              {
+                "path": "/stages/stable380/configuration/env/pts",
+                "value": [
+                  6,
+                  4,
+                  2,
+                  0
+                ]
+              },
+              {
+                "path": "/training_reward_model",
+                "value": {
+                  "type": "GRP",
+                  "hidden_size": 64,
+                  "num_layers": 2,
+                  "selected_training_step": 20000,
+                  "sha256": "62311c00b3c7a84e6d10bd304a9b0f77e82cd1c6ee2a933cf5a5ec7c4ab026bd",
+                  "required_for_inference": false
+                }
+              }
+            ],
+            "hanchan_documented": true,
+            "identity": {
+              "name": "Mortal-S42",
+              "format": "pytorch-state-dicts",
+              "file": "weights/s42-inference.pth",
+              "sha256": "e5f6955b6f19007fd65315e53291b36994493046bc118b991b959e9dc596d660",
+              "bytes": 43670035,
+              "source_checkpoint_sha256": "b1acaf81cadf980525d6a5fa0231f9100545373eeeb6cb5e5f8e72936d5fb116",
+              "phase_steps": 42800,
+              "observation_version": 4,
+              "observation_shape": [
+                1012,
+                34
+              ],
+              "action_space": 46,
+              "is_oracle": false,
+              "resnet": {
+                "conv_channels": 192,
+                "num_blocks": 40
+              },
+              "inference_parameters": 10835631,
+              "tensor_entries_including_buffers": 652,
+              "tensor_equality_to_source": true,
+              "weight_license": "apache-2.0",
+              "checkpoint_name": "S42.8k"
+            },
+            "license_paths": [
+              "assets/mortal/LICENSE.AGPL",
+              "assets/ort/LICENSE.MIT"
+            ]
+          }
         },
         "exitCriteria": "Policy A-F. Reuse previous audit; no private dataset/secret in public workflows. Real iPhone remains untested, prepare measurement, public release gated by device test/licensing. No paid API or production merge."
       },
-      "next": "Audit provenance run and actual app rule implementation vs pinned training config. Prepare bounded development-only stratified parity/importance audit and iPhone diagnostic, no new basic research. Do not continue the closed semantic pilot or old surrogate phases."
+      "next": "Phase0 pinned model reward and hanchan confirmed. Audit actual preview v2 rule/terminal behavior and license/NOTICE/corresponding source; source distribution not yet cleared. Bounded remaining parity/importance/device preparation. No long basic research. Do not require user operation until real iPhone measurement or necessary decision."
     }
   },
   "previous_runs": [
