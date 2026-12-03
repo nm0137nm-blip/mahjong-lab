@@ -1,0 +1,45 @@
+const {chromium}=require('/tmp/probe/node_modules/playwright-core');
+const assert=require('node:assert/strict');
+(async()=>{
+ const browser=await chromium.launch({headless:true,executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--disable-dev-shm-usage']});
+ try{
+ const page=await browser.newPage({viewport:{width:393,height:852}});
+ // Fixed synthetic seed; no research/holdout data.
+ await page.addInitScript(()=>{let s=20261204;Math.random=()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296;};});
+ const errors=[],origins=[];page.on('pageerror',e=>errors.push(String(e)));page.on('console',m=>{if(m.text().startsWith('S42 CPU stopped:'))console.error(m.text());});page.on('request',r=>{if(new URL(r.url()).origin!=='http://127.0.0.1:8788')origins.push(r.url());});
+ await page.goto('http://127.0.0.1:8788/index.html',{waitUntil:'load'});
+ await page.waitForFunction(()=>typeof window.MahjongLabS42Debug==='function');
+ await page.locator('#mortalModelFile').setInputFiles('/tmp/lab-model.onnx');
+ await page.waitForFunction(()=>window.MahjongLabS42Debug().ready,{}, {timeout:120000});
+ await page.locator('input[name="recordMode"][value="real"]').check();
+ await page.locator('#startBtn').click();
+ await page.locator('#gameScreen:not(.hidden)').waitFor();
+ await page.evaluate(()=>MahjongLabDebug.testDwell(0));
+ const deadline=Date.now()+360000;let lastRound=-1;
+ while(Date.now()<deadline){
+   const d=await page.evaluate(()=>MahjongLabDebug.state());
+   if(d.finished)break;
+   const a=await page.evaluate(()=>MahjongLabPracticalAudit());
+   if(a.rounds!==lastRound){lastRound=a.rounds;console.log('ROUND='+JSON.stringify({rounds:a.rounds,summary:a.summary}));}
+   assert.equal(await page.locator('#coachPanel').isVisible(),false);
+   assert.equal(await page.locator('#coachFlash').isVisible(),false);
+   if(await page.locator('#resultOverlay:not(.hidden)').count()){
+      assert.equal(await page.locator('#resultDecisionReview').isVisible(),false);
+      if(await page.locator('#continueBtn').isEnabled())await page.locator('#continueBtn').click({force:true});
+   }else if(await page.locator('#drawPreview:not(.hidden)').count()){
+      if(await page.locator('#drawScoresBtn').isEnabled())await page.locator('#drawScoresBtn').click({force:true});
+   }else if(d.pending==='turn'||d.pending==='reaction')await page.evaluate(()=>MahjongLabDebug.testStep(true));
+   await page.waitForTimeout(60);
+ }
+ await page.waitForFunction(()=>MahjongLabS42Debug().pending===0,{}, {timeout:60000});
+ const result=await page.evaluate(()=>({state:MahjongLabDebug.state(),audit:MahjongLabPracticalAudit(),cpu:MahjongLabMortalCpuAudit(),status:document.querySelector('#cpuSetupStatus').textContent,client:MahjongLabS42Debug()}));
+ console.log('FULL_MATCH='+JSON.stringify(result));
+ assert.equal(result.cpu.fallbacks,0);assert.equal(result.audit.complete,true,'not a complete genuine match');assert.equal(result.client.broken,false);
+ assert.equal(await page.locator('#endOverlay').isVisible(),true);
+ assert.ok(result.audit.rounds>=1);assert.ok(result.audit.summary.valid>0);assert.equal(result.audit.errors['mask-or-q-mismatch']??0,0);assert.equal(result.audit.errors['invalid-core-choice']??0,0);
+ await page.locator('#allReviewBtn').click();
+ await page.locator('#s42ReviewOverlay:not(.hidden)').waitFor();
+ assert.ok((await page.locator('#s42ReviewBody').innerText()).includes('ΔQ'));
+ assert.deepEqual(errors,[]);assert.deepEqual(origins,[]);
+ }finally{await browser.close();}
+})().catch(e=>{console.error(e.stack||e);process.exit(1)});

@@ -6290,7 +6290,7 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
   }
   // Facilitate lightweight browser checks without opening a debugging interface.
   if(['localhost','127.0.0.1','::1'].includes(location.hostname)){
-  window.MahjongLabPracticalAudit=()=>({policy:practicalSession,summary:practicalCore?.summarize(practicalLog?.decisions||[]),rounds:practicalLog?.rounds.length??0,errors:practicalLog?.decisions.reduce((a,d)=>(a[d.evaluation.status]=(a[d.evaluation.status]||0)+1,a),{})});
+  window.MahjongLabPracticalAudit=()=>({policy:practicalSession,complete:practicalLog?.complete===true,summary:practicalCore?.summarize(practicalLog?.decisions||[]),rounds:practicalLog?.rounds.length??0,errors:practicalLog?.decisions.reduce((a,d)=>(a[d.evaluation.status]=(a[d.evaluation.status]||0)+1,a),{})});
   window.MahjongLabReferenceAudit=()=>({
     ...mirrorAudit,
     available:!!referenceAI,
