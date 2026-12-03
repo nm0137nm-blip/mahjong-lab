@@ -1,0 +1,189 @@
+{
+  "run": 47084148431,
+  "job": 144175582485,
+  "artifact": {
+    "id": 15707981669,
+    "bytes": 396360,
+    "sha256": "11fc7567f1fefdb18bacecec0d28332a51024c2595b4975a82275049c9fa6334"
+  },
+  "source": "Live logs and artifact metadata; new output archive not independently retrieved.",
+  "audit": {
+    "scene": "84173_126031_a.json-0-seat0",
+    "actions": [
+      "4s",
+      "7s"
+    ],
+    "gap": 1.2563057593526676,
+    "head_bias": 0.008895792067050934,
+    "head_absolute_term_sum": 6.047521259875061,
+    "head_nonzero_terms": 1024,
+    "head_partial_sums": [
+      {
+        "k": 1,
+        "signed_sum_with_bias": 0.09279348943744914,
+        "omitted_signed_sum": 1.1635122699152183,
+        "omitted_absolute_sum": 5.9636235625046625
+      },
+      {
+        "k": 5,
+        "signed_sum_with_bias": 0.24446300925113706,
+        "omitted_signed_sum": 1.0118427501015304,
+        "omitted_absolute_sum": 5.693979264636671
+      },
+      {
+        "k": 10,
+        "signed_sum_with_bias": 0.3955372024983682,
+        "omitted_signed_sum": 0.8607685568542991,
+        "omitted_absolute_sum": 5.433781847373498
+      },
+      {
+        "k": 25,
+        "signed_sum_with_bias": 0.6619273871664325,
+        "omitted_signed_sum": 0.5943783721862348,
+        "omitted_absolute_sum": 4.840321153638019
+      },
+      {
+        "k": 50,
+        "signed_sum_with_bias": 0.9865907728272375,
+        "omitted_signed_sum": 0.2697149865254298,
+        "omitted_absolute_sum": 4.081937158964988
+      },
+      {
+        "k": 100,
+        "signed_sum_with_bias": 1.0467093308720172,
+        "omitted_signed_sum": 0.20959642848065,
+        "omitted_absolute_sum": 2.9388667660390615
+      },
+      {
+        "k": 256,
+        "signed_sum_with_bias": 1.1545144207349909,
+        "omitted_signed_sum": 0.1017913386176764,
+        "omitted_absolute_sum": 1.1647319159489669
+      },
+      {
+        "k": 512,
+        "signed_sum_with_bias": 1.2443235428713615,
+        "omitted_signed_sum": 0.011982216481305815,
+        "omitted_absolute_sum": 0.2757207127342618
+      },
+      {
+        "k": 1024,
+        "signed_sum_with_bias": 1.2563057593526674,
+        "omitted_signed_sum": 0,
+        "omitted_absolute_sum": 0
+      }
+    ],
+    "source_facts": [
+      {
+        "tile": "4s",
+        "in_hand": 1,
+        "seen_including_hand": 2,
+        "unseen": 2,
+        "opponents": [
+          {
+            "relative_seat": 1,
+            "discarded_same_tile": false,
+            "same_tile_discard_numbers": [],
+            "melds": [
+              [
+                "5pr",
+                "5p",
+                "5p",
+                "5p"
+              ]
+            ],
+            "riichi": false
+          },
+          {
+            "relative_seat": 2,
+            "discarded_same_tile": false,
+            "same_tile_discard_numbers": [],
+            "melds": [
+              [
+                "8p",
+                "8p",
+                "8p"
+              ],
+              [
+                "7p",
+                "7p",
+                "7p"
+              ]
+            ],
+            "riichi": false
+          },
+          {
+            "relative_seat": 3,
+            "discarded_same_tile": true,
+            "same_tile_discard_numbers": [
+              4
+            ],
+            "melds": [],
+            "riichi": false
+          }
+        ]
+      },
+      {
+        "tile": "7s",
+        "in_hand": 1,
+        "seen_including_hand": 1,
+        "unseen": 3,
+        "opponents": [
+          {
+            "relative_seat": 1,
+            "discarded_same_tile": false,
+            "same_tile_discard_numbers": [],
+            "melds": [
+              [
+                "5pr",
+                "5p",
+                "5p",
+                "5p"
+              ]
+            ],
+            "riichi": false
+          },
+          {
+            "relative_seat": 2,
+            "discarded_same_tile": false,
+            "same_tile_discard_numbers": [],
+            "melds": [
+              [
+                "8p",
+                "8p",
+                "8p"
+              ],
+              [
+                "7p",
+                "7p",
+                "7p"
+              ]
+            ],
+            "riichi": false
+          },
+          {
+            "relative_seat": 3,
+            "discarded_same_tile": false,
+            "same_tile_discard_numbers": [],
+            "melds": [],
+            "riichi": false
+          }
+        ]
+      }
+    ],
+    "differing_tile_channels": 7,
+    "factorization": {
+      "input_sum": 1.5856151753019356,
+      "layer_offset_sum": -0.3382052080163194,
+      "head_bias": 0.008895792067050934,
+      "total": 1.2563057593526672,
+      "closure": -4.440892098500626e-16,
+      "max_local_error": 1.5543122344752192e-15,
+      "carrier_steps": 328,
+      "gate_references": 123,
+      "covered_original_nodes": 1095,
+      "all_prehead_nodes": 1095
+    }
+  },
+  "limits": "One fictional contrast. Exact input-conditioned factorization retains actual gate dependencies; no unique additive semantic or causal attribution. Candidate source facts are actual, not proof that safety caused the preference."
+}
