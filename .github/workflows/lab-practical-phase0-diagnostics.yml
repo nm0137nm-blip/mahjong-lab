@@ -1,0 +1,28 @@
+name: LAB practical Phase 0 diagnostic tests
+on:
+  push:
+    branches: ['product/lab-practical-phase0-20261203']
+    paths: ['src/practical/**','tests/practical/**','.github/workflows/lab-practical-phase0-diagnostics.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diagnostic-unit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/practical/diagnostics.test.mjs
+      - name: Check browser module syntax
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          s=Path('tests/practical/device-diagnostics.html').read_text()
+          Path('/tmp/device-diagnostics.mjs').write_text(s.split('<script type="module">',1)[1].split('</script>',1)[0])
+          PY
+          node --check /tmp/device-diagnostics.mjs
