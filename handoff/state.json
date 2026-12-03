@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "Original SP recursion PASS 2 scenes, 35 nodes, 43 child links, 27 linked terminal scores, max error zero. Public original shanten/score provenance run 47053046056 queued; audit before continuing raw observable event/state and full encoder lineage. No user action or paid/private compute.",
+    "next": "Shanten and terminal score arithmetic PASS: 2338 shanten calls, 1302 unique, 29 divisions, 22 actual yaku increments, 27 fu, 324 point calls, 27 terminal scores, max score error zero. Public full encoder provenance run 47057717200 queued. Audit all cells and mask, identify remaining raw event/zero-only branch coverage and integrate exact graph. No user action, no new paid/private compute.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -9188,7 +9188,7 @@
                 }
               },
               "internalRepresentation20261203": {
-                "status": "ORIGINAL_SP_RECURSION_PASS_SHANTEN_SCORE_RUNNING",
+                "status": "SHANTEN_SCORE_PASS_FULL_ENCODER_RUNNING",
                 "userDirection": "2026-12-03 JST user explicitly prioritizes decomposing Mortal Q into interpretable mahjong variables via the actual pretrained internal representation. Do not develop an original strong AI as the primary goal. Retain direct absolute-Q regressions only as comparison.",
                 "source": {
                   "upstream": "Equim-chan/Mortal",
@@ -10016,14 +10016,47 @@
                   "audit": "Live log and artifact metadata verified. Archive not independently fetched. Original draw/discard recurrence and terminal score operands match in two fictional cases. Tie priority and scoring/shanten internals pending."
                 },
                 "originalShantenScore20261203": {
-                  "status": "PUBLIC_FICTIONAL_WORKFLOW_QUEUED",
+                  "status": "SHANTEN_SCORE_ARITHMETIC_PASS",
                   "run": 47053046056,
                   "script": "tests/mortal/s42-shanten-score.py",
                   "scriptCommit": "97f131ca91d60e2555545085e27b49dc23ee7742",
                   "workflow": ".github/workflows/s42-shanten-score.yml",
                   "workflowCommit": "e6f25bd67757b0031f696b6d2ad0f8574bd04f77",
                   "design": "Same 0/1-shanten synthetic histories. Instrument pinned native shanten, agari and point functions; log actual hand/table lookup, fired yaku rule increments, actual fu operands and point outputs. Independently verify shanten table nibble decode and min arithmetic, chiitoi/kokushi formulas, yaku increments, fu/point rounding, dora and single-indicator ura EV. Source-defined table bytes are constants, no learned approximation. Yaku predicate independent validation, other fixture branches, all raw event updates and all encoder rows remain pending. No private data. Untested until run.",
-                  "next": "Audit run, repair any faults. Continue actual event/state updates and complete encoder provenance, link to SP roots, widen synthetic branch coverage without overclaiming. No arbitrary contribution split."
+                  "next": "Audit run, repair any faults. Continue actual event/state updates and complete encoder provenance, link to SP roots, widen synthetic branch coverage without overclaiming. No arbitrary contribution split.",
+                  "job": 144069497131,
+                  "artifact": {
+                    "id": 15693611308,
+                    "bytes": 21430,
+                    "sha256": "b3e784f1689f371248d15e2b387d69c692c05aa99e492b91cbce750adf3e0b6a"
+                  },
+                  "report": "reports/2026-12-03-s42-shanten-score-audit.json",
+                  "reportCommit": "1d908a382377d503dc87fb9ecfe7cb375a0c1d84",
+                  "result": {
+                    "shantenCalls": 2338,
+                    "uniqueShanten": 1302,
+                    "yakuDivisions": 29,
+                    "yakuRules": 22,
+                    "fuCalls": 27,
+                    "pointCalls": 324,
+                    "terminalScores": 27,
+                    "maxScoreError": 0,
+                    "tableSha256": {
+                      "suit": "e9dc0ad40a9a4a3fff337f0da0afa6827984dd3993f52ce5dd139238f98de36c",
+                      "honor": "798dab73e104464b408c215dc82459a0c7bdff878575fe349dabfebb7d412ee0"
+                    }
+                  },
+                  "audit": "Actual 0/1-shanten fixture logs and artifact metadata verified; archive not independently fetched. Fired yaku increments traced, not all predicates independently verified. Source static table generation not audited."
+                },
+                "fullEncoder20261203": {
+                  "status": "PUBLIC_FICTIONAL_WORKFLOW_QUEUED",
+                  "run": 47057717200,
+                  "script": "tests/mortal/s42-full-encoder.py",
+                  "scriptCommit": "d7329a93b049b59b7fe8875d372f3563506679d1",
+                  "workflow": ".github/workflows/s42-full-encoder.yml",
+                  "workflowCommit": "4c16cf056be0e8683976f7adf086ec907ff75bd6",
+                  "design": "Independently reconstruct every 1012x34 v4 observation cell and 46 legal mask bits from actual native Mortal captured state and SP operands; 101 fictional early-turn histories. Check initial observable events for raw hand, public river, points, rank, round, wind, visible counts, dora, remaining turns. Report active/zero-only channel coverage; do not claim zero-only branch validation. No surrogate, arbitrary contribution allocation, paid or private data. Later call, riichi, kan-select, SP fallback and full state transition lineage remain pending. Untested until run.",
+                  "next": "Audit run, correct any faults, use zero-only channel coverage to target legal synthetic late-turn/call/riichi/furiten/kan-selection branches, then integrated raw-event-to-Q operator provenance. Keep original computation and interactions intact."
                 }
               }
             }
