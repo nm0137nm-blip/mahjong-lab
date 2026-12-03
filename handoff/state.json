@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "User explicitly requests nonstop through Phase5, communicate only when manual workflow required. Phase1 PASS; Phase2 private initial32/4633 pilot committed, source prefixes audited locally (actual Q/latent parity pending). Dispatch fresh main s42-latent-development-pilot.yml with both approval checks after included quota check. Audit all real Q/mask and encrypted receipt, then expand dev-only latent capture and prepare state-aligned interpretable regression, block ablation and frozen head Q reconstruction. No sealed confirmation/QA, no mixed source paipu without separately approved opaque split, no paid overage or original AI training. No phase approval pauses.",
+    "next": "User approved direct 6990 scale and no phase pauses. Pilot actual pass 46997839018 and preliminary 32 regression audited, global 16-chunk workflow s42-latent-6990.yml committed with automatic pooled audit, three manual approval boxes after verifying included runner minutes/storage and no paid overage. Verify actual new run all chunks + global audit, then implement scalable state-aligned fixed-fold Phase3-5 regression/block contribution/frozen Q reconstruction, preserve direct comparator. No 970 checkpoint, no sealed confirmation/QA member read, no paid overage. 1024 moments only, 46 stored rows. Current full workflow synthetic and real execution pending.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -5349,7 +5349,7 @@
       "fix": "Create private runner-owned /mnt/data with sudo install; preserve pinned feature sources and hash; clean temporary paths",
       "replayIdentityRun": 46326622369,
       "scope": "Initial development shards 1 and 2 only, no QA or confirmation, no bulk launch, no paid API or main change",
-      "next": "User explicitly requests nonstop through Phase5, communicate only when manual workflow required. Phase1 PASS; Phase2 private initial32/4633 pilot committed, source prefixes audited locally (actual Q/latent parity pending). Dispatch fresh main s42-latent-development-pilot.yml with both approval checks after included quota check. Audit all real Q/mask and encrypted receipt, then expand dev-only latent capture and prepare state-aligned interpretable regression, block ablation and frozen head Q reconstruction. No sealed confirmation/QA, no mixed source paipu without separately approved opaque split, no paid overage or original AI training. No phase approval pauses.",
+      "next": "User approved direct 6990 scale and no phase pauses. Pilot actual pass 46997839018 and preliminary 32 regression audited, global 16-chunk workflow s42-latent-6990.yml committed with automatic pooled audit, three manual approval boxes after verifying included runner minutes/storage and no paid overage. Verify actual new run all chunks + global audit, then implement scalable state-aligned fixed-fold Phase3-5 regression/block contribution/frozen Q reconstruction, preserve direct comparator. No 970 checkpoint, no sealed confirmation/QA member read, no paid overage. 1024 moments only, 46 stored rows. Current full workflow synthetic and real execution pending.",
       "observed": "2026-12-01T06:49:00+09:00",
       "pilotResult": {
         "run": 46333405336,
@@ -7508,7 +7508,7 @@
           }
         },
         "qDistillation20261202": {
-          "status": "INTERNAL_REPRESENTATION_PHASE2_PILOT_READY_MANUAL_REQUIRED",
+          "status": "INTERNAL_REPRESENTATION_PHASE2_FULL6990_CAPTURE_READY_MANUAL_REQUIRED",
           "userDecision": "2026-12-02 21:27 JST user approves Q-value distillation as primary research; existing outcome prediction results retained as auxiliary; no unnecessary new outcome tuning",
           "sourceEvidence": {
             "focalPublic970": 143864,
@@ -7760,7 +7760,7 @@
             "qa": 10,
             "features": "Existing authenticated 244 feature archives and fixed five-fold identities; no replay.",
             "source": "Mixed extension encrypted originals preserved in Library and source Actions. Previously separated local development/confirmation files were not durably saved; current runtime lacks prior directories and exact-title Library/conversation recovery-key search returned no results. Local Python works. Existing hosted key permission is development-only, so mixed decrypt in research runner is not authorized.",
-            "next": "User explicitly requests nonstop through Phase5, communicate only when manual workflow required. Phase1 PASS; Phase2 private initial32/4633 pilot committed, source prefixes audited locally (actual Q/latent parity pending). Dispatch fresh main s42-latent-development-pilot.yml with both approval checks after included quota check. Audit all real Q/mask and encrypted receipt, then expand dev-only latent capture and prepare state-aligned interpretable regression, block ablation and frozen head Q reconstruction. No sealed confirmation/QA, no mixed source paipu without separately approved opaque split, no paid overage or original AI training. No phase approval pauses.",
+            "next": "User approved direct 6990 scale and no phase pauses. Pilot actual pass 46997839018 and preliminary 32 regression audited, global 16-chunk workflow s42-latent-6990.yml committed with automatic pooled audit, three manual approval boxes after verifying included runner minutes/storage and no paid overage. Verify actual new run all chunks + global audit, then implement scalable state-aligned fixed-fold Phase3-5 regression/block contribution/frozen Q reconstruction, preserve direct comparator. No 970 checkpoint, no sealed confirmation/QA member read, no paid overage. 1024 moments only, 46 stored rows. Current full workflow synthetic and real execution pending.",
             "design": "Reuse initial970 fixed baseline, retain ridge355 and LightGBM355/637; prefer decision-aligned batch/memmap; 7.2x pilot scale requires disk and memory preflight, compare learning curves and match-block paired uncertainty before model selection. No sealed confirmation usage.",
             "localSplit20261202": {
               "keyStatus": "Recovery zip SHA matches frozen prior audit; certificate SHA and private/public key correspondence verified locally. No new secret uploaded to GitHub. Temporary extracted key deleted; uploaded original remains in this chat.",
@@ -8269,7 +8269,7 @@
                   "cleanup": "success"
                 }
               },
-              "next": "User explicitly requests nonstop through Phase5, communicate only when manual workflow required. Phase1 PASS; Phase2 private initial32/4633 pilot committed, source prefixes audited locally (actual Q/latent parity pending). Dispatch fresh main s42-latent-development-pilot.yml with both approval checks after included quota check. Audit all real Q/mask and encrypted receipt, then expand dev-only latent capture and prepare state-aligned interpretable regression, block ablation and frozen head Q reconstruction. No sealed confirmation/QA, no mixed source paipu without separately approved opaque split, no paid overage or original AI training. No phase approval pauses.",
+              "next": "User approved direct 6990 scale and no phase pauses. Pilot actual pass 46997839018 and preliminary 32 regression audited, global 16-chunk workflow s42-latent-6990.yml committed with automatic pooled audit, three manual approval boxes after verifying included runner minutes/storage and no paid overage. Verify actual new run all chunks + global audit, then implement scalable state-aligned fixed-fold Phase3-5 regression/block contribution/frozen Q reconstruction, preserve direct comparator. No 970 checkpoint, no sealed confirmation/QA member read, no paid overage. 1024 moments only, 46 stored rows. Current full workflow synthetic and real execution pending.",
               "absoluteTree": {
                 "status": "DEFERRED_USER_DIRECTED_INTERPRETABILITY_FIRST",
                 "helperCommit": "47a25b251dc9636fc1efa5d515f10025e706e20e",
@@ -9188,7 +9188,7 @@
                 }
               },
               "internalRepresentation20261203": {
-                "status": "PHASE2_AUTHENTICATED_PILOT_READY_MANUAL_REQUIRED",
+                "status": "PILOT_PASS_FULL6990_CAPTURE_AND_AUDIT_READY_MANUAL_REQUIRED",
                 "userDirection": "2026-12-03 JST user explicitly prioritizes decomposing Mortal Q into interpretable mahjong variables via the actual pretrained internal representation. Do not develop an original strong AI as the primary goal. Retain direct absolute-Q regressions only as comparison.",
                 "source": {
                   "upstream": "Equim-chan/Mortal",
@@ -9324,9 +9324,9 @@
                   }
                 ],
                 "constraints": "No paid overage/API, no private hosted real-key run without explicit included quota and approved dev scope; no public private data/key/real latents; no holdout/QA. Only existing user-approved development research; no main merge. Existing absolute LightGBM deferred.",
-                "userOperatingDirection": "2026-12-03 JST: continue autonomously through Phase 5, report only when manual workflow execution required; do not request phase-by-phase approval. Retain all quota/privacy/holdout gates. User asks no independent AI training, focus Q-relevant 46-dimensional representation, deepen 1024 only as needed.",
+                "userOperatingDirection": "User explicitly directs direct expansion to all 6990 frozen development matches, skip standalone 970 stage, continue through Phase5 without approval pauses, report only manual workflow needs or blocking error. No paid overage, no confirmation/QA access.",
                 "phase2": {
-                  "status": "PILOT_COMMITTED_NOT_EXECUTED",
+                  "status": "PILOT_PASS_FULL6990_CAPTURE_AND_AUDIT_READY_MANUAL_REQUIRED",
                   "pilot": {
                     "sourceArtifact": 14971399453,
                     "sourceRun": 45502831152,
@@ -9341,7 +9341,135 @@
                     "workflow": ".github/workflows/s42-latent-development-pilot.yml",
                     "workflowBlob": "5b1e7561dc780a196f2b215844f0482f64319243",
                     "gates": "Synthetic prefix poison and Phase1 head math before key. Exact original WASM mask, every saved Q <=1e-4, teacher max action within 1e-6, projected head <=1e-9, 32/4633 coverage. Aggregate 1024/46 stats and PCA; private encrypted pilot NPZ incl latent, mask, q, IDs, basis/head; exact CMS roundtrip; cleanup.",
-                    "limitations": "Pilot not representative or full corpus. No full Phase2 completion, no phase3-5 fit yet. Source artifact metadata verified live."
+                    "limitations": "Pilot not representative or full corpus. No full Phase2 completion, no phase3-5 fit yet. Source artifact metadata verified live.",
+                    "result": {
+                      "counts": {
+                        "argmax_exact": 4633,
+                        "legal_q": 40920,
+                        "matches": 32,
+                        "decisions": 4633,
+                        "turn": 3615,
+                        "reaction": 1018
+                      },
+                      "errors": {
+                        "recorded_q": 0.00002574920654296875,
+                        "explicit_head": 0.0000041093592173524485,
+                        "projected_head": 2.1316282072803006e-14
+                      },
+                      "seconds": 118.1,
+                      "projection_pca_cumulative": [
+                        0.11604382364009658,
+                        0.16792200440818209,
+                        0.21498966318059742,
+                        0.26182372374329166,
+                        0.3055108820281836,
+                        0.34504729053952465,
+                        0.3817597045674126,
+                        0.41641106598198785,
+                        0.4473412826998874,
+                        0.47811108874505465,
+                        0.5063805633883235,
+                        0.533020721783957,
+                        0.5587201099041209,
+                        0.5828243470130573,
+                        0.6059412960927715,
+                        0.6279919166069001,
+                        0.6495737823052351,
+                        0.6703170848688612,
+                        0.6904042365246581,
+                        0.7104055057865749,
+                        0.7296654974010763,
+                        0.7484312125753633,
+                        0.7668668465697323,
+                        0.7849359407740674,
+                        0.8028602869894287,
+                        0.8202718077864283,
+                        0.8372792005150547,
+                        0.854027553483075,
+                        0.8705643128624659,
+                        0.8864750634773045,
+                        0.9015202709043112,
+                        0.9163923610405372,
+                        0.9306164937352476,
+                        0.9443537542094139,
+                        0.9575451544820791,
+                        0.9687398642999354,
+                        0.9769119349854251,
+                        0.9812663441782181,
+                        0.9850493787883557,
+                        0.9885764234237113,
+                        0.9916918924970044,
+                        0.9941388458878598,
+                        0.9963837058777413,
+                        0.9979674236073897,
+                        0.9990937802075557,
+                        1.0000000000000002
+                      ],
+                      "latent_pca_cumulative_at": {
+                        "1": 0.11805593580259104,
+                        "5": 0.29115837019152935,
+                        "10": 0.4344804862374164,
+                        "20": 0.613159347152374,
+                        "46": 0.8693220924032695,
+                        "100": 0.9350902846340482,
+                        "256": 0.9721249130040014,
+                        "512": 0.9926561841195699,
+                        "1024": 1.0000000000000016
+                      },
+                      "cipher_sha256": "447b9d8b253da51dc4450c405c88aaa8bd6a274aaa276d09d20d169f2e803768",
+                      "run": 46997839018,
+                      "job": 143881998369,
+                      "artifact": {
+                        "id": 15668971731,
+                        "bytes": 21733526,
+                        "sha256": "b072060f31aab838d1de6ceea126d46fe04cb65ec2535f2c9205b719087036a6",
+                        "readback": "verified exact outer ZIP SHA and inner ciphertext SHA"
+                      },
+                      "regressionPilot": {
+                        "scope": "32 initial development matches, 3565 ordinary decisions, 38196 native candidates, fixed five match folds, 355 original columns minus redundant fields in fixed slots, linear kernel ridge block normalization; local exploratory",
+                        "all": {
+                          "latent_skill": 0.22177788728689274,
+                          "rmse": 2.627462710775645,
+                          "top1": 0.4552594670406732,
+                          "top2": 0.6835904628330995,
+                          "mean_regret": 1.7793111745241983
+                        },
+                        "direct355": {
+                          "rmse": 2.418627790350474,
+                          "top1": 0.5828892005610098,
+                          "top2": 0.8140252454417952,
+                          "mean_regret": 0.9330570987087438
+                        },
+                        "dropB": {
+                          "top1": 0.3573632538569425,
+                          "latent_skill": 0.061316529622215676
+                        },
+                        "limitations": [
+                          "small nonrandom cohort",
+                          "different parameterization and regularization",
+                          "D block fixed-slot representation degenerate",
+                          "not full phase3-5"
+                        ]
+                      },
+                      "auditPath": "reports/2026-12-03-s42-latent32-audit.json",
+                      "auditCommit": "6832245c876a14eb6f2bf65070c308eddbd905be"
+                    }
+                  },
+                  "full6990": {
+                    "status": "IMPLEMENTED_WORKFLOW_SYNTHETIC_AND_REAL_RUN_PENDING",
+                    "scriptCommit": "061afc607becb33413042b3e2f061c4e0373c696",
+                    "auditCommit": "3ad94cb020c1801b46ce7f63fdc52dd2a334e5f4",
+                    "workflowCommit": "29960d8da2fbf862f423d73d5b0986105129c649",
+                    "workflowBlob": "3f445179637b0af978083270fa36ce089e616ee4",
+                    "workflow": ".github/workflows/s42-latent-6990.yml",
+                    "scope": "16 disjoint source archive chunks (36 initial + 151 extension); max-parallel 4; separate opaque mixed split approval; excluded confirmation/QA never read; dev-only encrypted masked event packets passed to inference after mixed scratch removed. Exact recorded Q/mask parity on each row, float32 46 projection storage parity separately tested, compact public/reference for join; 1024/46 sufficient moments, encrypted archive output, automatic global audit of all ciphertexts, 6990 ids/1037368 decisions/9279441 legal Q, exact cohort counts 970/6020 and excluded 3000/10, full 46 quantiles, 1024 and 46 pooled covariance/correlation/PCA. 1024 row data not retained, full 1024 quantiles not available. Re-run failed jobs only if transient; no weakening parity. No fit yet.",
+                    "estimate": "32-match 118.1s capture suggests ~441 runner minutes of raw capture; plus 16 setup, split, I/O and global audit. Rough 500-650 total runner minutes, actual unverified; check included quota and storage, paid overage blocked.",
+                    "approvals": [
+                      "zero_paid_usage_verified",
+                      "use_real_development_key",
+                      "approve_opaque_mixed_archive_split"
+                    ],
+                    "limitation": "New global implementation has synthetic gates before keys but has not executed as a whole. Phase3-5 global feature join and scalable regression remain to implement; do not claim finished."
                   }
                 }
               }
