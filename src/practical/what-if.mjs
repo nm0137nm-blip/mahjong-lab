@@ -21,13 +21,14 @@ export function compareSwap(spec,baseline,changed,logged){
  return {before:calc(baseline),after:calc(changed),swapped:spec.swapped};
 }
 let serial=0;
-export async function evaluateEvents(client,events,seat){
+export async function evaluateEvents(client,events,seat,{kan=false}={}){
  const w=client.wasm,worker=client.worker;if(!w||!worker||!client.workerReady||client.broken)throw Error('推論利用不可');
  let state=0,obs=0,mask=0,data,legal;
  try{
   state=w.new_state(seat);if(!state)throw Error('state allocation');
   for(const ev of events){const bytes=new TextEncoder().encode(JSON.stringify(ev)),p=w.alloc_bytes(bytes.length);if(!p)throw Error('event allocation');try{new Uint8Array(w.memory.buffer,p,bytes.length).set(bytes);if(w.apply_event(state,p,bytes.length)<0)throw Error('event rejected');}finally{w.free_bytes(p,bytes.length);}}
-  obs=w.alloc_bytes(1012*34*4);mask=w.alloc_bytes(46);if(!obs||!mask||w.encode_state(state,obs,mask)!==0)throw Error('encode failed');
+  const encode=kan?w.encode_kan_state:w.encode_state;if(typeof encode!=='function')throw Error('native detail encoder unavailable');
+  obs=w.alloc_bytes(1012*34*4);mask=w.alloc_bytes(46);if(!obs||!mask||encode(state,obs,mask)!==0)throw Error('encode failed');
   data=new Float32Array(w.memory.buffer,obs,1012*34).slice();legal=new Uint8Array(w.memory.buffer,mask,46).slice();
  }finally{if(obs)w.free_bytes(obs,1012*34*4);if(mask)w.free_bytes(mask,46);if(state)w.drop_state(state);}
  return new Promise((resolve,reject)=>{const id='cpu-whatif-'+(++serial);let timer;const done=(err,v)=>{clearTimeout(timer);worker.removeEventListener('message',receive);err?reject(err):resolve(v);};const receive=({data})=>{if(data?.id!==id)return;if(data.type==='result')done(null,data);else if(data.type==='error')done(Error(data.reason));};worker.addEventListener('message',receive);timer=setTimeout(()=>done(Error('推論時間超過')),20000);try{worker.postMessage({type:'eval',id,obs:data,mask:legal},[data.buffer,legal.buffer]);}catch(e){done(e);}});

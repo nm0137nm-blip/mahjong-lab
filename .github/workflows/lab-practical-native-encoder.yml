@@ -44,4 +44,24 @@ jobs:
           trap 'kill "$SERVER" || true' EXIT
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8788/index.html -o /dev/null && break; sleep 1; done
           node tests/practical/browser-integration.cjs
-          node tests/practical/full-match-integration.cjs
+          LAB_REQUIRE_NATIVE_KAN=1 node tests/practical/full-match-integration.cjs
+      - name: Preserve verified development candidate and build inputs
+        run: |
+          mkdir -p /tmp/native-candidate
+          cp /tmp/encoder-pkg/mahjong_lab_mortal_encoder.js /tmp/native-candidate/encoder.js
+          cp /tmp/encoder-pkg/mahjong_lab_mortal_encoder_bg.wasm /tmp/native-candidate/encoder_bg.wasm
+          cp /tmp/browser-encoder/Cargo.lock /tmp/native-candidate/Cargo.lock
+          cp /tmp/browser-encoder/Cargo.toml /tmp/native-candidate/Cargo.toml
+          cp /tmp/Mortal/LICENSE /tmp/native-candidate/LICENSE.AGPL
+          cp scripts/mortal/build_browser_encoder.py /tmp/native-candidate/build_browser_encoder.py
+          tar -czf /tmp/native-candidate/corresponding-source.tar.gz -C /tmp/browser-encoder src Cargo.toml Cargo.lock
+          printf 'Upstream: Equim-chan/Mortal 0cff2b52982be5b1163aa9a62fb01f03ce91e0d2\nBuild ref: %s\n' "$GITHUB_SHA" > /tmp/native-candidate/provenance.txt
+          rustc --version >> /tmp/native-candidate/provenance.txt
+          wasm-bindgen --version >> /tmp/native-candidate/provenance.txt
+          (cd /tmp/native-candidate && sha256sum * > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: native-encoder-development-candidate
+          path: /tmp/native-candidate/
+          retention-days: 7
+          if-no-files-found: error

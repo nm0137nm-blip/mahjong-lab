@@ -4903,7 +4903,7 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
   let recordMode = 'real', statsMode = 1, debugUsed = false;
   let practicalCore=null, practicalSession=null, practicalLog=null;
   let practicalRound=null,practicalWhatif=null,practicalDrill=null;
-  import('./src/practical/what-if.mjs?v=2').then(m=>practicalWhatif=m).catch(console.warn);
+  import('./src/practical/what-if.mjs?v=3').then(m=>practicalWhatif=m).catch(console.warn);
   import('./src/practical/drill.mjs?v=2').then(m=>practicalDrill=m).catch(console.warn);
   import('./src/practical/match-policy.mjs?v=4').then(m=>{practicalCore=m;refreshPracticalMode();}).catch(e=>{$('cpuSetupStatus').textContent='対局モード初期化失敗';console.error(e);});
   function refreshPracticalMode(){const selected=document.querySelector('input[name="recordMode"]:checked')?.value||'real';const free=selected==='free';for(const node of document.querySelectorAll('input[name="length"]')){node.disabled=!free;if(!free)node.checked=node.value==='2';} $('practicalCoachSettings').hidden=selected!=='coach';}
@@ -6306,6 +6306,7 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
     const {runSyntheticWhatif}=await import('./tests/practical/what-if-real-fixture.mjs');
     return runSyntheticWhatif(mortalClient);
   };
+  window.MahjongLabKanFixture=async()=>{if(!gameEnded||!practicalLog?.synthetic)throw Error('synthetic completed game required');const {runSyntheticKan}=await import('./tests/practical/what-if-real-fixture.mjs');return runSyntheticKan(mortalClient);};
   window.MahjongLabPracticalAudit=()=>({policy:practicalSession,complete:practicalLog?.complete===true,synthetic:practicalLog?.synthetic===true,summary:practicalCore?.summarize(practicalLog?.decisions||[]),rounds:practicalLog?.rounds.length??0,errors:practicalLog?.decisions.reduce((a,d)=>(a[d.evaluation.status]=(a[d.evaluation.status]||0)+1,a),{})});
   window.MahjongLabReferenceAudit=()=>({
     ...mirrorAudit,

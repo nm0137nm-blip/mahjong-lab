@@ -1,5 +1,5 @@
 // Independent public synthetic fixture; actual WASM and ONNX worker.
-import {evaluateEvents,runSwap} from '../../src/practical/what-if.mjs?v=2';
+import {evaluateEvents,runSwap} from '../../src/practical/what-if.mjs?v=3';
 import {validatedDecision} from '../../src/practical/match-policy.mjs?v=4';
 export async function runSyntheticWhatif(client){
  const round={seat:0,events:[{type:'start_game',names:['A','B','C','D']},{type:'start_kyoku',bakaze:'S',kyoku:1,honba:0,kyotaku:0,oya:0,dora_marker:'7s',scores:[25000,15000,30000,30000],tehais:[['1m','2m','3m','4m','5m','6m','7m','8m','9m','1p','2p','3p','E'],Array(13).fill('?'),Array(13).fill('?'),Array(13).fill('?')]},{type:'tsumo',actor:0,pai:'5s'}]};
@@ -7,4 +7,17 @@ export async function runSyntheticWhatif(client){
  const chosen=coreLegal.find(i=>i!==result.best),evaluation=validatedDecision({coreLegal,op:{best:result.best,qLegal:result.q.map((q,i)=>result.legal[i]?q:null)},chosen});
  if(evaluation.status!=='ok')throw Error('synthetic baseline mask '+evaluation.status+' '+JSON.stringify(result.legal));
  return runSwap(client,round,{eventCount:3,seat:0,coreLegal,evaluation});
+}
+
+export async function runSyntheticKan(client){
+ if(!client.encoderKanSupported)return {supported:false};
+ const events=[{type:'start_game',names:['A','B','C','D']},{type:'start_kyoku',bakaze:'E',kyoku:1,honba:0,kyotaku:0,oya:0,dora_marker:'9s',scores:[25000,25000,25000,25000],tehais:[['1m','1m','1m','1m','2p','2p','2p','2p','3s','4s','5s','E','E'],Array(13).fill('?'),Array(13).fill('?'),Array(13).fill('?')]},{type:'tsumo',actor:0,pai:'6s'}];
+ const normal=await evaluateEvents(client,events,0),detail=await evaluateEvents(client,events,0,{kan:true});
+ const {turnOptions,resolveNativeAction}=await import('../../src/mortal/mortal-cpu.mjs?v=practical-reach1');
+ const options=turnOptions(['m1','p2','s3','s4','s5','s6_','z1'],[],['m1111','p2222'],false,false);
+ // Exercise native branch explicitly. Do not change the reported model recommendation.
+ const selected=await resolveNativeAction(options,{...normal,best:42},{evaluateDetail:async kind=>{if(kind!=='kan')throw Error('wrong detail');return detail;}});
+ const q=detail.q.map((v,i)=>detail.legal[i]?v:null),legal=detail.legal.flatMap((v,i)=>v?[i]:[]);
+ if(JSON.stringify(legal)!=='[0,10]'||!legal.every(i=>Number.isFinite(q[i]))||!legal.includes(detail.best))throw Error('invalid native kan result');
+ return {supported:true,normalBest:normal.best,detailBest:detail.best,detailLegal:legal,detailQ:legal.map(i=>q[i]),payload:selected.payload};
 }
