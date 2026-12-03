@@ -19,7 +19,10 @@ export async function runSyntheticKan(client){
  const selected=await resolveNativeAction(options,{...normal,best:42},{evaluateDetail:async kind=>{if(kind!=='kan')throw Error('wrong detail');return detail;}});
  const q=detail.q.map((v,i)=>detail.legal[i]?v:null),legal=detail.legal.flatMap((v,i)=>v?[i]:[]);
  if(JSON.stringify(legal)!=='[0,10]'||!legal.every(i=>Number.isFinite(q[i]))||!legal.includes(detail.best))throw Error('invalid native kan result');
- return {supported:true,normalBest:normal.best,detailBest:detail.best,detailLegal:legal,detailQ:legal.map(i=>q[i]),payload:selected.payload};
+ const coreLegal=[0,10,20,21,22,23,27,42],evaluation=validatedDecision({coreLegal,op:{best:normal.best,qLegal:normal.q.map((v,i)=>normal.legal[i]?v:null)},chosen:42});
+ const {runDetailReview}=await import('../../src/practical/detail-review.mjs?v=2');
+ const human=await runDetailReview(client,{seat:0,events},{eventCount:3,seat:0,coreLegal,chosen:42,chosenDetail:'m1111',legalChoices:{phase:'turn',riichiDiscards:[],kan:['m1111','p2222']},evaluation},'kan');
+ return {supported:true,normalBest:normal.best,detailBest:detail.best,detailLegal:legal,detailQ:legal.map(i=>q[i]),payload:selected.payload,human:{status:human.status,chosen:human.chosen,recommended:human.recommended,gap:human.gap}};
 }
 
 export async function runSyntheticReach(client){

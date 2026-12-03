@@ -5014,7 +5014,7 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
     Object.assign(mirrorAudit,{packets:0,errors:0,matchedSelf:0,selfMismatch:0,wallAccess:0});
     pending = null; gameEnded = false; readyToNext = false;clearDrawPreview();
     riichiMode = false; candidateInfo = []; lastCandidateInfo = []; lastFeedback = null;
-    practicalLog={schema:1,matchId:recordedMatchId,policy:practicalSession,versions:{...practicalCore.VERSIONS,encoderSha256:mortalClient.encoderSha256??null,encoderKanSupported:!!mortalClient.encoderKanSupported},ruleConfig:JSON.parse(JSON.stringify(selectedRule)),rounds:[],decisions:[],complete:false};practicalRound=null;
+    practicalLog={schema:1,matchId:recordedMatchId,policy:practicalSession,versions:{...practicalCore.VERSIONS,encoder:mortalClient.encoderKanSupported?'libriichi-v4-native-kan':'libriichi-v4-preview-25b01ddb',encoderSha256:mortalClient.encoderSha256??null,encoderKanSupported:!!mortalClient.encoderKanSupported},ruleConfig:JSON.parse(JSON.stringify(selectedRule)),rounds:[],decisions:[],complete:false};practicalRound=null;
     decisionLog = []; s42ReviewRows=[];s42ReplayAll=false; lastAction = ''; latestDiscard=null;calledDiscardNotes=Array.from({length:4},()=>[]);
     $('eventBanner').classList.add('hidden'); $('callTray').classList.add('hidden'); $('coachOverlay').classList.add('hidden');
     cpuAudit=cpuModule.newCpuAudit();

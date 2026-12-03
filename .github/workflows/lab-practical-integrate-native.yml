@@ -1,0 +1,60 @@
+name: LAB practical verified native encoder integration
+on:
+  push:
+    branches: ['product/lab-practical-phase1-20261204']
+    paths: ['.github/workflows/lab-practical-integrate-native.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  integrate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/download-artifact@v4
+        with:
+          name: native-encoder-development-candidate
+          run-id: 47229100617
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: /tmp/native-candidate
+      - name: Verify candidate and preserve build source
+        run: |
+          cd /tmp/native-candidate
+          sha256sum -c SHA256SUMS
+          echo '8aca9da1586ab801496ee49dc3572c3efdbcb19d5afe621350188efec84d0c31  encoder_bg.wasm' | sha256sum -c
+          echo '129bca3c36c73defd445c11d1b9d0569196a224c29d27497fcfdcffa4be7c416  Cargo.lock' | sha256sum -c
+          grep -F '0cff2b52982be5b1163aa9a62fb01f03ce91e0d2' provenance.txt
+          grep -F '001b431d9d0097474d425bc65345c20146841e14' provenance.txt
+          cd "$GITHUB_WORKSPACE"
+          cp /tmp/native-candidate/encoder.js assets/mortal/encoder.js
+          cp /tmp/native-candidate/encoder_bg.wasm assets/mortal/encoder_bg.wasm
+          mkdir -p assets/mortal/native-build
+          cp /tmp/native-candidate/{Cargo.lock,Cargo.toml,LICENSE.AGPL,build_browser_encoder.py,corresponding-source.tar.gz,provenance.txt,SHA256SUMS} assets/mortal/native-build/
+          printf '{"type":"module"}\n' > /tmp/native-candidate/package.json
+          node tests/mortal/verify_wasm_encoder.mjs /tmp/native-candidate/encoder.js /tmp/native-candidate/encoder_bg.wasm tests/fixtures/synthetic_libriichi_v4_obs.b64
+          node tests/practical/native-kan-probe.mjs /tmp/native-candidate/encoder.js /tmp/native-candidate/encoder_bg.wasm
+          node --test tests/practical/*.test.mjs
+      - name: Full current product integration on verified candidate
+        run: |
+          curl --fail --location --retry 2 --silent --show-error --max-time 160 'https://huggingface.co/xzhe121/Mortal-S42-onnx/resolve/main/model.onnx' -o /tmp/lab-model.onnx
+          echo '30381bf21389e2d25d3edf48fed11bf772336ef3daeee67d1bdae7fb9dd30cb4  /tmp/lab-model.onnx' | sha256sum --check
+          npm install --prefix /tmp/probe --ignore-scripts --no-audit --no-fund playwright-core@1.57.0
+          python3 -m http.server 8788 --bind 127.0.0.1 >/tmp/lab-http.log 2>&1 &
+          SERVER=$!
+          trap 'kill "$SERVER" || true' EXIT
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8788/index.html -o /dev/null && break; sleep 1; done
+          node tests/practical/browser-integration.cjs
+          LAB_REQUIRE_NATIVE_KAN=1 node tests/practical/full-match-integration.cjs
+      - name: Commit only verified development assets with corresponding source
+        run: |
+          test "$GITHUB_REF" = 'refs/heads/product/lab-practical-phase1-20261204'
+          git fetch origin refs/heads/product/lab-practical-phase1-20261204
+          test "$(git rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          printf '# Native encoder integration\nRun %s / source %s. All native and current product regression checks passed before this commit. No production deployment. Full distribution compliance and iPhone testing remain open.\n' "$GITHUB_RUN_ID" "$GITHUB_SHA" > reports/2026-12-04-lab-native-integrated.md
+          git add assets/mortal/encoder.js assets/mortal/encoder_bg.wasm assets/mortal/native-build reports/2026-12-04-lab-native-integrated.md
+          git commit -m 'Integrate verified native kan encoder with build source (development only)'
+          git push origin HEAD:refs/heads/product/lab-practical-phase1-20261204
