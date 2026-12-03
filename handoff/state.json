@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "Source channel attribution 20/20 PASS. Private dev actual frozen-network pilot workflow prepared, requires user manual dispatch main with both approvals, verify included quota and no paid overage before run. Audit outcomes and failure denominators, do not rerun blindly; no access to holdout/QA or train imitation. No additional user action except dispatch.",
+    "next": "Dev frozen-network pilot failed in third shallow fetch before secret use; synthetic checks passed. Revised workflow at a084798ba9f754d4042c230a2f86b81d4be90f94 ready for NEW manual dispatch on main with both approvals after quota check. Do not rerun old commit. Audit actual results; no paid overage or sealed/QA access.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -9188,7 +9188,7 @@
                 }
               },
               "internalRepresentation20261203": {
-                "status": "SOURCE_CHANNEL_ATTRIBUTION_PASS_DEV_PILOT_MANUAL_REQUIRED",
+                "status": "SOURCE_CHANNEL_ATTRIBUTION_PASS_DEV_PILOT_RETRY_READY",
                 "userDirection": "2026-12-03 JST user explicitly prioritizes decomposing Mortal Q into interpretable mahjong variables via the actual pretrained internal representation. Do not develop an original strong AI as the primary goal. Retain direct absolute-Q regressions only as comparison.",
                 "source": {
                   "upstream": "Equim-chan/Mortal",
@@ -9739,12 +9739,12 @@
                   "audit": "Live job success and detailed log verified; ZIP bytes not independently fetched. Mapping count and selected source boundary tests passed. No causal or generalization certification."
                 },
                 "devCircuitPilot20261203": {
-                  "status": "READY_MANUAL_DISPATCH_REQUIRED_NOT_RUN",
+                  "status": "RETRY_READY_MANUAL_DISPATCH_REQUIRED",
                   "repo": "nm0137nm-blip/mahjong-lab-research",
                   "branch": "main",
                   "workflow": ".github/workflows/s42-circuit-dev-pilot.yml",
-                  "workflowCommit": "52a1befb5da149dd10bbc39a561fb0700f479a5d",
-                  "workflowBlob": "5db7776f4564454ccd83a6d68afdbce136f6a5d5",
+                  "workflowCommit": "a084798ba9f754d4042c230a2f86b81d4be90f94",
+                  "workflowBlob": "e95ba2413a0d85e7cb605a6b37aa267560cdd55c",
                   "script": "research/s42_circuit_dev_pilot.py",
                   "scriptCommit": "a690888ad875d5f7ae836819f554b79d863dd9db",
                   "scriptBlob": "ccd6357fdf4bee94b2d730c3bd74a8f33d31515c",
@@ -9753,7 +9753,24 @@
                     "zero_paid_usage_verified",
                     "use_real_development_key"
                   ],
-                  "limits": "No end-to-end execution yet; static review and source reuse only, synthetics run before secret use. Nonrandom sample, compound changes not causality; baseline-dependent, path can be off-manifold. 100 minute hard runner timeout; no estimate verified. Do not claim scientific completion."
+                  "limits": "No end-to-end execution yet; static review and source reuse only, synthetics run before secret use. Nonrandom sample, compound changes not causality; baseline-dependent, path can be off-manifold. 100 minute hard runner timeout; no estimate verified. Do not claim scientific completion.",
+                  "failedRun": {
+                    "run": 47027299263,
+                    "job": 143983257290,
+                    "reason": "third shallow fetch: fatal shallow file has changed since we read it",
+                    "synthetic": "prefix, pair selection and head math all PASS",
+                    "realData": "not accessed, key step skipped"
+                  },
+                  "repair": {
+                    "strategy": "Vendor four byte-identical public audited dependency blobs and verify git object hashes before secret use; only first pinned encoder fetch remains",
+                    "blobs": {
+                      "s42-internal-head.py": "2bd910d97506ed79ed516cf8f97ee1c1e86965cc",
+                      "s42-frozen-circuit.py": "3892cbf3a6a0330e960546e4f9c5cbaac153b26d",
+                      "s42-source-channel-attribution.py": "f285dad0083f340952e093868334c92bb1d1df6a",
+                      "s42-obs-v4-channel-map.json": "69a1d6ce91a6c9c3fe719ddd87cd104a180d59a4"
+                    },
+                    "verified": "All four connector readbacks matched pinned public blob hashes. No analysis code or tolerances changed. Revised workflow not executed."
+                  }
                 }
               }
             }
