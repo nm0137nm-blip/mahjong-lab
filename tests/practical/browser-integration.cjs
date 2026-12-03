@@ -1,7 +1,7 @@
-const {chromium}=require('/tmp/probe/node_modules/playwright-core');
+const {chromium,webkit}=require('/tmp/probe/node_modules/playwright-core');
 const assert=require('node:assert/strict');
 (async()=>{
- const browser=await chromium.launch({headless:true,executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--disable-dev-shm-usage']});
+ const browser=process.env.LAB_BROWSER==='webkit'?await webkit.launch({headless:true}):await chromium.launch({headless:true,executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--disable-dev-shm-usage']});
  try{
  const page=await browser.newPage({viewport:{width:393,height:852}});
  const errors=[],origins=[];page.on('console',m=>{if(m.text().startsWith('S42 CPU stopped:'))console.error(m.text());});page.on('pageerror',e=>errors.push(String(e)));page.on('request',r=>{if(new URL(r.url()).origin!=='http://127.0.0.1:8788')origins.push(r.url());});
