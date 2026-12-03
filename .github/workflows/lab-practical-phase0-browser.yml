@@ -1,0 +1,49 @@
+name: LAB practical Phase 0 browser diagnostic
+on:
+  push:
+    branches: ['product/lab-practical-phase0-20261203']
+    paths: ['.github/workflows/lab-practical-phase0-browser.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  webkit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    container:
+      image: mcr.microsoft.com/playwright:v1.56.1-noble
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install --no-save --no-package-lock --ignore-scripts playwright@1.56.1
+      - run: |
+          curl -fsSL --retry 2 --max-time 240 https://huggingface.co/xzhe121/Mortal-S42-onnx/resolve/main/model.onnx -o /tmp/model.onnx
+          echo '30381bf21389e2d25d3edf48fed11bf772336ef3daeee67d1bdae7fb9dd30cb4  /tmp/model.onnx' | sha256sum -c -
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/http.log 2>&1 &
+          node --input-type=module <<'JS'
+          import {webkit} from 'playwright';
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          const browser=await webkit.launch();
+          try {
+            const page=await browser.newPage({viewport:{width:390,height:844}});
+            await page.goto('http://127.0.0.1:8765/tests/practical/device-diagnostics.html');
+            await page.locator('#model').setInputFiles('/tmp/model.onnx');
+            await page.locator('#run').click();
+            await page.waitForFunction(()=>!document.querySelector('#save').disabled,{},{timeout:300000});
+            const report=JSON.parse(await page.locator('#out').textContent());
+            fs.writeFileSync('diagnostic-webkit.json',JSON.stringify(report,null,2));
+            console.log(JSON.stringify({status:report.status,timings:report.timings,failure:report.failure,scope:'CI WebKit, not iPhone'}));
+            assert.equal(report.status,'complete');
+            assert.equal(report.timings.succeeded,20);
+            assert.equal(report.unattempted,0);
+            await page.reload();
+            assert.equal(await page.locator('#save').isDisabled(),true);
+          } finally {await browser.close();}
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: diagnostic-webkit
+          path: diagnostic-webkit.json
+          if-no-files-found: warn
+          retention-days: 14
