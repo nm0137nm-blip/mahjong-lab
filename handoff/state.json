@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "Rich native encoder and raw event ledger pass 1679/1679; native/WASM differences 3540 cells in 9 river decay channels, max 7.45e-9, masks exact. Public integrated run 47081196708 running, verify every difference one ULP and source formula plus all original/deployed Q and argmax, link selected actual event-to-Q graph. Exact mismatch remains explicitly recorded; no production changes or user action.",
+    "next": "Integrated observable event-to-Q PASS 1679 decisions/12837 legal Q, max Q error 5.72e-6, no best-action disagreement, all decay discrepancy one ULP only, six detailed connected graphs. Public read-only actual decision record run 47083090324 running, verify original archive bytes and extract actual human-readable Q/inputs example. No additional simulation, paid/private computation or user action.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -9188,7 +9188,7 @@
                 }
               },
               "internalRepresentation20261203": {
-                "status": "RICH_NATIVE_LEDGER_PASS_DECAY_ULP_Q_INTEGRATION_RUNNING",
+                "status": "INTEGRATED_EVENT_TO_Q_PASS_ACTUAL_DECISION_RECORD_RUNNING",
                 "userDirection": "2026-12-03 JST user explicitly prioritizes decomposing Mortal Q into interpretable mahjong variables via the actual pretrained internal representation. Do not develop an original strong AI as the primary goal. Retain direct absolute-Q regressions only as comparison.",
                 "source": {
                   "upstream": "Equim-chan/Mortal",
@@ -10155,14 +10155,47 @@
                   "audit": "Live logs and artifact metadata verified; ZIP not independently fetched. Differences limited to 9 river exponential-decay channels and consistent with one ULP; strict exact equality remains failed, no independent Q confirmation yet."
                 },
                 "integratedEntry20261203": {
-                  "status": "PUBLIC_FICTIONAL_WORKFLOW_RUNNING",
+                  "status": "INTEGRATED_FICTIONAL_PASS_BOUNDED_ONE_ULP_EXCEPTION",
                   "run": 47081196708,
                   "script": "tests/mortal/s42-integrated-entry.py",
                   "scriptCommit": "ac69d7b71cb653c6b624459931794d72646f2c5c",
                   "workflow": ".github/workflows/s42-integrated-entry.yml",
                   "workflowCommit": "894555d11015255e6c2e3bbca5b14810f6760b2d",
                   "design": "Rerun raw ledger and independent native encoder reconstruction on all 1679 identical fictional decisions; retain exact bit-level mismatch statistics. Allow only 9 preidentified decay channels with mutually one binary32 ULP and both consistent with rounded source exponential; no other discrepancies or mask differences. Compare original pinned checkpoint on native/WASM input and deployed ONNX for all legal Q, require max error <=1e-4 and exact argmax; connect selected middle/late raw event/state/encoder records to actual operator DAG. No production change or private data. Narrow numerical exception deliberately chosen and disclosed; does not prove universal exact parity or all SP/derived legality branches.",
-                  "next": "Audit actual results, repair failures rather than bypass. If passed, document integrated trace and focus on faithful explanation of actual computations, not exhaustive zero-channel testing unless material. No paid/private compute."
+                  "next": "Audit actual results, repair failures rather than bypass. If passed, document integrated trace and focus on faithful explanation of actual computations, not exhaustive zero-channel testing unless material. No paid/private compute.",
+                  "job": 144165290433,
+                  "artifact": {
+                    "id": 15706566991,
+                    "bytes": 24976180,
+                    "sha256": "ba92360960f0b1af778326dfd7939be89579aa5a2831f92de961ff7d015f860b"
+                  },
+                  "report": "reports/2026-12-03-s42-integrated-entry-audit.json",
+                  "reportCommit": "3b972ceb2852eb5b1f50072665d897bf73b586d3",
+                  "result": {
+                    "decisions": 1679,
+                    "legalQ": 12837,
+                    "exactNativeWasmDecisions": 1226,
+                    "decayRoundingCells": 3540,
+                    "maxUlp": 1,
+                    "maxQErrors": {
+                      "nativeVsWasmSameModel": 0.00000286102294921875,
+                      "nativeVsOnnx": 0.0000057220458984375,
+                      "wasmVsOnnx": 0.0000057220458984375
+                    },
+                    "argmaxDisagreements": 0,
+                    "integratedExamples": 6
+                  },
+                  "audit": "Live logs and artifact metadata verified, actual archive hash check pending. All 1679 observable ledger and native encoder checks pass, one ULP exception only for the 9 named river-decay channels, all legal Q and argmax agree. Six actual integrated traces, complete stored tensor values only for first. Not universal semantic attribution or complete independent derived predicate/SP branch proof."
+                },
+                "actualDecisionRecords20261203": {
+                  "status": "PUBLIC_READ_ONLY_EXISTING_ARTIFACT_WORKFLOW_RUNNING",
+                  "run": 47083090324,
+                  "script": "tests/mortal/s42-decision-record.py",
+                  "scriptCommit": "74c32c95410376a54d6cda4b0e349024d423aa7c",
+                  "workflow": ".github/workflows/s42-decision-record.yml",
+                  "workflowCommit": "f80a96aab5d6cd845e12de2d754b0db12c0300a4",
+                  "design": "Reuse existing public artifact 15706566991, verify ZIP SHA256 and exact member names, inspect six actual integrated decisions. Original observable facts, hand, scores, rank, dora, shanten, legal candidates and matching SP rows, actual V and Q/gap; first stored complete tensor graph independently check root formulas V+A-legal mean and A difference, reachability, actual product operands, selected arithmetic nodes and input group coverage. No new game generation, checkpoint download, regression or arbitrary attribution. Human-readable factual computation record, not proof of semantic contribution. Untested until run.",
+                  "next": "Audit actual record output and archive hash, present concrete example in plain Japanese with real Q formula and actual inputs, clearly distinguish observed arithmetic from causal explanation. If more explanation needed trace actual dependency expressions, not invented weights. No paid/private compute or user action."
                 }
               }
             }
