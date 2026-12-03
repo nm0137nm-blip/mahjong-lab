@@ -1,0 +1,5184 @@
+{
+  "schema": "s42-v4-observation-channel-map-v1",
+  "source": {
+    "repository": "Equim-chan/Mortal",
+    "commit": "0cff2b52982be5b1163aa9a62fb01f03ce91e0d2",
+    "path": "libriichi/src/state/obs_repr.rs",
+    "blob": "998917f1755424771a51fc9507c5864b54dd6545"
+  },
+  "scope": "Manual source-index mapping for v4 only, zero-based, seat relative to observer; groups are operational input representations and not independent semantic effects. Single-player tables are computed features, not observed true opponent outcomes.",
+  "ranges": [
+    {
+      "group": "hand",
+      "start": 0,
+      "end": 6
+    },
+    {
+      "group": "score",
+      "start": 7,
+      "end": 18
+    },
+    {
+      "group": "round",
+      "start": 19,
+      "end": 27
+    },
+    {
+      "group": "dora",
+      "start": 28,
+      "end": 34
+    },
+    {
+      "group": "own_river",
+      "start": 35,
+      "end": 131
+    },
+    {
+      "group": "opponent_river",
+      "start": 132,
+      "end": 716
+    },
+    {
+      "group": "wall",
+      "start": 717,
+      "end": 717
+    },
+    {
+      "group": "dora",
+      "start": 718,
+      "end": 722
+    },
+    {
+      "group": "own_river",
+      "start": 723,
+      "end": 729
+    },
+    {
+      "group": "opponent_river",
+      "start": 730,
+      "end": 750
+    },
+    {
+      "group": "melds",
+      "start": 751,
+      "end": 834
+    },
+    {
+      "group": "visible_tiles",
+      "start": 835,
+      "end": 835
+    },
+    {
+      "group": "opponent_river",
+      "start": 836,
+      "end": 853
+    },
+    {
+      "group": "riichi",
+      "start": 854,
+      "end": 859
+    },
+    {
+      "group": "shape",
+      "start": 860,
+      "end": 860
+    },
+    {
+      "group": "furiten",
+      "start": 861,
+      "end": 861
+    },
+    {
+      "group": "shape",
+      "start": 862,
+      "end": 868
+    },
+    {
+      "group": "riichi",
+      "start": 869,
+      "end": 869
+    },
+    {
+      "group": "legal",
+      "start": 870,
+      "end": 888
+    },
+    {
+      "group": "single_player_ev",
+      "start": 889,
+      "end": 890
+    },
+    {
+      "group": "single_player_required",
+      "start": 891,
+      "end": 960
+    },
+    {
+      "group": "single_player_table",
+      "start": 961,
+      "end": 1011
+    }
+  ],
+  "rows": [
+    {
+      "channel": 0,
+      "group": "hand",
+      "label": "concealed.count_ge_1"
+    },
+    {
+      "channel": 1,
+      "group": "hand",
+      "label": "concealed.count_ge_2"
+    },
+    {
+      "channel": 2,
+      "group": "hand",
+      "label": "concealed.count_ge_3"
+    },
+    {
+      "channel": 3,
+      "group": "hand",
+      "label": "concealed.count_ge_4"
+    },
+    {
+      "channel": 4,
+      "group": "hand",
+      "label": "concealed.red5m"
+    },
+    {
+      "channel": 5,
+      "group": "hand",
+      "label": "concealed.red5p"
+    },
+    {
+      "channel": 6,
+      "group": "hand",
+      "label": "concealed.red5s"
+    },
+    {
+      "channel": 7,
+      "group": "score",
+      "label": "relative_seat_0.score_clamp_100000"
+    },
+    {
+      "channel": 8,
+      "group": "score",
+      "label": "relative_seat_0.score_clamp_30000"
+    },
+    {
+      "channel": 9,
+      "group": "score",
+      "label": "relative_seat_1.score_clamp_100000"
+    },
+    {
+      "channel": 10,
+      "group": "score",
+      "label": "relative_seat_1.score_clamp_30000"
+    },
+    {
+      "channel": 11,
+      "group": "score",
+      "label": "relative_seat_2.score_clamp_100000"
+    },
+    {
+      "channel": 12,
+      "group": "score",
+      "label": "relative_seat_2.score_clamp_30000"
+    },
+    {
+      "channel": 13,
+      "group": "score",
+      "label": "relative_seat_3.score_clamp_100000"
+    },
+    {
+      "channel": 14,
+      "group": "score",
+      "label": "relative_seat_3.score_clamp_30000"
+    },
+    {
+      "channel": 15,
+      "group": "score",
+      "label": "own_rank_1"
+    },
+    {
+      "channel": 16,
+      "group": "score",
+      "label": "own_rank_2"
+    },
+    {
+      "channel": 17,
+      "group": "score",
+      "label": "own_rank_3"
+    },
+    {
+      "channel": 18,
+      "group": "score",
+      "label": "own_rank_4"
+    },
+    {
+      "channel": 19,
+      "group": "round",
+      "label": "kyoku_1"
+    },
+    {
+      "channel": 20,
+      "group": "round",
+      "label": "kyoku_2"
+    },
+    {
+      "channel": 21,
+      "group": "round",
+      "label": "kyoku_3"
+    },
+    {
+      "channel": 22,
+      "group": "round",
+      "label": "kyoku_4"
+    },
+    {
+      "channel": 23,
+      "group": "round",
+      "label": "honba_cap10"
+    },
+    {
+      "channel": 24,
+      "group": "round",
+      "label": "kyotaku_cap10"
+    },
+    {
+      "channel": 25,
+      "group": "round",
+      "label": "bakaze_tile"
+    },
+    {
+      "channel": 26,
+      "group": "round",
+      "label": "jikaze_tile"
+    },
+    {
+      "channel": 27,
+      "group": "round",
+      "label": "grand_kyoku_cap7"
+    },
+    {
+      "channel": 28,
+      "group": "dora",
+      "label": "dora_indicator.count_ge_1"
+    },
+    {
+      "channel": 29,
+      "group": "dora",
+      "label": "dora_indicator.count_ge_2"
+    },
+    {
+      "channel": 30,
+      "group": "dora",
+      "label": "dora_indicator.count_ge_3"
+    },
+    {
+      "channel": 31,
+      "group": "dora",
+      "label": "dora_indicator.count_ge_4"
+    },
+    {
+      "channel": 32,
+      "group": "dora",
+      "label": "dora_indicator.red5m"
+    },
+    {
+      "channel": 33,
+      "group": "dora",
+      "label": "dora_indicator.red5p"
+    },
+    {
+      "channel": 34,
+      "group": "dora",
+      "label": "dora_indicator.red5s"
+    },
+    {
+      "channel": 35,
+      "group": "own_river",
+      "label": "self.first.0.kan_tile"
+    },
+    {
+      "channel": 36,
+      "group": "own_river",
+      "label": "self.first.0.discard_tile"
+    },
+    {
+      "channel": 37,
+      "group": "own_river",
+      "label": "self.first.0.red"
+    },
+    {
+      "channel": 38,
+      "group": "own_river",
+      "label": "self.first.0.dora"
+    },
+    {
+      "channel": 39,
+      "group": "own_river",
+      "label": "self.first.1.kan_tile"
+    },
+    {
+      "channel": 40,
+      "group": "own_river",
+      "label": "self.first.1.discard_tile"
+    },
+    {
+      "channel": 41,
+      "group": "own_river",
+      "label": "self.first.1.red"
+    },
+    {
+      "channel": 42,
+      "group": "own_river",
+      "label": "self.first.1.dora"
+    },
+    {
+      "channel": 43,
+      "group": "own_river",
+      "label": "self.first.2.kan_tile"
+    },
+    {
+      "channel": 44,
+      "group": "own_river",
+      "label": "self.first.2.discard_tile"
+    },
+    {
+      "channel": 45,
+      "group": "own_river",
+      "label": "self.first.2.red"
+    },
+    {
+      "channel": 46,
+      "group": "own_river",
+      "label": "self.first.2.dora"
+    },
+    {
+      "channel": 47,
+      "group": "own_river",
+      "label": "self.first.3.kan_tile"
+    },
+    {
+      "channel": 48,
+      "group": "own_river",
+      "label": "self.first.3.discard_tile"
+    },
+    {
+      "channel": 49,
+      "group": "own_river",
+      "label": "self.first.3.red"
+    },
+    {
+      "channel": 50,
+      "group": "own_river",
+      "label": "self.first.3.dora"
+    },
+    {
+      "channel": 51,
+      "group": "own_river",
+      "label": "self.first.4.kan_tile"
+    },
+    {
+      "channel": 52,
+      "group": "own_river",
+      "label": "self.first.4.discard_tile"
+    },
+    {
+      "channel": 53,
+      "group": "own_river",
+      "label": "self.first.4.red"
+    },
+    {
+      "channel": 54,
+      "group": "own_river",
+      "label": "self.first.4.dora"
+    },
+    {
+      "channel": 55,
+      "group": "own_river",
+      "label": "self.first.5.kan_tile"
+    },
+    {
+      "channel": 56,
+      "group": "own_river",
+      "label": "self.first.5.discard_tile"
+    },
+    {
+      "channel": 57,
+      "group": "own_river",
+      "label": "self.first.5.red"
+    },
+    {
+      "channel": 58,
+      "group": "own_river",
+      "label": "self.first.5.dora"
+    },
+    {
+      "channel": 59,
+      "group": "own_river",
+      "label": "self.latest.0.kan_tile"
+    },
+    {
+      "channel": 60,
+      "group": "own_river",
+      "label": "self.latest.0.discard_tile"
+    },
+    {
+      "channel": 61,
+      "group": "own_river",
+      "label": "self.latest.0.red"
+    },
+    {
+      "channel": 62,
+      "group": "own_river",
+      "label": "self.latest.0.dora"
+    },
+    {
+      "channel": 63,
+      "group": "own_river",
+      "label": "self.latest.1.kan_tile"
+    },
+    {
+      "channel": 64,
+      "group": "own_river",
+      "label": "self.latest.1.discard_tile"
+    },
+    {
+      "channel": 65,
+      "group": "own_river",
+      "label": "self.latest.1.red"
+    },
+    {
+      "channel": 66,
+      "group": "own_river",
+      "label": "self.latest.1.dora"
+    },
+    {
+      "channel": 67,
+      "group": "own_river",
+      "label": "self.latest.2.kan_tile"
+    },
+    {
+      "channel": 68,
+      "group": "own_river",
+      "label": "self.latest.2.discard_tile"
+    },
+    {
+      "channel": 69,
+      "group": "own_river",
+      "label": "self.latest.2.red"
+    },
+    {
+      "channel": 70,
+      "group": "own_river",
+      "label": "self.latest.2.dora"
+    },
+    {
+      "channel": 71,
+      "group": "own_river",
+      "label": "self.latest.3.kan_tile"
+    },
+    {
+      "channel": 72,
+      "group": "own_river",
+      "label": "self.latest.3.discard_tile"
+    },
+    {
+      "channel": 73,
+      "group": "own_river",
+      "label": "self.latest.3.red"
+    },
+    {
+      "channel": 74,
+      "group": "own_river",
+      "label": "self.latest.3.dora"
+    },
+    {
+      "channel": 75,
+      "group": "own_river",
+      "label": "self.latest.4.kan_tile"
+    },
+    {
+      "channel": 76,
+      "group": "own_river",
+      "label": "self.latest.4.discard_tile"
+    },
+    {
+      "channel": 77,
+      "group": "own_river",
+      "label": "self.latest.4.red"
+    },
+    {
+      "channel": 78,
+      "group": "own_river",
+      "label": "self.latest.4.dora"
+    },
+    {
+      "channel": 79,
+      "group": "own_river",
+      "label": "self.latest.5.kan_tile"
+    },
+    {
+      "channel": 80,
+      "group": "own_river",
+      "label": "self.latest.5.discard_tile"
+    },
+    {
+      "channel": 81,
+      "group": "own_river",
+      "label": "self.latest.5.red"
+    },
+    {
+      "channel": 82,
+      "group": "own_river",
+      "label": "self.latest.5.dora"
+    },
+    {
+      "channel": 83,
+      "group": "own_river",
+      "label": "self.latest.6.kan_tile"
+    },
+    {
+      "channel": 84,
+      "group": "own_river",
+      "label": "self.latest.6.discard_tile"
+    },
+    {
+      "channel": 85,
+      "group": "own_river",
+      "label": "self.latest.6.red"
+    },
+    {
+      "channel": 86,
+      "group": "own_river",
+      "label": "self.latest.6.dora"
+    },
+    {
+      "channel": 87,
+      "group": "own_river",
+      "label": "self.latest.7.kan_tile"
+    },
+    {
+      "channel": 88,
+      "group": "own_river",
+      "label": "self.latest.7.discard_tile"
+    },
+    {
+      "channel": 89,
+      "group": "own_river",
+      "label": "self.latest.7.red"
+    },
+    {
+      "channel": 90,
+      "group": "own_river",
+      "label": "self.latest.7.dora"
+    },
+    {
+      "channel": 91,
+      "group": "own_river",
+      "label": "self.latest.8.kan_tile"
+    },
+    {
+      "channel": 92,
+      "group": "own_river",
+      "label": "self.latest.8.discard_tile"
+    },
+    {
+      "channel": 93,
+      "group": "own_river",
+      "label": "self.latest.8.red"
+    },
+    {
+      "channel": 94,
+      "group": "own_river",
+      "label": "self.latest.8.dora"
+    },
+    {
+      "channel": 95,
+      "group": "own_river",
+      "label": "self.latest.9.kan_tile"
+    },
+    {
+      "channel": 96,
+      "group": "own_river",
+      "label": "self.latest.9.discard_tile"
+    },
+    {
+      "channel": 97,
+      "group": "own_river",
+      "label": "self.latest.9.red"
+    },
+    {
+      "channel": 98,
+      "group": "own_river",
+      "label": "self.latest.9.dora"
+    },
+    {
+      "channel": 99,
+      "group": "own_river",
+      "label": "self.latest.10.kan_tile"
+    },
+    {
+      "channel": 100,
+      "group": "own_river",
+      "label": "self.latest.10.discard_tile"
+    },
+    {
+      "channel": 101,
+      "group": "own_river",
+      "label": "self.latest.10.red"
+    },
+    {
+      "channel": 102,
+      "group": "own_river",
+      "label": "self.latest.10.dora"
+    },
+    {
+      "channel": 103,
+      "group": "own_river",
+      "label": "self.latest.11.kan_tile"
+    },
+    {
+      "channel": 104,
+      "group": "own_river",
+      "label": "self.latest.11.discard_tile"
+    },
+    {
+      "channel": 105,
+      "group": "own_river",
+      "label": "self.latest.11.red"
+    },
+    {
+      "channel": 106,
+      "group": "own_river",
+      "label": "self.latest.11.dora"
+    },
+    {
+      "channel": 107,
+      "group": "own_river",
+      "label": "self.latest.12.kan_tile"
+    },
+    {
+      "channel": 108,
+      "group": "own_river",
+      "label": "self.latest.12.discard_tile"
+    },
+    {
+      "channel": 109,
+      "group": "own_river",
+      "label": "self.latest.12.red"
+    },
+    {
+      "channel": 110,
+      "group": "own_river",
+      "label": "self.latest.12.dora"
+    },
+    {
+      "channel": 111,
+      "group": "own_river",
+      "label": "self.latest.13.kan_tile"
+    },
+    {
+      "channel": 112,
+      "group": "own_river",
+      "label": "self.latest.13.discard_tile"
+    },
+    {
+      "channel": 113,
+      "group": "own_river",
+      "label": "self.latest.13.red"
+    },
+    {
+      "channel": 114,
+      "group": "own_river",
+      "label": "self.latest.13.dora"
+    },
+    {
+      "channel": 115,
+      "group": "own_river",
+      "label": "self.latest.14.kan_tile"
+    },
+    {
+      "channel": 116,
+      "group": "own_river",
+      "label": "self.latest.14.discard_tile"
+    },
+    {
+      "channel": 117,
+      "group": "own_river",
+      "label": "self.latest.14.red"
+    },
+    {
+      "channel": 118,
+      "group": "own_river",
+      "label": "self.latest.14.dora"
+    },
+    {
+      "channel": 119,
+      "group": "own_river",
+      "label": "self.latest.15.kan_tile"
+    },
+    {
+      "channel": 120,
+      "group": "own_river",
+      "label": "self.latest.15.discard_tile"
+    },
+    {
+      "channel": 121,
+      "group": "own_river",
+      "label": "self.latest.15.red"
+    },
+    {
+      "channel": 122,
+      "group": "own_river",
+      "label": "self.latest.15.dora"
+    },
+    {
+      "channel": 123,
+      "group": "own_river",
+      "label": "self.latest.16.kan_tile"
+    },
+    {
+      "channel": 124,
+      "group": "own_river",
+      "label": "self.latest.16.discard_tile"
+    },
+    {
+      "channel": 125,
+      "group": "own_river",
+      "label": "self.latest.16.red"
+    },
+    {
+      "channel": 126,
+      "group": "own_river",
+      "label": "self.latest.16.dora"
+    },
+    {
+      "channel": 127,
+      "group": "own_river",
+      "label": "self.latest.17.kan_tile"
+    },
+    {
+      "channel": 128,
+      "group": "own_river",
+      "label": "self.latest.17.discard_tile"
+    },
+    {
+      "channel": 129,
+      "group": "own_river",
+      "label": "self.latest.17.red"
+    },
+    {
+      "channel": 130,
+      "group": "own_river",
+      "label": "self.latest.17.dora"
+    },
+    {
+      "channel": 131,
+      "group": "own_river",
+      "label": "self.decayed_discard"
+    },
+    {
+      "channel": 132,
+      "group": "opponent_river",
+      "label": "relative_seat_1.first.0.chi_pon_min_consumed"
+    },
+    {
+      "channel": 133,
+      "group": "opponent_river",
+      "label": "relative_seat_1.first.0.chi_pon_max_consumed"
+    },
+    {
+      "channel": 134,
+      "group": "opponent_river",
+      "label": "relative_seat_1.first.0.kan_tile"
+    },
+    {
+      "channel": 135,
+      "group": "opponent_river",
+      "label": "relative_seat_1.first.0.discard_tile"
+    },
+    {
+      "channel": 136,
+      "group": "opponent_river",
+      "label": "relative_seat_1.first.0.red"
+    },
+    {
+      "channel": 137,
+      "group": "opponent_river",
+      "label": "relative_seat_1.first.0.dora"
+    },
+    {
+      "channel": 138,
+      "group": "opponent_river",
+      "label": "relative_seat_1.first.0.tedashi"
+    },
+    {
+      "channel": 139,
+      "group": "opponent_river",
+      "label": "relative_seat_1.first.0.riichi_discard"
+    },
+    {
+      "channel": 140,
+      "group": "opponent_river",
+      "label": "relative_seat_1.first.1.chi_pon_min_consumed"
+    },
+    {
+      "channel": 141,
+      "group": "opponent_river",
+      "label": "relative_seat_1.first.1.chi_pon_max_consumed"
+    },
+    {
+      "channel": 142,
+      "group": "opponent_river",
+      "label": "relative_seat_1.first.1.kan_tile"
+    },
+    {
+      "channel": 143,
+      "group": "opponent_river",
+      "label": "relative_seat_1.first.1.discard_tile"
+    },
+    {
+      "channel": 144,
+      "group": "opponent_river",
+      "label": "relative_seat_1.first.1.red"
+    },
+    {
+      "channel": 145,
+      "group": "opponent_river",
+      "label": "relative_seat_1.first.1.dora"
+    },
+    {
+      "channel": 146,
+      "group": "opponent_river",
+      "label": "relative_seat_1.first.1.tedashi"
+    },
+    {
+      "channel": 147,
+      "group": "opponent_river",
+      "label": "relative_seat_1.first.1.riichi_discard"
+    },
+    {
+      "channel": 148,
+      "group": "opponent_river",
+      "label": "relative_seat_1.first.2.chi_pon_min_consumed"
+    },
+    {
+      "channel": 149,
+      "group": "opponent_river",
+      "label": "relative_seat_1.first.2.chi_pon_max_consumed"
+    },
+    {
+      "channel": 150,
+      "group": "opponent_river",
+      "label": "relative_seat_1.first.2.kan_tile"
+    },
+    {
+      "channel": 151,
+      "group": "opponent_river",
+      "label": "relative_seat_1.first.2.discard_tile"
+    },
+    {
+      "channel": 152,
+      "group": "opponent_river",
+      "label": "relative_seat_1.first.2.red"
+    },
+    {
+      "channel": 153,
+      "group": "opponent_river",
+      "label": "relative_seat_1.first.2.dora"
+    },
+    {
+      "channel": 154,
+      "group": "opponent_river",
+      "label": "relative_seat_1.first.2.tedashi"
+    },
+    {
+      "channel": 155,
+      "group": "opponent_river",
+      "label": "relative_seat_1.first.2.riichi_discard"
+    },
+    {
+      "channel": 156,
+      "group": "opponent_river",
+      "label": "relative_seat_1.first.3.chi_pon_min_consumed"
+    },
+    {
+      "channel": 157,
+      "group": "opponent_river",
+      "label": "relative_seat_1.first.3.chi_pon_max_consumed"
+    },
+    {
+      "channel": 158,
+      "group": "opponent_river",
+      "label": "relative_seat_1.first.3.kan_tile"
+    },
+    {
+      "channel": 159,
+      "group": "opponent_river",
+      "label": "relative_seat_1.first.3.discard_tile"
+    },
+    {
+      "channel": 160,
+      "group": "opponent_river",
+      "label": "relative_seat_1.first.3.red"
+    },
+    {
+      "channel": 161,
+      "group": "opponent_river",
+      "label": "relative_seat_1.first.3.dora"
+    },
+    {
+      "channel": 162,
+      "group": "opponent_river",
+      "label": "relative_seat_1.first.3.tedashi"
+    },
+    {
+      "channel": 163,
+      "group": "opponent_river",
+      "label": "relative_seat_1.first.3.riichi_discard"
+    },
+    {
+      "channel": 164,
+      "group": "opponent_river",
+      "label": "relative_seat_1.first.4.chi_pon_min_consumed"
+    },
+    {
+      "channel": 165,
+      "group": "opponent_river",
+      "label": "relative_seat_1.first.4.chi_pon_max_consumed"
+    },
+    {
+      "channel": 166,
+      "group": "opponent_river",
+      "label": "relative_seat_1.first.4.kan_tile"
+    },
+    {
+      "channel": 167,
+      "group": "opponent_river",
+      "label": "relative_seat_1.first.4.discard_tile"
+    },
+    {
+      "channel": 168,
+      "group": "opponent_river",
+      "label": "relative_seat_1.first.4.red"
+    },
+    {
+      "channel": 169,
+      "group": "opponent_river",
+      "label": "relative_seat_1.first.4.dora"
+    },
+    {
+      "channel": 170,
+      "group": "opponent_river",
+      "label": "relative_seat_1.first.4.tedashi"
+    },
+    {
+      "channel": 171,
+      "group": "opponent_river",
+      "label": "relative_seat_1.first.4.riichi_discard"
+    },
+    {
+      "channel": 172,
+      "group": "opponent_river",
+      "label": "relative_seat_1.first.5.chi_pon_min_consumed"
+    },
+    {
+      "channel": 173,
+      "group": "opponent_river",
+      "label": "relative_seat_1.first.5.chi_pon_max_consumed"
+    },
+    {
+      "channel": 174,
+      "group": "opponent_river",
+      "label": "relative_seat_1.first.5.kan_tile"
+    },
+    {
+      "channel": 175,
+      "group": "opponent_river",
+      "label": "relative_seat_1.first.5.discard_tile"
+    },
+    {
+      "channel": 176,
+      "group": "opponent_river",
+      "label": "relative_seat_1.first.5.red"
+    },
+    {
+      "channel": 177,
+      "group": "opponent_river",
+      "label": "relative_seat_1.first.5.dora"
+    },
+    {
+      "channel": 178,
+      "group": "opponent_river",
+      "label": "relative_seat_1.first.5.tedashi"
+    },
+    {
+      "channel": 179,
+      "group": "opponent_river",
+      "label": "relative_seat_1.first.5.riichi_discard"
+    },
+    {
+      "channel": 180,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.0.chi_pon_min_consumed"
+    },
+    {
+      "channel": 181,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.0.chi_pon_max_consumed"
+    },
+    {
+      "channel": 182,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.0.kan_tile"
+    },
+    {
+      "channel": 183,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.0.discard_tile"
+    },
+    {
+      "channel": 184,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.0.red"
+    },
+    {
+      "channel": 185,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.0.dora"
+    },
+    {
+      "channel": 186,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.0.tedashi"
+    },
+    {
+      "channel": 187,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.0.riichi_discard"
+    },
+    {
+      "channel": 188,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.1.chi_pon_min_consumed"
+    },
+    {
+      "channel": 189,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.1.chi_pon_max_consumed"
+    },
+    {
+      "channel": 190,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.1.kan_tile"
+    },
+    {
+      "channel": 191,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.1.discard_tile"
+    },
+    {
+      "channel": 192,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.1.red"
+    },
+    {
+      "channel": 193,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.1.dora"
+    },
+    {
+      "channel": 194,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.1.tedashi"
+    },
+    {
+      "channel": 195,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.1.riichi_discard"
+    },
+    {
+      "channel": 196,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.2.chi_pon_min_consumed"
+    },
+    {
+      "channel": 197,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.2.chi_pon_max_consumed"
+    },
+    {
+      "channel": 198,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.2.kan_tile"
+    },
+    {
+      "channel": 199,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.2.discard_tile"
+    },
+    {
+      "channel": 200,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.2.red"
+    },
+    {
+      "channel": 201,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.2.dora"
+    },
+    {
+      "channel": 202,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.2.tedashi"
+    },
+    {
+      "channel": 203,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.2.riichi_discard"
+    },
+    {
+      "channel": 204,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.3.chi_pon_min_consumed"
+    },
+    {
+      "channel": 205,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.3.chi_pon_max_consumed"
+    },
+    {
+      "channel": 206,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.3.kan_tile"
+    },
+    {
+      "channel": 207,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.3.discard_tile"
+    },
+    {
+      "channel": 208,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.3.red"
+    },
+    {
+      "channel": 209,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.3.dora"
+    },
+    {
+      "channel": 210,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.3.tedashi"
+    },
+    {
+      "channel": 211,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.3.riichi_discard"
+    },
+    {
+      "channel": 212,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.4.chi_pon_min_consumed"
+    },
+    {
+      "channel": 213,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.4.chi_pon_max_consumed"
+    },
+    {
+      "channel": 214,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.4.kan_tile"
+    },
+    {
+      "channel": 215,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.4.discard_tile"
+    },
+    {
+      "channel": 216,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.4.red"
+    },
+    {
+      "channel": 217,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.4.dora"
+    },
+    {
+      "channel": 218,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.4.tedashi"
+    },
+    {
+      "channel": 219,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.4.riichi_discard"
+    },
+    {
+      "channel": 220,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.5.chi_pon_min_consumed"
+    },
+    {
+      "channel": 221,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.5.chi_pon_max_consumed"
+    },
+    {
+      "channel": 222,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.5.kan_tile"
+    },
+    {
+      "channel": 223,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.5.discard_tile"
+    },
+    {
+      "channel": 224,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.5.red"
+    },
+    {
+      "channel": 225,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.5.dora"
+    },
+    {
+      "channel": 226,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.5.tedashi"
+    },
+    {
+      "channel": 227,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.5.riichi_discard"
+    },
+    {
+      "channel": 228,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.6.chi_pon_min_consumed"
+    },
+    {
+      "channel": 229,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.6.chi_pon_max_consumed"
+    },
+    {
+      "channel": 230,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.6.kan_tile"
+    },
+    {
+      "channel": 231,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.6.discard_tile"
+    },
+    {
+      "channel": 232,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.6.red"
+    },
+    {
+      "channel": 233,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.6.dora"
+    },
+    {
+      "channel": 234,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.6.tedashi"
+    },
+    {
+      "channel": 235,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.6.riichi_discard"
+    },
+    {
+      "channel": 236,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.7.chi_pon_min_consumed"
+    },
+    {
+      "channel": 237,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.7.chi_pon_max_consumed"
+    },
+    {
+      "channel": 238,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.7.kan_tile"
+    },
+    {
+      "channel": 239,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.7.discard_tile"
+    },
+    {
+      "channel": 240,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.7.red"
+    },
+    {
+      "channel": 241,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.7.dora"
+    },
+    {
+      "channel": 242,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.7.tedashi"
+    },
+    {
+      "channel": 243,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.7.riichi_discard"
+    },
+    {
+      "channel": 244,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.8.chi_pon_min_consumed"
+    },
+    {
+      "channel": 245,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.8.chi_pon_max_consumed"
+    },
+    {
+      "channel": 246,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.8.kan_tile"
+    },
+    {
+      "channel": 247,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.8.discard_tile"
+    },
+    {
+      "channel": 248,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.8.red"
+    },
+    {
+      "channel": 249,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.8.dora"
+    },
+    {
+      "channel": 250,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.8.tedashi"
+    },
+    {
+      "channel": 251,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.8.riichi_discard"
+    },
+    {
+      "channel": 252,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.9.chi_pon_min_consumed"
+    },
+    {
+      "channel": 253,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.9.chi_pon_max_consumed"
+    },
+    {
+      "channel": 254,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.9.kan_tile"
+    },
+    {
+      "channel": 255,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.9.discard_tile"
+    },
+    {
+      "channel": 256,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.9.red"
+    },
+    {
+      "channel": 257,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.9.dora"
+    },
+    {
+      "channel": 258,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.9.tedashi"
+    },
+    {
+      "channel": 259,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.9.riichi_discard"
+    },
+    {
+      "channel": 260,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.10.chi_pon_min_consumed"
+    },
+    {
+      "channel": 261,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.10.chi_pon_max_consumed"
+    },
+    {
+      "channel": 262,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.10.kan_tile"
+    },
+    {
+      "channel": 263,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.10.discard_tile"
+    },
+    {
+      "channel": 264,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.10.red"
+    },
+    {
+      "channel": 265,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.10.dora"
+    },
+    {
+      "channel": 266,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.10.tedashi"
+    },
+    {
+      "channel": 267,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.10.riichi_discard"
+    },
+    {
+      "channel": 268,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.11.chi_pon_min_consumed"
+    },
+    {
+      "channel": 269,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.11.chi_pon_max_consumed"
+    },
+    {
+      "channel": 270,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.11.kan_tile"
+    },
+    {
+      "channel": 271,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.11.discard_tile"
+    },
+    {
+      "channel": 272,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.11.red"
+    },
+    {
+      "channel": 273,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.11.dora"
+    },
+    {
+      "channel": 274,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.11.tedashi"
+    },
+    {
+      "channel": 275,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.11.riichi_discard"
+    },
+    {
+      "channel": 276,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.12.chi_pon_min_consumed"
+    },
+    {
+      "channel": 277,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.12.chi_pon_max_consumed"
+    },
+    {
+      "channel": 278,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.12.kan_tile"
+    },
+    {
+      "channel": 279,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.12.discard_tile"
+    },
+    {
+      "channel": 280,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.12.red"
+    },
+    {
+      "channel": 281,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.12.dora"
+    },
+    {
+      "channel": 282,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.12.tedashi"
+    },
+    {
+      "channel": 283,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.12.riichi_discard"
+    },
+    {
+      "channel": 284,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.13.chi_pon_min_consumed"
+    },
+    {
+      "channel": 285,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.13.chi_pon_max_consumed"
+    },
+    {
+      "channel": 286,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.13.kan_tile"
+    },
+    {
+      "channel": 287,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.13.discard_tile"
+    },
+    {
+      "channel": 288,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.13.red"
+    },
+    {
+      "channel": 289,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.13.dora"
+    },
+    {
+      "channel": 290,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.13.tedashi"
+    },
+    {
+      "channel": 291,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.13.riichi_discard"
+    },
+    {
+      "channel": 292,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.14.chi_pon_min_consumed"
+    },
+    {
+      "channel": 293,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.14.chi_pon_max_consumed"
+    },
+    {
+      "channel": 294,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.14.kan_tile"
+    },
+    {
+      "channel": 295,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.14.discard_tile"
+    },
+    {
+      "channel": 296,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.14.red"
+    },
+    {
+      "channel": 297,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.14.dora"
+    },
+    {
+      "channel": 298,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.14.tedashi"
+    },
+    {
+      "channel": 299,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.14.riichi_discard"
+    },
+    {
+      "channel": 300,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.15.chi_pon_min_consumed"
+    },
+    {
+      "channel": 301,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.15.chi_pon_max_consumed"
+    },
+    {
+      "channel": 302,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.15.kan_tile"
+    },
+    {
+      "channel": 303,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.15.discard_tile"
+    },
+    {
+      "channel": 304,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.15.red"
+    },
+    {
+      "channel": 305,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.15.dora"
+    },
+    {
+      "channel": 306,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.15.tedashi"
+    },
+    {
+      "channel": 307,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.15.riichi_discard"
+    },
+    {
+      "channel": 308,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.16.chi_pon_min_consumed"
+    },
+    {
+      "channel": 309,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.16.chi_pon_max_consumed"
+    },
+    {
+      "channel": 310,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.16.kan_tile"
+    },
+    {
+      "channel": 311,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.16.discard_tile"
+    },
+    {
+      "channel": 312,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.16.red"
+    },
+    {
+      "channel": 313,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.16.dora"
+    },
+    {
+      "channel": 314,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.16.tedashi"
+    },
+    {
+      "channel": 315,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.16.riichi_discard"
+    },
+    {
+      "channel": 316,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.17.chi_pon_min_consumed"
+    },
+    {
+      "channel": 317,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.17.chi_pon_max_consumed"
+    },
+    {
+      "channel": 318,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.17.kan_tile"
+    },
+    {
+      "channel": 319,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.17.discard_tile"
+    },
+    {
+      "channel": 320,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.17.red"
+    },
+    {
+      "channel": 321,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.17.dora"
+    },
+    {
+      "channel": 322,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.17.tedashi"
+    },
+    {
+      "channel": 323,
+      "group": "opponent_river",
+      "label": "relative_seat_1.latest.17.riichi_discard"
+    },
+    {
+      "channel": 324,
+      "group": "opponent_river",
+      "label": "relative_seat_1.decayed_discard"
+    },
+    {
+      "channel": 325,
+      "group": "opponent_river",
+      "label": "relative_seat_1.decayed_tedashi"
+    },
+    {
+      "channel": 326,
+      "group": "opponent_river",
+      "label": "relative_seat_1.decayed_riichi_discard"
+    },
+    {
+      "channel": 327,
+      "group": "opponent_river",
+      "label": "relative_seat_2.first.0.chi_pon_min_consumed"
+    },
+    {
+      "channel": 328,
+      "group": "opponent_river",
+      "label": "relative_seat_2.first.0.chi_pon_max_consumed"
+    },
+    {
+      "channel": 329,
+      "group": "opponent_river",
+      "label": "relative_seat_2.first.0.kan_tile"
+    },
+    {
+      "channel": 330,
+      "group": "opponent_river",
+      "label": "relative_seat_2.first.0.discard_tile"
+    },
+    {
+      "channel": 331,
+      "group": "opponent_river",
+      "label": "relative_seat_2.first.0.red"
+    },
+    {
+      "channel": 332,
+      "group": "opponent_river",
+      "label": "relative_seat_2.first.0.dora"
+    },
+    {
+      "channel": 333,
+      "group": "opponent_river",
+      "label": "relative_seat_2.first.0.tedashi"
+    },
+    {
+      "channel": 334,
+      "group": "opponent_river",
+      "label": "relative_seat_2.first.0.riichi_discard"
+    },
+    {
+      "channel": 335,
+      "group": "opponent_river",
+      "label": "relative_seat_2.first.1.chi_pon_min_consumed"
+    },
+    {
+      "channel": 336,
+      "group": "opponent_river",
+      "label": "relative_seat_2.first.1.chi_pon_max_consumed"
+    },
+    {
+      "channel": 337,
+      "group": "opponent_river",
+      "label": "relative_seat_2.first.1.kan_tile"
+    },
+    {
+      "channel": 338,
+      "group": "opponent_river",
+      "label": "relative_seat_2.first.1.discard_tile"
+    },
+    {
+      "channel": 339,
+      "group": "opponent_river",
+      "label": "relative_seat_2.first.1.red"
+    },
+    {
+      "channel": 340,
+      "group": "opponent_river",
+      "label": "relative_seat_2.first.1.dora"
+    },
+    {
+      "channel": 341,
+      "group": "opponent_river",
+      "label": "relative_seat_2.first.1.tedashi"
+    },
+    {
+      "channel": 342,
+      "group": "opponent_river",
+      "label": "relative_seat_2.first.1.riichi_discard"
+    },
+    {
+      "channel": 343,
+      "group": "opponent_river",
+      "label": "relative_seat_2.first.2.chi_pon_min_consumed"
+    },
+    {
+      "channel": 344,
+      "group": "opponent_river",
+      "label": "relative_seat_2.first.2.chi_pon_max_consumed"
+    },
+    {
+      "channel": 345,
+      "group": "opponent_river",
+      "label": "relative_seat_2.first.2.kan_tile"
+    },
+    {
+      "channel": 346,
+      "group": "opponent_river",
+      "label": "relative_seat_2.first.2.discard_tile"
+    },
+    {
+      "channel": 347,
+      "group": "opponent_river",
+      "label": "relative_seat_2.first.2.red"
+    },
+    {
+      "channel": 348,
+      "group": "opponent_river",
+      "label": "relative_seat_2.first.2.dora"
+    },
+    {
+      "channel": 349,
+      "group": "opponent_river",
+      "label": "relative_seat_2.first.2.tedashi"
+    },
+    {
+      "channel": 350,
+      "group": "opponent_river",
+      "label": "relative_seat_2.first.2.riichi_discard"
+    },
+    {
+      "channel": 351,
+      "group": "opponent_river",
+      "label": "relative_seat_2.first.3.chi_pon_min_consumed"
+    },
+    {
+      "channel": 352,
+      "group": "opponent_river",
+      "label": "relative_seat_2.first.3.chi_pon_max_consumed"
+    },
+    {
+      "channel": 353,
+      "group": "opponent_river",
+      "label": "relative_seat_2.first.3.kan_tile"
+    },
+    {
+      "channel": 354,
+      "group": "opponent_river",
+      "label": "relative_seat_2.first.3.discard_tile"
+    },
+    {
+      "channel": 355,
+      "group": "opponent_river",
+      "label": "relative_seat_2.first.3.red"
+    },
+    {
+      "channel": 356,
+      "group": "opponent_river",
+      "label": "relative_seat_2.first.3.dora"
+    },
+    {
+      "channel": 357,
+      "group": "opponent_river",
+      "label": "relative_seat_2.first.3.tedashi"
+    },
+    {
+      "channel": 358,
+      "group": "opponent_river",
+      "label": "relative_seat_2.first.3.riichi_discard"
+    },
+    {
+      "channel": 359,
+      "group": "opponent_river",
+      "label": "relative_seat_2.first.4.chi_pon_min_consumed"
+    },
+    {
+      "channel": 360,
+      "group": "opponent_river",
+      "label": "relative_seat_2.first.4.chi_pon_max_consumed"
+    },
+    {
+      "channel": 361,
+      "group": "opponent_river",
+      "label": "relative_seat_2.first.4.kan_tile"
+    },
+    {
+      "channel": 362,
+      "group": "opponent_river",
+      "label": "relative_seat_2.first.4.discard_tile"
+    },
+    {
+      "channel": 363,
+      "group": "opponent_river",
+      "label": "relative_seat_2.first.4.red"
+    },
+    {
+      "channel": 364,
+      "group": "opponent_river",
+      "label": "relative_seat_2.first.4.dora"
+    },
+    {
+      "channel": 365,
+      "group": "opponent_river",
+      "label": "relative_seat_2.first.4.tedashi"
+    },
+    {
+      "channel": 366,
+      "group": "opponent_river",
+      "label": "relative_seat_2.first.4.riichi_discard"
+    },
+    {
+      "channel": 367,
+      "group": "opponent_river",
+      "label": "relative_seat_2.first.5.chi_pon_min_consumed"
+    },
+    {
+      "channel": 368,
+      "group": "opponent_river",
+      "label": "relative_seat_2.first.5.chi_pon_max_consumed"
+    },
+    {
+      "channel": 369,
+      "group": "opponent_river",
+      "label": "relative_seat_2.first.5.kan_tile"
+    },
+    {
+      "channel": 370,
+      "group": "opponent_river",
+      "label": "relative_seat_2.first.5.discard_tile"
+    },
+    {
+      "channel": 371,
+      "group": "opponent_river",
+      "label": "relative_seat_2.first.5.red"
+    },
+    {
+      "channel": 372,
+      "group": "opponent_river",
+      "label": "relative_seat_2.first.5.dora"
+    },
+    {
+      "channel": 373,
+      "group": "opponent_river",
+      "label": "relative_seat_2.first.5.tedashi"
+    },
+    {
+      "channel": 374,
+      "group": "opponent_river",
+      "label": "relative_seat_2.first.5.riichi_discard"
+    },
+    {
+      "channel": 375,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.0.chi_pon_min_consumed"
+    },
+    {
+      "channel": 376,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.0.chi_pon_max_consumed"
+    },
+    {
+      "channel": 377,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.0.kan_tile"
+    },
+    {
+      "channel": 378,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.0.discard_tile"
+    },
+    {
+      "channel": 379,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.0.red"
+    },
+    {
+      "channel": 380,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.0.dora"
+    },
+    {
+      "channel": 381,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.0.tedashi"
+    },
+    {
+      "channel": 382,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.0.riichi_discard"
+    },
+    {
+      "channel": 383,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.1.chi_pon_min_consumed"
+    },
+    {
+      "channel": 384,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.1.chi_pon_max_consumed"
+    },
+    {
+      "channel": 385,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.1.kan_tile"
+    },
+    {
+      "channel": 386,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.1.discard_tile"
+    },
+    {
+      "channel": 387,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.1.red"
+    },
+    {
+      "channel": 388,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.1.dora"
+    },
+    {
+      "channel": 389,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.1.tedashi"
+    },
+    {
+      "channel": 390,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.1.riichi_discard"
+    },
+    {
+      "channel": 391,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.2.chi_pon_min_consumed"
+    },
+    {
+      "channel": 392,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.2.chi_pon_max_consumed"
+    },
+    {
+      "channel": 393,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.2.kan_tile"
+    },
+    {
+      "channel": 394,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.2.discard_tile"
+    },
+    {
+      "channel": 395,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.2.red"
+    },
+    {
+      "channel": 396,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.2.dora"
+    },
+    {
+      "channel": 397,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.2.tedashi"
+    },
+    {
+      "channel": 398,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.2.riichi_discard"
+    },
+    {
+      "channel": 399,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.3.chi_pon_min_consumed"
+    },
+    {
+      "channel": 400,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.3.chi_pon_max_consumed"
+    },
+    {
+      "channel": 401,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.3.kan_tile"
+    },
+    {
+      "channel": 402,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.3.discard_tile"
+    },
+    {
+      "channel": 403,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.3.red"
+    },
+    {
+      "channel": 404,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.3.dora"
+    },
+    {
+      "channel": 405,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.3.tedashi"
+    },
+    {
+      "channel": 406,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.3.riichi_discard"
+    },
+    {
+      "channel": 407,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.4.chi_pon_min_consumed"
+    },
+    {
+      "channel": 408,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.4.chi_pon_max_consumed"
+    },
+    {
+      "channel": 409,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.4.kan_tile"
+    },
+    {
+      "channel": 410,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.4.discard_tile"
+    },
+    {
+      "channel": 411,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.4.red"
+    },
+    {
+      "channel": 412,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.4.dora"
+    },
+    {
+      "channel": 413,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.4.tedashi"
+    },
+    {
+      "channel": 414,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.4.riichi_discard"
+    },
+    {
+      "channel": 415,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.5.chi_pon_min_consumed"
+    },
+    {
+      "channel": 416,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.5.chi_pon_max_consumed"
+    },
+    {
+      "channel": 417,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.5.kan_tile"
+    },
+    {
+      "channel": 418,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.5.discard_tile"
+    },
+    {
+      "channel": 419,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.5.red"
+    },
+    {
+      "channel": 420,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.5.dora"
+    },
+    {
+      "channel": 421,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.5.tedashi"
+    },
+    {
+      "channel": 422,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.5.riichi_discard"
+    },
+    {
+      "channel": 423,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.6.chi_pon_min_consumed"
+    },
+    {
+      "channel": 424,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.6.chi_pon_max_consumed"
+    },
+    {
+      "channel": 425,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.6.kan_tile"
+    },
+    {
+      "channel": 426,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.6.discard_tile"
+    },
+    {
+      "channel": 427,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.6.red"
+    },
+    {
+      "channel": 428,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.6.dora"
+    },
+    {
+      "channel": 429,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.6.tedashi"
+    },
+    {
+      "channel": 430,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.6.riichi_discard"
+    },
+    {
+      "channel": 431,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.7.chi_pon_min_consumed"
+    },
+    {
+      "channel": 432,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.7.chi_pon_max_consumed"
+    },
+    {
+      "channel": 433,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.7.kan_tile"
+    },
+    {
+      "channel": 434,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.7.discard_tile"
+    },
+    {
+      "channel": 435,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.7.red"
+    },
+    {
+      "channel": 436,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.7.dora"
+    },
+    {
+      "channel": 437,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.7.tedashi"
+    },
+    {
+      "channel": 438,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.7.riichi_discard"
+    },
+    {
+      "channel": 439,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.8.chi_pon_min_consumed"
+    },
+    {
+      "channel": 440,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.8.chi_pon_max_consumed"
+    },
+    {
+      "channel": 441,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.8.kan_tile"
+    },
+    {
+      "channel": 442,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.8.discard_tile"
+    },
+    {
+      "channel": 443,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.8.red"
+    },
+    {
+      "channel": 444,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.8.dora"
+    },
+    {
+      "channel": 445,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.8.tedashi"
+    },
+    {
+      "channel": 446,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.8.riichi_discard"
+    },
+    {
+      "channel": 447,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.9.chi_pon_min_consumed"
+    },
+    {
+      "channel": 448,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.9.chi_pon_max_consumed"
+    },
+    {
+      "channel": 449,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.9.kan_tile"
+    },
+    {
+      "channel": 450,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.9.discard_tile"
+    },
+    {
+      "channel": 451,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.9.red"
+    },
+    {
+      "channel": 452,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.9.dora"
+    },
+    {
+      "channel": 453,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.9.tedashi"
+    },
+    {
+      "channel": 454,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.9.riichi_discard"
+    },
+    {
+      "channel": 455,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.10.chi_pon_min_consumed"
+    },
+    {
+      "channel": 456,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.10.chi_pon_max_consumed"
+    },
+    {
+      "channel": 457,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.10.kan_tile"
+    },
+    {
+      "channel": 458,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.10.discard_tile"
+    },
+    {
+      "channel": 459,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.10.red"
+    },
+    {
+      "channel": 460,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.10.dora"
+    },
+    {
+      "channel": 461,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.10.tedashi"
+    },
+    {
+      "channel": 462,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.10.riichi_discard"
+    },
+    {
+      "channel": 463,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.11.chi_pon_min_consumed"
+    },
+    {
+      "channel": 464,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.11.chi_pon_max_consumed"
+    },
+    {
+      "channel": 465,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.11.kan_tile"
+    },
+    {
+      "channel": 466,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.11.discard_tile"
+    },
+    {
+      "channel": 467,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.11.red"
+    },
+    {
+      "channel": 468,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.11.dora"
+    },
+    {
+      "channel": 469,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.11.tedashi"
+    },
+    {
+      "channel": 470,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.11.riichi_discard"
+    },
+    {
+      "channel": 471,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.12.chi_pon_min_consumed"
+    },
+    {
+      "channel": 472,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.12.chi_pon_max_consumed"
+    },
+    {
+      "channel": 473,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.12.kan_tile"
+    },
+    {
+      "channel": 474,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.12.discard_tile"
+    },
+    {
+      "channel": 475,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.12.red"
+    },
+    {
+      "channel": 476,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.12.dora"
+    },
+    {
+      "channel": 477,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.12.tedashi"
+    },
+    {
+      "channel": 478,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.12.riichi_discard"
+    },
+    {
+      "channel": 479,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.13.chi_pon_min_consumed"
+    },
+    {
+      "channel": 480,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.13.chi_pon_max_consumed"
+    },
+    {
+      "channel": 481,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.13.kan_tile"
+    },
+    {
+      "channel": 482,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.13.discard_tile"
+    },
+    {
+      "channel": 483,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.13.red"
+    },
+    {
+      "channel": 484,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.13.dora"
+    },
+    {
+      "channel": 485,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.13.tedashi"
+    },
+    {
+      "channel": 486,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.13.riichi_discard"
+    },
+    {
+      "channel": 487,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.14.chi_pon_min_consumed"
+    },
+    {
+      "channel": 488,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.14.chi_pon_max_consumed"
+    },
+    {
+      "channel": 489,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.14.kan_tile"
+    },
+    {
+      "channel": 490,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.14.discard_tile"
+    },
+    {
+      "channel": 491,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.14.red"
+    },
+    {
+      "channel": 492,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.14.dora"
+    },
+    {
+      "channel": 493,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.14.tedashi"
+    },
+    {
+      "channel": 494,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.14.riichi_discard"
+    },
+    {
+      "channel": 495,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.15.chi_pon_min_consumed"
+    },
+    {
+      "channel": 496,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.15.chi_pon_max_consumed"
+    },
+    {
+      "channel": 497,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.15.kan_tile"
+    },
+    {
+      "channel": 498,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.15.discard_tile"
+    },
+    {
+      "channel": 499,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.15.red"
+    },
+    {
+      "channel": 500,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.15.dora"
+    },
+    {
+      "channel": 501,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.15.tedashi"
+    },
+    {
+      "channel": 502,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.15.riichi_discard"
+    },
+    {
+      "channel": 503,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.16.chi_pon_min_consumed"
+    },
+    {
+      "channel": 504,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.16.chi_pon_max_consumed"
+    },
+    {
+      "channel": 505,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.16.kan_tile"
+    },
+    {
+      "channel": 506,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.16.discard_tile"
+    },
+    {
+      "channel": 507,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.16.red"
+    },
+    {
+      "channel": 508,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.16.dora"
+    },
+    {
+      "channel": 509,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.16.tedashi"
+    },
+    {
+      "channel": 510,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.16.riichi_discard"
+    },
+    {
+      "channel": 511,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.17.chi_pon_min_consumed"
+    },
+    {
+      "channel": 512,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.17.chi_pon_max_consumed"
+    },
+    {
+      "channel": 513,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.17.kan_tile"
+    },
+    {
+      "channel": 514,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.17.discard_tile"
+    },
+    {
+      "channel": 515,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.17.red"
+    },
+    {
+      "channel": 516,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.17.dora"
+    },
+    {
+      "channel": 517,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.17.tedashi"
+    },
+    {
+      "channel": 518,
+      "group": "opponent_river",
+      "label": "relative_seat_2.latest.17.riichi_discard"
+    },
+    {
+      "channel": 519,
+      "group": "opponent_river",
+      "label": "relative_seat_2.decayed_discard"
+    },
+    {
+      "channel": 520,
+      "group": "opponent_river",
+      "label": "relative_seat_2.decayed_tedashi"
+    },
+    {
+      "channel": 521,
+      "group": "opponent_river",
+      "label": "relative_seat_2.decayed_riichi_discard"
+    },
+    {
+      "channel": 522,
+      "group": "opponent_river",
+      "label": "relative_seat_3.first.0.chi_pon_min_consumed"
+    },
+    {
+      "channel": 523,
+      "group": "opponent_river",
+      "label": "relative_seat_3.first.0.chi_pon_max_consumed"
+    },
+    {
+      "channel": 524,
+      "group": "opponent_river",
+      "label": "relative_seat_3.first.0.kan_tile"
+    },
+    {
+      "channel": 525,
+      "group": "opponent_river",
+      "label": "relative_seat_3.first.0.discard_tile"
+    },
+    {
+      "channel": 526,
+      "group": "opponent_river",
+      "label": "relative_seat_3.first.0.red"
+    },
+    {
+      "channel": 527,
+      "group": "opponent_river",
+      "label": "relative_seat_3.first.0.dora"
+    },
+    {
+      "channel": 528,
+      "group": "opponent_river",
+      "label": "relative_seat_3.first.0.tedashi"
+    },
+    {
+      "channel": 529,
+      "group": "opponent_river",
+      "label": "relative_seat_3.first.0.riichi_discard"
+    },
+    {
+      "channel": 530,
+      "group": "opponent_river",
+      "label": "relative_seat_3.first.1.chi_pon_min_consumed"
+    },
+    {
+      "channel": 531,
+      "group": "opponent_river",
+      "label": "relative_seat_3.first.1.chi_pon_max_consumed"
+    },
+    {
+      "channel": 532,
+      "group": "opponent_river",
+      "label": "relative_seat_3.first.1.kan_tile"
+    },
+    {
+      "channel": 533,
+      "group": "opponent_river",
+      "label": "relative_seat_3.first.1.discard_tile"
+    },
+    {
+      "channel": 534,
+      "group": "opponent_river",
+      "label": "relative_seat_3.first.1.red"
+    },
+    {
+      "channel": 535,
+      "group": "opponent_river",
+      "label": "relative_seat_3.first.1.dora"
+    },
+    {
+      "channel": 536,
+      "group": "opponent_river",
+      "label": "relative_seat_3.first.1.tedashi"
+    },
+    {
+      "channel": 537,
+      "group": "opponent_river",
+      "label": "relative_seat_3.first.1.riichi_discard"
+    },
+    {
+      "channel": 538,
+      "group": "opponent_river",
+      "label": "relative_seat_3.first.2.chi_pon_min_consumed"
+    },
+    {
+      "channel": 539,
+      "group": "opponent_river",
+      "label": "relative_seat_3.first.2.chi_pon_max_consumed"
+    },
+    {
+      "channel": 540,
+      "group": "opponent_river",
+      "label": "relative_seat_3.first.2.kan_tile"
+    },
+    {
+      "channel": 541,
+      "group": "opponent_river",
+      "label": "relative_seat_3.first.2.discard_tile"
+    },
+    {
+      "channel": 542,
+      "group": "opponent_river",
+      "label": "relative_seat_3.first.2.red"
+    },
+    {
+      "channel": 543,
+      "group": "opponent_river",
+      "label": "relative_seat_3.first.2.dora"
+    },
+    {
+      "channel": 544,
+      "group": "opponent_river",
+      "label": "relative_seat_3.first.2.tedashi"
+    },
+    {
+      "channel": 545,
+      "group": "opponent_river",
+      "label": "relative_seat_3.first.2.riichi_discard"
+    },
+    {
+      "channel": 546,
+      "group": "opponent_river",
+      "label": "relative_seat_3.first.3.chi_pon_min_consumed"
+    },
+    {
+      "channel": 547,
+      "group": "opponent_river",
+      "label": "relative_seat_3.first.3.chi_pon_max_consumed"
+    },
+    {
+      "channel": 548,
+      "group": "opponent_river",
+      "label": "relative_seat_3.first.3.kan_tile"
+    },
+    {
+      "channel": 549,
+      "group": "opponent_river",
+      "label": "relative_seat_3.first.3.discard_tile"
+    },
+    {
+      "channel": 550,
+      "group": "opponent_river",
+      "label": "relative_seat_3.first.3.red"
+    },
+    {
+      "channel": 551,
+      "group": "opponent_river",
+      "label": "relative_seat_3.first.3.dora"
+    },
+    {
+      "channel": 552,
+      "group": "opponent_river",
+      "label": "relative_seat_3.first.3.tedashi"
+    },
+    {
+      "channel": 553,
+      "group": "opponent_river",
+      "label": "relative_seat_3.first.3.riichi_discard"
+    },
+    {
+      "channel": 554,
+      "group": "opponent_river",
+      "label": "relative_seat_3.first.4.chi_pon_min_consumed"
+    },
+    {
+      "channel": 555,
+      "group": "opponent_river",
+      "label": "relative_seat_3.first.4.chi_pon_max_consumed"
+    },
+    {
+      "channel": 556,
+      "group": "opponent_river",
+      "label": "relative_seat_3.first.4.kan_tile"
+    },
+    {
+      "channel": 557,
+      "group": "opponent_river",
+      "label": "relative_seat_3.first.4.discard_tile"
+    },
+    {
+      "channel": 558,
+      "group": "opponent_river",
+      "label": "relative_seat_3.first.4.red"
+    },
+    {
+      "channel": 559,
+      "group": "opponent_river",
+      "label": "relative_seat_3.first.4.dora"
+    },
+    {
+      "channel": 560,
+      "group": "opponent_river",
+      "label": "relative_seat_3.first.4.tedashi"
+    },
+    {
+      "channel": 561,
+      "group": "opponent_river",
+      "label": "relative_seat_3.first.4.riichi_discard"
+    },
+    {
+      "channel": 562,
+      "group": "opponent_river",
+      "label": "relative_seat_3.first.5.chi_pon_min_consumed"
+    },
+    {
+      "channel": 563,
+      "group": "opponent_river",
+      "label": "relative_seat_3.first.5.chi_pon_max_consumed"
+    },
+    {
+      "channel": 564,
+      "group": "opponent_river",
+      "label": "relative_seat_3.first.5.kan_tile"
+    },
+    {
+      "channel": 565,
+      "group": "opponent_river",
+      "label": "relative_seat_3.first.5.discard_tile"
+    },
+    {
+      "channel": 566,
+      "group": "opponent_river",
+      "label": "relative_seat_3.first.5.red"
+    },
+    {
+      "channel": 567,
+      "group": "opponent_river",
+      "label": "relative_seat_3.first.5.dora"
+    },
+    {
+      "channel": 568,
+      "group": "opponent_river",
+      "label": "relative_seat_3.first.5.tedashi"
+    },
+    {
+      "channel": 569,
+      "group": "opponent_river",
+      "label": "relative_seat_3.first.5.riichi_discard"
+    },
+    {
+      "channel": 570,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.0.chi_pon_min_consumed"
+    },
+    {
+      "channel": 571,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.0.chi_pon_max_consumed"
+    },
+    {
+      "channel": 572,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.0.kan_tile"
+    },
+    {
+      "channel": 573,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.0.discard_tile"
+    },
+    {
+      "channel": 574,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.0.red"
+    },
+    {
+      "channel": 575,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.0.dora"
+    },
+    {
+      "channel": 576,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.0.tedashi"
+    },
+    {
+      "channel": 577,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.0.riichi_discard"
+    },
+    {
+      "channel": 578,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.1.chi_pon_min_consumed"
+    },
+    {
+      "channel": 579,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.1.chi_pon_max_consumed"
+    },
+    {
+      "channel": 580,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.1.kan_tile"
+    },
+    {
+      "channel": 581,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.1.discard_tile"
+    },
+    {
+      "channel": 582,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.1.red"
+    },
+    {
+      "channel": 583,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.1.dora"
+    },
+    {
+      "channel": 584,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.1.tedashi"
+    },
+    {
+      "channel": 585,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.1.riichi_discard"
+    },
+    {
+      "channel": 586,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.2.chi_pon_min_consumed"
+    },
+    {
+      "channel": 587,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.2.chi_pon_max_consumed"
+    },
+    {
+      "channel": 588,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.2.kan_tile"
+    },
+    {
+      "channel": 589,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.2.discard_tile"
+    },
+    {
+      "channel": 590,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.2.red"
+    },
+    {
+      "channel": 591,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.2.dora"
+    },
+    {
+      "channel": 592,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.2.tedashi"
+    },
+    {
+      "channel": 593,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.2.riichi_discard"
+    },
+    {
+      "channel": 594,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.3.chi_pon_min_consumed"
+    },
+    {
+      "channel": 595,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.3.chi_pon_max_consumed"
+    },
+    {
+      "channel": 596,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.3.kan_tile"
+    },
+    {
+      "channel": 597,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.3.discard_tile"
+    },
+    {
+      "channel": 598,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.3.red"
+    },
+    {
+      "channel": 599,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.3.dora"
+    },
+    {
+      "channel": 600,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.3.tedashi"
+    },
+    {
+      "channel": 601,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.3.riichi_discard"
+    },
+    {
+      "channel": 602,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.4.chi_pon_min_consumed"
+    },
+    {
+      "channel": 603,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.4.chi_pon_max_consumed"
+    },
+    {
+      "channel": 604,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.4.kan_tile"
+    },
+    {
+      "channel": 605,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.4.discard_tile"
+    },
+    {
+      "channel": 606,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.4.red"
+    },
+    {
+      "channel": 607,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.4.dora"
+    },
+    {
+      "channel": 608,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.4.tedashi"
+    },
+    {
+      "channel": 609,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.4.riichi_discard"
+    },
+    {
+      "channel": 610,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.5.chi_pon_min_consumed"
+    },
+    {
+      "channel": 611,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.5.chi_pon_max_consumed"
+    },
+    {
+      "channel": 612,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.5.kan_tile"
+    },
+    {
+      "channel": 613,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.5.discard_tile"
+    },
+    {
+      "channel": 614,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.5.red"
+    },
+    {
+      "channel": 615,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.5.dora"
+    },
+    {
+      "channel": 616,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.5.tedashi"
+    },
+    {
+      "channel": 617,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.5.riichi_discard"
+    },
+    {
+      "channel": 618,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.6.chi_pon_min_consumed"
+    },
+    {
+      "channel": 619,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.6.chi_pon_max_consumed"
+    },
+    {
+      "channel": 620,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.6.kan_tile"
+    },
+    {
+      "channel": 621,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.6.discard_tile"
+    },
+    {
+      "channel": 622,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.6.red"
+    },
+    {
+      "channel": 623,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.6.dora"
+    },
+    {
+      "channel": 624,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.6.tedashi"
+    },
+    {
+      "channel": 625,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.6.riichi_discard"
+    },
+    {
+      "channel": 626,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.7.chi_pon_min_consumed"
+    },
+    {
+      "channel": 627,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.7.chi_pon_max_consumed"
+    },
+    {
+      "channel": 628,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.7.kan_tile"
+    },
+    {
+      "channel": 629,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.7.discard_tile"
+    },
+    {
+      "channel": 630,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.7.red"
+    },
+    {
+      "channel": 631,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.7.dora"
+    },
+    {
+      "channel": 632,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.7.tedashi"
+    },
+    {
+      "channel": 633,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.7.riichi_discard"
+    },
+    {
+      "channel": 634,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.8.chi_pon_min_consumed"
+    },
+    {
+      "channel": 635,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.8.chi_pon_max_consumed"
+    },
+    {
+      "channel": 636,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.8.kan_tile"
+    },
+    {
+      "channel": 637,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.8.discard_tile"
+    },
+    {
+      "channel": 638,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.8.red"
+    },
+    {
+      "channel": 639,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.8.dora"
+    },
+    {
+      "channel": 640,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.8.tedashi"
+    },
+    {
+      "channel": 641,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.8.riichi_discard"
+    },
+    {
+      "channel": 642,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.9.chi_pon_min_consumed"
+    },
+    {
+      "channel": 643,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.9.chi_pon_max_consumed"
+    },
+    {
+      "channel": 644,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.9.kan_tile"
+    },
+    {
+      "channel": 645,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.9.discard_tile"
+    },
+    {
+      "channel": 646,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.9.red"
+    },
+    {
+      "channel": 647,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.9.dora"
+    },
+    {
+      "channel": 648,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.9.tedashi"
+    },
+    {
+      "channel": 649,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.9.riichi_discard"
+    },
+    {
+      "channel": 650,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.10.chi_pon_min_consumed"
+    },
+    {
+      "channel": 651,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.10.chi_pon_max_consumed"
+    },
+    {
+      "channel": 652,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.10.kan_tile"
+    },
+    {
+      "channel": 653,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.10.discard_tile"
+    },
+    {
+      "channel": 654,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.10.red"
+    },
+    {
+      "channel": 655,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.10.dora"
+    },
+    {
+      "channel": 656,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.10.tedashi"
+    },
+    {
+      "channel": 657,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.10.riichi_discard"
+    },
+    {
+      "channel": 658,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.11.chi_pon_min_consumed"
+    },
+    {
+      "channel": 659,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.11.chi_pon_max_consumed"
+    },
+    {
+      "channel": 660,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.11.kan_tile"
+    },
+    {
+      "channel": 661,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.11.discard_tile"
+    },
+    {
+      "channel": 662,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.11.red"
+    },
+    {
+      "channel": 663,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.11.dora"
+    },
+    {
+      "channel": 664,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.11.tedashi"
+    },
+    {
+      "channel": 665,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.11.riichi_discard"
+    },
+    {
+      "channel": 666,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.12.chi_pon_min_consumed"
+    },
+    {
+      "channel": 667,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.12.chi_pon_max_consumed"
+    },
+    {
+      "channel": 668,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.12.kan_tile"
+    },
+    {
+      "channel": 669,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.12.discard_tile"
+    },
+    {
+      "channel": 670,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.12.red"
+    },
+    {
+      "channel": 671,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.12.dora"
+    },
+    {
+      "channel": 672,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.12.tedashi"
+    },
+    {
+      "channel": 673,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.12.riichi_discard"
+    },
+    {
+      "channel": 674,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.13.chi_pon_min_consumed"
+    },
+    {
+      "channel": 675,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.13.chi_pon_max_consumed"
+    },
+    {
+      "channel": 676,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.13.kan_tile"
+    },
+    {
+      "channel": 677,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.13.discard_tile"
+    },
+    {
+      "channel": 678,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.13.red"
+    },
+    {
+      "channel": 679,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.13.dora"
+    },
+    {
+      "channel": 680,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.13.tedashi"
+    },
+    {
+      "channel": 681,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.13.riichi_discard"
+    },
+    {
+      "channel": 682,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.14.chi_pon_min_consumed"
+    },
+    {
+      "channel": 683,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.14.chi_pon_max_consumed"
+    },
+    {
+      "channel": 684,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.14.kan_tile"
+    },
+    {
+      "channel": 685,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.14.discard_tile"
+    },
+    {
+      "channel": 686,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.14.red"
+    },
+    {
+      "channel": 687,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.14.dora"
+    },
+    {
+      "channel": 688,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.14.tedashi"
+    },
+    {
+      "channel": 689,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.14.riichi_discard"
+    },
+    {
+      "channel": 690,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.15.chi_pon_min_consumed"
+    },
+    {
+      "channel": 691,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.15.chi_pon_max_consumed"
+    },
+    {
+      "channel": 692,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.15.kan_tile"
+    },
+    {
+      "channel": 693,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.15.discard_tile"
+    },
+    {
+      "channel": 694,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.15.red"
+    },
+    {
+      "channel": 695,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.15.dora"
+    },
+    {
+      "channel": 696,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.15.tedashi"
+    },
+    {
+      "channel": 697,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.15.riichi_discard"
+    },
+    {
+      "channel": 698,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.16.chi_pon_min_consumed"
+    },
+    {
+      "channel": 699,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.16.chi_pon_max_consumed"
+    },
+    {
+      "channel": 700,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.16.kan_tile"
+    },
+    {
+      "channel": 701,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.16.discard_tile"
+    },
+    {
+      "channel": 702,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.16.red"
+    },
+    {
+      "channel": 703,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.16.dora"
+    },
+    {
+      "channel": 704,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.16.tedashi"
+    },
+    {
+      "channel": 705,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.16.riichi_discard"
+    },
+    {
+      "channel": 706,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.17.chi_pon_min_consumed"
+    },
+    {
+      "channel": 707,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.17.chi_pon_max_consumed"
+    },
+    {
+      "channel": 708,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.17.kan_tile"
+    },
+    {
+      "channel": 709,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.17.discard_tile"
+    },
+    {
+      "channel": 710,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.17.red"
+    },
+    {
+      "channel": 711,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.17.dora"
+    },
+    {
+      "channel": 712,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.17.tedashi"
+    },
+    {
+      "channel": 713,
+      "group": "opponent_river",
+      "label": "relative_seat_3.latest.17.riichi_discard"
+    },
+    {
+      "channel": 714,
+      "group": "opponent_river",
+      "label": "relative_seat_3.decayed_discard"
+    },
+    {
+      "channel": 715,
+      "group": "opponent_river",
+      "label": "relative_seat_3.decayed_tedashi"
+    },
+    {
+      "channel": 716,
+      "group": "opponent_river",
+      "label": "relative_seat_3.decayed_riichi_discard"
+    },
+    {
+      "channel": 717,
+      "group": "wall",
+      "label": "tiles_left_div69"
+    },
+    {
+      "channel": 718,
+      "group": "dora",
+      "label": "relative_seat_0.dora_owned_cap12"
+    },
+    {
+      "channel": 719,
+      "group": "dora",
+      "label": "relative_seat_1.dora_owned_cap12"
+    },
+    {
+      "channel": 720,
+      "group": "dora",
+      "label": "relative_seat_2.dora_owned_cap12"
+    },
+    {
+      "channel": 721,
+      "group": "dora",
+      "label": "relative_seat_3.dora_owned_cap12"
+    },
+    {
+      "channel": 722,
+      "group": "dora",
+      "label": "unseen_dora_cap23"
+    },
+    {
+      "channel": 723,
+      "group": "own_river",
+      "label": "relative_seat_0.river_overview.count_ge_1"
+    },
+    {
+      "channel": 724,
+      "group": "own_river",
+      "label": "relative_seat_0.river_overview.count_ge_2"
+    },
+    {
+      "channel": 725,
+      "group": "own_river",
+      "label": "relative_seat_0.river_overview.count_ge_3"
+    },
+    {
+      "channel": 726,
+      "group": "own_river",
+      "label": "relative_seat_0.river_overview.count_ge_4"
+    },
+    {
+      "channel": 727,
+      "group": "own_river",
+      "label": "relative_seat_0.river_overview.red5m"
+    },
+    {
+      "channel": 728,
+      "group": "own_river",
+      "label": "relative_seat_0.river_overview.red5p"
+    },
+    {
+      "channel": 729,
+      "group": "own_river",
+      "label": "relative_seat_0.river_overview.red5s"
+    },
+    {
+      "channel": 730,
+      "group": "opponent_river",
+      "label": "relative_seat_1.river_overview.count_ge_1"
+    },
+    {
+      "channel": 731,
+      "group": "opponent_river",
+      "label": "relative_seat_1.river_overview.count_ge_2"
+    },
+    {
+      "channel": 732,
+      "group": "opponent_river",
+      "label": "relative_seat_1.river_overview.count_ge_3"
+    },
+    {
+      "channel": 733,
+      "group": "opponent_river",
+      "label": "relative_seat_1.river_overview.count_ge_4"
+    },
+    {
+      "channel": 734,
+      "group": "opponent_river",
+      "label": "relative_seat_1.river_overview.red5m"
+    },
+    {
+      "channel": 735,
+      "group": "opponent_river",
+      "label": "relative_seat_1.river_overview.red5p"
+    },
+    {
+      "channel": 736,
+      "group": "opponent_river",
+      "label": "relative_seat_1.river_overview.red5s"
+    },
+    {
+      "channel": 737,
+      "group": "opponent_river",
+      "label": "relative_seat_2.river_overview.count_ge_1"
+    },
+    {
+      "channel": 738,
+      "group": "opponent_river",
+      "label": "relative_seat_2.river_overview.count_ge_2"
+    },
+    {
+      "channel": 739,
+      "group": "opponent_river",
+      "label": "relative_seat_2.river_overview.count_ge_3"
+    },
+    {
+      "channel": 740,
+      "group": "opponent_river",
+      "label": "relative_seat_2.river_overview.count_ge_4"
+    },
+    {
+      "channel": 741,
+      "group": "opponent_river",
+      "label": "relative_seat_2.river_overview.red5m"
+    },
+    {
+      "channel": 742,
+      "group": "opponent_river",
+      "label": "relative_seat_2.river_overview.red5p"
+    },
+    {
+      "channel": 743,
+      "group": "opponent_river",
+      "label": "relative_seat_2.river_overview.red5s"
+    },
+    {
+      "channel": 744,
+      "group": "opponent_river",
+      "label": "relative_seat_3.river_overview.count_ge_1"
+    },
+    {
+      "channel": 745,
+      "group": "opponent_river",
+      "label": "relative_seat_3.river_overview.count_ge_2"
+    },
+    {
+      "channel": 746,
+      "group": "opponent_river",
+      "label": "relative_seat_3.river_overview.count_ge_3"
+    },
+    {
+      "channel": 747,
+      "group": "opponent_river",
+      "label": "relative_seat_3.river_overview.count_ge_4"
+    },
+    {
+      "channel": 748,
+      "group": "opponent_river",
+      "label": "relative_seat_3.river_overview.red5m"
+    },
+    {
+      "channel": 749,
+      "group": "opponent_river",
+      "label": "relative_seat_3.river_overview.red5p"
+    },
+    {
+      "channel": 750,
+      "group": "opponent_river",
+      "label": "relative_seat_3.river_overview.red5s"
+    },
+    {
+      "channel": 751,
+      "group": "melds",
+      "label": "relative_seat_0.meld_0.count_ge_1"
+    },
+    {
+      "channel": 752,
+      "group": "melds",
+      "label": "relative_seat_0.meld_0.count_ge_2"
+    },
+    {
+      "channel": 753,
+      "group": "melds",
+      "label": "relative_seat_0.meld_0.count_ge_3"
+    },
+    {
+      "channel": 754,
+      "group": "melds",
+      "label": "relative_seat_0.meld_0.count_ge_4"
+    },
+    {
+      "channel": 755,
+      "group": "melds",
+      "label": "relative_seat_0.meld_0.red"
+    },
+    {
+      "channel": 756,
+      "group": "melds",
+      "label": "relative_seat_0.meld_1.count_ge_1"
+    },
+    {
+      "channel": 757,
+      "group": "melds",
+      "label": "relative_seat_0.meld_1.count_ge_2"
+    },
+    {
+      "channel": 758,
+      "group": "melds",
+      "label": "relative_seat_0.meld_1.count_ge_3"
+    },
+    {
+      "channel": 759,
+      "group": "melds",
+      "label": "relative_seat_0.meld_1.count_ge_4"
+    },
+    {
+      "channel": 760,
+      "group": "melds",
+      "label": "relative_seat_0.meld_1.red"
+    },
+    {
+      "channel": 761,
+      "group": "melds",
+      "label": "relative_seat_0.meld_2.count_ge_1"
+    },
+    {
+      "channel": 762,
+      "group": "melds",
+      "label": "relative_seat_0.meld_2.count_ge_2"
+    },
+    {
+      "channel": 763,
+      "group": "melds",
+      "label": "relative_seat_0.meld_2.count_ge_3"
+    },
+    {
+      "channel": 764,
+      "group": "melds",
+      "label": "relative_seat_0.meld_2.count_ge_4"
+    },
+    {
+      "channel": 765,
+      "group": "melds",
+      "label": "relative_seat_0.meld_2.red"
+    },
+    {
+      "channel": 766,
+      "group": "melds",
+      "label": "relative_seat_0.meld_3.count_ge_1"
+    },
+    {
+      "channel": 767,
+      "group": "melds",
+      "label": "relative_seat_0.meld_3.count_ge_2"
+    },
+    {
+      "channel": 768,
+      "group": "melds",
+      "label": "relative_seat_0.meld_3.count_ge_3"
+    },
+    {
+      "channel": 769,
+      "group": "melds",
+      "label": "relative_seat_0.meld_3.count_ge_4"
+    },
+    {
+      "channel": 770,
+      "group": "melds",
+      "label": "relative_seat_0.meld_3.red"
+    },
+    {
+      "channel": 771,
+      "group": "melds",
+      "label": "relative_seat_1.meld_0.count_ge_1"
+    },
+    {
+      "channel": 772,
+      "group": "melds",
+      "label": "relative_seat_1.meld_0.count_ge_2"
+    },
+    {
+      "channel": 773,
+      "group": "melds",
+      "label": "relative_seat_1.meld_0.count_ge_3"
+    },
+    {
+      "channel": 774,
+      "group": "melds",
+      "label": "relative_seat_1.meld_0.count_ge_4"
+    },
+    {
+      "channel": 775,
+      "group": "melds",
+      "label": "relative_seat_1.meld_0.red"
+    },
+    {
+      "channel": 776,
+      "group": "melds",
+      "label": "relative_seat_1.meld_1.count_ge_1"
+    },
+    {
+      "channel": 777,
+      "group": "melds",
+      "label": "relative_seat_1.meld_1.count_ge_2"
+    },
+    {
+      "channel": 778,
+      "group": "melds",
+      "label": "relative_seat_1.meld_1.count_ge_3"
+    },
+    {
+      "channel": 779,
+      "group": "melds",
+      "label": "relative_seat_1.meld_1.count_ge_4"
+    },
+    {
+      "channel": 780,
+      "group": "melds",
+      "label": "relative_seat_1.meld_1.red"
+    },
+    {
+      "channel": 781,
+      "group": "melds",
+      "label": "relative_seat_1.meld_2.count_ge_1"
+    },
+    {
+      "channel": 782,
+      "group": "melds",
+      "label": "relative_seat_1.meld_2.count_ge_2"
+    },
+    {
+      "channel": 783,
+      "group": "melds",
+      "label": "relative_seat_1.meld_2.count_ge_3"
+    },
+    {
+      "channel": 784,
+      "group": "melds",
+      "label": "relative_seat_1.meld_2.count_ge_4"
+    },
+    {
+      "channel": 785,
+      "group": "melds",
+      "label": "relative_seat_1.meld_2.red"
+    },
+    {
+      "channel": 786,
+      "group": "melds",
+      "label": "relative_seat_1.meld_3.count_ge_1"
+    },
+    {
+      "channel": 787,
+      "group": "melds",
+      "label": "relative_seat_1.meld_3.count_ge_2"
+    },
+    {
+      "channel": 788,
+      "group": "melds",
+      "label": "relative_seat_1.meld_3.count_ge_3"
+    },
+    {
+      "channel": 789,
+      "group": "melds",
+      "label": "relative_seat_1.meld_3.count_ge_4"
+    },
+    {
+      "channel": 790,
+      "group": "melds",
+      "label": "relative_seat_1.meld_3.red"
+    },
+    {
+      "channel": 791,
+      "group": "melds",
+      "label": "relative_seat_2.meld_0.count_ge_1"
+    },
+    {
+      "channel": 792,
+      "group": "melds",
+      "label": "relative_seat_2.meld_0.count_ge_2"
+    },
+    {
+      "channel": 793,
+      "group": "melds",
+      "label": "relative_seat_2.meld_0.count_ge_3"
+    },
+    {
+      "channel": 794,
+      "group": "melds",
+      "label": "relative_seat_2.meld_0.count_ge_4"
+    },
+    {
+      "channel": 795,
+      "group": "melds",
+      "label": "relative_seat_2.meld_0.red"
+    },
+    {
+      "channel": 796,
+      "group": "melds",
+      "label": "relative_seat_2.meld_1.count_ge_1"
+    },
+    {
+      "channel": 797,
+      "group": "melds",
+      "label": "relative_seat_2.meld_1.count_ge_2"
+    },
+    {
+      "channel": 798,
+      "group": "melds",
+      "label": "relative_seat_2.meld_1.count_ge_3"
+    },
+    {
+      "channel": 799,
+      "group": "melds",
+      "label": "relative_seat_2.meld_1.count_ge_4"
+    },
+    {
+      "channel": 800,
+      "group": "melds",
+      "label": "relative_seat_2.meld_1.red"
+    },
+    {
+      "channel": 801,
+      "group": "melds",
+      "label": "relative_seat_2.meld_2.count_ge_1"
+    },
+    {
+      "channel": 802,
+      "group": "melds",
+      "label": "relative_seat_2.meld_2.count_ge_2"
+    },
+    {
+      "channel": 803,
+      "group": "melds",
+      "label": "relative_seat_2.meld_2.count_ge_3"
+    },
+    {
+      "channel": 804,
+      "group": "melds",
+      "label": "relative_seat_2.meld_2.count_ge_4"
+    },
+    {
+      "channel": 805,
+      "group": "melds",
+      "label": "relative_seat_2.meld_2.red"
+    },
+    {
+      "channel": 806,
+      "group": "melds",
+      "label": "relative_seat_2.meld_3.count_ge_1"
+    },
+    {
+      "channel": 807,
+      "group": "melds",
+      "label": "relative_seat_2.meld_3.count_ge_2"
+    },
+    {
+      "channel": 808,
+      "group": "melds",
+      "label": "relative_seat_2.meld_3.count_ge_3"
+    },
+    {
+      "channel": 809,
+      "group": "melds",
+      "label": "relative_seat_2.meld_3.count_ge_4"
+    },
+    {
+      "channel": 810,
+      "group": "melds",
+      "label": "relative_seat_2.meld_3.red"
+    },
+    {
+      "channel": 811,
+      "group": "melds",
+      "label": "relative_seat_3.meld_0.count_ge_1"
+    },
+    {
+      "channel": 812,
+      "group": "melds",
+      "label": "relative_seat_3.meld_0.count_ge_2"
+    },
+    {
+      "channel": 813,
+      "group": "melds",
+      "label": "relative_seat_3.meld_0.count_ge_3"
+    },
+    {
+      "channel": 814,
+      "group": "melds",
+      "label": "relative_seat_3.meld_0.count_ge_4"
+    },
+    {
+      "channel": 815,
+      "group": "melds",
+      "label": "relative_seat_3.meld_0.red"
+    },
+    {
+      "channel": 816,
+      "group": "melds",
+      "label": "relative_seat_3.meld_1.count_ge_1"
+    },
+    {
+      "channel": 817,
+      "group": "melds",
+      "label": "relative_seat_3.meld_1.count_ge_2"
+    },
+    {
+      "channel": 818,
+      "group": "melds",
+      "label": "relative_seat_3.meld_1.count_ge_3"
+    },
+    {
+      "channel": 819,
+      "group": "melds",
+      "label": "relative_seat_3.meld_1.count_ge_4"
+    },
+    {
+      "channel": 820,
+      "group": "melds",
+      "label": "relative_seat_3.meld_1.red"
+    },
+    {
+      "channel": 821,
+      "group": "melds",
+      "label": "relative_seat_3.meld_2.count_ge_1"
+    },
+    {
+      "channel": 822,
+      "group": "melds",
+      "label": "relative_seat_3.meld_2.count_ge_2"
+    },
+    {
+      "channel": 823,
+      "group": "melds",
+      "label": "relative_seat_3.meld_2.count_ge_3"
+    },
+    {
+      "channel": 824,
+      "group": "melds",
+      "label": "relative_seat_3.meld_2.count_ge_4"
+    },
+    {
+      "channel": 825,
+      "group": "melds",
+      "label": "relative_seat_3.meld_2.red"
+    },
+    {
+      "channel": 826,
+      "group": "melds",
+      "label": "relative_seat_3.meld_3.count_ge_1"
+    },
+    {
+      "channel": 827,
+      "group": "melds",
+      "label": "relative_seat_3.meld_3.count_ge_2"
+    },
+    {
+      "channel": 828,
+      "group": "melds",
+      "label": "relative_seat_3.meld_3.count_ge_3"
+    },
+    {
+      "channel": 829,
+      "group": "melds",
+      "label": "relative_seat_3.meld_3.count_ge_4"
+    },
+    {
+      "channel": 830,
+      "group": "melds",
+      "label": "relative_seat_3.meld_3.red"
+    },
+    {
+      "channel": 831,
+      "group": "melds",
+      "label": "relative_seat_0.ankan_tile"
+    },
+    {
+      "channel": 832,
+      "group": "melds",
+      "label": "relative_seat_1.ankan_tile"
+    },
+    {
+      "channel": 833,
+      "group": "melds",
+      "label": "relative_seat_2.ankan_tile"
+    },
+    {
+      "channel": 834,
+      "group": "melds",
+      "label": "relative_seat_3.ankan_tile"
+    },
+    {
+      "channel": 835,
+      "group": "visible_tiles",
+      "label": "tiles_seen_count_div4"
+    },
+    {
+      "channel": 836,
+      "group": "opponent_river",
+      "label": "relative_seat_1.last_tedashi.tile"
+    },
+    {
+      "channel": 837,
+      "group": "opponent_river",
+      "label": "relative_seat_1.last_tedashi.red"
+    },
+    {
+      "channel": 838,
+      "group": "opponent_river",
+      "label": "relative_seat_1.last_tedashi.dora"
+    },
+    {
+      "channel": 839,
+      "group": "opponent_river",
+      "label": "relative_seat_2.last_tedashi.tile"
+    },
+    {
+      "channel": 840,
+      "group": "opponent_river",
+      "label": "relative_seat_2.last_tedashi.red"
+    },
+    {
+      "channel": 841,
+      "group": "opponent_river",
+      "label": "relative_seat_2.last_tedashi.dora"
+    },
+    {
+      "channel": 842,
+      "group": "opponent_river",
+      "label": "relative_seat_3.last_tedashi.tile"
+    },
+    {
+      "channel": 843,
+      "group": "opponent_river",
+      "label": "relative_seat_3.last_tedashi.red"
+    },
+    {
+      "channel": 844,
+      "group": "opponent_river",
+      "label": "relative_seat_3.last_tedashi.dora"
+    },
+    {
+      "channel": 845,
+      "group": "opponent_river",
+      "label": "relative_seat_1.riichi_discard.tile"
+    },
+    {
+      "channel": 846,
+      "group": "opponent_river",
+      "label": "relative_seat_1.riichi_discard.red"
+    },
+    {
+      "channel": 847,
+      "group": "opponent_river",
+      "label": "relative_seat_1.riichi_discard.dora"
+    },
+    {
+      "channel": 848,
+      "group": "opponent_river",
+      "label": "relative_seat_2.riichi_discard.tile"
+    },
+    {
+      "channel": 849,
+      "group": "opponent_river",
+      "label": "relative_seat_2.riichi_discard.red"
+    },
+    {
+      "channel": 850,
+      "group": "opponent_river",
+      "label": "relative_seat_2.riichi_discard.dora"
+    },
+    {
+      "channel": 851,
+      "group": "opponent_river",
+      "label": "relative_seat_3.riichi_discard.tile"
+    },
+    {
+      "channel": 852,
+      "group": "opponent_river",
+      "label": "relative_seat_3.riichi_discard.red"
+    },
+    {
+      "channel": 853,
+      "group": "opponent_river",
+      "label": "relative_seat_3.riichi_discard.dora"
+    },
+    {
+      "channel": 854,
+      "group": "riichi",
+      "label": "relative_seat_1.riichi_declared"
+    },
+    {
+      "channel": 855,
+      "group": "riichi",
+      "label": "relative_seat_2.riichi_declared"
+    },
+    {
+      "channel": 856,
+      "group": "riichi",
+      "label": "relative_seat_3.riichi_declared"
+    },
+    {
+      "channel": 857,
+      "group": "riichi",
+      "label": "relative_seat_1.riichi_accepted"
+    },
+    {
+      "channel": 858,
+      "group": "riichi",
+      "label": "relative_seat_2.riichi_accepted"
+    },
+    {
+      "channel": 859,
+      "group": "riichi",
+      "label": "relative_seat_3.riichi_accepted"
+    },
+    {
+      "channel": 860,
+      "group": "shape",
+      "label": "waits"
+    },
+    {
+      "channel": 861,
+      "group": "furiten",
+      "label": "at_furiten"
+    },
+    {
+      "channel": 862,
+      "group": "shape",
+      "label": "shanten_0"
+    },
+    {
+      "channel": 863,
+      "group": "shape",
+      "label": "shanten_1"
+    },
+    {
+      "channel": 864,
+      "group": "shape",
+      "label": "shanten_2"
+    },
+    {
+      "channel": 865,
+      "group": "shape",
+      "label": "shanten_3"
+    },
+    {
+      "channel": 866,
+      "group": "shape",
+      "label": "shanten_4"
+    },
+    {
+      "channel": 867,
+      "group": "shape",
+      "label": "shanten_5"
+    },
+    {
+      "channel": 868,
+      "group": "shape",
+      "label": "shanten_6"
+    },
+    {
+      "channel": 869,
+      "group": "riichi",
+      "label": "own_riichi_accepted"
+    },
+    {
+      "channel": 870,
+      "group": "legal",
+      "label": "at_kan_select"
+    },
+    {
+      "channel": 871,
+      "group": "legal",
+      "label": "reaction_tile"
+    },
+    {
+      "channel": 872,
+      "group": "legal",
+      "label": "reaction_red"
+    },
+    {
+      "channel": 873,
+      "group": "legal",
+      "label": "reaction_dora"
+    },
+    {
+      "channel": 874,
+      "group": "legal",
+      "label": "discard_candidates"
+    },
+    {
+      "channel": 875,
+      "group": "legal",
+      "label": "keep_shanten_discards"
+    },
+    {
+      "channel": 876,
+      "group": "legal",
+      "label": "next_shanten_discards"
+    },
+    {
+      "channel": 877,
+      "group": "legal",
+      "label": "unconditional_tenpai_discards"
+    },
+    {
+      "channel": 878,
+      "group": "legal",
+      "label": "own_riichi_declared"
+    },
+    {
+      "channel": 879,
+      "group": "legal",
+      "label": "can_riichi"
+    },
+    {
+      "channel": 880,
+      "group": "legal",
+      "label": "can_chi_low"
+    },
+    {
+      "channel": 881,
+      "group": "legal",
+      "label": "can_chi_mid"
+    },
+    {
+      "channel": 882,
+      "group": "legal",
+      "label": "can_chi_high"
+    },
+    {
+      "channel": 883,
+      "group": "legal",
+      "label": "can_pon"
+    },
+    {
+      "channel": 884,
+      "group": "legal",
+      "label": "can_daiminkan"
+    },
+    {
+      "channel": 885,
+      "group": "legal",
+      "label": "ankan_candidates"
+    },
+    {
+      "channel": 886,
+      "group": "legal",
+      "label": "kakan_candidates"
+    },
+    {
+      "channel": 887,
+      "group": "legal",
+      "label": "can_agari"
+    },
+    {
+      "channel": 888,
+      "group": "legal",
+      "label": "can_ryukyoku"
+    },
+    {
+      "channel": 889,
+      "group": "single_player_ev",
+      "label": "max_ev_clamp100000"
+    },
+    {
+      "channel": 890,
+      "group": "single_player_ev",
+      "label": "max_ev_clamp30000"
+    },
+    {
+      "channel": 891,
+      "group": "single_player_required",
+      "label": "required_tiles_by_discard_0.not_shanten_down"
+    },
+    {
+      "channel": 892,
+      "group": "single_player_required",
+      "label": "required_tiles_by_discard_1.not_shanten_down"
+    },
+    {
+      "channel": 893,
+      "group": "single_player_required",
+      "label": "required_tiles_by_discard_2.not_shanten_down"
+    },
+    {
+      "channel": 894,
+      "group": "single_player_required",
+      "label": "required_tiles_by_discard_3.not_shanten_down"
+    },
+    {
+      "channel": 895,
+      "group": "single_player_required",
+      "label": "required_tiles_by_discard_4.not_shanten_down"
+    },
+    {
+      "channel": 896,
+      "group": "single_player_required",
+      "label": "required_tiles_by_discard_5.not_shanten_down"
+    },
+    {
+      "channel": 897,
+      "group": "single_player_required",
+      "label": "required_tiles_by_discard_6.not_shanten_down"
+    },
+    {
+      "channel": 898,
+      "group": "single_player_required",
+      "label": "required_tiles_by_discard_7.not_shanten_down"
+    },
+    {
+      "channel": 899,
+      "group": "single_player_required",
+      "label": "required_tiles_by_discard_8.not_shanten_down"
+    },
+    {
+      "channel": 900,
+      "group": "single_player_required",
+      "label": "required_tiles_by_discard_9.not_shanten_down"
+    },
+    {
+      "channel": 901,
+      "group": "single_player_required",
+      "label": "required_tiles_by_discard_10.not_shanten_down"
+    },
+    {
+      "channel": 902,
+      "group": "single_player_required",
+      "label": "required_tiles_by_discard_11.not_shanten_down"
+    },
+    {
+      "channel": 903,
+      "group": "single_player_required",
+      "label": "required_tiles_by_discard_12.not_shanten_down"
+    },
+    {
+      "channel": 904,
+      "group": "single_player_required",
+      "label": "required_tiles_by_discard_13.not_shanten_down"
+    },
+    {
+      "channel": 905,
+      "group": "single_player_required",
+      "label": "required_tiles_by_discard_14.not_shanten_down"
+    },
+    {
+      "channel": 906,
+      "group": "single_player_required",
+      "label": "required_tiles_by_discard_15.not_shanten_down"
+    },
+    {
+      "channel": 907,
+      "group": "single_player_required",
+      "label": "required_tiles_by_discard_16.not_shanten_down"
+    },
+    {
+      "channel": 908,
+      "group": "single_player_required",
+      "label": "required_tiles_by_discard_17.not_shanten_down"
+    },
+    {
+      "channel": 909,
+      "group": "single_player_required",
+      "label": "required_tiles_by_discard_18.not_shanten_down"
+    },
+    {
+      "channel": 910,
+      "group": "single_player_required",
+      "label": "required_tiles_by_discard_19.not_shanten_down"
+    },
+    {
+      "channel": 911,
+      "group": "single_player_required",
+      "label": "required_tiles_by_discard_20.not_shanten_down"
+    },
+    {
+      "channel": 912,
+      "group": "single_player_required",
+      "label": "required_tiles_by_discard_21.not_shanten_down"
+    },
+    {
+      "channel": 913,
+      "group": "single_player_required",
+      "label": "required_tiles_by_discard_22.not_shanten_down"
+    },
+    {
+      "channel": 914,
+      "group": "single_player_required",
+      "label": "required_tiles_by_discard_23.not_shanten_down"
+    },
+    {
+      "channel": 915,
+      "group": "single_player_required",
+      "label": "required_tiles_by_discard_24.not_shanten_down"
+    },
+    {
+      "channel": 916,
+      "group": "single_player_required",
+      "label": "required_tiles_by_discard_25.not_shanten_down"
+    },
+    {
+      "channel": 917,
+      "group": "single_player_required",
+      "label": "required_tiles_by_discard_26.not_shanten_down"
+    },
+    {
+      "channel": 918,
+      "group": "single_player_required",
+      "label": "required_tiles_by_discard_27.not_shanten_down"
+    },
+    {
+      "channel": 919,
+      "group": "single_player_required",
+      "label": "required_tiles_by_discard_28.not_shanten_down"
+    },
+    {
+      "channel": 920,
+      "group": "single_player_required",
+      "label": "required_tiles_by_discard_29.not_shanten_down"
+    },
+    {
+      "channel": 921,
+      "group": "single_player_required",
+      "label": "required_tiles_by_discard_30.not_shanten_down"
+    },
+    {
+      "channel": 922,
+      "group": "single_player_required",
+      "label": "required_tiles_by_discard_31.not_shanten_down"
+    },
+    {
+      "channel": 923,
+      "group": "single_player_required",
+      "label": "required_tiles_by_discard_32.not_shanten_down"
+    },
+    {
+      "channel": 924,
+      "group": "single_player_required",
+      "label": "required_tiles_by_discard_33.not_shanten_down"
+    },
+    {
+      "channel": 925,
+      "group": "single_player_required",
+      "label": "required_tiles_by_discard_0.shanten_down"
+    },
+    {
+      "channel": 926,
+      "group": "single_player_required",
+      "label": "required_tiles_by_discard_1.shanten_down"
+    },
+    {
+      "channel": 927,
+      "group": "single_player_required",
+      "label": "required_tiles_by_discard_2.shanten_down"
+    },
+    {
+      "channel": 928,
+      "group": "single_player_required",
+      "label": "required_tiles_by_discard_3.shanten_down"
+    },
+    {
+      "channel": 929,
+      "group": "single_player_required",
+      "label": "required_tiles_by_discard_4.shanten_down"
+    },
+    {
+      "channel": 930,
+      "group": "single_player_required",
+      "label": "required_tiles_by_discard_5.shanten_down"
+    },
+    {
+      "channel": 931,
+      "group": "single_player_required",
+      "label": "required_tiles_by_discard_6.shanten_down"
+    },
+    {
+      "channel": 932,
+      "group": "single_player_required",
+      "label": "required_tiles_by_discard_7.shanten_down"
+    },
+    {
+      "channel": 933,
+      "group": "single_player_required",
+      "label": "required_tiles_by_discard_8.shanten_down"
+    },
+    {
+      "channel": 934,
+      "group": "single_player_required",
+      "label": "required_tiles_by_discard_9.shanten_down"
+    },
+    {
+      "channel": 935,
+      "group": "single_player_required",
+      "label": "required_tiles_by_discard_10.shanten_down"
+    },
+    {
+      "channel": 936,
+      "group": "single_player_required",
+      "label": "required_tiles_by_discard_11.shanten_down"
+    },
+    {
+      "channel": 937,
+      "group": "single_player_required",
+      "label": "required_tiles_by_discard_12.shanten_down"
+    },
+    {
+      "channel": 938,
+      "group": "single_player_required",
+      "label": "required_tiles_by_discard_13.shanten_down"
+    },
+    {
+      "channel": 939,
+      "group": "single_player_required",
+      "label": "required_tiles_by_discard_14.shanten_down"
+    },
+    {
+      "channel": 940,
+      "group": "single_player_required",
+      "label": "required_tiles_by_discard_15.shanten_down"
+    },
+    {
+      "channel": 941,
+      "group": "single_player_required",
+      "label": "required_tiles_by_discard_16.shanten_down"
+    },
+    {
+      "channel": 942,
+      "group": "single_player_required",
+      "label": "required_tiles_by_discard_17.shanten_down"
+    },
+    {
+      "channel": 943,
+      "group": "single_player_required",
+      "label": "required_tiles_by_discard_18.shanten_down"
+    },
+    {
+      "channel": 944,
+      "group": "single_player_required",
+      "label": "required_tiles_by_discard_19.shanten_down"
+    },
+    {
+      "channel": 945,
+      "group": "single_player_required",
+      "label": "required_tiles_by_discard_20.shanten_down"
+    },
+    {
+      "channel": 946,
+      "group": "single_player_required",
+      "label": "required_tiles_by_discard_21.shanten_down"
+    },
+    {
+      "channel": 947,
+      "group": "single_player_required",
+      "label": "required_tiles_by_discard_22.shanten_down"
+    },
+    {
+      "channel": 948,
+      "group": "single_player_required",
+      "label": "required_tiles_by_discard_23.shanten_down"
+    },
+    {
+      "channel": 949,
+      "group": "single_player_required",
+      "label": "required_tiles_by_discard_24.shanten_down"
+    },
+    {
+      "channel": 950,
+      "group": "single_player_required",
+      "label": "required_tiles_by_discard_25.shanten_down"
+    },
+    {
+      "channel": 951,
+      "group": "single_player_required",
+      "label": "required_tiles_by_discard_26.shanten_down"
+    },
+    {
+      "channel": 952,
+      "group": "single_player_required",
+      "label": "required_tiles_by_discard_27.shanten_down"
+    },
+    {
+      "channel": 953,
+      "group": "single_player_required",
+      "label": "required_tiles_by_discard_28.shanten_down"
+    },
+    {
+      "channel": 954,
+      "group": "single_player_required",
+      "label": "required_tiles_by_discard_29.shanten_down"
+    },
+    {
+      "channel": 955,
+      "group": "single_player_required",
+      "label": "required_tiles_by_discard_30.shanten_down"
+    },
+    {
+      "channel": 956,
+      "group": "single_player_required",
+      "label": "required_tiles_by_discard_31.shanten_down"
+    },
+    {
+      "channel": 957,
+      "group": "single_player_required",
+      "label": "required_tiles_by_discard_32.shanten_down"
+    },
+    {
+      "channel": 958,
+      "group": "single_player_required",
+      "label": "required_tiles_by_discard_33.shanten_down"
+    },
+    {
+      "channel": 959,
+      "group": "single_player_required",
+      "label": "max_required_tiles_discard"
+    },
+    {
+      "channel": 960,
+      "group": "single_player_required",
+      "label": "required_tiles_no_discard"
+    },
+    {
+      "channel": 961,
+      "group": "single_player_table",
+      "label": "tenpai_probability.future_turn_0"
+    },
+    {
+      "channel": 962,
+      "group": "single_player_table",
+      "label": "tenpai_probability.future_turn_1"
+    },
+    {
+      "channel": 963,
+      "group": "single_player_table",
+      "label": "tenpai_probability.future_turn_2"
+    },
+    {
+      "channel": 964,
+      "group": "single_player_table",
+      "label": "tenpai_probability.future_turn_3"
+    },
+    {
+      "channel": 965,
+      "group": "single_player_table",
+      "label": "tenpai_probability.future_turn_4"
+    },
+    {
+      "channel": 966,
+      "group": "single_player_table",
+      "label": "tenpai_probability.future_turn_5"
+    },
+    {
+      "channel": 967,
+      "group": "single_player_table",
+      "label": "tenpai_probability.future_turn_6"
+    },
+    {
+      "channel": 968,
+      "group": "single_player_table",
+      "label": "tenpai_probability.future_turn_7"
+    },
+    {
+      "channel": 969,
+      "group": "single_player_table",
+      "label": "tenpai_probability.future_turn_8"
+    },
+    {
+      "channel": 970,
+      "group": "single_player_table",
+      "label": "tenpai_probability.future_turn_9"
+    },
+    {
+      "channel": 971,
+      "group": "single_player_table",
+      "label": "tenpai_probability.future_turn_10"
+    },
+    {
+      "channel": 972,
+      "group": "single_player_table",
+      "label": "tenpai_probability.future_turn_11"
+    },
+    {
+      "channel": 973,
+      "group": "single_player_table",
+      "label": "tenpai_probability.future_turn_12"
+    },
+    {
+      "channel": 974,
+      "group": "single_player_table",
+      "label": "tenpai_probability.future_turn_13"
+    },
+    {
+      "channel": 975,
+      "group": "single_player_table",
+      "label": "tenpai_probability.future_turn_14"
+    },
+    {
+      "channel": 976,
+      "group": "single_player_table",
+      "label": "tenpai_probability.future_turn_15"
+    },
+    {
+      "channel": 977,
+      "group": "single_player_table",
+      "label": "tenpai_probability.future_turn_16"
+    },
+    {
+      "channel": 978,
+      "group": "single_player_table",
+      "label": "win_probability.future_turn_0"
+    },
+    {
+      "channel": 979,
+      "group": "single_player_table",
+      "label": "win_probability.future_turn_1"
+    },
+    {
+      "channel": 980,
+      "group": "single_player_table",
+      "label": "win_probability.future_turn_2"
+    },
+    {
+      "channel": 981,
+      "group": "single_player_table",
+      "label": "win_probability.future_turn_3"
+    },
+    {
+      "channel": 982,
+      "group": "single_player_table",
+      "label": "win_probability.future_turn_4"
+    },
+    {
+      "channel": 983,
+      "group": "single_player_table",
+      "label": "win_probability.future_turn_5"
+    },
+    {
+      "channel": 984,
+      "group": "single_player_table",
+      "label": "win_probability.future_turn_6"
+    },
+    {
+      "channel": 985,
+      "group": "single_player_table",
+      "label": "win_probability.future_turn_7"
+    },
+    {
+      "channel": 986,
+      "group": "single_player_table",
+      "label": "win_probability.future_turn_8"
+    },
+    {
+      "channel": 987,
+      "group": "single_player_table",
+      "label": "win_probability.future_turn_9"
+    },
+    {
+      "channel": 988,
+      "group": "single_player_table",
+      "label": "win_probability.future_turn_10"
+    },
+    {
+      "channel": 989,
+      "group": "single_player_table",
+      "label": "win_probability.future_turn_11"
+    },
+    {
+      "channel": 990,
+      "group": "single_player_table",
+      "label": "win_probability.future_turn_12"
+    },
+    {
+      "channel": 991,
+      "group": "single_player_table",
+      "label": "win_probability.future_turn_13"
+    },
+    {
+      "channel": 992,
+      "group": "single_player_table",
+      "label": "win_probability.future_turn_14"
+    },
+    {
+      "channel": 993,
+      "group": "single_player_table",
+      "label": "win_probability.future_turn_15"
+    },
+    {
+      "channel": 994,
+      "group": "single_player_table",
+      "label": "win_probability.future_turn_16"
+    },
+    {
+      "channel": 995,
+      "group": "single_player_table",
+      "label": "scaled_ev.future_turn_0"
+    },
+    {
+      "channel": 996,
+      "group": "single_player_table",
+      "label": "scaled_ev.future_turn_1"
+    },
+    {
+      "channel": 997,
+      "group": "single_player_table",
+      "label": "scaled_ev.future_turn_2"
+    },
+    {
+      "channel": 998,
+      "group": "single_player_table",
+      "label": "scaled_ev.future_turn_3"
+    },
+    {
+      "channel": 999,
+      "group": "single_player_table",
+      "label": "scaled_ev.future_turn_4"
+    },
+    {
+      "channel": 1000,
+      "group": "single_player_table",
+      "label": "scaled_ev.future_turn_5"
+    },
+    {
+      "channel": 1001,
+      "group": "single_player_table",
+      "label": "scaled_ev.future_turn_6"
+    },
+    {
+      "channel": 1002,
+      "group": "single_player_table",
+      "label": "scaled_ev.future_turn_7"
+    },
+    {
+      "channel": 1003,
+      "group": "single_player_table",
+      "label": "scaled_ev.future_turn_8"
+    },
+    {
+      "channel": 1004,
+      "group": "single_player_table",
+      "label": "scaled_ev.future_turn_9"
+    },
+    {
+      "channel": 1005,
+      "group": "single_player_table",
+      "label": "scaled_ev.future_turn_10"
+    },
+    {
+      "channel": 1006,
+      "group": "single_player_table",
+      "label": "scaled_ev.future_turn_11"
+    },
+    {
+      "channel": 1007,
+      "group": "single_player_table",
+      "label": "scaled_ev.future_turn_12"
+    },
+    {
+      "channel": 1008,
+      "group": "single_player_table",
+      "label": "scaled_ev.future_turn_13"
+    },
+    {
+      "channel": 1009,
+      "group": "single_player_table",
+      "label": "scaled_ev.future_turn_14"
+    },
+    {
+      "channel": 1010,
+      "group": "single_player_table",
+      "label": "scaled_ev.future_turn_15"
+    },
+    {
+      "channel": 1011,
+      "group": "single_player_table",
+      "label": "scaled_ev.future_turn_16"
+    }
+  ]
+}
