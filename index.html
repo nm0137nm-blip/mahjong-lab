@@ -496,6 +496,7 @@
       <div class="table-controls"><label for="tenhouRoom">評価卓 <select id="tenhouRoom"><option value="tokujou">特上卓</option><option value="houou">鳳凰卓</option></select></label><label for="tenhouDan">評価段位 <select id="tenhouDan"><option value="4">4段</option><option value="5">5段</option><option value="6" selected>6段</option><option value="7">7段</option><option value="8">8段</option><option value="9">9段</option><option value="10">10段</option></select></label></div><p class="hint">段位ptは固定段位でのローカル評価です。卓・段位でCPUの打ち方は変わりません。</p><button class="primary big" id="startBtn" type="button">対局をはじめる <span>→</span></button><div class="mortal-setup"><div class="mortal-setup-title"><span>Mortal-S42 AIコーチ</span><span id="mortalLive" class="mortal-live">準備中</span></div><div id="mortalStatus" class="mortal-help">端末内AIの準備中です</div><button id="mortalDownloadBtn" class="mortal-download" type="button">S42モデルを取得・設定（初回43.7MB）</button><input id="mortalModelFile" type="file" class="mortal-file" accept=".onnx,application/octet-stream" aria-label="S42学習済みモデルを選択"><div class="mortal-help">S42は学習済みモデルの設定後に使用可能です。上の自動取得がSafariで失敗した場合は、下の「モデル配布元」を開き、model.onnx（約43.7MB）をiPhoneの「ファイル」に保存して、このファイル選択欄から読み込んでください。モデルは端末内に保存され、次回以降はオフラインで推論します。対局情報は送信しません。モデル未設定時は対局できません。</div><div class="mortal-source">モデル配布元：<a href="https://huggingface.co/xzhe121/Mortal-S42-onnx/blob/main/model.onnx" target="_blank" rel="noopener noreferrer" style="color:#c4e988">Hugging Face / S42 ONNX</a>（取得後SHA-256を照合）。通信・容量の制限で自動取得できない場合は、配布ページからmodel.onnxをダウンロードし、手動選択してください。</div></div>
     </section>
     <section class="stat-card">
+      <button id="practicalDrillBtn" class="secondary" type="button">マイ何切る・復習</button><section id="practicalDrillArea" hidden></section>
       <div class="section-heading"><h2>旧版の参考成績（正式指標対象外）</h2><span>この端末だけに保存</span></div>
       <div class="stat-tabs" role="group" aria-label="対局形式別成績">
         <button id="statsEast" class="stat-tab active" type="button" aria-pressed="true">東風戦</button>
@@ -4901,7 +4902,9 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
   const S42_REVIEW_KEY='mahjonglab-s42-reviews-last-v2';
   let recordMode = 'real', statsMode = 1, debugUsed = false;
   let practicalCore=null, practicalSession=null, practicalLog=null;
-  let practicalRound=null;
+  let practicalRound=null,practicalWhatif=null,practicalDrill=null;
+  import('./src/practical/what-if.mjs?v=1').then(m=>practicalWhatif=m).catch(console.warn);
+  import('./src/practical/drill.mjs?v=1').then(m=>practicalDrill=m).catch(console.warn);
   import('./src/practical/match-policy.mjs?v=2').then(m=>{practicalCore=m;refreshPracticalMode();}).catch(e=>{$('cpuSetupStatus').textContent='対局モード初期化失敗';console.error(e);});
   function refreshPracticalMode(){const selected=document.querySelector('input[name="recordMode"]:checked')?.value||'real';const free=selected==='free';for(const node of document.querySelectorAll('input[name="length"]')){node.disabled=!free;if(!free)node.checked=node.value==='2';} $('practicalCoachSettings').hidden=selected!=='coach';}
   function coachPre(){return practicalSession?.preHint===true;}
@@ -5753,6 +5756,9 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
     const t=el('table','s42-data-table'),head=el('tr','');for(const s of ['順位','合法行動','Q値','最良との差'])head.append(el('th','',s));t.append(head);
     for(const a of practicalCore.rankActions(v)){const row=el('tr',a.index===v.chosen?'selected':a.index===v.recommended?'best':'');for(const s of [a.rank,s42ActionLabel(a.index),qText(a.q,5),qText(a.gap,5)])row.append(el('td','',String(s)));t.append(row);}
     target.append(t,el('p','s42-analysis-note','Q差は同じ局面内のモデル評価差。点棒・確率・重大さではありません。立直牌・複数カン等の詳細は別評価未実装。Vは未取得。乖離の理由は未特定。'));
+    if(!gameEnded||!practicalLog?.complete)return;
+    if(practicalWhatif){const round=practicalLog.rounds[x.practical.round];try{practicalWhatif.scoreSwap(round,x.practical);const btn=el('button','secondary','What-if：他家点数を入れ替えて実測');const out=el('p','s42-analysis-note');btn.type='button';btn.addEventListener('click',async()=>{btn.disabled=true;out.textContent='再推論中';try{const v=await practicalWhatif.runSwap(mortalClient,round,x.practical);out.textContent='点数（MJAI席順） '+v.scoresBefore.join('/')+' → '+v.scoresAfter.join('/')+'。固定行動 '+v.actions.map(s42ActionLabel).join(' 対 ')+' の符号付きQ差 '+qText(v.before.gap,5)+' → '+qText(v.after.gap,5)+'。順位 '+v.before.ranks.join('/')+' → '+v.after.ranks.join('/')+'。他家点数交換の仮想反応であり因果理由・一般法則ではありません。';}catch(e){out.textContent='比較不可：'+e.message;}finally{btn.disabled=false;}});target.append(btn,out);}catch(e){target.append(el('p','s42-analysis-note','What-if対象外：'+e.message));}}
+    if(practicalDrill){const btn=el('button','secondary','マイ何切るに追加');btn.type='button';btn.addEventListener('click',()=>{const card=practicalDrill.makeCard(practicalLog.matchId,x.practical,x.scene);if(!card)return;const deck=store.read('mahjonglab-practical-drills-v1',[]);if(!deck.some(c=>c.id===card.id)){deck.push(card);store.save('mahjonglab-practical-drills-v1',deck);}btn.textContent='追加済み';btn.disabled=true;});target.append(btn);}
   }
   function buildPhoenixPrompt(entry,question=''){
     if(!entry?.scene)return null;
@@ -6158,6 +6164,19 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
   $('tenhouDan').addEventListener('change',renderStats);
   for(const node of document.querySelectorAll('input[name="recordMode"]'))node.addEventListener('change',refreshPracticalMode);
   refreshPracticalMode();
+  $('practicalDrillBtn').addEventListener('click',()=>{
+    const area=$('practicalDrillArea');area.hidden=false;area.replaceChildren();
+    if(!practicalDrill){area.textContent='準備中';return;}
+    const deck=store.read('mahjonglab-practical-drills-v1',[]),card=practicalDrill.dueCards(deck)[0];
+    if(!card){area.textContent='復習期限の問題なし（登録 '+deck.length+' 件）';return;}
+    area.append(el('h3','','マイ何切る：'+card.round+' '+card.honba+'本場 供託 '+card.kyotaku+'、残り '+card.remaining+'枚'),s42TilesRow(card.hand));
+    if(card.selfMelds.length)area.append(el('p','','副露 '+card.selfMelds.join(' / ')));
+    area.append(el('p','','ドラ表示牌'),s42TilesRow(card.dora),el('p','',card.scores.map(s=>s.name+' '+s.points).join(' / ')));
+    for(const river of card.rivers){area.append(el('p','',river.name+(river.riichi?' リーチ':'')+' 副露 '+river.melds.join(' / ')),s42TilesRow(river.tiles));}
+    const options=el('div','actions'),result=el('p','s42-analysis-note');
+    for(const action of card.legal){const btn=el('button','action-btn',s42ActionLabel(action));btn.type='button';btn.addEventListener('click',()=>{const ans=practicalDrill.answerCard(card,action);deck[deck.findIndex(c=>c.id===card.id)]=ans.card;store.save('mahjonglab-practical-drills-v1',deck);for(const node of options.querySelectorAll('button'))node.disabled=true;result.textContent='S42 '+s42ActionLabel(card.recommended)+' ／ ΔQ '+qText(ans.gap,5)+'。次の復習 '+new Date(ans.card.due).toLocaleString('ja-JP')+'。正式成績には含めません。';});options.append(btn);}
+    area.append(options,result);
+  });
   $('startBtn').addEventListener('click',initGame);
   $('speedSelect').addEventListener('change',()=>{if(game)game.dwell=speedValue();});
   $('coachDetailBtn').addEventListener('click',openCoachDetails);
