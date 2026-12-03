@@ -1,0 +1,1616 @@
+{
+  "run": 47045411540,
+  "job": 144043854698,
+  "artifact": 15690238792,
+  "source": "live aggregate logs; full channel/layer artifact bytes not independently retrieved",
+  "audit": {
+    "scenes": 16,
+    "targets": 48,
+    "maxClosure": 6.661338147750939e-15,
+    "maxLayerError": 3.1086244689504383e-15,
+    "maxGroupSumError": 8.881784197001252e-16,
+    "maxDoubleCutError": 2.1316282072803006e-14
+  },
+  "rows": [
+    {
+      "scene": "round-0-0-seat-0-scores-25000-25000-25000-25000",
+      "actions": [
+        8,
+        27
+      ],
+      "max_double_cut_error": 1.0658141036401503e-14,
+      "operation_counts": {
+        "Conv1d": 82,
+        "BatchNorm1d": 81,
+        "mish": 83,
+        "attention": 40,
+        "residual_add": 40,
+        "Flatten": 1,
+        "Linear": 1
+      },
+      "targets": {
+        "V": {
+          "actual": -5.333662343302061,
+          "input_sum": -2.2247599273023777,
+          "head_bias": -0.42245346307754517,
+          "layer_offset_sum": -2.6864489529221434,
+          "reconstructed": -5.333662343302066,
+          "closure": -5.329070518200751e-15,
+          "max_layer_error": 8.604228440844963e-16,
+          "groups": {
+            "hand": -2.057081090625147,
+            "score": 1.3891786966932296,
+            "round": 0.08033562552178075,
+            "dora": 0.2538747000108792,
+            "own_river": 0,
+            "opponent_river": 0,
+            "wall": 0.07895282278583046,
+            "melds": 0,
+            "visible_tiles": -0.17187183890043345,
+            "riichi": 0,
+            "shape": 0.013933324744486024,
+            "furiten": 0,
+            "legal": -1.4081877228439657,
+            "single_player_ev": 0.1324904706171219,
+            "single_player_required": -0.09878017196703,
+            "single_player_table": -0.43760474333912946
+          }
+        },
+        "top_Q": {
+          "actual": 0.19277813466697324,
+          "input_sum": 1.7006127566664366,
+          "head_bias": -0.3348699434926467,
+          "layer_offset_sum": -1.1729646785068153,
+          "reconstructed": 0.19277813466697463,
+          "closure": 1.3877787807814457e-15,
+          "max_layer_error": 1.8318679906315083e-15,
+          "groups": {
+            "hand": -0.4438605168751609,
+            "score": 1.1322659677396267,
+            "round": 0.39739160514161737,
+            "dora": 0.21965658483141154,
+            "own_river": 0,
+            "opponent_river": 0,
+            "wall": -0.1798570350256492,
+            "melds": 0,
+            "visible_tiles": -0.18373691693965155,
+            "riichi": 0,
+            "shape": -0.14783731908305675,
+            "furiten": 0,
+            "legal": -0.09718009501272834,
+            "single_player_ev": 0.016607068479395755,
+            "single_player_required": 0.2363797532574216,
+            "single_player_table": 0.7507836601532105
+          }
+        },
+        "top_gap": {
+          "actual": 0.02526879588584796,
+          "input_sum": 0.9168322813523546,
+          "head_bias": -0.023285500705242157,
+          "layer_offset_sum": -0.8682779847612621,
+          "reconstructed": 0.025268795885850404,
+          "closure": 2.4424906541753444e-15,
+          "max_layer_error": 1.7486012637846216e-15,
+          "groups": {
+            "hand": -1.3829364285141612,
+            "score": 0.860078873088344,
+            "round": 1.6664144589385093,
+            "dora": 0.8214940383066263,
+            "own_river": 0,
+            "opponent_river": 0,
+            "wall": 0.0038680590768138956,
+            "melds": 0,
+            "visible_tiles": -0.2539409161897146,
+            "riichi": 0,
+            "shape": 0.03770296691557354,
+            "furiten": 0,
+            "legal": -0.6461823019301168,
+            "single_player_ev": -0.0017405262816258408,
+            "single_player_required": 0.09014288674846867,
+            "single_player_table": -0.27806882880636236
+          }
+        }
+      }
+    },
+    {
+      "scene": "round-0-0-seat-2-scores-42000-12000-26000-20000",
+      "actions": [
+        27,
+        8
+      ],
+      "max_double_cut_error": 1.4210854715202004e-14,
+      "operation_counts": {
+        "Conv1d": 82,
+        "BatchNorm1d": 81,
+        "mish": 83,
+        "attention": 40,
+        "residual_add": 40,
+        "Flatten": 1,
+        "Linear": 1
+      },
+      "targets": {
+        "V": {
+          "actual": -6.6354873508343,
+          "input_sum": -4.048374640568818,
+          "head_bias": -0.42245346307754517,
+          "layer_offset_sum": -2.1646592471879376,
+          "reconstructed": -6.6354873508343015,
+          "closure": -1.7763568394002505e-15,
+          "max_layer_error": 1.1102230246251565e-15,
+          "groups": {
+            "hand": -2.003677264376217,
+            "score": 0.1961773947485679,
+            "round": -0.41944378791406045,
+            "dora": 0.1254841043549118,
+            "own_river": 0,
+            "opponent_river": -0.025195214161633235,
+            "wall": -0.11736010530946338,
+            "melds": 0,
+            "visible_tiles": -0.2008239342323602,
+            "riichi": 0,
+            "shape": -0.0006364752200943742,
+            "furiten": 0,
+            "legal": -1.3302777920396622,
+            "single_player_ev": 0.08301897163644437,
+            "single_player_required": -0.1211204192309871,
+            "single_player_table": -0.23452011882426385
+          }
+        },
+        "top_Q": {
+          "actual": 0.3865342441931272,
+          "input_sum": 2.006795522375697,
+          "head_bias": -0.31158444278740455,
+          "layer_offset_sum": -1.3086768353951692,
+          "reconstructed": 0.38653424419312304,
+          "closure": -4.163336342344337e-15,
+          "max_layer_error": 8.881784197001252e-16,
+          "groups": {
+            "hand": 0.4642079508451372,
+            "score": 0.3529527603930307,
+            "round": 0.3654604031203912,
+            "dora": -0.17255037939304302,
+            "own_river": 0,
+            "opponent_river": -0.009445271332074533,
+            "wall": 0.07617099123687865,
+            "melds": 0,
+            "visible_tiles": 0.0831297337991356,
+            "riichi": 0,
+            "shape": -0.0641210562011935,
+            "furiten": 0,
+            "legal": 0.2785090308800388,
+            "single_player_ev": -0.011162281889638016,
+            "single_player_required": 0.0828585858407486,
+            "single_player_table": 0.5607850550762851
+          }
+        },
+        "top_gap": {
+          "actual": 2.7059740166824824,
+          "input_sum": 2.744035500287152,
+          "head_bias": 0.023285500705242157,
+          "layer_offset_sum": -0.061346984309912866,
+          "reconstructed": 2.705974016682481,
+          "closure": -1.3322676295501878e-15,
+          "max_layer_error": 1.5543122344752192e-15,
+          "groups": {
+            "hand": 1.1714895526909572,
+            "score": -0.07388060133413851,
+            "round": 0.7172705680366736,
+            "dora": -0.39438245772027725,
+            "own_river": 0,
+            "opponent_river": -0.001985896890569874,
+            "wall": 0.5822447455595944,
+            "melds": 0,
+            "visible_tiles": 0.25580470987868104,
+            "riichi": 0,
+            "shape": -0.0001406841612238488,
+            "furiten": 0,
+            "legal": 0.6051517377915561,
+            "single_player_ev": -0.026637936652080425,
+            "single_player_required": -0.09588273453550143,
+            "single_player_table": 0.004984497623481285
+          }
+        }
+      }
+    },
+    {
+      "scene": "round-0-1-seat-1-scores-42000-12000-26000-20000",
+      "actions": [
+        27,
+        8
+      ],
+      "max_double_cut_error": 1.0658141036401503e-14,
+      "operation_counts": {
+        "Conv1d": 82,
+        "BatchNorm1d": 81,
+        "mish": 83,
+        "attention": 40,
+        "residual_add": 40,
+        "Flatten": 1,
+        "Linear": 1
+      },
+      "targets": {
+        "V": {
+          "actual": -7.326318410225564,
+          "input_sum": -4.284727460886363,
+          "head_bias": -0.42245346307754517,
+          "layer_offset_sum": -2.619137486261659,
+          "reconstructed": -7.326318410225568,
+          "closure": -3.552713678800501e-15,
+          "max_layer_error": 1.3322676295501878e-15,
+          "groups": {
+            "hand": -1.929207047323267,
+            "score": -0.04818417707798689,
+            "round": -0.5276902903081689,
+            "dora": 0.16680909890303386,
+            "own_river": 0,
+            "opponent_river": -0.021280340783792,
+            "wall": -0.35623543831875965,
+            "melds": 0,
+            "visible_tiles": -0.19190189989016193,
+            "riichi": 0,
+            "shape": -0.06331131647290526,
+            "furiten": 0,
+            "legal": -1.191113469334663,
+            "single_player_ev": 0.08936588385838917,
+            "single_player_required": -0.11762829322669781,
+            "single_player_table": -0.09435017091138366
+          }
+        },
+        "top_Q": {
+          "actual": -0.027080734518639016,
+          "input_sum": 1.8143705451546621,
+          "head_bias": -0.31158444278740455,
+          "layer_offset_sum": -1.5298668368858983,
+          "reconstructed": -0.027080734518640737,
+          "closure": -1.7208456881689926e-15,
+          "max_layer_error": 6.661338147750939e-16,
+          "groups": {
+            "hand": 0.3602481009554011,
+            "score": 0.1758918047473963,
+            "round": 0.4299305546221424,
+            "dora": -0.013482993424523389,
+            "own_river": 0,
+            "opponent_river": 0.001904591468395704,
+            "wall": 0.010819696154383517,
+            "melds": 0,
+            "visible_tiles": 0.07422222848361479,
+            "riichi": 0,
+            "shape": -0.0782406003260164,
+            "furiten": 0,
+            "legal": 0.215853995942124,
+            "single_player_ev": -0.018856392722750186,
+            "single_player_required": 0.10013341482317632,
+            "single_player_table": 0.555946144431318
+          }
+        },
+        "top_gap": {
+          "actual": 3.2148287741209405,
+          "input_sum": 2.80967657298491,
+          "head_bias": 0.023285500705242157,
+          "layer_offset_sum": 0.38186670043079,
+          "reconstructed": 3.214828774120942,
+          "closure": 1.3322676295501878e-15,
+          "max_layer_error": 1.0269562977782698e-15,
+          "groups": {
+            "hand": 1.0749362086331562,
+            "score": -0.08049938415263666,
+            "round": 0.7978399871006197,
+            "dora": -0.22617100679286892,
+            "own_river": 0,
+            "opponent_river": 0.012170470959079822,
+            "wall": 0.5586656862705837,
+            "melds": 0,
+            "visible_tiles": 0.2340897243778271,
+            "riichi": 0,
+            "shape": 0.01770551309001124,
+            "furiten": 0,
+            "legal": 0.5314438288831544,
+            "single_player_ev": -0.04933560543704374,
+            "single_player_required": -0.06110433770449661,
+            "single_player_table": -0.0000645122424761807
+          }
+        }
+      }
+    },
+    {
+      "scene": "round-0-2-seat-0-scores-31000-21000-31000-17000",
+      "actions": [
+        8,
+        27
+      ],
+      "max_double_cut_error": 1.4210854715202004e-14,
+      "operation_counts": {
+        "Conv1d": 82,
+        "BatchNorm1d": 81,
+        "mish": 83,
+        "attention": 40,
+        "residual_add": 40,
+        "Flatten": 1,
+        "Linear": 1
+      },
+      "targets": {
+        "V": {
+          "actual": -5.737788549487244,
+          "input_sum": -2.6503249390015546,
+          "head_bias": -0.42245346307754517,
+          "layer_offset_sum": -2.6650101474081476,
+          "reconstructed": -5.737788549487247,
+          "closure": -2.6645352591003757e-15,
+          "max_layer_error": 1.3322676295501878e-15,
+          "groups": {
+            "hand": -1.9271968667599966,
+            "score": 1.0008210964660376,
+            "round": -0.06897389351921744,
+            "dora": 0.23086203215154533,
+            "own_river": 0,
+            "opponent_river": 0,
+            "wall": 0.04602840951902627,
+            "melds": 0,
+            "visible_tiles": -0.1487957635617297,
+            "riichi": 0,
+            "shape": 0.0336244661636403,
+            "furiten": 0,
+            "legal": -1.3164859715559352,
+            "single_player_ev": 0.11879792995689796,
+            "single_player_required": -0.1093426586554283,
+            "single_player_table": -0.5096637192063947
+          }
+        },
+        "top_Q": {
+          "actual": 0.41956675781525865,
+          "input_sum": 1.145165270831444,
+          "head_bias": -0.3348699434926467,
+          "layer_offset_sum": -0.3907285695235394,
+          "reconstructed": 0.4195667578152578,
+          "closure": -8.326672684688674e-16,
+          "max_layer_error": 1.27675647831893e-15,
+          "groups": {
+            "hand": -0.43860643466772276,
+            "score": 0.5611137120608886,
+            "round": 0.378810096237208,
+            "dora": 0.16912601714781714,
+            "own_river": 0,
+            "opponent_river": 0,
+            "wall": -0.11189383745195827,
+            "melds": 0,
+            "visible_tiles": -0.15583016987305554,
+            "riichi": 0,
+            "shape": -0.10965723140712876,
+            "furiten": 0,
+            "legal": -0.08937880473045501,
+            "single_player_ev": -0.00029659968356374926,
+            "single_player_required": 0.22491048764187038,
+            "single_player_table": 0.7168680355575437
+          }
+        },
+        "top_gap": {
+          "actual": 0.14282756904750027,
+          "input_sum": 0.5319004106248106,
+          "head_bias": -0.023285500705242157,
+          "layer_offset_sum": -0.3657873408720622,
+          "reconstructed": 0.14282756904750626,
+          "closure": 5.995204332975845e-15,
+          "max_layer_error": 1.9984014443252818e-15,
+          "groups": {
+            "hand": -1.4069269955252897,
+            "score": 0.5777980920310347,
+            "round": 1.6255973126606553,
+            "dora": 0.8234138877684061,
+            "own_river": 0,
+            "opponent_river": 0,
+            "wall": 0.014338809416168163,
+            "melds": 0,
+            "visible_tiles": -0.25014172619775704,
+            "riichi": 0,
+            "shape": 0.06175110156828301,
+            "furiten": 0,
+            "legal": -0.6548607874206553,
+            "single_player_ev": -0.009356655335880436,
+            "single_player_required": 0.11103648386422818,
+            "single_player_table": -0.360749112204382
+          }
+        }
+      }
+    },
+    {
+      "scene": "round-0-2-seat-3-scores-31000-21000-31000-17000",
+      "actions": [
+        27,
+        8
+      ],
+      "max_double_cut_error": 1.2434497875801753e-14,
+      "operation_counts": {
+        "Conv1d": 82,
+        "BatchNorm1d": 81,
+        "mish": 83,
+        "attention": 40,
+        "residual_add": 40,
+        "Flatten": 1,
+        "Linear": 1
+      },
+      "targets": {
+        "V": {
+          "actual": -7.341066463071176,
+          "input_sum": -4.2833655231592696,
+          "head_bias": -0.42245346307754517,
+          "layer_offset_sum": -2.635247476834361,
+          "reconstructed": -7.341066463071176,
+          "closure": 0,
+          "max_layer_error": 8.881784197001252e-16,
+          "groups": {
+            "hand": -1.9534781044479799,
+            "score": -0.021196999827296947,
+            "round": -0.5103071212358485,
+            "dora": 0.20209769351591547,
+            "own_river": 0,
+            "opponent_river": -0.0830080204608229,
+            "wall": -0.3096475640485127,
+            "melds": 0,
+            "visible_tiles": -0.18451951033568087,
+            "riichi": 0,
+            "shape": -0.05360661549984974,
+            "furiten": 0,
+            "legal": -1.2159536454715005,
+            "single_player_ev": 0.08375256129146999,
+            "single_player_required": -0.1111493804336499,
+            "single_player_table": -0.12634881620551264
+          }
+        },
+        "top_Q": {
+          "actual": 0.07331728732508402,
+          "input_sum": 1.7711345019518925,
+          "head_bias": -0.31158444278740455,
+          "layer_offset_sum": -1.3862327718394032,
+          "reconstructed": 0.07331728732508475,
+          "closure": 7.216449660063518e-16,
+          "max_layer_error": 8.326672684688674e-16,
+          "groups": {
+            "hand": 0.40817017302263253,
+            "score": 0.09744167818466348,
+            "round": 0.3741874879313581,
+            "dora": -0.0069733388750398435,
+            "own_river": 0,
+            "opponent_river": 0.008234279324047366,
+            "wall": -0.0007239758224421959,
+            "melds": 0,
+            "visible_tiles": 0.08078292693175607,
+            "riichi": 0,
+            "shape": -0.08446348266857462,
+            "furiten": 0,
+            "legal": 0.25537595360848225,
+            "single_player_ev": -0.005336334674189296,
+            "single_player_required": 0.09316571714938497,
+            "single_player_table": 0.5512734178398135
+          }
+        },
+        "top_gap": {
+          "actual": 3.0286642376789468,
+          "input_sum": 2.5727965910431996,
+          "head_bias": 0.023285500705242157,
+          "layer_offset_sum": 0.4325821459305041,
+          "reconstructed": 3.028664237678946,
+          "closure": -8.881784197001252e-16,
+          "max_layer_error": 1.3183898417423734e-15,
+          "groups": {
+            "hand": 1.1318720948070318,
+            "score": -0.23502984567540403,
+            "round": 0.6700163884352381,
+            "dora": -0.24477459528083206,
+            "own_river": 0,
+            "opponent_river": 0.07225339422652462,
+            "wall": 0.5045285480408549,
+            "melds": 0,
+            "visible_tiles": 0.24166566145813437,
+            "riichi": 0,
+            "shape": 0.0035424075348585785,
+            "furiten": 0,
+            "legal": 0.5718731197031159,
+            "single_player_ev": -0.03422936780792442,
+            "single_player_required": -0.06324274447209081,
+            "single_player_table": -0.0456784699263074
+          }
+        }
+      }
+    },
+    {
+      "scene": "round-0-3-seat-2-scores-31000-21000-31000-17000",
+      "actions": [
+        27,
+        8
+      ],
+      "max_double_cut_error": 1.0658141036401503e-14,
+      "operation_counts": {
+        "Conv1d": 82,
+        "BatchNorm1d": 81,
+        "mish": 83,
+        "attention": 40,
+        "residual_add": 40,
+        "Flatten": 1,
+        "Linear": 1
+      },
+      "targets": {
+        "V": {
+          "actual": -6.872052160462075,
+          "input_sum": -4.383964903325069,
+          "head_bias": -0.42245346307754517,
+          "layer_offset_sum": -2.06563379405946,
+          "reconstructed": -6.872052160462074,
+          "closure": 8.881784197001252e-16,
+          "max_layer_error": 1.4155343563970746e-15,
+          "groups": {
+            "hand": -1.9370617873869878,
+            "score": 0.128977604641946,
+            "round": -0.6501759019785687,
+            "dora": 0.15832651592001204,
+            "own_river": 0,
+            "opponent_river": -0.02935550290268595,
+            "wall": -0.2874320721941313,
+            "melds": 0,
+            "visible_tiles": -0.2009635313455353,
+            "riichi": 0,
+            "shape": -0.003234164319267093,
+            "furiten": 0,
+            "legal": -1.297352786686529,
+            "single_player_ev": 0.07226983847536034,
+            "single_player_required": -0.12834303997012145,
+            "single_player_table": -0.2096200755785615
+          }
+        },
+        "top_Q": {
+          "actual": 0.28276589607202274,
+          "input_sum": 1.0704299298173816,
+          "head_bias": -0.31158444278740455,
+          "layer_offset_sum": -0.47607959095795405,
+          "reconstructed": 0.282765896072023,
+          "closure": 2.7755575615628914e-16,
+          "max_layer_error": 6.661338147750939e-16,
+          "groups": {
+            "hand": 0.46503767727105916,
+            "score": -0.5021762020415307,
+            "round": 0.21624657924161772,
+            "dora": -0.13409680434578802,
+            "own_river": 0,
+            "opponent_river": -0.01265589457439823,
+            "wall": 0.0667348506337875,
+            "melds": 0,
+            "visible_tiles": 0.09437527698925444,
+            "riichi": 0,
+            "shape": -0.0626796675320628,
+            "furiten": 0,
+            "legal": 0.28378684007185956,
+            "single_player_ev": -0.011305299614446035,
+            "single_player_required": 0.08040232188512186,
+            "single_player_table": 0.5867602518329069
+          }
+        },
+        "top_gap": {
+          "actual": 2.4776589965509785,
+          "input_sum": 2.1200123067941177,
+          "head_bias": 0.023285500705242157,
+          "layer_offset_sum": 0.33436118905161566,
+          "reconstructed": 2.4776589965509754,
+          "closure": -3.1086244689504383e-15,
+          "max_layer_error": 1.8318679906315083e-15,
+          "groups": {
+            "hand": 1.0726664147996383,
+            "score": -0.6644946215707925,
+            "round": 0.7340657182560754,
+            "dora": -0.32134057983978015,
+            "own_river": 0,
+            "opponent_river": -0.0016051006445428912,
+            "wall": 0.6411485451348056,
+            "melds": 0,
+            "visible_tiles": 0.2677414360590254,
+            "riichi": 0,
+            "shape": 0.006374400540125946,
+            "furiten": 0,
+            "legal": 0.5443378802605705,
+            "single_player_ev": -0.014893820064188974,
+            "single_player_required": -0.08964185987785148,
+            "single_player_table": -0.0543461062589677
+          }
+        }
+      }
+    },
+    {
+      "scene": "round-1-0-seat-1-scores-25000-25000-25000-25000",
+      "actions": [
+        27,
+        8
+      ],
+      "max_double_cut_error": 1.0658141036401503e-14,
+      "operation_counts": {
+        "Conv1d": 82,
+        "BatchNorm1d": 81,
+        "mish": 83,
+        "attention": 40,
+        "residual_add": 40,
+        "Flatten": 1,
+        "Linear": 1
+      },
+      "targets": {
+        "V": {
+          "actual": -7.23825253170609,
+          "input_sum": -4.779406771618664,
+          "head_bias": -0.42245346307754517,
+          "layer_offset_sum": -2.03639229700988,
+          "reconstructed": -7.238252531706089,
+          "closure": 8.881784197001252e-16,
+          "max_layer_error": 9.992007221626409e-16,
+          "groups": {
+            "hand": -2.10905348313829,
+            "score": -0.044112733173338664,
+            "round": -0.8389206909971744,
+            "dora": 0.19719052137914544,
+            "own_river": 0,
+            "opponent_river": -0.024908766518466876,
+            "wall": -0.31871676241943847,
+            "melds": 0,
+            "visible_tiles": -0.18876120036645738,
+            "riichi": 0,
+            "shape": -0.031203030293919874,
+            "furiten": 0,
+            "legal": -1.315256699324967,
+            "single_player_ev": 0.10286277398554167,
+            "single_player_required": -0.11863100959162132,
+            "single_player_table": -0.08989569115967759
+          }
+        },
+        "top_Q": {
+          "actual": 0.20097230392622123,
+          "input_sum": 1.6003076478679845,
+          "head_bias": -0.31158444278740455,
+          "layer_offset_sum": -1.0877509011543582,
+          "reconstructed": 0.20097230392622173,
+          "closure": 4.996003610813204e-16,
+          "max_layer_error": 1.3600232051658168e-15,
+          "groups": {
+            "hand": 0.4448986474288272,
+            "score": -0.22346325445846893,
+            "round": 0.5190619360730996,
+            "dora": -0.1498099218354449,
+            "own_river": 0,
+            "opponent_river": -0.0020949545645520115,
+            "wall": 0.15349089026474372,
+            "melds": 0,
+            "visible_tiles": 0.09205154894343028,
+            "riichi": 0,
+            "shape": -0.07424963779986894,
+            "furiten": 0,
+            "legal": 0.24189421639661582,
+            "single_player_ev": -0.010772083491750968,
+            "single_player_required": 0.08756699404074003,
+            "single_player_table": 0.5217332668706136
+          }
+        },
+        "top_gap": {
+          "actual": 3.5022521208929405,
+          "input_sum": 3.1365456341012834,
+          "head_bias": 0.023285500705242157,
+          "layer_offset_sum": 0.34242098608641497,
+          "reconstructed": 3.5022521208929405,
+          "closure": 0,
+          "max_layer_error": 3.1086244689504383e-15,
+          "groups": {
+            "hand": 1.262902990711029,
+            "score": -0.26382575034029954,
+            "round": 1.0951582306985805,
+            "dora": -0.40747488383547914,
+            "own_river": 0,
+            "opponent_river": 0.00710614611024534,
+            "wall": 0.6435066634436913,
+            "melds": 0,
+            "visible_tiles": 0.25907518970713445,
+            "riichi": 0,
+            "shape": -0.002261452048979408,
+            "furiten": 0,
+            "legal": 0.6658224473389469,
+            "single_player_ev": -0.04838169683733225,
+            "single_player_required": -0.05463444074391405,
+            "single_player_table": -0.02044781010233966
+          }
+        }
+      }
+    },
+    {
+      "scene": "round-1-1-seat-0-scores-25000-25000-25000-25000",
+      "actions": [
+        27,
+        8
+      ],
+      "max_double_cut_error": 8.881784197001252e-15,
+      "operation_counts": {
+        "Conv1d": 82,
+        "BatchNorm1d": 81,
+        "mish": 83,
+        "attention": 40,
+        "residual_add": 40,
+        "Flatten": 1,
+        "Linear": 1
+      },
+      "targets": {
+        "V": {
+          "actual": -6.328992550612904,
+          "input_sum": -3.3978620842624063,
+          "head_bias": -0.42245346307754517,
+          "layer_offset_sum": -2.5086770032729517,
+          "reconstructed": -6.328992550612903,
+          "closure": 8.881784197001252e-16,
+          "max_layer_error": 1.1102230246251565e-15,
+          "groups": {
+            "hand": -2.233155615190522,
+            "score": 1.3024380848609773,
+            "round": -0.8372963971314158,
+            "dora": 0.403759711806333,
+            "own_river": 0,
+            "opponent_river": 0,
+            "wall": -0.05953855430451787,
+            "melds": 0,
+            "visible_tiles": -0.16768584543041715,
+            "riichi": 0,
+            "shape": -0.0030182688011784198,
+            "furiten": 0,
+            "legal": -1.442827595399217,
+            "single_player_ev": 0.15685844302035967,
+            "single_player_required": -0.116425417383604,
+            "single_player_table": -0.40097063030920416
+          }
+        },
+        "top_Q": {
+          "actual": 0.5465733863176818,
+          "input_sum": 1.502366870489585,
+          "head_bias": -0.31158444278740455,
+          "layer_offset_sum": -0.6442090413845002,
+          "reconstructed": 0.5465733863176803,
+          "closure": -1.5543122344752192e-15,
+          "max_layer_error": 1.1657341758564144e-15,
+          "groups": {
+            "hand": 0.6415379128321759,
+            "score": 0.1133617955457862,
+            "round": -0.05968986601981865,
+            "dora": -0.4264622333503111,
+            "own_river": 0,
+            "opponent_river": 0,
+            "wall": -0.03640833102660111,
+            "melds": 0,
+            "visible_tiles": 0.020021843436543396,
+            "riichi": 0,
+            "shape": -0.1595238764720345,
+            "furiten": 0,
+            "legal": 0.3837828612823956,
+            "single_player_ev": 0.00978988358285692,
+            "single_player_required": 0.14057848008951515,
+            "single_player_table": 0.8753784005890768
+          }
+        },
+        "top_gap": {
+          "actual": 1.519915417636529,
+          "input_sum": 1.0351377730773854,
+          "head_bias": 0.023285500705242157,
+          "layer_offset_sum": 0.46149214385389903,
+          "reconstructed": 1.5199154176365266,
+          "closure": -2.4424906541753444e-15,
+          "max_layer_error": 1.3600232051658168e-15,
+          "groups": {
+            "hand": 1.4574201387545753,
+            "score": -1.0335105651753376,
+            "round": 0.30971100734610724,
+            "dora": -0.8973272043800612,
+            "own_river": 0,
+            "opponent_river": 0,
+            "wall": 0.11688539247236704,
+            "melds": 0,
+            "visible_tiles": 0.18519068039301878,
+            "riichi": 0,
+            "shape": -0.05961943155123037,
+            "furiten": 0,
+            "legal": 0.68723418405875,
+            "single_player_ev": -0.02779595331418231,
+            "single_player_required": -0.07088647053675613,
+            "single_player_table": 0.36783599501013486
+          }
+        }
+      }
+    },
+    {
+      "scene": "round-1-1-seat-3-scores-25000-25000-25000-25000",
+      "actions": [
+        27,
+        8
+      ],
+      "max_double_cut_error": 1.0658141036401503e-14,
+      "operation_counts": {
+        "Conv1d": 82,
+        "BatchNorm1d": 81,
+        "mish": 83,
+        "attention": 40,
+        "residual_add": 40,
+        "Flatten": 1,
+        "Linear": 1
+      },
+      "targets": {
+        "V": {
+          "actual": -7.154859282415458,
+          "input_sum": -4.5276187362734515,
+          "head_bias": -0.42245346307754517,
+          "layer_offset_sum": -2.2047870830644625,
+          "reconstructed": -7.154859282415459,
+          "closure": -8.881784197001252e-16,
+          "max_layer_error": 8.881784197001252e-16,
+          "groups": {
+            "hand": -2.106950982858627,
+            "score": 0.08408938350889986,
+            "round": -0.8100420767878904,
+            "dora": 0.29697148139194895,
+            "own_river": 0,
+            "opponent_river": -0.0715253588457686,
+            "wall": -0.23331834838125998,
+            "melds": 0,
+            "visible_tiles": -0.17939005218153029,
+            "riichi": 0,
+            "shape": -0.0155989165063261,
+            "furiten": 0,
+            "legal": -1.3208101640223808,
+            "single_player_ev": 0.08218696803499509,
+            "single_player_required": -0.134377816928029,
+            "single_player_table": -0.11885285269748272
+          }
+        },
+        "top_Q": {
+          "actual": 0.12691558899558641,
+          "input_sum": 1.417422008279047,
+          "head_bias": -0.31158444278740455,
+          "layer_offset_sum": -0.9789219764960564,
+          "reconstructed": 0.12691558899558603,
+          "closure": -3.885780586188048e-16,
+          "max_layer_error": 6.38378239159465e-16,
+          "groups": {
+            "hand": 0.5110214117489503,
+            "score": -0.3068483951454281,
+            "round": 0.4094984940644909,
+            "dora": -0.1904692430857967,
+            "own_river": 0,
+            "opponent_river": -0.018214106982882672,
+            "wall": 0.06857795780978604,
+            "melds": 0,
+            "visible_tiles": 0.08474315150187414,
+            "riichi": 0,
+            "shape": -0.08664094770231623,
+            "furiten": 0,
+            "legal": 0.2998584256165181,
+            "single_player_ev": -0.005926203940858615,
+            "single_player_required": 0.10676886627608054,
+            "single_player_table": 0.5450525981186293
+          }
+        },
+        "top_gap": {
+          "actual": 3.0855596087305317,
+          "input_sum": 2.749272140405319,
+          "head_bias": 0.023285500705242157,
+          "layer_offset_sum": 0.313001967619971,
+          "reconstructed": 3.085559608730532,
+          "closure": 4.440892098500626e-16,
+          "max_layer_error": 9.992007221626409e-16,
+          "groups": {
+            "hand": 1.2548934259443778,
+            "score": -0.3252802493601372,
+            "round": 0.939549934266938,
+            "dora": -0.5310543663962541,
+            "own_river": 0,
+            "opponent_river": 0.02534623342507354,
+            "wall": 0.5586120900402051,
+            "melds": 0,
+            "visible_tiles": 0.24176371836855937,
+            "riichi": 0,
+            "shape": -0.020982673293911035,
+            "furiten": 0,
+            "legal": 0.6954761221166785,
+            "single_player_ev": -0.033716403838582654,
+            "single_player_required": -0.02439716029126647,
+            "single_player_table": -0.030938530576361294
+          }
+        }
+      }
+    },
+    {
+      "scene": "round-1-2-seat-1-scores-42000-12000-26000-20000",
+      "actions": [
+        27,
+        8
+      ],
+      "max_double_cut_error": 1.0658141036401503e-14,
+      "operation_counts": {
+        "Conv1d": 82,
+        "BatchNorm1d": 81,
+        "mish": 83,
+        "attention": 40,
+        "residual_add": 40,
+        "Flatten": 1,
+        "Linear": 1
+      },
+      "targets": {
+        "V": {
+          "actual": -7.80455155438579,
+          "input_sum": -4.414287329916997,
+          "head_bias": -0.42245346307754517,
+          "layer_offset_sum": -2.967810761391247,
+          "reconstructed": -7.804551554385789,
+          "closure": 8.881784197001252e-16,
+          "max_layer_error": 1.7763568394002505e-15,
+          "groups": {
+            "hand": -1.9091446880249134,
+            "score": -0.07649469344348192,
+            "round": -0.8052520744115157,
+            "dora": 0.27324259663225725,
+            "own_river": 0,
+            "opponent_river": -0.02789310404977941,
+            "wall": -0.4517668060988417,
+            "melds": 0,
+            "visible_tiles": -0.15201670929258593,
+            "riichi": 0,
+            "shape": -0.0870237287788729,
+            "furiten": 0,
+            "legal": -1.112495614141299,
+            "single_player_ev": 0.09426420233450816,
+            "single_player_required": -0.11061394725400563,
+            "single_player_table": -0.04909276338846609
+          }
+        },
+        "top_Q": {
+          "actual": 0.18002399306916983,
+          "input_sum": 2.017654600760474,
+          "head_bias": -0.31158444278740455,
+          "layer_offset_sum": -1.526046164903899,
+          "reconstructed": 0.18002399306917055,
+          "closure": 7.216449660063518e-16,
+          "max_layer_error": 9.992007221626409e-16,
+          "groups": {
+            "hand": 0.3825234888428025,
+            "score": 0.1626535904677237,
+            "round": 0.6370734998852638,
+            "dora": -0.07229423511044739,
+            "own_river": 0,
+            "opponent_river": 0.007247028804401552,
+            "wall": 0.10617662384531566,
+            "melds": 0,
+            "visible_tiles": 0.07827436645064538,
+            "riichi": 0,
+            "shape": -0.06884220225408542,
+            "furiten": 0,
+            "legal": 0.2191421526639299,
+            "single_player_ev": -0.020795080207458523,
+            "single_player_required": 0.08054113996431234,
+            "single_player_table": 0.5059542274080705
+          }
+        },
+        "top_gap": {
+          "actual": 3.9127083454410485,
+          "input_sum": 3.290066214416062,
+          "head_bias": 0.023285500705242157,
+          "layer_offset_sum": 0.5993566303197415,
+          "reconstructed": 3.912708345441046,
+          "closure": -2.6645352591003757e-15,
+          "max_layer_error": 1.5543122344752192e-15,
+          "groups": {
+            "hand": 1.2413530403124131,
+            "score": -0.11689588535384368,
+            "round": 1.148779385140331,
+            "dora": -0.3712713275010524,
+            "own_river": 0,
+            "opponent_river": 0.01969847975536745,
+            "wall": 0.5648231028897917,
+            "melds": 0,
+            "visible_tiles": 0.21127605375260244,
+            "riichi": 0,
+            "shape": 0.02403432116484691,
+            "furiten": 0,
+            "legal": 0.6683889986410645,
+            "single_player_ev": -0.058114690619312286,
+            "single_player_required": -0.0423392199516236,
+            "single_player_table": 0.000333956185477019
+          }
+        }
+      }
+    },
+    {
+      "scene": "round-1-3-seat-0-scores-42000-12000-26000-20000",
+      "actions": [
+        27,
+        8
+      ],
+      "max_double_cut_error": 1.4210854715202004e-14,
+      "operation_counts": {
+        "Conv1d": 82,
+        "BatchNorm1d": 81,
+        "mish": 83,
+        "attention": 40,
+        "residual_add": 40,
+        "Flatten": 1,
+        "Linear": 1
+      },
+      "targets": {
+        "V": {
+          "actual": -2.5308569147466007,
+          "input_sum": 2.102414300423664,
+          "head_bias": -0.42245346307754517,
+          "layer_offset_sum": -4.21081775209272,
+          "reconstructed": -2.530856914746601,
+          "closure": -4.440892098500626e-16,
+          "max_layer_error": 3.3306690738754696e-16,
+          "groups": {
+            "hand": -1.1503586198510254,
+            "score": 3.2971278114793074,
+            "round": 1.3994758346102774,
+            "dora": -0.1446376891636952,
+            "own_river": 0,
+            "opponent_river": 0,
+            "wall": -0.12017876221133207,
+            "melds": 0,
+            "visible_tiles": -0.16990527827415547,
+            "riichi": 0,
+            "shape": 0.06851204561589778,
+            "furiten": 0,
+            "legal": -0.8576626880432413,
+            "single_player_ev": -0.010189631717022172,
+            "single_player_required": -0.015729780179313955,
+            "single_player_table": -0.19403894184203307
+          }
+        },
+        "top_Q": {
+          "actual": 0.9144452498813125,
+          "input_sum": 0.9787242572817054,
+          "head_bias": -0.31158444278740455,
+          "layer_offset_sum": 0.24730543538701033,
+          "reconstructed": 0.9144452498813112,
+          "closure": -1.3322676295501878e-15,
+          "max_layer_error": 6.38378239159465e-16,
+          "groups": {
+            "hand": 0.6822368821487852,
+            "score": -0.11655134627646313,
+            "round": -0.4583010445612103,
+            "dora": 0.0916663655224002,
+            "own_river": 0,
+            "opponent_river": 0,
+            "wall": -0.11779966757031662,
+            "melds": 0,
+            "visible_tiles": -0.001778452414517663,
+            "riichi": 0,
+            "shape": -0.1137700645543119,
+            "furiten": 0,
+            "legal": 0.4991869872391621,
+            "single_player_ev": -0.04098837928381182,
+            "single_player_required": 0.039644706763666486,
+            "single_player_table": 0.5151782702683227
+          }
+        },
+        "top_gap": {
+          "actual": 0.029247431098300858,
+          "input_sum": -1.7273702602311576,
+          "head_bias": 0.023285500705242157,
+          "layer_offset_sum": 1.7333321906242178,
+          "reconstructed": 0.029247431098302412,
+          "closure": 1.5543122344752192e-15,
+          "max_layer_error": 1.1726730697603216e-15,
+          "groups": {
+            "hand": 0.7840324914098852,
+            "score": -1.9478087043970953,
+            "round": -1.3884436658433428,
+            "dora": 0.21821502677163707,
+            "own_river": 0,
+            "opponent_river": 0,
+            "wall": 0.16331514122140156,
+            "melds": 0,
+            "visible_tiles": 0.15858015374366174,
+            "riichi": 0,
+            "shape": -0.05520017614357364,
+            "furiten": 0,
+            "legal": 0.4726529113572014,
+            "single_player_ev": 0.0009712388834945311,
+            "single_player_required": -0.11890946956936449,
+            "single_player_table": -0.01477520766506336
+          }
+        }
+      }
+    },
+    {
+      "scene": "round-1-3-seat-3-scores-42000-12000-26000-20000",
+      "actions": [
+        27,
+        8
+      ],
+      "max_double_cut_error": 1.0658141036401503e-14,
+      "operation_counts": {
+        "Conv1d": 82,
+        "BatchNorm1d": 81,
+        "mish": 83,
+        "attention": 40,
+        "residual_add": 40,
+        "Flatten": 1,
+        "Linear": 1
+      },
+      "targets": {
+        "V": {
+          "actual": -7.350379389824875,
+          "input_sum": -3.8856952835588072,
+          "head_bias": -0.42245346307754517,
+          "layer_offset_sum": -3.0422306431885224,
+          "reconstructed": -7.350379389824875,
+          "closure": 0,
+          "max_layer_error": 1.3183898417423734e-15,
+          "groups": {
+            "hand": -1.9434702728222892,
+            "score": 0.012358386198503796,
+            "round": -0.2867875421157624,
+            "dora": 0.2825101128437002,
+            "own_river": 0,
+            "opponent_river": -0.0815950123146548,
+            "wall": -0.37358429561507045,
+            "melds": 0,
+            "visible_tiles": -0.14076959882801565,
+            "riichi": 0,
+            "shape": -0.052438946682189604,
+            "furiten": 0,
+            "legal": -1.205566305089193,
+            "single_player_ev": 0.06903868839736246,
+            "single_player_required": -0.10339173611808349,
+            "single_player_table": -0.06199876141311541
+          }
+        },
+        "top_Q": {
+          "actual": -0.055262532923697094,
+          "input_sum": 1.8228172290680007,
+          "head_bias": -0.31158444278740455,
+          "layer_offset_sum": -1.566495319204294,
+          "reconstructed": -0.05526253292369793,
+          "closure": -8.326672684688674e-16,
+          "max_layer_error": 1.033895191682177e-15,
+          "groups": {
+            "hand": 0.4367365391182496,
+            "score": 0.43779536876508035,
+            "round": 0.14561756514842109,
+            "dora": -0.14811135058698874,
+            "own_river": 0,
+            "opponent_river": -0.013734213296775596,
+            "wall": 0.03608846101352464,
+            "melds": 0,
+            "visible_tiles": 0.06450997480271004,
+            "riichi": 0,
+            "shape": -0.06401104037693078,
+            "furiten": 0,
+            "legal": 0.2786767152387925,
+            "single_player_ev": -0.0037212846007829915,
+            "single_player_required": 0.09511397918954254,
+            "single_player_table": 0.557856514653158
+          }
+        },
+        "top_gap": {
+          "actual": 3.264044325896654,
+          "input_sum": 2.813214379651666,
+          "head_bias": 0.023285500705242157,
+          "layer_offset_sum": 0.42754444553974263,
+          "reconstructed": 3.2640443258966507,
+          "closure": -3.1086244689504383e-15,
+          "max_layer_error": 1.1102230246251565e-15,
+          "groups": {
+            "hand": 1.244346244543946,
+            "score": 0.22186845528010044,
+            "round": 0.44800147098289356,
+            "dora": -0.5085865467907003,
+            "own_river": 0,
+            "opponent_river": 0.04490008969213065,
+            "wall": 0.5096459266017119,
+            "melds": 0,
+            "visible_tiles": 0.1994537720251657,
+            "riichi": 0,
+            "shape": 0.024079390911355095,
+            "furiten": 0,
+            "legal": 0.671301653785707,
+            "single_player_ev": -0.0419814814182435,
+            "single_player_required": -0.048566293447395464,
+            "single_player_table": 0.048751697484994444
+          }
+        }
+      }
+    },
+    {
+      "scene": "ankan",
+      "actions": [
+        28,
+        42
+      ],
+      "max_double_cut_error": 2.1316282072803006e-14,
+      "operation_counts": {
+        "Conv1d": 82,
+        "BatchNorm1d": 81,
+        "mish": 83,
+        "attention": 40,
+        "residual_add": 40,
+        "Flatten": 1,
+        "Linear": 1
+      },
+      "targets": {
+        "V": {
+          "actual": -5.947096257799714,
+          "input_sum": -2.8565946059719174,
+          "head_bias": -0.42245346307754517,
+          "layer_offset_sum": -2.6680481887502534,
+          "reconstructed": -5.947096257799716,
+          "closure": -1.7763568394002505e-15,
+          "max_layer_error": 1.1102230246251565e-15,
+          "groups": {
+            "hand": -1.7806676637101635,
+            "score": 0.8665958059465972,
+            "round": -0.4788664319984862,
+            "dora": -0.06298807646908955,
+            "own_river": 0,
+            "opponent_river": 0,
+            "wall": 0.10299114366868643,
+            "melds": 0,
+            "visible_tiles": -0.2560579113840563,
+            "riichi": 0,
+            "shape": -0.034462626874943225,
+            "furiten": 0,
+            "legal": -1.2378731602865785,
+            "single_player_ev": 0.10254587572295787,
+            "single_player_required": 0.004767478641731387,
+            "single_player_table": -0.08257903922857342
+          }
+        },
+        "top_Q": {
+          "actual": 0.40257171937997605,
+          "input_sum": 2.4295018115440743,
+          "head_bias": -0.33683027761677903,
+          "layer_offset_sum": -1.6900998145473216,
+          "reconstructed": 0.40257171937997366,
+          "closure": -2.3869795029440866e-15,
+          "max_layer_error": 8.604228440844963e-16,
+          "groups": {
+            "hand": 0.44746384524189203,
+            "score": 0.42542412283441366,
+            "round": 0.8173999222775241,
+            "dora": -0.04156466887981125,
+            "own_river": 0,
+            "opponent_river": 0,
+            "wall": -0.07478932768743254,
+            "melds": 0,
+            "visible_tiles": 0.06219587532307369,
+            "riichi": 0,
+            "shape": -0.016603466091974023,
+            "furiten": 0,
+            "legal": 0.29499645397373614,
+            "single_player_ev": -0.05482370147452747,
+            "single_player_required": 0.03479132287417935,
+            "single_player_table": 0.5350114331530008
+          }
+        },
+        "top_gap": {
+          "actual": 0.7098149871043518,
+          "input_sum": 2.7261864037879775,
+          "head_bias": 0.19584602862596512,
+          "layer_offset_sum": -2.2122174453095917,
+          "reconstructed": 0.7098149871043509,
+          "closure": -8.881784197001252e-16,
+          "max_layer_error": 1.2212453270876722e-15,
+          "groups": {
+            "hand": 1.2843442501946465,
+            "score": -0.46202812590443537,
+            "round": 1.2210931613385787,
+            "dora": 0.0206147125199391,
+            "own_river": 0,
+            "opponent_river": 0,
+            "wall": -1.0109590639942616,
+            "melds": 0,
+            "visible_tiles": 0.38145331744530997,
+            "riichi": 0,
+            "shape": 0.017020443539327135,
+            "furiten": 0,
+            "legal": 0.794770925149735,
+            "single_player_ev": -0.21491044281517196,
+            "single_player_required": 0.016395930280138072,
+            "single_player_table": 0.6783912960341718
+          }
+        }
+      }
+    },
+    {
+      "scene": "chi-red-five",
+      "actions": [
+        45,
+        38
+      ],
+      "max_double_cut_error": 8.881784197001252e-15,
+      "operation_counts": {
+        "Conv1d": 82,
+        "BatchNorm1d": 81,
+        "mish": 83,
+        "attention": 40,
+        "residual_add": 40,
+        "Flatten": 1,
+        "Linear": 1
+      },
+      "targets": {
+        "V": {
+          "actual": -3.4665523966631566,
+          "input_sum": -0.9180145273058187,
+          "head_bias": -0.42245346307754517,
+          "layer_offset_sum": -2.126084406279792,
+          "reconstructed": -3.4665523966631557,
+          "closure": 8.881784197001252e-16,
+          "max_layer_error": 7.771561172376096e-16,
+          "groups": {
+            "hand": -0.1574239400144421,
+            "score": 0.3392498684012333,
+            "round": -0.003569541792838235,
+            "dora": -0.10006356262387105,
+            "own_river": 0,
+            "opponent_river": -0.039955318247502425,
+            "wall": -0.05353133958644263,
+            "melds": 0,
+            "visible_tiles": -0.00393913688695802,
+            "riichi": 0,
+            "shape": 0.030983010036066738,
+            "furiten": 0,
+            "legal": -0.6980603222784363,
+            "single_player_ev": 0.0931402220833627,
+            "single_player_required": -0.07167644805716591,
+            "single_player_table": -0.2531680183388248
+          }
+        },
+        "top_Q": {
+          "actual": 0.4002171389406366,
+          "input_sum": 0.3081095612814395,
+          "head_bias": -0.3412385918200016,
+          "layer_offset_sum": 0.43334616947919924,
+          "reconstructed": 0.40021713894063715,
+          "closure": 5.551115123125783e-16,
+          "max_layer_error": 2.220446049250313e-16,
+          "groups": {
+            "hand": -0.06328136389646774,
+            "score": 0.052774133895314074,
+            "round": -0.002326969858398281,
+            "dora": -0.05840870631216555,
+            "own_river": 0,
+            "opponent_river": -0.00716968338656315,
+            "wall": -0.06329562135032156,
+            "melds": 0,
+            "visible_tiles": -0.00880765493619968,
+            "riichi": 0,
+            "shape": -0.04812559983586557,
+            "furiten": 0,
+            "legal": 0.042647549421849354,
+            "single_player_ev": 0.1110278146613709,
+            "single_player_required": 0.044928799440338604,
+            "single_player_table": 0.3081468634385481
+          }
+        },
+        "top_gap": {
+          "actual": 7.733539071207586,
+          "input_sum": 2.4522481771745164,
+          "head_bias": 0.16242974251508713,
+          "layer_offset_sum": 5.118861151517983,
+          "reconstructed": 7.733539071207586,
+          "closure": 0,
+          "max_layer_error": 1.3114509478384662e-15,
+          "groups": {
+            "hand": 0.18828515223594847,
+            "score": -0.5729514690118382,
+            "round": 0.0024851438688796718,
+            "dora": 0.083309712623411,
+            "own_river": 0,
+            "opponent_river": 0.06557126972187853,
+            "wall": -0.01952856352775772,
+            "melds": 0,
+            "visible_tiles": -0.00973703609848333,
+            "riichi": 0,
+            "shape": -0.1582172197438646,
+            "furiten": 0,
+            "legal": 1.481415743400571,
+            "single_player_ev": 0.03577518515601638,
+            "single_player_required": 0.23321049499500898,
+            "single_player_table": 1.1226297635547455
+          }
+        }
+      }
+    },
+    {
+      "scene": "daiminkan",
+      "actions": [
+        45,
+        42
+      ],
+      "max_double_cut_error": 1.199040866595169e-14,
+      "operation_counts": {
+        "Conv1d": 82,
+        "BatchNorm1d": 81,
+        "mish": 83,
+        "attention": 40,
+        "residual_add": 40,
+        "Flatten": 1,
+        "Linear": 1
+      },
+      "targets": {
+        "V": {
+          "actual": -5.581175281648333,
+          "input_sum": -4.191300291028945,
+          "head_bias": -0.42245346307754517,
+          "layer_offset_sum": -0.9674215275418446,
+          "reconstructed": -5.581175281648335,
+          "closure": -1.7763568394002505e-15,
+          "max_layer_error": 7.216449660063518e-16,
+          "groups": {
+            "hand": -0.14314204031173394,
+            "score": -0.6072498951928268,
+            "round": 0.05051484930133519,
+            "dora": -0.2426907086645317,
+            "own_river": 0,
+            "opponent_river": 0.010875365129944754,
+            "wall": -0.27370678660921444,
+            "melds": 0,
+            "visible_tiles": -0.02187613704190132,
+            "riichi": 0,
+            "shape": 0.07654390224259386,
+            "furiten": 0,
+            "legal": -3.293544477055098,
+            "single_player_ev": -0.030149416875081134,
+            "single_player_required": -0.11772728267956027,
+            "single_player_table": 0.4008523367271288
+          }
+        },
+        "top_Q": {
+          "actual": 0.104790995223173,
+          "input_sum": 0.45991321643877703,
+          "head_bias": -0.30775578568379086,
+          "layer_offset_sum": -0.0473664355318155,
+          "reconstructed": 0.10479099522317065,
+          "closure": -2.3592239273284576e-15,
+          "max_layer_error": 2.7755575615628914e-16,
+          "groups": {
+            "hand": 0.061314792178255265,
+            "score": 0.15791875407463232,
+            "round": 0.023871728071426547,
+            "dora": -0.1462623398366997,
+            "own_river": 0,
+            "opponent_river": 0.011529080651714358,
+            "wall": 0.05157048630068008,
+            "melds": 0,
+            "visible_tiles": -0.023455658793952106,
+            "riichi": 0,
+            "shape": -0.06978250145753184,
+            "furiten": 0,
+            "legal": 0.5383720844860485,
+            "single_player_ev": 0.09303338660046676,
+            "single_player_required": 0.011609510186630177,
+            "single_player_table": -0.24980610602289322
+          }
+        },
+        "top_gap": {
+          "actual": 8.133721518306244,
+          "input_sum": 8.769072444638294,
+          "head_bias": 0.22260037064552307,
+          "layer_offset_sum": -0.8579512969775757,
+          "reconstructed": 8.133721518306242,
+          "closure": -1.7763568394002505e-15,
+          "max_layer_error": 2.8033131371785203e-15,
+          "groups": {
+            "hand": 0.35831087943941764,
+            "score": 1.2500570531472628,
+            "round": -0.1984949747528607,
+            "dora": 0.0888819977275392,
+            "own_river": 0,
+            "opponent_river": 0.022962654920452893,
+            "wall": 0.9766313529303433,
+            "melds": 0,
+            "visible_tiles": 0.029896809736193717,
+            "riichi": 0,
+            "shape": -0.2768179355617786,
+            "furiten": 0,
+            "legal": 7.990169404019886,
+            "single_player_ev": 0.3256687695280811,
+            "single_player_required": 0.1812951951885146,
+            "single_player_table": -1.9794887616847576
+          }
+        }
+      }
+    },
+    {
+      "scene": "riichi-tenpai",
+      "actions": [
+        37,
+        22
+      ],
+      "max_double_cut_error": 1.0658141036401503e-14,
+      "operation_counts": {
+        "Conv1d": 82,
+        "BatchNorm1d": 81,
+        "mish": 83,
+        "attention": 40,
+        "residual_add": 40,
+        "Flatten": 1,
+        "Linear": 1
+      },
+      "targets": {
+        "V": {
+          "actual": -7.071500189106554,
+          "input_sum": -2.5968167302247354,
+          "head_bias": -0.42245346307754517,
+          "layer_offset_sum": -4.052229995804271,
+          "reconstructed": -7.071500189106551,
+          "closure": 2.6645352591003757e-15,
+          "max_layer_error": 2.220446049250313e-15,
+          "groups": {
+            "hand": -1.9908358504152206,
+            "score": 2.0216268654060117,
+            "round": 0.08557235928262563,
+            "dora": -0.03515501951041072,
+            "own_river": 0,
+            "opponent_river": 0,
+            "wall": -0.18167647380919175,
+            "melds": 0,
+            "visible_tiles": -0.18089398389196487,
+            "riichi": 0,
+            "shape": -0.14240721844266502,
+            "furiten": 0,
+            "legal": -2.487701509510263,
+            "single_player_ev": 0.20515114967623493,
+            "single_player_required": 0.01795968884353466,
+            "single_player_table": 0.09154326214657335
+          }
+        },
+        "top_Q": {
+          "actual": 1.0316753729599588,
+          "input_sum": 3.0758784080039985,
+          "head_bias": -0.34914972943564254,
+          "layer_offset_sum": -1.6950533056083905,
+          "reconstructed": 1.0316753729599655,
+          "closure": 6.661338147750939e-15,
+          "max_layer_error": 6.661338147750939e-16,
+          "groups": {
+            "hand": 0.05769358157150335,
+            "score": 1.9316780708866874,
+            "round": 0.052207354625842674,
+            "dora": -0.02439418573366156,
+            "own_river": 0,
+            "opponent_river": 0,
+            "wall": 0.3125758373809983,
+            "melds": 0,
+            "visible_tiles": -0.016978417644739646,
+            "riichi": 0,
+            "shape": 0.14688060076570586,
+            "furiten": 0,
+            "legal": 0.06658085195585943,
+            "single_player_ev": 0.4252067610033564,
+            "single_player_required": 0.020312912877044217,
+            "single_player_table": 0.10411504031540236
+          }
+        },
+        "top_gap": {
+          "actual": 2.4881028187515923,
+          "input_sum": 0.40554033984084525,
+          "head_bias": 0.09205528348684311,
+          "layer_offset_sum": 1.9905071954239035,
+          "reconstructed": 2.488102818751592,
+          "closure": -4.440892098500626e-16,
+          "max_layer_error": 1.9984014443252818e-15,
+          "groups": {
+            "hand": -0.5437677741830219,
+            "score": 0.5367513957205267,
+            "round": 0.14613450093458424,
+            "dora": 0.010290580459621224,
+            "own_river": 0,
+            "opponent_river": 0,
+            "wall": 1.0337712245390942,
+            "melds": 0,
+            "visible_tiles": -0.09430499118412027,
+            "riichi": 0,
+            "shape": -0.22108690882781862,
+            "furiten": 0,
+            "legal": -0.12298592080669257,
+            "single_player_ev": 0.913108587955701,
+            "single_player_required": -0.12012971982149956,
+            "single_player_table": -1.1322406349455294
+          }
+        }
+      }
+    }
+  ]
+}
