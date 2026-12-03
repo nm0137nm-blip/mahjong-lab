@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "Uniform all-source hierarchy PASS: 22 groups, 1220 hierarchy nodes, all 1012 channels and 34408 cells per target, 400 targets across six existing same-round fictional decisions, 13,763,200 cell terms, max closure 5.33e-15. User requested uniform decomposition, completed within existing cases. Next research should test applicability across genuinely varied cases and quantify dependence on interacting original source information without arbitrary causal shares; no further workflow launched in this turn.",
+    "next": "Checkpoint code and handoff branches fixed; separate semantic-circuit research branch. Bounded original riichi-context pilot run 47117805953 triggered. Matched legal endpoints, original head term screening and disjoint seed validation, no risk predictor or production change. Stop if no compact selective candidate; report limits.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -9188,7 +9188,7 @@
                 }
               },
               "internalRepresentation20261203": {
-                "status": "ALL_SOURCE_HIERARCHY_PASS",
+                "status": "SEMANTIC_CIRCUIT_EXPLORATORY_RIICHI_PILOT",
                 "userDirection": "2026-12-03 JST user explicitly prioritizes decomposing Mortal Q into interpretable mahjong variables via the actual pretrained internal representation. Do not develop an original strong AI as the primary goal. Retain direct absolute-Q regressions only as comparison.",
                 "source": {
                   "upstream": "Equim-chan/Mortal",
@@ -10501,6 +10501,31 @@
                     "archiveVerified": true
                   },
                   "audit": "All 400 targets close using the same original input-conditioned coefficient expressions, at every semantic partition and all 34408 cells. Prior coefficient archive verified; new artifact metadata and logs verified, output archive not independently downloaded. Group decomposition is not a unique causal attribution; underlying observed event dependencies overlap and gate coefficients depend on full input."
+                },
+                "semanticExploration20261203": {
+                  "status": "PUBLIC_EXPLORATORY_PILOT_RUNNING",
+                  "run": 47117805953,
+                  "checkpoint": {
+                    "codeBranch": "checkpoint/s42-va-all-detail-20261203",
+                    "codeCommit": "224f1e87af6f55de0f6ab03046cc37f6fb0e4a30",
+                    "handoffBranch": "checkpoint/s42-handoff-20261203",
+                    "handoffCommit": "60104f80a80f3c0fe37608595684f71dac691da8",
+                    "priorStatus": "ALL_SOURCE_HIERARCHY_PASS",
+                    "artifactIds": [
+                      15706566991,
+                      15722830260,
+                      15723431761
+                    ],
+                    "limits": "Artifact downloads expire according to Actions retention; pinned code and reports are persistent, matrices reproducible from public fictional seeds/checkpoint. Original research branch and production unchanged."
+                  },
+                  "branch": "research/s42-semantic-circuit-20261203",
+                  "script": "tests/mortal/s42-semantic-riichi-pilot.py",
+                  "scriptCommit": "1c5b35dbca4049f9c45c2feaa50158b151918178",
+                  "workflow": ".github/workflows/s42-semantic-riichi-pilot.yml",
+                  "workflowCommit": "99ab1055593317b38995015528e81e8d2b92c2f9",
+                  "userDirection": "Preserve current exact V/A source decomposition and try a bounded separate exploration of internal semantic circuits, avoid returning to external prediction models. Prioritize riichi danger, own attack prospect, opponent threat, score/rank adjustments; integrate push/fold later.",
+                  "design": "First pilot only: two bounded public fictional batches (16 matches total). Coherent same-hand same-legal-mask same-current-score/deposit endpoints with opponent riichi declaration vs declined identical discard; stop before declarer's next draw. Third endpoint score/deposit control. Select fixed genbutsu vs non-genbutsu action contrast with matched shanten category, minimize SP table differences; non-genbutsu not necessarily dangerous. Original final 1024 latent units' exact head terms, screen on discovery seed groups then test fixed unit subsets on disjoint seeds, no fitting. Explicit candidate gate <=64 units, validation relative L1 error <=.25, sign agreement >=.8, selected score control magnitude <=.25 of selected riichi effect. Passing is exploratory only, not risk probability or causal proof. If no compact selective candidate, report negative result; do not force semantic labels or broaden search without reason. No real data, API spend, production merge. Not yet verified.",
+                  "next": "Audit run; report pair count, independent seed grouping, actual V/A contrast and fixed-subset selectivity metrics, including failures. If insufficient pairs diagnose only legitimate fixture/replay issue; no surrogate regression. Consider follow-up original-circuit activation interventions in earlier layers only if evidence warrants. Preserve baseline unchanged."
                 }
               }
             }
