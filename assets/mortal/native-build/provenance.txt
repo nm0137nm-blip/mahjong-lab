@@ -1,0 +1,4 @@
+Upstream: Equim-chan/Mortal 0cff2b52982be5b1163aa9a62fb01f03ce91e0d2
+Build ref: 001b431d9d0097474d425bc65345c20146841e14
+rustc 1.100.1 (20ddd0171 2026-11-25)
+wasm-bindgen 0.2.130
