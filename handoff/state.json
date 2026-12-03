@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "Shanten and terminal score arithmetic PASS: 2338 shanten calls, 1302 unique, 29 divisions, 22 actual yaku increments, 27 fu, 324 point calls, 27 terminal scores, max score error zero. Public full encoder provenance run 47057717200 queued. Audit all cells and mask, identify remaining raw event/zero-only branch coverage and integrate exact graph. No user action, no new paid/private compute.",
+    "next": "Early full encoder exact pass 101 decisions, 3,475,208 cells, 4,646 mask bits, max error zero; only 125 active and 887 zero-only channels. Rich fictional arena encoder and raw event ledger run 47072289701 running (8 fictional games, masked per-seat histories, special-action coverage). Audit and repair, then integrate original event-to-Q graph. No user action or paid/private compute.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -9188,7 +9188,7 @@
                 }
               },
               "internalRepresentation20261203": {
-                "status": "SHANTEN_SCORE_PASS_FULL_ENCODER_RUNNING",
+                "status": "FULL_ENCODER_PASS_RICH_EVENT_COVERAGE_RUNNING",
                 "userDirection": "2026-12-03 JST user explicitly prioritizes decomposing Mortal Q into interpretable mahjong variables via the actual pretrained internal representation. Do not develop an original strong AI as the primary goal. Retain direct absolute-Q regressions only as comparison.",
                 "source": {
                   "upstream": "Equim-chan/Mortal",
@@ -10049,14 +10049,45 @@
                   "audit": "Actual 0/1-shanten fixture logs and artifact metadata verified; archive not independently fetched. Fired yaku increments traced, not all predicates independently verified. Source static table generation not audited."
                 },
                 "fullEncoder20261203": {
-                  "status": "PUBLIC_FICTIONAL_WORKFLOW_QUEUED",
+                  "status": "EXACT_EARLY_ENCODER_PASS_LIMITED_ACTIVE_COVERAGE",
                   "run": 47057717200,
                   "script": "tests/mortal/s42-full-encoder.py",
                   "scriptCommit": "d7329a93b049b59b7fe8875d372f3563506679d1",
                   "workflow": ".github/workflows/s42-full-encoder.yml",
                   "workflowCommit": "4c16cf056be0e8683976f7adf086ec907ff75bd6",
                   "design": "Independently reconstruct every 1012x34 v4 observation cell and 46 legal mask bits from actual native Mortal captured state and SP operands; 101 fictional early-turn histories. Check initial observable events for raw hand, public river, points, rank, round, wind, visible counts, dora, remaining turns. Report active/zero-only channel coverage; do not claim zero-only branch validation. No surrogate, arbitrary contribution allocation, paid or private data. Later call, riichi, kan-select, SP fallback and full state transition lineage remain pending. Untested until run.",
-                  "next": "Audit run, correct any faults, use zero-only channel coverage to target legal synthetic late-turn/call/riichi/furiten/kan-selection branches, then integrated raw-event-to-Q operator provenance. Keep original computation and interactions intact."
+                  "next": "Audit run, correct any faults, use zero-only channel coverage to target legal synthetic late-turn/call/riichi/furiten/kan-selection branches, then integrated raw-event-to-Q operator provenance. Keep original computation and interactions intact.",
+                  "job": 144085172835,
+                  "artifact": {
+                    "id": 15695827333,
+                    "bytes": 147223,
+                    "sha256": "6dd7c821255d0d3906cc486c17ba14e69d30fcbba400bfe9ae3685cd82b830c5"
+                  },
+                  "report": "reports/2026-12-03-s42-full-encoder-audit.json",
+                  "reportCommit": "53db0d0e6ef3f910a01171e2d170303cfeffd347",
+                  "result": {
+                    "decisions": 101,
+                    "scalarChecks": 3475208,
+                    "maskChecks": 4646,
+                    "maxError": 0,
+                    "nonzeroChannels": 125,
+                    "zeroOnlyChannels": 887
+                  },
+                  "audit": "Live aggregate logs and artifact metadata checked, full archive bytes not independently retrieved. All cells/mask exact on initial-turn synthetic cases, only 125 channels actually nonzero. Remaining 887 not positively exercised."
+                },
+                "richEncoder20261203": {
+                  "status": "PUBLIC_FICTIONAL_WORKFLOW_RUNNING",
+                  "run": 47072289701,
+                  "script": "tests/mortal/s42-rich-encoder.py",
+                  "scriptCommit": "59e11e85774d51c8149f0087a2cffa6eda0341bc",
+                  "fixtures": "tests/mortal/s42-rich-fixtures.py",
+                  "fixtureCommit": "2d5b678fb7bbdb818195d32cba119d0f870ddb6d",
+                  "wasm": "tests/mortal/s42-rich-wasm.mjs",
+                  "wasmCommit": "006b039233ebfcc7799603f68fbf8aedf46ccce5",
+                  "workflow": ".github/workflows/s42-rich-encoder.yml",
+                  "workflowCommit": "681b95ac121bd47e0eace4603d24144db917a18c",
+                  "design": "Original public pinned Mortal arena generates eight legal fictional games using a deterministic heuristic only to generate varied observable fixtures, not a learned policy or Q explanation. Remove meta, mask all other hands/draws before native/WASM replay. Every fifth eligible decision plus special-action and call/riichi decisions, compare native and deployed WASM full cells/mask; independently reconstruct all encoder cells from actual state and SP inputs/outputs including captured SP fallback. Raw event ledger checks hand/seen/scores/rank/dora/river/meld/riichi; no new private or paid compute. Secondary kan selection, independent derived legal/shanten/wait predicates and all branch coverage remain unverified. New code untested until run.",
+                  "next": "Audit results and fix failures. Record active/zero-only channels and action masks, target remaining branches, then integrate raw events to actual Q trace rather than endless coverage expansion. Keep actual computation and interactions intact."
                 }
               }
             }
