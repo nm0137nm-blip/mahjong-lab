@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "User approved direct 6990 scale and no phase pauses. Pilot actual pass 46997839018 and preliminary 32 regression audited, global 16-chunk workflow s42-latent-6990.yml committed with automatic pooled audit, three manual approval boxes after verifying included runner minutes/storage and no paid overage. Verify actual new run all chunks + global audit, then implement scalable state-aligned fixed-fold Phase3-5 regression/block contribution/frozen Q reconstruction, preserve direct comparator. No 970 checkpoint, no sealed confirmation/QA member read, no paid overage. 1024 moments only, 46 stored rows. Current full workflow synthetic and real execution pending.",
+    "next": "User dispatched full 6990 latent workflow run 47003959939. Audit 16 capture jobs and automatic global audit; continue preparing scalable Phase3-5 state aligned regression on fixed match folds, block ablation and frozen Q head. No phase approval stops, manual only when needed; no paid overage or excluded member reads.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -5349,7 +5349,7 @@
       "fix": "Create private runner-owned /mnt/data with sudo install; preserve pinned feature sources and hash; clean temporary paths",
       "replayIdentityRun": 46326622369,
       "scope": "Initial development shards 1 and 2 only, no QA or confirmation, no bulk launch, no paid API or main change",
-      "next": "User approved direct 6990 scale and no phase pauses. Pilot actual pass 46997839018 and preliminary 32 regression audited, global 16-chunk workflow s42-latent-6990.yml committed with automatic pooled audit, three manual approval boxes after verifying included runner minutes/storage and no paid overage. Verify actual new run all chunks + global audit, then implement scalable state-aligned fixed-fold Phase3-5 regression/block contribution/frozen Q reconstruction, preserve direct comparator. No 970 checkpoint, no sealed confirmation/QA member read, no paid overage. 1024 moments only, 46 stored rows. Current full workflow synthetic and real execution pending.",
+      "next": "User dispatched full 6990 latent workflow run 47003959939. Audit 16 capture jobs and automatic global audit; continue preparing scalable Phase3-5 state aligned regression on fixed match folds, block ablation and frozen Q head. No phase approval stops, manual only when needed; no paid overage or excluded member reads.",
       "observed": "2026-12-01T06:49:00+09:00",
       "pilotResult": {
         "run": 46333405336,
@@ -7508,7 +7508,7 @@
           }
         },
         "qDistillation20261202": {
-          "status": "INTERNAL_REPRESENTATION_PHASE2_FULL6990_CAPTURE_READY_MANUAL_REQUIRED",
+          "status": "INTERNAL_REPRESENTATION_PHASE2_FULL6990_RUN_ACTIVE",
           "userDecision": "2026-12-02 21:27 JST user approves Q-value distillation as primary research; existing outcome prediction results retained as auxiliary; no unnecessary new outcome tuning",
           "sourceEvidence": {
             "focalPublic970": 143864,
@@ -7760,7 +7760,7 @@
             "qa": 10,
             "features": "Existing authenticated 244 feature archives and fixed five-fold identities; no replay.",
             "source": "Mixed extension encrypted originals preserved in Library and source Actions. Previously separated local development/confirmation files were not durably saved; current runtime lacks prior directories and exact-title Library/conversation recovery-key search returned no results. Local Python works. Existing hosted key permission is development-only, so mixed decrypt in research runner is not authorized.",
-            "next": "User approved direct 6990 scale and no phase pauses. Pilot actual pass 46997839018 and preliminary 32 regression audited, global 16-chunk workflow s42-latent-6990.yml committed with automatic pooled audit, three manual approval boxes after verifying included runner minutes/storage and no paid overage. Verify actual new run all chunks + global audit, then implement scalable state-aligned fixed-fold Phase3-5 regression/block contribution/frozen Q reconstruction, preserve direct comparator. No 970 checkpoint, no sealed confirmation/QA member read, no paid overage. 1024 moments only, 46 stored rows. Current full workflow synthetic and real execution pending.",
+            "next": "User dispatched full 6990 latent workflow run 47003959939. Audit 16 capture jobs and automatic global audit; continue preparing scalable Phase3-5 state aligned regression on fixed match folds, block ablation and frozen Q head. No phase approval stops, manual only when needed; no paid overage or excluded member reads.",
             "design": "Reuse initial970 fixed baseline, retain ridge355 and LightGBM355/637; prefer decision-aligned batch/memmap; 7.2x pilot scale requires disk and memory preflight, compare learning curves and match-block paired uncertainty before model selection. No sealed confirmation usage.",
             "localSplit20261202": {
               "keyStatus": "Recovery zip SHA matches frozen prior audit; certificate SHA and private/public key correspondence verified locally. No new secret uploaded to GitHub. Temporary extracted key deleted; uploaded original remains in this chat.",
@@ -8269,7 +8269,7 @@
                   "cleanup": "success"
                 }
               },
-              "next": "User approved direct 6990 scale and no phase pauses. Pilot actual pass 46997839018 and preliminary 32 regression audited, global 16-chunk workflow s42-latent-6990.yml committed with automatic pooled audit, three manual approval boxes after verifying included runner minutes/storage and no paid overage. Verify actual new run all chunks + global audit, then implement scalable state-aligned fixed-fold Phase3-5 regression/block contribution/frozen Q reconstruction, preserve direct comparator. No 970 checkpoint, no sealed confirmation/QA member read, no paid overage. 1024 moments only, 46 stored rows. Current full workflow synthetic and real execution pending.",
+              "next": "User dispatched full 6990 latent workflow run 47003959939. Audit 16 capture jobs and automatic global audit; continue preparing scalable Phase3-5 state aligned regression on fixed match folds, block ablation and frozen Q head. No phase approval stops, manual only when needed; no paid overage or excluded member reads.",
               "absoluteTree": {
                 "status": "DEFERRED_USER_DIRECTED_INTERPRETABILITY_FIRST",
                 "helperCommit": "47a25b251dc9636fc1efa5d515f10025e706e20e",
@@ -9188,7 +9188,7 @@
                 }
               },
               "internalRepresentation20261203": {
-                "status": "PILOT_PASS_FULL6990_CAPTURE_AND_AUDIT_READY_MANUAL_REQUIRED",
+                "status": "PHASE2_FULL6990_RUN_ACTIVE",
                 "userDirection": "2026-12-03 JST user explicitly prioritizes decomposing Mortal Q into interpretable mahjong variables via the actual pretrained internal representation. Do not develop an original strong AI as the primary goal. Retain direct absolute-Q regressions only as comparison.",
                 "source": {
                   "upstream": "Equim-chan/Mortal",
@@ -9326,7 +9326,7 @@
                 "constraints": "No paid overage/API, no private hosted real-key run without explicit included quota and approved dev scope; no public private data/key/real latents; no holdout/QA. Only existing user-approved development research; no main merge. Existing absolute LightGBM deferred.",
                 "userOperatingDirection": "User explicitly directs direct expansion to all 6990 frozen development matches, skip standalone 970 stage, continue through Phase5 without approval pauses, report only manual workflow needs or blocking error. No paid overage, no confirmation/QA access.",
                 "phase2": {
-                  "status": "PILOT_PASS_FULL6990_CAPTURE_AND_AUDIT_READY_MANUAL_REQUIRED",
+                  "status": "PHASE2_FULL6990_RUN_ACTIVE",
                   "pilot": {
                     "sourceArtifact": 14971399453,
                     "sourceRun": 45502831152,
@@ -9456,7 +9456,7 @@
                     }
                   },
                   "full6990": {
-                    "status": "IMPLEMENTED_WORKFLOW_SYNTHETIC_AND_REAL_RUN_PENDING",
+                    "status": "USER_DISPATCHED_QUEUED",
                     "scriptCommit": "061afc607becb33413042b3e2f061c4e0373c696",
                     "auditCommit": "3ad94cb020c1801b46ce7f63fdc52dd2a334e5f4",
                     "workflowCommit": "29960d8da2fbf862f423d73d5b0986105129c649",
@@ -9469,7 +9469,9 @@
                       "use_real_development_key",
                       "approve_opaque_mixed_archive_split"
                     ],
-                    "limitation": "New global implementation has synthetic gates before keys but has not executed as a whole. Phase3-5 global feature join and scalable regression remain to implement; do not claim finished."
+                    "limitation": "New global implementation has synthetic gates before keys but has not executed as a whole. Phase3-5 global feature join and scalable regression remain to implement; do not claim finished.",
+                    "run": 47003959939,
+                    "runHead": "6832245c876a14eb6f2bf65070c308eddbd905be"
                   }
                 }
               }
