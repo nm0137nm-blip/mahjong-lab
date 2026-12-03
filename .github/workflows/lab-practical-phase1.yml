@@ -1,0 +1,28 @@
+name: LAB practical Phase 1 foundation
+on:
+  push:
+    branches: ['product/lab-practical-phase1-20261204']
+    paths: ['index.html','src/practical/**','tests/practical/**','.github/workflows/lab-practical-phase1.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  foundation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/practical/*.test.mjs
+      - name: Check bundled app syntax
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          s=Path('index.html').read_text()
+          Path('/tmp/lab-app.js').write_text(s.split('<script>',1)[1].split('</script>',1)[0])
+          PY
+          node --check /tmp/lab-app.js

@@ -486,15 +486,17 @@
       </div>
       <div class="rule-line"><span>4人打ち</span><span>赤ドラ各1枚</span><span>25,000点持ち</span></div>
       <p class="hint">天鳳準拠を目標とした延長戦・親のアガリ／テンパイやめ・0点未満でトビ終了（完全な天鳳サーバー同一性は未認証）</p>
-      <h3 class="section-subtitle">対戦相手：Mortal S42 × 3</h3><p id="cpuSetupStatus" class="hint" role="status">モデル準備完了後に対局できます。推論失敗時は対局を中断し、標準CPUに切り替えません。</p><h3 class="section-subtitle">記録モード</h3>
+      <h3 class="section-subtitle">対戦相手：Mortal S42 × 3</h3><p id="cpuSetupStatus" class="hint" role="status">モデル準備完了後に対局できます。推論失敗時は対局を中断し、標準CPUに切り替えません。</p><h3 class="section-subtitle">対局モード（開発版）</h3>
       <div class="choose record-choose" role="group" aria-label="記録するか選択">
-        <label><input type="radio" name="recordMode" value="practice" checked><span><strong>練習対局</strong><small>記録しない・コーチあり</small></span></label>
-        <label><input type="radio" name="recordMode" value="measure" disabled><span><strong>計測用対局</strong><small>先行版では無効</small></span></label>
+        <label><input type="radio" name="recordMode" value="real" checked><span><strong>実戦</strong><small>半荘・対局中の助言なし</small></span></label>
+        <label><input type="radio" name="recordMode" value="coach"><span><strong>コーチ</strong><small>半荘・練習用</small></span></label>
+        <label><input type="radio" name="recordMode" value="free"><span><strong>自由対局</strong><small>東風／半荘・正式集計外</small></span></label>
       </div>
+      <div id="practicalCoachSettings" class="table-controls" hidden><label><input id="practicalPre" type="checkbox" checked> 打牌前の牌効率</label><label><input id="practicalPost" type="checkbox" checked> 選択後の比較</label></div><p class="hint" id="practicalModeNote">正式指標はルール監査完了まで無効。重要度警告は未校正のため無効。</p>
       <div class="table-controls"><label for="tenhouRoom">評価卓 <select id="tenhouRoom"><option value="tokujou">特上卓</option><option value="houou">鳳凰卓</option></select></label><label for="tenhouDan">評価段位 <select id="tenhouDan"><option value="4">4段</option><option value="5">5段</option><option value="6" selected>6段</option><option value="7">7段</option><option value="8">8段</option><option value="9">9段</option><option value="10">10段</option></select></label></div><p class="hint">段位ptは固定段位でのローカル評価です。卓・段位でCPUの打ち方は変わりません。</p><button class="primary big" id="startBtn" type="button">対局をはじめる <span>→</span></button><div class="mortal-setup"><div class="mortal-setup-title"><span>Mortal-S42 AIコーチ</span><span id="mortalLive" class="mortal-live">準備中</span></div><div id="mortalStatus" class="mortal-help">端末内AIの準備中です</div><button id="mortalDownloadBtn" class="mortal-download" type="button">S42モデルを取得・設定（初回43.7MB）</button><input id="mortalModelFile" type="file" class="mortal-file" accept=".onnx,application/octet-stream" aria-label="S42学習済みモデルを選択"><div class="mortal-help">S42は学習済みモデルの設定後に使用可能です。上の自動取得がSafariで失敗した場合は、下の「モデル配布元」を開き、model.onnx（約43.7MB）をiPhoneの「ファイル」に保存して、このファイル選択欄から読み込んでください。モデルは端末内に保存され、次回以降はオフラインで推論します。対局情報は送信しません。モデル未設定時は対局できません。</div><div class="mortal-source">モデル配布元：<a href="https://huggingface.co/xzhe121/Mortal-S42-onnx/blob/main/model.onnx" target="_blank" rel="noopener noreferrer" style="color:#c4e988">Hugging Face / S42 ONNX</a>（取得後SHA-256を照合）。通信・容量の制限で自動取得できない場合は、配布ページからmodel.onnxをダウンロードし、手動選択してください。</div></div>
     </section>
     <section class="stat-card">
-      <div class="section-heading"><h2>計測成績</h2><span>この端末だけに保存</span></div>
+      <div class="section-heading"><h2>旧版の参考成績（正式指標対象外）</h2><span>この端末だけに保存</span></div>
       <div class="stat-tabs" role="group" aria-label="対局形式別成績">
         <button id="statsEast" class="stat-tab active" type="button" aria-pressed="true">東風戦</button>
         <button id="statsHalf" class="stat-tab" type="button" aria-pressed="false">半荘戦</button>
@@ -507,7 +509,7 @@
     <div class="home-footer">電脳麻将 / majiang-core / majiang-ai を利用 · MIT License</div>
   </main>
 
-  <main id="gameScreen" class="game hidden">
+  <main id="gameScreen" class="game hidden"><style>#coachPanel[hidden],#coachFlash[hidden],#practicalCoachSettings[hidden]{display:none!important}</style>
     <div class="game-head"><button class="text-btn" id="exitBtn" type="button">‹ 終了</button><div class="round" id="roundTitle">東1局</div><span id="recordModeBadge" aria-label="現在の記録モード">練習</span><div class="deck-count" id="deckCount">残り -- 枚</div></div>
     <div class="table-controls">
       <label for="speedSelect">CPU速度 <select id="speedSelect"><option value="1400">ゆっくり</option><option value="850" selected>標準</option><option value="300">速い</option></select></label>
@@ -4897,7 +4899,13 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
   }
   function signedPt(n){return (n>0?'+':'')+n+' pt';}
   const S42_REVIEW_KEY='mahjonglab-s42-reviews-last-v2';
-  let recordMode = 'practice', statsMode = 1, debugUsed = false;
+  let recordMode = 'real', statsMode = 1, debugUsed = false;
+  let practicalCore=null, practicalSession=null;
+  import('./src/practical/match-policy.mjs?v=1').then(m=>{practicalCore=m;refreshPracticalMode();}).catch(e=>{$('cpuSetupStatus').textContent='対局モード初期化失敗';console.error(e);});
+  function refreshPracticalMode(){const selected=document.querySelector('input[name="recordMode"]:checked')?.value||'real';const free=selected==='free';for(const node of document.querySelectorAll('input[name="length"]')){node.disabled=!free;if(!free)node.checked=node.value==='2';} $('practicalCoachSettings').hidden=selected!=='coach';}
+  function coachPre(){return practicalSession?.preHint===true;}
+  function coachPost(){return practicalSession?.postReview===true;}
+  function liveReviewBlocked(){return !gameEnded&&!coachPost();}
   function summarizeMatch(paipu) {
     const out={
       at:new Date().toISOString(),mode:Number(mode),rank:Number(paipu.rank?.[0]),
@@ -4981,14 +4989,19 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
     $('statsHalf').setAttribute('aria-pressed',String(statsMode===2));
   }
   function initGame() {
+    if(!practicalCore){$('cpuSetupStatus').textContent='対局モード準備中';return;}
     if(!MortalCpuClass||!mortalClient?.workerReady||!mortalClient.wasm||mortalClient.broken){$('cpuSetupStatus').textContent='Mortal-S42の準備完了後に開始してください。';return;}
     closeMortalCpus();cpuAudit=null;
     if (game && !gameEnded) { try { game.stop(()=>{}); } catch {} }
     mode = document.querySelector('input[name="length"]:checked')?.value || '1';
-    recordMode = 'practice';
+    recordMode=document.querySelector('input[name="recordMode"]:checked')?.value||'real';
+    practicalSession=practicalCore.matchPolicy({mode:recordMode,length:Number(mode),preHint:$('practicalPre').checked,postReview:$('practicalPost').checked});
+    mode=String(practicalSession.length);
+    $('callMode').value='ask';$('callMode').disabled=true;
+    coachCollapsed=!coachPre();
     debugUsed = false; matchSaved = false;
     recordedMatchId=String(Date.now())+'-'+Math.random().toString(36).slice(2);
-    $('recordModeBadge').textContent=recordMode==='measure'?'計測中':'練習';
+    $('recordModeBadge').textContent=({real:'実戦（未認証）',coach:'コーチ',free:'自由'})[recordMode];
     matchProfile=readTenhouProfile();
     selectedRule = M.rule({'配給原点':25000,'赤牌':{m:1,p:1,s:1},'場数':Number(mode),'延長戦方式':2,'オーラス止めあり':true,'オーラス単独トップ止め':false,'トビ終了あり':true,'順位点':['20.0','10.0','-10.0','-20.0'],'ダブル役満あり':false,'Tenhou研究ルール':true});
     human = new Human(); referenceAI = null;
@@ -5289,7 +5302,7 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
     else if(pending?.type==='reaction') msg.textContent='鳴くかどうかを選択してください';
     else msg.textContent='CPUの手番';
     const shanten=M.Util.xiangting(sh);
-    $('handInfo').textContent=(shanten===-1?'和了形':shanten===0?'テンパイ':`${shanten}向聴`) + (sh.lizhi?' · リーチ中':'');
+    $('handInfo').textContent=(coachPre()?(shanten===-1?'和了形':shanten===0?'テンパイ':`${shanten}向聴`):'') + (sh.lizhi?' · リーチ中':'');
   }
   function addAction(label, fn, cls='') {const b=el('button','action-btn '+cls,label);b.type='button';b.addEventListener('click',fn);$('actionBar').append(b);}
   function renderActions() {
@@ -5564,7 +5577,7 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
     if(own&&suggestion){
       const diff=suggestion.ukeire-own.ukeire;
       note.textContent='向聴 '+own.shanten+'→'+suggestion.shanten+' ／ 有効牌 '+own.ukeire+'→'+suggestion.ukeire+'枚（差 '+(diff>0?'+':'')+diff+'枚）';
-      flash.classList.toggle('warn',suggestion.shanten<own.shanten||(suggestion.shanten===own.shanten&&diff>=5));
+      flash.classList.remove('warn'); // importance calibration is not established
     }else{
       note.textContent=x.s42Review?'':x.type!=='discard'?'S42評価未取得／解析中':'牌効率コーチは利用可能 · S42の値は未取得';
       flash.classList.remove('warn');
@@ -5572,7 +5585,7 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
     const r=x.s42Review;
     if(r){
       const q=el('div','inline-metric inline-q','Q値：あなた '+qText(r.chosenQ)+' ／ S42 '+qText(r.bestQ)+' （差 '+qText(r.gap)+'）');
-      const rate=el('div','inline-metric inline-q','推奨度 '+recommendationText(r.recommendation)+' ／ '+(Number.isInteger(r.rank)&&Number.isInteger(r.legal)?r.rank+'/'+r.legal+'位':'順位 —'));
+      const rate=el('div','inline-metric inline-q','合法手順位 '+(Number.isInteger(r.rank)&&Number.isInteger(r.legal)?r.rank+'/'+r.legal+'位':'—'));
       content.append(q,rate);
     }
     if(note.textContent)content.append(note);
@@ -5580,15 +5593,20 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
     if(x.kanAvailable){const k=x.kanComparison;content.append(el('div','inline-metric',k?'カン可否：あなた '+k.chosen+' ／ S42 '+k.recommended:'カン可否：比較Q値未取得／解析中'));}
   }
   function renderCoach() {
+    $('coachPanel').hidden=!coachPre();$('coachFlash').hidden=!coachPost();
+    if(!coachPost()){$('coachFlash').classList.add('hidden');$('coachFlashMain').replaceChildren();}
+    if(!coachPre())$('coachBody').replaceChildren();
+    if(!coachPre()&&!coachPost())return;
     const inReaction=pending?.type==='reaction';
     $('coachPanel').classList.toggle('reaction-quiet',inReaction);
     const flash=$('coachFlash');
     flash.classList.remove('reaction-quiet');
-    renderInlineCoach();
+    if(coachPost())renderInlineCoach();
+    if(!coachPre())return;
     const body=$('coachBody');body.classList.toggle('hidden',coachCollapsed);
     $('toggleCoach').textContent=coachCollapsed?'表示':'非表示';
     if(coachCollapsed) return;
-    let html=compareFeedback();
+    let html=coachPost()?compareFeedback():'';
     if(pending?.type==='turn' && candidateInfo.length) {
       const sorted=coachCandidateShortlist(candidateInfo,'').slice(0,3);
       html+=`<table class="coach-table"><thead><tr><th>打牌候補</th><th>向聴数</th><th>受け入れ</th></tr></thead><tbody>`;
@@ -5937,7 +5955,7 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
     refresh();
   }
   function openCoachDetails() {
-    if(!lastFeedback)return;
+    if(!lastFeedback||liveReviewBlocked())return;
     const x=lastFeedback,body=$('coachModalBody');body.replaceChildren();
     body.append(el('p','coach-callout',x.type!=='discard'?
       '直前の判断：'+x.choiceLabel+(x.type==='call'?' · '+tileName(x.discard):''):
@@ -6048,6 +6066,7 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
   function renderLastDecisionReview(id,requireCurrentRound=false){
     const area=$(id);if(!area)return;
     area.replaceChildren();area.hidden=true;
+    if(requireCurrentRound&&!coachPost())return;
     const round=game?`${F[game.model.zhuangfeng]}${game.model.jushu+1}局`:'';
     const found=decisionLog.slice().reverse().find(x=>!requireCurrentRound||x.round===round);
     if(!found)return;
@@ -6204,6 +6223,8 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
   $('statsHalf').addEventListener('click',()=>{statsMode=2;renderStats();});
   $('tenhouRoom').addEventListener('change',()=>{refreshTenhouDan();renderStats();});
   $('tenhouDan').addEventListener('change',renderStats);
+  for(const node of document.querySelectorAll('input[name="recordMode"]'))node.addEventListener('change',refreshPracticalMode);
+  refreshPracticalMode();
   $('startBtn').addEventListener('click',initGame);
   $('speedSelect').addEventListener('change',()=>{if(game)game.dwell=speedValue();});
   $('coachDetailBtn').addEventListener('click',openCoachDetails);
