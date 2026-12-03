@@ -1,0 +1,47 @@
+name: LAB practical native kan encoder candidate
+on:
+  push:
+    branches: ['product/lab-practical-phase1-20261204']
+    paths: ['scripts/mortal/build_browser_encoder.py','tests/practical/native-kan-probe.mjs','.github/workflows/lab-practical-native-encoder.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-encoder:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Build pinned public upstream source
+        run: |
+          git clone https://github.com/Equim-chan/Mortal.git /tmp/Mortal
+          git -C /tmp/Mortal checkout 0cff2b52982be5b1163aa9a62fb01f03ce91e0d2
+          rustup target add wasm32-unknown-unknown
+          python3 scripts/mortal/build_browser_encoder.py /tmp/Mortal /tmp/browser-encoder
+          cd /tmp/browser-encoder
+          cargo generate-lockfile
+          cargo build --lib --release --target wasm32-unknown-unknown --locked
+          VERSION=$(python3 -c "import tomllib; x=tomllib.load(open('Cargo.lock','rb')); print(next(p['version'] for p in x['package'] if p['name']=='wasm-bindgen'))")
+          cargo install wasm-bindgen-cli --version "$VERSION" --locked
+          wasm-bindgen --target web --out-dir /tmp/encoder-pkg target/wasm32-unknown-unknown/release/mahjong_lab_mortal_encoder.wasm
+          printf '{"type":"module"}\n' > /tmp/encoder-pkg/package.json
+      - name: Existing reference tensor parity and native two-kan fixture
+        run: |
+          node tests/mortal/verify_wasm_encoder.mjs /tmp/encoder-pkg/mahjong_lab_mortal_encoder.js /tmp/encoder-pkg/mahjong_lab_mortal_encoder_bg.wasm tests/fixtures/synthetic_libriichi_v4_obs.b64
+          node tests/practical/native-kan-probe.mjs /tmp/encoder-pkg/mahjong_lab_mortal_encoder.js /tmp/encoder-pkg/mahjong_lab_mortal_encoder_bg.wasm
+          sha256sum /tmp/encoder-pkg/mahjong_lab_mortal_encoder_bg.wasm /tmp/browser-encoder/Cargo.lock
+      - name: Candidate browser regression (not a public release)
+        run: |
+          cp /tmp/encoder-pkg/mahjong_lab_mortal_encoder.js assets/mortal/encoder.js
+          cp /tmp/encoder-pkg/mahjong_lab_mortal_encoder_bg.wasm assets/mortal/encoder_bg.wasm
+          curl --fail --location --retry 2 --silent --show-error --max-time 160 'https://huggingface.co/xzhe121/Mortal-S42-onnx/resolve/main/model.onnx' -o /tmp/lab-model.onnx
+          echo '30381bf21389e2d25d3edf48fed11bf772336ef3daeee67d1bdae7fb9dd30cb4  /tmp/lab-model.onnx' | sha256sum --check
+          npm install --prefix /tmp/probe --ignore-scripts --no-audit --no-fund playwright-core@1.57.0
+          python3 -m http.server 8788 --bind 127.0.0.1 >/tmp/lab-http.log 2>&1 &
+          SERVER=$!
+          trap 'kill "$SERVER" || true' EXIT
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8788/index.html -o /dev/null && break; sleep 1; done
+          node tests/practical/browser-integration.cjs
+          node tests/practical/full-match-integration.cjs

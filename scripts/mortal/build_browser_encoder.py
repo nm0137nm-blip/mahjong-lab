@@ -78,9 +78,16 @@ pub unsafe extern "C" fn apply_event(handle:u32, ptr:u32,n:u32)->i32{
 }
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn encode_state(handle:u32, obs_dest:u32, mask_dest:u32)->i32{
+    unsafe { encode_impl(handle,obs_dest,mask_dest,false) }
+}
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn encode_kan_state(handle:u32,obs_dest:u32,mask_dest:u32)->i32 {
+    unsafe { encode_impl(handle,obs_dest,mask_dest,true) }
+}
+unsafe fn encode_impl(handle:u32,obs_dest:u32,mask_dest:u32,at_kan_select:bool)->i32{
     if handle==0||obs_dest==0||mask_dest==0{return -1;}
     let st=unsafe{&*(handle as *const PlayerState)};
-    let (obs,mask)=st.encode_obs(4,false);
+    let (obs,mask)=st.encode_obs(4,at_kan_select);
     let Some(flat)=obs.as_slice() else{return -2;};
     if flat.len()!=1012*34 || mask.len()!=46 {return -3;}
     unsafe{
