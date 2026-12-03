@@ -1,0 +1,46 @@
+name: S42 actual decision records (fictional only)
+on:
+  push:
+    branches: ['research/s42-internal-head-20261203']
+    paths:
+      - 'tests/mortal/s42-decision-record.py'
+      - '.github/workflows/s42-decision-record.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: s42-decision-record
+  cancel-in-progress: false
+jobs:
+  decision-record:
+    if: github.repository == 'nm0137nm-blip/mahjong-lab' && github.event.repository.private == false && github.ref == 'refs/heads/research/s42-internal-head-20261203'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Retrieve and independently verify existing integrated archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python -m pip install numpy==2.2.6
+          python -m py_compile tests/mortal/s42-decision-record.py
+          curl -fLsS --retry 2 --max-time 180 -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' https://api.github.com/repos/nm0137nm-blip/mahjong-lab/actions/artifacts/15706566991/zip -o /tmp/s42-integrated-existing.zip
+          echo 'ba92360960f0b1af778326dfd7939be89579aa5a2831f92de961ff7d015f860b  /tmp/s42-integrated-existing.zip' | sha256sum -c -
+      - name: Extract actual Q equations, original information and graph operands
+        run: python -u tests/mortal/s42-decision-record.py /tmp/s42-integrated-existing.zip
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: s42-actual-decision-records
+          path: s42-decision-records.json
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Cleanup original archive
+        if: always()
+        run: rm -f /tmp/s42-integrated-existing.zip
