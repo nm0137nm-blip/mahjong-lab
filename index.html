@@ -5084,11 +5084,11 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
       }catch(e){console.error('成績集計を保存できませんでした',e);}
     }
     // Per-discard notes are not league statistics.
-    if(practicalLog&&!debugUsed){practicalLog.complete=true;savePracticalLog();}
+    if(practicalLog){practicalLog.complete=true;practicalLog.synthetic=debugUsed;savePracticalLog();}
     renderStats();
     if(gameEnded)renderS42End();
   }
-  function savePracticalLog(){if(practicalLog?.complete&&!debugUsed)try{
+  function savePracticalLog(){if(practicalLog?.complete&&!practicalLog.synthetic&&!debugUsed)try{
     store.save('mahjonglab-practical-last-match-v1',practicalLog);
     const history=store.read('mahjonglab-practical-reference-history-v1',[]);
     const row={id:practicalLog.matchId,mode:practicalLog.policy.mode,length:practicalLog.policy.length,versions:practicalLog.versions,summary:practicalCore.summarize(practicalLog.decisions)};
@@ -5765,7 +5765,7 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
     target.append(t,el('p','s42-analysis-note','Q差は同じ局面内のモデル評価差。点棒・確率・重大さではありません。立直牌・複数カン等の詳細は別評価未実装。Vは未取得。乖離の理由は未特定。'));
     if(!gameEnded||!practicalLog?.complete)return;
     if(practicalWhatif){const round=practicalLog.rounds[x.practical.round];try{practicalWhatif.scoreSwap(round,x.practical);const btn=el('button','secondary','What-if：他家点数を入れ替えて実測');const out=el('p','s42-analysis-note');btn.type='button';btn.addEventListener('click',async()=>{btn.disabled=true;out.textContent='再推論中';try{const v=await practicalWhatif.runSwap(mortalClient,round,x.practical);out.textContent='点数（MJAI席順） '+v.scoresBefore.join('/')+' → '+v.scoresAfter.join('/')+'。固定行動 '+v.actions.map(s42ActionLabel).join(' 対 ')+' の符号付きQ差 '+qText(v.before.gap,5)+' → '+qText(v.after.gap,5)+'。順位 '+v.before.ranks.join('/')+' → '+v.after.ranks.join('/')+'。他家点数交換の仮想反応であり因果理由・一般法則ではありません。';}catch(e){out.textContent='比較不可：'+e.message;}finally{btn.disabled=false;}});target.append(btn,out);}catch(e){target.append(el('p','s42-analysis-note','What-if対象外：'+e.message));}}
-    if(practicalDrill){const btn=el('button','secondary','マイ何切るに追加');btn.type='button';btn.addEventListener('click',()=>{const card=practicalDrill.makeCard(practicalLog.matchId,x.practical,x.scene);if(!card)return;const deck=store.read('mahjonglab-practical-drills-v1',[]);if(!deck.some(c=>c.id===card.id)){deck.push(card);store.save('mahjonglab-practical-drills-v1',deck);}btn.textContent='追加済み';btn.disabled=true;});target.append(btn);}
+    if(practicalDrill&&!practicalLog.synthetic){const btn=el('button','secondary','マイ何切るに追加');btn.type='button';btn.addEventListener('click',()=>{const card=practicalDrill.makeCard(practicalLog.matchId,x.practical,x.scene);if(!card)return;const deck=store.read('mahjonglab-practical-drills-v1',[]);if(!deck.some(c=>c.id===card.id)){deck.push(card);store.save('mahjonglab-practical-drills-v1',deck);}btn.textContent='追加済み';btn.disabled=true;});target.append(btn);}
   }
   function buildPhoenixPrompt(entry,question=''){
     if(!entry?.scene)return null;
@@ -6097,7 +6097,7 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
     root.append(el('p','s42-analysis-note','教育上の重要度は未校正。Q差は点棒・確率ではありません。'));
     $('allReviewBtn').hidden=!decisionLog.some(x=>x.scene);
     const low=s42ReviewList(),btn=$('s42ReviewBtn');btn.hidden=!low.length;btn.textContent='Q差の大きい参考局面 '+low.length+'件';
-    const exp=el('button','secondary','視点限定ログを端末に書き出す');exp.type='button';exp.addEventListener('click',()=>{if(!practicalLog?.complete)return;const u=URL.createObjectURL(new Blob([JSON.stringify(practicalLog,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='lab-practical-match.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);});root.append(exp);
+    const exp=el('button','secondary','視点限定ログを端末に書き出す');exp.type='button';exp.addEventListener('click',()=>{if(!practicalLog?.complete||practicalLog.synthetic)return;const u=URL.createObjectURL(new Blob([JSON.stringify(practicalLog,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='lab-practical-match.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);});root.append(exp);
   }
   function s42TilesRow(tiles,cls='s42-replay-hand'){
     const node=el('div',cls);
@@ -6290,7 +6290,7 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
   }
   // Facilitate lightweight browser checks without opening a debugging interface.
   if(['localhost','127.0.0.1','::1'].includes(location.hostname)){
-  window.MahjongLabPracticalAudit=()=>({policy:practicalSession,complete:practicalLog?.complete===true,summary:practicalCore?.summarize(practicalLog?.decisions||[]),rounds:practicalLog?.rounds.length??0,errors:practicalLog?.decisions.reduce((a,d)=>(a[d.evaluation.status]=(a[d.evaluation.status]||0)+1,a),{})});
+  window.MahjongLabPracticalAudit=()=>({policy:practicalSession,complete:practicalLog?.complete===true,synthetic:practicalLog?.synthetic===true,summary:practicalCore?.summarize(practicalLog?.decisions||[]),rounds:practicalLog?.rounds.length??0,errors:practicalLog?.decisions.reduce((a,d)=>(a[d.evaluation.status]=(a[d.evaluation.status]||0)+1,a),{})});
   window.MahjongLabReferenceAudit=()=>({
     ...mirrorAudit,
     available:!!referenceAI,
