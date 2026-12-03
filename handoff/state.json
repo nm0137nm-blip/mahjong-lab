@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "Checkpoint code and handoff branches fixed; separate semantic-circuit research branch. Bounded original riichi-context pilot run 47117805953 triggered. Matched legal endpoints, original head term screening and disjoint seed validation, no risk predictor or production change. Stop if no compact selective candidate; report limits.",
+    "next": "Semantic riichi pilot finished successfully as a workflow but research NO-GO: 148 matched fictional pairs, validation 88; 64 latent units leave A gap 90.34% and V 71.54% relative L1 error, no compact candidate. Stop this exploratory route; return to preserved all-source V/A hierarchy checkpoint for LAB work. Other semantic topics not yet tested; no new workflow launched.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -9188,7 +9188,7 @@
                 }
               },
               "internalRepresentation20261203": {
-                "status": "SEMANTIC_CIRCUIT_EXPLORATORY_RIICHI_PILOT",
+                "status": "ALL_SOURCE_HIERARCHY_PASS_SEMANTIC_PILOT_NO_GO",
                 "userDirection": "2026-12-03 JST user explicitly prioritizes decomposing Mortal Q into interpretable mahjong variables via the actual pretrained internal representation. Do not develop an original strong AI as the primary goal. Retain direct absolute-Q regressions only as comparison.",
                 "source": {
                   "upstream": "Equim-chan/Mortal",
@@ -10503,7 +10503,7 @@
                   "audit": "All 400 targets close using the same original input-conditioned coefficient expressions, at every semantic partition and all 34408 cells. Prior coefficient archive verified; new artifact metadata and logs verified, output archive not independently downloaded. Group decomposition is not a unique causal attribution; underlying observed event dependencies overlap and gate coefficients depend on full input."
                 },
                 "semanticExploration20261203": {
-                  "status": "PUBLIC_EXPLORATORY_PILOT_RUNNING",
+                  "status": "NO_GO_COMPACT_FINAL_LATENT_SUBSET_STOPPED",
                   "run": 47117805953,
                   "checkpoint": {
                     "codeBranch": "checkpoint/s42-va-all-detail-20261203",
@@ -10525,7 +10525,41 @@
                   "workflowCommit": "99ab1055593317b38995015528e81e8d2b92c2f9",
                   "userDirection": "Preserve current exact V/A source decomposition and try a bounded separate exploration of internal semantic circuits, avoid returning to external prediction models. Prioritize riichi danger, own attack prospect, opponent threat, score/rank adjustments; integrate push/fold later.",
                   "design": "First pilot only: two bounded public fictional batches (16 matches total). Coherent same-hand same-legal-mask same-current-score/deposit endpoints with opponent riichi declaration vs declined identical discard; stop before declarer's next draw. Third endpoint score/deposit control. Select fixed genbutsu vs non-genbutsu action contrast with matched shanten category, minimize SP table differences; non-genbutsu not necessarily dangerous. Original final 1024 latent units' exact head terms, screen on discovery seed groups then test fixed unit subsets on disjoint seeds, no fitting. Explicit candidate gate <=64 units, validation relative L1 error <=.25, sign agreement >=.8, selected score control magnitude <=.25 of selected riichi effect. Passing is exploratory only, not risk probability or causal proof. If no compact selective candidate, report negative result; do not force semantic labels or broaden search without reason. No real data, API spend, production merge. Not yet verified.",
-                  "next": "Audit run; report pair count, independent seed grouping, actual V/A contrast and fixed-subset selectivity metrics, including failures. If insufficient pairs diagnose only legitimate fixture/replay issue; no surrogate regression. Consider follow-up original-circuit activation interventions in earlier layers only if evidence warrants. Preserve baseline unchanged."
+                  "next": "Exploration stopped at preregistered NO-GO. Resume baseline ALL_SOURCE_HIERARCHY_PASS for LAB design, unless user explicitly chooses new bounded experiment. No new workflow or automation expansion. Other three semantic candidates remain untested. Original branch and production unchanged.",
+                  "job": 144293433645,
+                  "artifact": {
+                    "id": 15726964114,
+                    "bytes": 75716,
+                    "sha256": "5c17cd4b9de71ecd4108f0291ea0037342f3cc2cf392d7baed68f288b8fb32ff"
+                  },
+                  "report": "reports/2026-12-03-s42-semantic-riichi-pilot-audit.json",
+                  "reportCommit": "2c633361d4d2be077128eb7f228f5d4d0bb8fd33",
+                  "result": {
+                    "pairs": 148,
+                    "discovery": 60,
+                    "validation": 88,
+                    "discoverySeeds": [
+                      "84173_126031",
+                      "97219_54117"
+                    ],
+                    "validationSeeds": [
+                      "84174_126031",
+                      "97220_54117"
+                    ],
+                    "relativeL1At64": {
+                      "A_gap": 0.9034023400704078,
+                      "V": 0.7153879660263239
+                    },
+                    "relativeL1At512": {
+                      "A_gap": 0.31729535825731714,
+                      "V": 0.10643835129282052
+                    },
+                    "signAgreementAt64": {
+                      "A_gap": 0.9545454545454546,
+                      "V": 1
+                    },
+                    "decision": "No compact selective candidate passed prespecified <=64 units, <=.25 relative L1 error. Do not infer absence of distributed or earlier-layer mechanism. No explicit probability."
+                  }
                 }
               }
             }
