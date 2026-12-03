@@ -75,7 +75,13 @@ export class MortalClient {
   async loadEncoder(){
     if(this.encoderPromise)return this.encoderPromise;
     this.encoderPromise=(async()=>{
-      this.wasm=await initEncoder(new URL('../../assets/mortal/encoder_bg.wasm',import.meta.url));
+      const response=await fetch(new URL('../../assets/mortal/encoder_bg.wasm',import.meta.url));
+      if(!response.ok)throw Error('encoder download '+response.status);
+      const bytes=await response.arrayBuffer();
+      const {sha256Fallback}=await import('./sha256.mjs?v=2561');
+      try{this.encoderSha256=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('');}catch{this.encoderSha256=await sha256Fallback(new Uint8Array(bytes));}
+      this.wasm=await initEncoder(bytes);
+      this.encoderKanSupported=typeof this.wasm.encode_kan_state==='function';
       const queue=this.eventQueue.splice(0);
       for(const p of queue)this._feed(p);
       this.status(this.workerReady?'Mortal-S42 準備完了':'局面変換器の準備完了');

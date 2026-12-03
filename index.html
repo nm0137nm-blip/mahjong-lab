@@ -496,7 +496,7 @@
       <div class="table-controls"><label for="tenhouRoom">評価卓 <select id="tenhouRoom"><option value="tokujou">特上卓</option><option value="houou">鳳凰卓</option></select></label><label for="tenhouDan">評価段位 <select id="tenhouDan"><option value="4">4段</option><option value="5">5段</option><option value="6" selected>6段</option><option value="7">7段</option><option value="8">8段</option><option value="9">9段</option><option value="10">10段</option></select></label></div><p class="hint">段位ptは固定段位でのローカル評価です。卓・段位でCPUの打ち方は変わりません。</p><button class="primary big" id="startBtn" type="button">対局をはじめる <span>→</span></button><div class="mortal-setup"><div class="mortal-setup-title"><span>Mortal-S42 AIコーチ</span><span id="mortalLive" class="mortal-live">準備中</span></div><div id="mortalStatus" class="mortal-help">端末内AIの準備中です</div><button id="mortalDownloadBtn" class="mortal-download" type="button">S42モデルを取得・設定（初回43.7MB）</button><input id="mortalModelFile" type="file" class="mortal-file" accept=".onnx,application/octet-stream" aria-label="S42学習済みモデルを選択"><div class="mortal-help">S42は学習済みモデルの設定後に使用可能です。上の自動取得がSafariで失敗した場合は、下の「モデル配布元」を開き、model.onnx（約43.7MB）をiPhoneの「ファイル」に保存して、このファイル選択欄から読み込んでください。モデルは端末内に保存され、次回以降はオフラインで推論します。対局情報は送信しません。モデル未設定時は対局できません。</div><div class="mortal-source">モデル配布元：<a href="https://huggingface.co/xzhe121/Mortal-S42-onnx/blob/main/model.onnx" target="_blank" rel="noopener noreferrer" style="color:#c4e988">Hugging Face / S42 ONNX</a>（取得後SHA-256を照合）。通信・容量の制限で自動取得できない場合は、配布ページからmodel.onnxをダウンロードし、手動選択してください。</div></div>
     </section>
     <section class="stat-card">
-      <button id="practicalDrillBtn" class="secondary" type="button">マイ何切る・復習</button><section id="practicalDrillArea" hidden></section><button id="practicalHistoryBtn" class="secondary" type="button">対局別・判断種類別の参考傾向</button><section id="practicalHistoryArea" hidden></section>
+      <button id="practicalDrillBtn" class="secondary" type="button">マイ何切る・復習</button><section id="practicalDrillArea" hidden></section><button id="practicalHistoryBtn" class="secondary" type="button">対局別・判断種類別の参考傾向</button><section id="practicalHistoryArea" hidden></section><button id="practicalLastReplayBtn" class="secondary" type="button">前回の完了対局を振り返る</button><p id="practicalArchiveStatus" class="hint"></p>
       <div class="section-heading"><h2>旧版の参考成績（正式指標対象外）</h2><span>この端末だけに保存</span></div>
       <div class="stat-tabs" role="group" aria-label="対局形式別成績">
         <button id="statsEast" class="stat-tab active" type="button" aria-pressed="true">東風戦</button>
@@ -4735,7 +4735,7 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
   const fmt = v => Number(v || 0).toLocaleString('ja-JP');
   const store = {
     read(key, otherwise) { try { return JSON.parse(localStorage.getItem(key)) ?? otherwise; } catch { return otherwise; } },
-    save(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* private mode */ } }
+    save(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { return false; } }
   };
 
   let game = null, human = null, pending = null, mode = '1';
@@ -4905,7 +4905,7 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
   let practicalRound=null,practicalWhatif=null,practicalDrill=null;
   import('./src/practical/what-if.mjs?v=2').then(m=>practicalWhatif=m).catch(console.warn);
   import('./src/practical/drill.mjs?v=2').then(m=>practicalDrill=m).catch(console.warn);
-  import('./src/practical/match-policy.mjs?v=3').then(m=>{practicalCore=m;refreshPracticalMode();}).catch(e=>{$('cpuSetupStatus').textContent='対局モード初期化失敗';console.error(e);});
+  import('./src/practical/match-policy.mjs?v=4').then(m=>{practicalCore=m;refreshPracticalMode();}).catch(e=>{$('cpuSetupStatus').textContent='対局モード初期化失敗';console.error(e);});
   function refreshPracticalMode(){const selected=document.querySelector('input[name="recordMode"]:checked')?.value||'real';const free=selected==='free';for(const node of document.querySelectorAll('input[name="length"]')){node.disabled=!free;if(!free)node.checked=node.value==='2';} $('practicalCoachSettings').hidden=selected!=='coach';}
   function coachPre(){return practicalSession?.preHint===true;}
   function coachPost(){return practicalSession?.postReview===true;}
@@ -5013,7 +5013,7 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
     Object.assign(mirrorAudit,{packets:0,errors:0,matchedSelf:0,selfMismatch:0,wallAccess:0});
     pending = null; gameEnded = false; readyToNext = false;clearDrawPreview();
     riichiMode = false; candidateInfo = []; lastCandidateInfo = []; lastFeedback = null;
-    practicalLog={schema:1,matchId:recordedMatchId,policy:practicalSession,versions:practicalCore.VERSIONS,rounds:[],decisions:[],complete:false};practicalRound=null;
+    practicalLog={schema:1,matchId:recordedMatchId,policy:practicalSession,versions:{...practicalCore.VERSIONS,encoderSha256:mortalClient.encoderSha256??null,encoderKanSupported:!!mortalClient.encoderKanSupported},rounds:[],decisions:[],complete:false};practicalRound=null;
     decisionLog = []; s42ReviewRows=[];s42ReplayAll=false; lastAction = ''; latestDiscard=null;calledDiscardNotes=Array.from({length:4},()=>[]);
     $('eventBanner').classList.add('hidden'); $('callTray').classList.add('hidden'); $('coachOverlay').classList.add('hidden');
     cpuAudit=cpuModule.newCpuAudit();
@@ -5089,10 +5089,10 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
     if(gameEnded)renderS42End();
   }
   function savePracticalLog(){if(practicalLog?.complete&&!practicalLog.synthetic&&!debugUsed)try{
-    store.save('mahjonglab-practical-last-match-v1',practicalLog);
+    practicalLog.storageStatus=store.save('mahjonglab-practical-last-match-v1',practicalLog)?'saved':'failed';
     const history=store.read('mahjonglab-practical-reference-history-v1',[]);
     const row={id:practicalLog.matchId,mode:practicalLog.policy.mode,length:practicalLog.policy.length,versions:practicalLog.versions,summary:practicalCore.summarize(practicalLog.decisions)};
-    store.save('mahjonglab-practical-reference-history-v1',practicalCore.upsertHistory(history,row));
+    practicalLog.historyStorageStatus=store.save('mahjonglab-practical-reference-history-v1',practicalCore.upsertHistory(history,row))?'saved':'failed';
   }catch(e){console.warn('対局ログ保存失敗',e);}}
   function syncS42SavedAfterLateOpinion(){
     savePracticalLog();
@@ -5396,7 +5396,7 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
     if(!practicalLog)return;
     const legal=entry.legalChoices;let coreLegal=[],action=null;
     try{const map=legal.phase==='reaction'?cpuModule.reactionOptions([...legal.chi,...legal.pon,...legal.kan],legal.ron):cpuModule.turnOptions(legal.discards,legal.riichiDiscards,legal.kan,legal.tsumo,legal.nine);coreLegal=[...map.keys()].sort((a,b)=>a-b);action=entry.type==='discard'?s42Analytics.actionForDiscard(entry.discard,entry.riichi):entry.action;}catch(e){console.warn('合法手の変換失敗',e);}
-    const record={sequence:practicalLog.decisions.length,round:practicalLog.rounds.length-1,eventCount:practicalRound?.events.length??0,seat:practicalRound?.seat??null,type:entry.type,legalChoices:legal,coreLegal,chosen:action,choiceLabel:entry.choiceLabel,chosenDetail:entry.chosenMeld||entry.discard||null,decisionId:entry.mortalDecision,hints:{pre:coachPre(),post:coachPost()},evaluation:practicalCore.validatedDecision({coreLegal,op:entry.mortalOpinion,chosen:action})};
+    const record={sequence:practicalLog.decisions.length,at:new Date().toISOString(),review:practicalCore.reviewSnapshot(entry),round:practicalLog.rounds.length-1,eventCount:practicalRound?.events.length??0,seat:practicalRound?.seat??null,type:entry.type,legalChoices:legal,coreLegal,chosen:action,choiceLabel:entry.choiceLabel,chosenDetail:entry.chosenMeld||entry.discard||null,decisionId:entry.mortalDecision,hints:{pre:coachPre(),post:coachPost()},evaluation:practicalCore.validatedDecision({coreLegal,op:entry.mortalOpinion,chosen:action})};
     entry.practical=record;practicalLog.decisions.push(record);
   }
   function applyS42Review(entry,op){
@@ -5535,8 +5535,8 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
         const handTiles=tileList(sh).map(t=>t.slice(0,2));
         const melds=(sh._fulou||[]).slice();
         return {p,shanten,ukeire,useful,usefulDetails,handTiles,melds};
-      }catch {return {p,shanten:99,ukeire:0,useful:[],usefulDetails:[],handTiles:[],melds:[]};}
-    });
+      }catch {return null;}
+    }).filter(Boolean);
   }
   function compareFeedback() {
     if (!lastFeedback) return '<p>打牌候補を比較できます。評価は向聴数・受け入れ枚数のみで、期待値ではありません。</p>';
@@ -5544,6 +5544,7 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
     if(x.type!=='discard')return '<p class="coach-callout">直前の判断：'+esc(x.choiceLabel)+'</p><p>選択時のS42の合法行動Q値で比較します。</p>';
     const a=tileName(x.discard);
     let msg='';
+    if(![x.shanten,x.ukeire,x.bestShanten,x.bestUkeire].every(Number.isFinite))return '<p>この打牌の牌効率は取得できませんでした。</p>';
     if(x.shanten>x.bestShanten) msg=`${a}は最小向聴数より${x.shanten-x.bestShanten}向聴遠くなる選択です。手役や安全度を除けば、手を進める効率は低下します。`;
     else if(x.ukeire+3<x.bestUkeire) msg=`${a}の受け入れは${x.ukeire}枚。最大${x.bestUkeire}枚の候補があり、牌効率面では差があります。`;
     else msg=`${a}の受け入れは${x.ukeire}枚。牌効率面では最上位候補と大きな差はありません。`;
@@ -5592,7 +5593,7 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
     const note=el('div','inline-metric');
     const own=(x.candidates||[]).find(v=>v.p===x.discard)||x.selfMetric;
     const suggestion=op?.tile?(x.candidates||[]).find(v=>v.p.slice(0,2)===op.tile.slice(0,2)):null;
-    if(own&&suggestion){
+    if(own&&suggestion&&[own.shanten,own.ukeire,suggestion.shanten,suggestion.ukeire].every(Number.isFinite)){
       const diff=suggestion.ukeire-own.ukeire;
       note.textContent='向聴 '+own.shanten+'→'+suggestion.shanten+' ／ 有効牌 '+own.ukeire+'→'+suggestion.ukeire+'枚（差 '+(diff>0?'+':'')+diff+'枚）';
       flash.classList.remove('warn'); // importance calibration is not established
@@ -5756,16 +5757,16 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
     target.append(el('p','s42-analysis-note','※ 受け入れ＝その牌を引くと向聴数が下がる場合の見かけ上の残り枚数。手牌・公開牌から計算した推定上限で、山の実際の残り・和了確率ではありません。赤5は通常5と合算します。'));
   }
   function renderS42QDetails(x,target){
-    const v=x.practical?.evaluation;
+    const v=x.practical?.evaluation,source=x.archiveLog||practicalLog;
     target.append(el('h3','','S42の生Q値と合法手順位'));
     if(v?.status!=='ok'){target.append(el('p','s42-analysis-note','比較不可：'+(v?.status||'未記録')+'。推定値で補いません。'));return;}
     target.append(el('p','s42-info','あなた '+s42ActionLabel(v.chosen)+' ／ S42 '+s42ActionLabel(v.recommended)+' ／ 順位 '+v.rank+' ／ ΔQ '+qText(v.gap,5)));
     const t=el('table','s42-data-table'),head=el('tr','');for(const s of ['順位','合法行動','Q値','最良との差'])head.append(el('th','',s));t.append(head);
     for(const a of practicalCore.rankActions(v)){const row=el('tr',a.index===v.chosen?'selected':a.index===v.recommended?'best':'');for(const s of [a.rank,s42ActionLabel(a.index),qText(a.q,5),qText(a.gap,5)])row.append(el('td','',String(s)));t.append(row);}
     target.append(t,el('p','s42-analysis-note','Q差は同じ局面内のモデル評価差。点棒・確率・重大さではありません。立直牌・複数カン等の詳細は別評価未実装。Vは未取得。乖離の理由は未特定。'));
-    if(!gameEnded||!practicalLog?.complete)return;
-    if(practicalWhatif){const round=practicalLog.rounds[x.practical.round];try{practicalWhatif.scoreSwap(round,x.practical);const btn=el('button','secondary','What-if：他家点数を入れ替えて実測');const out=el('p','s42-analysis-note');btn.type='button';btn.addEventListener('click',async()=>{btn.disabled=true;out.textContent='再推論中';try{const v=await practicalWhatif.runSwap(mortalClient,round,x.practical);out.textContent='点数（MJAI席順） '+v.scoresBefore.join('/')+' → '+v.scoresAfter.join('/')+'。固定行動 '+v.actions.map(s42ActionLabel).join(' 対 ')+' の符号付きQ差 '+qText(v.before.gap,5)+' → '+qText(v.after.gap,5)+'。順位 '+v.before.ranks.join('/')+' → '+v.after.ranks.join('/')+'。他家点数交換の仮想反応であり因果理由・一般法則ではありません。';}catch(e){out.textContent='比較不可：'+e.message;}finally{btn.disabled=false;}});target.append(btn,out);}catch(e){target.append(el('p','s42-analysis-note','What-if対象外：'+e.message));}}
-    if(practicalDrill&&!practicalLog.synthetic){const btn=el('button','secondary','マイ何切るに追加');btn.type='button';btn.addEventListener('click',()=>{const card=practicalDrill.makeCard(practicalLog.matchId,x.practical,x.scene);if(!card)return;const deck=store.read('mahjonglab-practical-drills-v1',[]);if(!deck.some(c=>c.id===card.id)){deck.push(card);store.save('mahjonglab-practical-drills-v1',deck);}btn.textContent='追加済み';btn.disabled=true;});target.append(btn);}
+    if(!source?.complete||(!gameEnded&&!x.archiveLog))return;
+    if(practicalWhatif&&source.versions.encoderSha256&&mortalClient?.encoderSha256===source.versions.encoderSha256&&mortalClient?.workerReady){const round=source.rounds[x.practical.round];try{practicalWhatif.scoreSwap(round,x.practical);const btn=el('button','secondary','What-if：他家点数を入れ替えて実測');const out=el('p','s42-analysis-note');btn.type='button';btn.addEventListener('click',async()=>{btn.disabled=true;out.textContent='再推論中';try{const v=await practicalWhatif.runSwap(mortalClient,round,x.practical);out.textContent='点数（MJAI席順） '+v.scoresBefore.join('/')+' → '+v.scoresAfter.join('/')+'。固定行動 '+v.actions.map(s42ActionLabel).join(' 対 ')+' の符号付きQ差 '+qText(v.before.gap,5)+' → '+qText(v.after.gap,5)+'。順位 '+v.before.ranks.join('/')+' → '+v.after.ranks.join('/')+'。他家点数交換の仮想反応であり因果理由・一般法則ではありません。';}catch(e){out.textContent='比較不可：'+e.message;}finally{btn.disabled=false;}});target.append(btn,out);}catch(e){target.append(el('p','s42-analysis-note','What-if対象外：'+e.message));}}
+    if(practicalDrill&&!source.synthetic){const btn=el('button','secondary','マイ何切るに追加');btn.type='button';btn.addEventListener('click',()=>{const card=practicalDrill.makeCard(source.matchId,x.practical,x.scene);if(!card)return;const deck=store.read('mahjonglab-practical-drills-v1',[]);if(!deck.some(c=>c.id===card.id)){deck.push(card);if(!store.save('mahjonglab-practical-drills-v1',deck)){btn.textContent='保存失敗';return;}}btn.textContent='追加済み';btn.disabled=true;});target.append(btn);}
   }
   function buildPhoenixPrompt(entry,question=''){
     if(!entry?.scene)return null;
@@ -6095,6 +6096,7 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
     root.append(el('h3','','S42 対局内の参考評価（正式集計外）'),el('p','','全 '+s.total+' 判断 ／ 比較可能 '+s.valid+' ／ 未評価 '+(s.total-s.valid)));
     for(const [kind,v] of Object.entries(s.byType))root.append(el('p','s42-analysis-note',kind+'：'+v.valid+'/'+v.total+'件、平均ΔQ '+qText(v.mean,5)+'、一致 '+v.agree+'件'));
     root.append(el('p','s42-analysis-note','教育上の重要度は未校正。Q差は点棒・確率ではありません。'));
+    if(practicalLog?.storageStatus==='failed'||practicalLog?.historyStorageStatus==='failed')root.append(el('p','s42-analysis-note','端末保存に失敗しました。対局を離れる前にログを書き出してください。'));
     $('allReviewBtn').hidden=!decisionLog.some(x=>x.scene);
     const low=s42ReviewList(),btn=$('s42ReviewBtn');btn.hidden=!low.length;btn.textContent='Q差の大きい参考局面 '+low.length+'件';
     const exp=el('button','secondary','視点限定ログを端末に書き出す');exp.type='button';exp.addEventListener('click',()=>{if(!practicalLog?.complete||practicalLog.synthetic)return;const u=URL.createObjectURL(new Blob([JSON.stringify(practicalLog,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='lab-practical-match.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);});root.append(exp);
@@ -6171,6 +6173,14 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
   $('tenhouDan').addEventListener('change',renderStats);
   for(const node of document.querySelectorAll('input[name="recordMode"]'))node.addEventListener('change',refreshPracticalMode);
   refreshPracticalMode();
+  $('practicalLastReplayBtn').addEventListener('click',()=>{
+    const saved=store.read('mahjonglab-practical-last-match-v1',null),status=$('practicalArchiveStatus');
+    if(!practicalCore||!saved?.complete||saved.synthetic){status.textContent='保存された完了対局がありません';return;}
+    s42ReviewRows=practicalCore.archiveRows(saved);
+    if(!s42ReviewRows.length){status.textContent='旧形式のため局面を復元できません';return;}
+    s42ReplayAll=true;s42ReviewCursor=0;status.textContent='前回の参考記録（正式集計外）';
+    renderS42Replay();$('s42ReviewOverlay').classList.remove('hidden');
+  });
   $('practicalHistoryBtn').addEventListener('click',()=>{
     const area=$('practicalHistoryArea');area.hidden=false;area.replaceChildren();
     if(!practicalCore){area.textContent='準備中';return;}
@@ -6224,7 +6234,7 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
     };
     // The page may be served before the new service worker activates. A
     // release-specific URL bypasses the older worker's unversioned cache.
-    Promise.all([import('./src/mortal/mortal-client.mjs?v=practical2'),import('./src/mortal/s42-analytics.mjs?v=2561')]).then(async ([{MortalClient},analytics])=>{
+    Promise.all([import('./src/mortal/mortal-client.mjs?v=practical3'),import('./src/mortal/s42-analytics.mjs?v=2561')]).then(async ([{MortalClient},analytics])=>{
       const required=['analyzeDecision','analyzeAction','riichiComparison','kanComparison','aggregateDecisions','combineAggregates','RATING_TEXT','PERCENT','RECOMMENDATION_TEXT'];
       if(required.some(k=>typeof analytics[k]!=='function')||analytics.RATING_VERSION!=='S42-mjai-reviewer-rating-v1'||analytics.BAD_MOVE_VERSION!=='S42-softmax-0.1-under5-v1'){
         setStatus('S42更新不整合：ページを再読み込みしてください（牌効率・対局は利用可能）');return;
