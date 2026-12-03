@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "Full 6990 latent run 47003959939 all capture jobs and audit PASS; 1037368 decisions, 9279441 legal Q, max projected error 2.576e-14; excluded 3000/10. Use encrypted latent chunk ledger in private report for global feature join and fixed-fold Phase3-5. No need to rerun latent inference or mixed decryption. Preserve expiry and quota gates. User requests nonstop and manual only when necessary.",
+    "next": "Full6990 latent Phase2 run 47003959939 all 17 jobs success, 1037368 decisions, 9279441 legal Q, max saved reconstruction 6.4638e-5, excluded 3000/10. Dispatch Phase3-5 s42-latent-explain6990.yml on main with both approvals after included quota check. Audit synthetic, authenticated join, fixed fold fits and contribution closure. User requests no phase pauses, no original policy training. If explanation insufficient, continue targeted improvement without calling Phase5 complete. No paid overage, sealed data or QA access.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -5349,7 +5349,7 @@
       "fix": "Create private runner-owned /mnt/data with sudo install; preserve pinned feature sources and hash; clean temporary paths",
       "replayIdentityRun": 46326622369,
       "scope": "Initial development shards 1 and 2 only, no QA or confirmation, no bulk launch, no paid API or main change",
-      "next": "Full 6990 latent run 47003959939 all capture jobs and audit PASS; 1037368 decisions, 9279441 legal Q, max projected error 2.576e-14; excluded 3000/10. Use encrypted latent chunk ledger in private report for global feature join and fixed-fold Phase3-5. No need to rerun latent inference or mixed decryption. Preserve expiry and quota gates. User requests nonstop and manual only when necessary.",
+      "next": "Full6990 latent Phase2 run 47003959939 all 17 jobs success, 1037368 decisions, 9279441 legal Q, max saved reconstruction 6.4638e-5, excluded 3000/10. Dispatch Phase3-5 s42-latent-explain6990.yml on main with both approvals after included quota check. Audit synthetic, authenticated join, fixed fold fits and contribution closure. User requests no phase pauses, no original policy training. If explanation insufficient, continue targeted improvement without calling Phase5 complete. No paid overage, sealed data or QA access.",
       "observed": "2026-12-01T06:49:00+09:00",
       "pilotResult": {
         "run": 46333405336,
@@ -7508,7 +7508,7 @@
           }
         },
         "qDistillation20261202": {
-          "status": "INTERNAL_REPRESENTATION_PHASE2_PASS_PHASE3_5_PREPARATION",
+          "status": "INTERNAL_REPRESENTATION_PHASE2_PASS_PHASE3_5_RIDGE_READY_MANUAL_REQUIRED",
           "userDecision": "2026-12-02 21:27 JST user approves Q-value distillation as primary research; existing outcome prediction results retained as auxiliary; no unnecessary new outcome tuning",
           "sourceEvidence": {
             "focalPublic970": 143864,
@@ -7760,7 +7760,7 @@
             "qa": 10,
             "features": "Existing authenticated 244 feature archives and fixed five-fold identities; no replay.",
             "source": "Mixed extension encrypted originals preserved in Library and source Actions. Previously separated local development/confirmation files were not durably saved; current runtime lacks prior directories and exact-title Library/conversation recovery-key search returned no results. Local Python works. Existing hosted key permission is development-only, so mixed decrypt in research runner is not authorized.",
-            "next": "Full 6990 latent run 47003959939 all capture jobs and audit PASS; 1037368 decisions, 9279441 legal Q, max projected error 2.576e-14; excluded 3000/10. Use encrypted latent chunk ledger in private report for global feature join and fixed-fold Phase3-5. No need to rerun latent inference or mixed decryption. Preserve expiry and quota gates. User requests nonstop and manual only when necessary.",
+            "next": "Full6990 latent Phase2 run 47003959939 all 17 jobs success, 1037368 decisions, 9279441 legal Q, max saved reconstruction 6.4638e-5, excluded 3000/10. Dispatch Phase3-5 s42-latent-explain6990.yml on main with both approvals after included quota check. Audit synthetic, authenticated join, fixed fold fits and contribution closure. User requests no phase pauses, no original policy training. If explanation insufficient, continue targeted improvement without calling Phase5 complete. No paid overage, sealed data or QA access.",
             "design": "Reuse initial970 fixed baseline, retain ridge355 and LightGBM355/637; prefer decision-aligned batch/memmap; 7.2x pilot scale requires disk and memory preflight, compare learning curves and match-block paired uncertainty before model selection. No sealed confirmation usage.",
             "localSplit20261202": {
               "keyStatus": "Recovery zip SHA matches frozen prior audit; certificate SHA and private/public key correspondence verified locally. No new secret uploaded to GitHub. Temporary extracted key deleted; uploaded original remains in this chat.",
@@ -8269,7 +8269,7 @@
                   "cleanup": "success"
                 }
               },
-              "next": "Full 6990 latent run 47003959939 all capture jobs and audit PASS; 1037368 decisions, 9279441 legal Q, max projected error 2.576e-14; excluded 3000/10. Use encrypted latent chunk ledger in private report for global feature join and fixed-fold Phase3-5. No need to rerun latent inference or mixed decryption. Preserve expiry and quota gates. User requests nonstop and manual only when necessary.",
+              "next": "Full6990 latent Phase2 run 47003959939 all 17 jobs success, 1037368 decisions, 9279441 legal Q, max saved reconstruction 6.4638e-5, excluded 3000/10. Dispatch Phase3-5 s42-latent-explain6990.yml on main with both approvals after included quota check. Audit synthetic, authenticated join, fixed fold fits and contribution closure. User requests no phase pauses, no original policy training. If explanation insufficient, continue targeted improvement without calling Phase5 complete. No paid overage, sealed data or QA access.",
               "absoluteTree": {
                 "status": "DEFERRED_USER_DIRECTED_INTERPRETABILITY_FIRST",
                 "helperCommit": "47a25b251dc9636fc1efa5d515f10025e706e20e",
@@ -9188,7 +9188,7 @@
                 }
               },
               "internalRepresentation20261203": {
-                "status": "PHASE2_PASS_PHASE3_5_PREPARATION",
+                "status": "PHASE2_PASS_PHASE3_5_RIDGE_WORKFLOW_READY_MANUAL_REQUIRED",
                 "userDirection": "2026-12-03 JST user explicitly prioritizes decomposing Mortal Q into interpretable mahjong variables via the actual pretrained internal representation. Do not develop an original strong AI as the primary goal. Retain direct absolute-Q regressions only as comparison.",
                 "source": {
                   "upstream": "Equim-chan/Mortal",
@@ -9326,7 +9326,7 @@
                 "constraints": "No paid overage/API, no private hosted real-key run without explicit included quota and approved dev scope; no public private data/key/real latents; no holdout/QA. Only existing user-approved development research; no main merge. Existing absolute LightGBM deferred.",
                 "userOperatingDirection": "User explicitly directs direct expansion to all 6990 frozen development matches, skip standalone 970 stage, continue through Phase5 without approval pauses, report only manual workflow needs or blocking error. No paid overage, no confirmation/QA access.",
                 "phase2": {
-                  "status": "FULL6990_PASS",
+                  "status": "PASS_FULL6990",
                   "pilot": {
                     "sourceArtifact": 14971399453,
                     "sourceRun": 45502831152,
@@ -9456,7 +9456,7 @@
                     }
                   },
                   "full6990": {
-                    "status": "PASS",
+                    "status": "PASS_ALL_16_CAPTURE_AND_GLOBAL_AUDIT",
                     "scriptCommit": "061afc607becb33413042b3e2f061c4e0373c696",
                     "auditCommit": "3ad94cb020c1801b46ce7f63fdc52dd2a334e5f4",
                     "workflowCommit": "29960d8da2fbf862f423d73d5b0986105129c649",
@@ -9555,134 +9555,28 @@
                         0.99908394357695,
                         0.9999999999999998
                       ],
-                      "run": 47003959939,
                       "job": 143944669838,
-                      "head": "6832245c876a14eb6f2bf65070c308eddbd905be",
-                      "audit": "PASS all 16 capture jobs and global audit, artifact metadata verified; byte-level verification performed by hosted global audit for inner ciphertext, independent outer download pending",
-                      "chunks": [
-                        {
-                          "chunk": 0,
-                          "id": 15672667505,
-                          "bytes": 29193676,
-                          "sha256": "2c21fab01af2c4f5b662f7d9e3a9318e59e6a670cea9bbf7ce7f061d42d0d76f",
-                          "expires": "2026-12-17T00:59:41Z"
-                        },
-                        {
-                          "chunk": 1,
-                          "id": 15672976026,
-                          "bytes": 31783476,
-                          "sha256": "fe74c2ce228ec94cfcd6af6ea839b0e217a2e03f198ab8db63827ff0c20d73b1",
-                          "expires": "2026-12-17T00:47:28Z"
-                        },
-                        {
-                          "chunk": 2,
-                          "id": 15673251963,
-                          "bytes": 30262213,
-                          "sha256": "b277c5a5b338178c8404261ed55db5d3ac035eb28befc959abe6a756d2afcdf6",
-                          "expires": "2026-12-17T01:00:16Z"
-                        },
-                        {
-                          "chunk": 3,
-                          "id": 15671637297,
-                          "bytes": 28881769,
-                          "sha256": "e15989e4504537b98825bb6fd27a3683328b08f059088f9d06d12305276aa291",
-                          "expires": "2026-12-17T00:49:52Z"
-                        },
-                        {
-                          "chunk": 4,
-                          "id": 15673497428,
-                          "bytes": 28477942,
-                          "sha256": "5cf3041936cd06adf59c04c2da6cf318fa25ce9c4b999a408fd283ce3da6093f",
-                          "expires": "2026-12-17T01:05:01Z"
-                        },
-                        {
-                          "chunk": 5,
-                          "id": 15673384504,
-                          "bytes": 29873334,
-                          "sha256": "6fcaa8149f333b84636fbcca9bc7b04193abf3e2f03b4afef5e36716aa4223ce",
-                          "expires": "2026-12-17T01:18:43Z"
-                        },
-                        {
-                          "chunk": 6,
-                          "id": 15673694492,
-                          "bytes": 28897830,
-                          "sha256": "66f0d26460b414c4b2e09cbe23848a078e51c0c621f8c5491b8406a351e6ae08",
-                          "expires": "2026-12-17T01:13:45Z"
-                        },
-                        {
-                          "chunk": 7,
-                          "id": 15674020972,
-                          "bytes": 29142902,
-                          "sha256": "187fdb29bcfae0e9f984d67a09200e2897f1cfcb92b5712ca72fbcab56e6d4c7",
-                          "expires": "2026-12-17T01:19:07Z"
-                        },
-                        {
-                          "chunk": 8,
-                          "id": 15674295553,
-                          "bytes": 29806775,
-                          "sha256": "3587c18aee08fdc6f8069d8e6452b4fc4ddac4e1cdde4a5b5e5540625dfc20f6",
-                          "expires": "2026-12-17T01:17:29Z"
-                        },
-                        {
-                          "chunk": 9,
-                          "id": 15675051347,
-                          "bytes": 30651767,
-                          "sha256": "741b212a4abeb9a32ca8f0cd6d1b48ea15b326e9225ae19285341eeef8bcbf8d",
-                          "expires": "2026-12-17T01:27:07Z"
-                        },
-                        {
-                          "chunk": 10,
-                          "id": 15674342577,
-                          "bytes": 29970270,
-                          "sha256": "a950974ef42d457f842860c3f4cada5ccf86874e842d05e38c8fa00f428c5cb2",
-                          "expires": "2026-12-17T01:34:01Z"
-                        },
-                        {
-                          "chunk": 11,
-                          "id": 15675577706,
-                          "bytes": 30200616,
-                          "sha256": "1b31d1c849cb585c47f6332d9482a561181418adade795576830c4e4e6784d44",
-                          "expires": "2026-12-17T01:38:14Z"
-                        },
-                        {
-                          "chunk": 12,
-                          "id": 15676044118,
-                          "bytes": 30759286,
-                          "sha256": "20e50d33253e12b574dac43cf4be09e985a0186083e0733f51a15318b86c5b5a",
-                          "expires": "2026-12-17T01:49:19Z"
-                        },
-                        {
-                          "chunk": 13,
-                          "id": 15676184021,
-                          "bytes": 30752022,
-                          "sha256": "ddb8e412463f55cb2231d571e954464025a35fa6b58e49fca0bce4a8ff143496",
-                          "expires": "2026-12-17T01:57:02Z"
-                        },
-                        {
-                          "chunk": 14,
-                          "id": 15674439016,
-                          "bytes": 29204169,
-                          "sha256": "4bfb7b95a553995e29fd80feddf3835781417dc36809aee4059bf746b5347212",
-                          "expires": "2026-12-17T01:47:29Z"
-                        },
-                        {
-                          "chunk": 15,
-                          "id": 15675714449,
-                          "bytes": 30020897,
-                          "sha256": "e2e20cd41b4cce7f65e3eb90076a2379d03b05c270b0c97feff599926e19f611",
-                          "expires": "2026-12-17T01:51:19Z"
-                        }
-                      ],
-                      "summary": {
-                        "id": 15677430489,
-                        "bytes": 16111479,
-                        "sha256": "1deeaf4e9c59855b9696ba9f60123d73852fd1760de03139e34b4f9afce06052",
-                        "expires": "2026-12-17T01:58:44Z"
-                      },
-                      "auditPath": "reports/2026-12-03-s42-latent6990-audit.json",
-                      "auditCommit": "32062b9a89da353b659fc1bb34eeafff3131a96c"
+                      "report": "reports/2026-12-03-s42-latent6990-global-audit.json",
+                      "reportCommit": "6ab75342a5862384b93b6a12b73f4a5058f80d69",
+                      "artifactCount": 17,
+                      "audit": "All jobs success; metadata+global log verified. No separate local archive-byte audit this turn."
                     }
                   }
+                },
+                "phase3to5": {
+                  "status": "IMPLEMENTED_NOT_RUN",
+                  "script": "research/s42_latent_explain6990.py",
+                  "scriptCommit": "c3356c78215fbc94c87546ea8ff7f83c5c263b2e",
+                  "scriptBlob": "e97c2205f97db50bf4ef0ac73c6f0fb6138ed488",
+                  "workflow": ".github/workflows/s42-latent-explain6990.yml",
+                  "workflowCommit": "8e31aacfeb4c86b810a93ee094825d91a3a4bb75",
+                  "workflowBlob": "c9e1dc3493a7e33e8c40427e4342427c29d4b1b3",
+                  "design": "Same frozen 5 match folds, 802236 ordinary decisions / 8695153 native candidate rows; 1525 derived decision-level features, common values, other compact 355 column mean/missingness, 10 native action-slot features, legal mask, concealed physical counts. 8 operational nonoverlapping feature blocks, not semantic neuron labels. Training-only standardization multioutput ridge alpha1000, 1 full + 8 block-drop refits in each fold. Frozen DQN head absolute and relative Q, top1/top2/regret, projection per-dimension skill, signed/absolute gap contributions with baseline and residual. Existing direct 355 raw Ridge comparator. No reaction fit, no holdout or QA, no mixed archive decrypt, no causal claims.",
+                  "checks": "Actual registry 637/355 and all 10 slots verified from local ZIP schema; new end-to-end script not executed. Workflow synthetic ridge and actual registry slot/poison checks before key. All 16 artifact SHA and encrypted source manifests checked, Q reconstruction parity, feature join counts and match fold exact coverage; local scratch removed. Report aggregate only.",
+                  "approvals": [
+                    "zero_paid_usage_verified",
+                    "use_real_development_key"
+                  ]
                 }
               }
             }
