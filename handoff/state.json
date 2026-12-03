@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "Dev frozen-network pilot failed in third shallow fetch before secret use; synthetic checks passed. Revised workflow at a084798ba9f754d4042c230a2f86b81d4be90f94 ready for NEW manual dispatch on main with both approvals after quota check. Do not rerun old commit. Audit actual results; no paid overage or sealed/QA access.",
+    "next": "Actual development Q replay PASS (32/4633/40920, max 1.10e-5); attribution partial (gap121/128,V104/128,A123/128,absolute101/128). Public numerical refinement and group stability workflow 47033043761 running; audit results and retain explicit numerical failures. No user action currently. No private re-run until scope/quota approval, no paid overage or sealed/QA access.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -9188,7 +9188,7 @@
                 }
               },
               "internalRepresentation20261203": {
-                "status": "SOURCE_CHANNEL_ATTRIBUTION_PASS_DEV_PILOT_RETRY_READY",
+                "status": "DEV_FROZEN_Q_REPLAY_PASS_ATTRIBUTION_PARTIAL_NUMERICAL_REFINEMENT_RUNNING",
                 "userDirection": "2026-12-03 JST user explicitly prioritizes decomposing Mortal Q into interpretable mahjong variables via the actual pretrained internal representation. Do not develop an original strong AI as the primary goal. Retain direct absolute-Q regressions only as comparison.",
                 "source": {
                   "upstream": "Equim-chan/Mortal",
@@ -9739,7 +9739,7 @@
                   "audit": "Live job success and detailed log verified; ZIP bytes not independently fetched. Mapping count and selected source boundary tests passed. No causal or generalization certification."
                 },
                 "devCircuitPilot20261203": {
-                  "status": "RETRY_READY_MANUAL_DISPATCH_REQUIRED",
+                  "status": "Q_REPLAY_PASS_ATTRIBUTION_PARTIAL",
                   "repo": "nm0137nm-blip/mahjong-lab-research",
                   "branch": "main",
                   "workflow": ".github/workflows/s42-circuit-dev-pilot.yml",
@@ -9770,7 +9770,42 @@
                       "s42-obs-v4-channel-map.json": "69a1d6ce91a6c9c3fe719ddd87cd104a180d59a4"
                     },
                     "verified": "All four connector readbacks matched pinned public blob hashes. No analysis code or tolerances changed. Revised workflow not executed."
-                  }
+                  },
+                  "run": 47028119551,
+                  "job": 143986037467,
+                  "artifact": {
+                    "id": 15681919411,
+                    "bytes": 3130,
+                    "sha256": "450af6a0277c37d8f5e102d674a2d33df2a42d788024830989b83111f5749fe0"
+                  },
+                  "report": "reports/2026-12-03-s42-frozen-circuit-dev-pilot-audit.json",
+                  "reportCommit": "a56ca56426368f1991c9d9041bcec349c54a4e3f",
+                  "result": {
+                    "matches": 32,
+                    "decisions": 4633,
+                    "legalQ": 40920,
+                    "eligiblePairs": 3266,
+                    "pairs": 128,
+                    "sameMask": 3,
+                    "gapClosed": 121,
+                    "VClosed": 104,
+                    "advantageClosed": 123,
+                    "absoluteClosed": 101,
+                    "recordedQMaxError": 0.000010967254638671875,
+                    "seconds": 1106.9
+                  },
+                  "audit": "32 progress rows monotonic and final counts match, integration step histogram sums to 128; aggregate signed closure independently calculated. Live job log verified, ZIP metadata only. Scientific completion not claimed. No sealed data or row outputs.",
+                  "next": "Numerical closure and independent group convergence must be improved before wider corpus scaling; avoid declaring relative group magnitudes universal importance."
+                },
+                "convergence20261203": {
+                  "status": "PUBLIC_FICTIONAL_WORKFLOW_RUNNING",
+                  "run": 47033043761,
+                  "script": "tests/mortal/s42-circuit-convergence.py",
+                  "scriptCommit": "d68e068a9dcc99f3330366e551862bf2515f2279",
+                  "workflow": ".github/workflows/s42-circuit-convergence.yml",
+                  "workflowCommit": "96acc2417ce93f6f61bb4573a607a4088247a66c",
+                  "design": "Gauss-Legendre integration of true frozen input gradients, exact latent endpoint linear contributions, orders 16,32,64,128,256; independent L1 group stability between refinements in addition to total closure with existing absolute/relative tolerance. Ten synthetic legal endpoint pairs (7 previous + 3 compounds), 30 targets; no residual allocation, no private data. Report nonclosure as such; execution success not equal numerical pass.",
+                  "next": "Audit closure and group stability from public run; compare against baseline where available, fix technical faults; if evidence supports, prepare gated private rerun of same 128 frozen pairs with comparison and explicit failure counts before considering scale. User approval/quota needed for any new private run."
                 }
               }
             }
