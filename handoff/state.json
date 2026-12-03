@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "Full6990 latent Phase2 run 47003959939 all 17 jobs success, 1037368 decisions, 9279441 legal Q, max saved reconstruction 6.4638e-5, excluded 3000/10. Dispatch Phase3-5 s42-latent-explain6990.yml on main with both approvals after included quota check. Audit synthetic, authenticated join, fixed fold fits and contribution closure. User requests no phase pauses, no original policy training. If explanation insufficient, continue targeted improvement without calling Phase5 complete. No paid overage, sealed data or QA access.",
+    "next": "Full Phase2 PASS plus independent global summary ZIP SHA/CRC and covariance readback. Canonical Phase3-5 s42-latent-explain6990.yml ready, now includes weighted aggregate and exact direct-Q comparator fold coverage (script 3d6906db6f730b2852c787155106b1459f4383ce). Dispatch main with both approvals only after included quota and storage check. Duplicate alternative workflow removed. Audit synthetic, authenticated join, fixed-fold fits and contribution closure. No phase pauses, original policy training, paid overage, mixed source, sealed data or QA access.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -5349,7 +5349,7 @@
       "fix": "Create private runner-owned /mnt/data with sudo install; preserve pinned feature sources and hash; clean temporary paths",
       "replayIdentityRun": 46326622369,
       "scope": "Initial development shards 1 and 2 only, no QA or confirmation, no bulk launch, no paid API or main change",
-      "next": "Full6990 latent Phase2 run 47003959939 all 17 jobs success, 1037368 decisions, 9279441 legal Q, max saved reconstruction 6.4638e-5, excluded 3000/10. Dispatch Phase3-5 s42-latent-explain6990.yml on main with both approvals after included quota check. Audit synthetic, authenticated join, fixed fold fits and contribution closure. User requests no phase pauses, no original policy training. If explanation insufficient, continue targeted improvement without calling Phase5 complete. No paid overage, sealed data or QA access.",
+      "next": "Full Phase2 PASS plus independent global summary ZIP SHA/CRC and covariance readback. Canonical Phase3-5 s42-latent-explain6990.yml ready, now includes weighted aggregate and exact direct-Q comparator fold coverage (script 3d6906db6f730b2852c787155106b1459f4383ce). Dispatch main with both approvals only after included quota and storage check. Duplicate alternative workflow removed. Audit synthetic, authenticated join, fixed-fold fits and contribution closure. No phase pauses, original policy training, paid overage, mixed source, sealed data or QA access.",
       "observed": "2026-12-01T06:49:00+09:00",
       "pilotResult": {
         "run": 46333405336,
@@ -7760,7 +7760,7 @@
             "qa": 10,
             "features": "Existing authenticated 244 feature archives and fixed five-fold identities; no replay.",
             "source": "Mixed extension encrypted originals preserved in Library and source Actions. Previously separated local development/confirmation files were not durably saved; current runtime lacks prior directories and exact-title Library/conversation recovery-key search returned no results. Local Python works. Existing hosted key permission is development-only, so mixed decrypt in research runner is not authorized.",
-            "next": "Full6990 latent Phase2 run 47003959939 all 17 jobs success, 1037368 decisions, 9279441 legal Q, max saved reconstruction 6.4638e-5, excluded 3000/10. Dispatch Phase3-5 s42-latent-explain6990.yml on main with both approvals after included quota check. Audit synthetic, authenticated join, fixed fold fits and contribution closure. User requests no phase pauses, no original policy training. If explanation insufficient, continue targeted improvement without calling Phase5 complete. No paid overage, sealed data or QA access.",
+            "next": "Full Phase2 PASS plus independent global summary ZIP SHA/CRC and covariance readback. Canonical Phase3-5 s42-latent-explain6990.yml ready, now includes weighted aggregate and exact direct-Q comparator fold coverage (script 3d6906db6f730b2852c787155106b1459f4383ce). Dispatch main with both approvals only after included quota and storage check. Duplicate alternative workflow removed. Audit synthetic, authenticated join, fixed-fold fits and contribution closure. No phase pauses, original policy training, paid overage, mixed source, sealed data or QA access.",
             "design": "Reuse initial970 fixed baseline, retain ridge355 and LightGBM355/637; prefer decision-aligned batch/memmap; 7.2x pilot scale requires disk and memory preflight, compare learning curves and match-block paired uncertainty before model selection. No sealed confirmation usage.",
             "localSplit20261202": {
               "keyStatus": "Recovery zip SHA matches frozen prior audit; certificate SHA and private/public key correspondence verified locally. No new secret uploaded to GitHub. Temporary extracted key deleted; uploaded original remains in this chat.",
@@ -8269,7 +8269,7 @@
                   "cleanup": "success"
                 }
               },
-              "next": "Full6990 latent Phase2 run 47003959939 all 17 jobs success, 1037368 decisions, 9279441 legal Q, max saved reconstruction 6.4638e-5, excluded 3000/10. Dispatch Phase3-5 s42-latent-explain6990.yml on main with both approvals after included quota check. Audit synthetic, authenticated join, fixed fold fits and contribution closure. User requests no phase pauses, no original policy training. If explanation insufficient, continue targeted improvement without calling Phase5 complete. No paid overage, sealed data or QA access.",
+              "next": "Full Phase2 PASS plus independent global summary ZIP SHA/CRC and covariance readback. Canonical Phase3-5 s42-latent-explain6990.yml ready, now includes weighted aggregate and exact direct-Q comparator fold coverage (script 3d6906db6f730b2852c787155106b1459f4383ce). Dispatch main with both approvals only after included quota and storage check. Duplicate alternative workflow removed. Audit synthetic, authenticated join, fixed-fold fits and contribution closure. No phase pauses, original policy training, paid overage, mixed source, sealed data or QA access.",
               "absoluteTree": {
                 "status": "DEFERRED_USER_DIRECTED_INTERPRETABILITY_FIRST",
                 "helperCommit": "47a25b251dc9636fc1efa5d515f10025e706e20e",
@@ -9559,24 +9559,74 @@
                       "report": "reports/2026-12-03-s42-latent6990-global-audit.json",
                       "reportCommit": "6ab75342a5862384b93b6a12b73f4a5058f80d69",
                       "artifactCount": 17,
-                      "audit": "All jobs success; metadata+global log verified. No separate local archive-byte audit this turn."
+                      "audit": "All jobs success; metadata+global log verified. No separate local archive-byte audit this turn.",
+                      "summaryReadback": {
+                        "status": "PASS",
+                        "outerSha256": "1deeaf4e9c59855b9696ba9f60123d73852fd1760de03139e34b4f9afce06052",
+                        "bytes": 16111479,
+                        "zipCrc": "PASS",
+                        "members": [
+                          "h-covariance.npz",
+                          "report.json",
+                          "z-covariance.npz"
+                        ],
+                        "countsAndErrors": "exact log parity",
+                        "covarianceShapes": [
+                          [
+                            1024,
+                            1024
+                          ],
+                          [
+                            46,
+                            46
+                          ]
+                        ],
+                        "covarianceSymmetryMax": 0,
+                        "latent1024PcaAt": {
+                          "1": 0.11764939516444006,
+                          "5": 0.2910256435637272,
+                          "10": 0.4331800903006765,
+                          "20": 0.6048702950655066,
+                          "30": 0.7379881454841677,
+                          "35": 0.7954421140051045,
+                          "46": 0.8683339987638031
+                        },
+                        "projectionPcaAt": {
+                          "1": 0.11633837586327252,
+                          "5": 0.30410280051067434,
+                          "10": 0.47807719725796544,
+                          "20": 0.7033053999830556,
+                          "30": 0.8824079536617426,
+                          "35": 0.9577062229095678,
+                          "46": 0.9999999999999998
+                        },
+                        "projectionSdMinMax": [
+                          0.5633083757948688,
+                          2.4341876635152135
+                        ],
+                        "latentSdMinMax": [
+                          0.022038578573039685,
+                          1.0871630135505195
+                        ]
+                      }
                     }
                   }
                 },
                 "phase3to5": {
                   "status": "IMPLEMENTED_NOT_RUN",
                   "script": "research/s42_latent_explain6990.py",
-                  "scriptCommit": "c3356c78215fbc94c87546ea8ff7f83c5c263b2e",
-                  "scriptBlob": "e97c2205f97db50bf4ef0ac73c6f0fb6138ed488",
+                  "scriptCommit": "3d6906db6f730b2852c787155106b1459f4383ce",
+                  "scriptBlob": "0e748bd1e0eff7dbeacc8dcdd78c75279efae584",
                   "workflow": ".github/workflows/s42-latent-explain6990.yml",
                   "workflowCommit": "8e31aacfeb4c86b810a93ee094825d91a3a4bb75",
                   "workflowBlob": "c9e1dc3493a7e33e8c40427e4342427c29d4b1b3",
                   "design": "Same frozen 5 match folds, 802236 ordinary decisions / 8695153 native candidate rows; 1525 derived decision-level features, common values, other compact 355 column mean/missingness, 10 native action-slot features, legal mask, concealed physical counts. 8 operational nonoverlapping feature blocks, not semantic neuron labels. Training-only standardization multioutput ridge alpha1000, 1 full + 8 block-drop refits in each fold. Frozen DQN head absolute and relative Q, top1/top2/regret, projection per-dimension skill, signed/absolute gap contributions with baseline and residual. Existing direct 355 raw Ridge comparator. No reaction fit, no holdout or QA, no mixed archive decrypt, no causal claims.",
-                  "checks": "Actual registry 637/355 and all 10 slots verified from local ZIP schema; new end-to-end script not executed. Workflow synthetic ridge and actual registry slot/poison checks before key. All 16 artifact SHA and encrypted source manifests checked, Q reconstruction parity, feature join counts and match fold exact coverage; local scratch removed. Report aggregate only.",
+                  "checks": "Actual registry 637/355 and all 10 slots verified from local ZIP schema; new end-to-end script not executed. Workflow synthetic ridge and actual registry slot/poison checks before key. All 16 artifact SHA and encrypted source manifests checked, Q reconstruction parity, feature join counts and match fold exact coverage; local scratch removed. Report aggregate only. Added exact prior direct-Q counts and per-fold row counts; aggregate metrics pooled exactly with weighted SSE, projection skill and regret. Alternate unrun workflow removed to avoid duplicate cost; canonical workflow s42-latent-explain6990.yml only. Full workflow synthetic/real results pending.",
                   "approvals": [
                     "zero_paid_usage_verified",
                     "use_real_development_key"
-                  ]
+                  ],
+                  "aggregateSummaryReadback": "Phase2 global summary independently downloaded, SHA/CRC verified"
                 }
               }
             }
