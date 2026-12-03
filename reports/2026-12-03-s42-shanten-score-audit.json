@@ -1,0 +1,25 @@
+{
+  "run": 47053046056,
+  "job": 144069497131,
+  "artifact": {
+    "id": 15693611308,
+    "bytes": 21430,
+    "sha256": "b3e784f1689f371248d15e2b387d69c692c05aa99e492b91cbce750adf3e0b6a"
+  },
+  "source": "live job log and artifact metadata; archive not independently downloaded",
+  "audit": {
+    "shanten_calls": 2338,
+    "unique_shanten": 1302,
+    "table_sha256": {
+      "suit": "e9dc0ad40a9a4a3fff337f0da0afa6827984dd3993f52ce5dd139238f98de36c",
+      "honor": "798dab73e104464b408c215dc82459a0c7bdff878575fe349dabfebb7d412ee0"
+    },
+    "yaku_divisions": 29,
+    "yaku_rules": 22,
+    "fu_calls": 27,
+    "point_calls": 324,
+    "terminal_scores": 27,
+    "max_score_error": 0
+  },
+  "limits": "Two original SP fixtures, all logged shanten values and fu/point arithmetic verified; fired yaku increments recorded, not independent predicate proof. Lookup table generation and other states not audited."
+}
