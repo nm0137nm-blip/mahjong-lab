@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "Original state/encoder/SP boundary PASS 100/100, 4100 selected encoding checks, max 5.96e-8. Public SP recursion run 47048246828 running (0/1-shanten cases). Audit original child-state/branch recurrence and scores, then continue remaining raw event and scoring/shanten derivation. No user action, no new private/paid compute.",
+    "next": "Original SP recursion PASS 2 scenes, 35 nodes, 43 child links, 27 linked terminal scores, max error zero. Public original shanten/score provenance run 47053046056 queued; audit before continuing raw observable event/state and full encoder lineage. No user action or paid/private compute.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -9188,7 +9188,7 @@
                 }
               },
               "internalRepresentation20261203": {
-                "status": "ORIGINAL_ENTRY_BOUNDARY_PASS_SP_RECURSION_RUNNING",
+                "status": "ORIGINAL_SP_RECURSION_PASS_SHANTEN_SCORE_RUNNING",
                 "userDirection": "2026-12-03 JST user explicitly prioritizes decomposing Mortal Q into interpretable mahjong variables via the actual pretrained internal representation. Do not develop an original strong AI as the primary goal. Retain direct absolute-Q regressions only as comparison.",
                 "source": {
                   "upstream": "Equim-chan/Mortal",
@@ -9986,7 +9986,7 @@
                   "audit": "Native instrumented observations and masks match deployed WASM in all 100 fictional cases. Actual state and SP boundary operands captured. Selected conversion checks only; no claim all channel formulas, state update rules or SP recursion verified. Live logs and artifact metadata verified, not ZIP bytes."
                 },
                 "originalSpRecursion20261203": {
-                  "status": "PUBLIC_FICTIONAL_WORKFLOW_RUNNING",
+                  "status": "EXACT_RECURRENCE_PASS",
                   "run": 47048246828,
                   "script": "tests/mortal/s42-sp-recursion.py",
                   "scriptCommit": "031f0441496b218068e84eafd4ce12e645cfcd91",
@@ -9995,7 +9995,35 @@
                   "workflow": ".github/workflows/s42-sp-recursion.yml",
                   "workflowCommit": "b7278a7e41c8585c9c58ea8a0c4d386909b4dd5d",
                   "design": "Original pinned calc.rs instrument actual draw_without_tegawari_slow and discard_slow operands, state/child keys, probability tables, selected future discard, score boundary, exact root candidate linkage. Python independent f32 recurrence reconstruction. Two bounded synthetic cases 0/1 shanten, deployed WASM full parity. No changes to original numeric operations; no private data. Score and shanten internal algorithms and tie-priority independent checks remain pending. Unverified until run.",
-                  "next": "Audit actual results and repair any run errors. Continue score/yaku/fu, shanten and raw event-derived state updates and remaining channel provenance before claim of reaching full original entry. Avoid arbitrary allocation, regression, private scale."
+                  "next": "Audit actual results and repair any run errors. Continue score/yaku/fu, shanten and raw event-derived state updates and remaining channel provenance before claim of reaching full original entry. Avoid arbitrary allocation, regression, private scale.",
+                  "job": 144053304152,
+                  "artifact": {
+                    "id": 15691461484,
+                    "bytes": 9242,
+                    "sha256": "c6978520e30b098242bf12ffdb1236d8f66d1331239db9243d95925833570232"
+                  },
+                  "report": "reports/2026-12-03-s42-sp-recursion-audit.json",
+                  "reportCommit": "aa1ee7a4a1d43e03c3250cf2b2bf3da8b7573cfb",
+                  "result": {
+                    "scenes": 2,
+                    "nodes": 35,
+                    "childLinks": 43,
+                    "rootLinks": 5,
+                    "terminalBranches": 27,
+                    "scoreLinks": 27,
+                    "maxError": 0
+                  },
+                  "audit": "Live log and artifact metadata verified. Archive not independently fetched. Original draw/discard recurrence and terminal score operands match in two fictional cases. Tie priority and scoring/shanten internals pending."
+                },
+                "originalShantenScore20261203": {
+                  "status": "PUBLIC_FICTIONAL_WORKFLOW_QUEUED",
+                  "run": 47053046056,
+                  "script": "tests/mortal/s42-shanten-score.py",
+                  "scriptCommit": "97f131ca91d60e2555545085e27b49dc23ee7742",
+                  "workflow": ".github/workflows/s42-shanten-score.yml",
+                  "workflowCommit": "e6f25bd67757b0031f696b6d2ad0f8574bd04f77",
+                  "design": "Same 0/1-shanten synthetic histories. Instrument pinned native shanten, agari and point functions; log actual hand/table lookup, fired yaku rule increments, actual fu operands and point outputs. Independently verify shanten table nibble decode and min arithmetic, chiitoi/kokushi formulas, yaku increments, fu/point rounding, dora and single-indicator ura EV. Source-defined table bytes are constants, no learned approximation. Yaku predicate independent validation, other fixture branches, all raw event updates and all encoder rows remain pending. No private data. Untested until run.",
+                  "next": "Audit run, repair any faults. Continue actual event/state updates and complete encoder provenance, link to SP roots, widen synthetic branch coverage without overclaiming. No arbitrary contribution split."
                 }
               }
             }
