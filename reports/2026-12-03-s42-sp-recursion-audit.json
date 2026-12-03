@@ -1,0 +1,42 @@
+{
+  "run": 47048246828,
+  "job": 144053304152,
+  "artifact": {
+    "id": 15691461484,
+    "bytes": 9242,
+    "sha256": "c6978520e30b098242bf12ffdb1236d8f66d1331239db9243d95925833570232"
+  },
+  "source": "live logs and artifact metadata; archive not independently fetched",
+  "audit": {
+    "scenes": 2,
+    "nodes": 35,
+    "childLinks": 43,
+    "rootLinks": 5,
+    "terminalBranches": 27,
+    "scoreLinks": 27,
+    "maxError": 0
+  },
+  "rows": [
+    {
+      "scene": "riichi-tenpai",
+      "shanten": 0,
+      "nodes": 2,
+      "child_links": 0,
+      "root_links": 2,
+      "terminal_branches": 3,
+      "score_links": 3,
+      "max_recurrence_error": 0
+    },
+    {
+      "scene": "sp-one-shanten",
+      "shanten": 1,
+      "nodes": 33,
+      "child_links": 43,
+      "root_links": 3,
+      "terminal_branches": 24,
+      "score_links": 24,
+      "max_recurrence_error": 0
+    }
+  ],
+  "limits": "Two fictional cases only. Terminal score operands were captured, not independent yaku/fu/shanten validation. Tie selection not independently audited."
+}
