@@ -16,18 +16,24 @@ const assert=require('node:assert/strict');
  await page.locator('#startBtn').click();
  await page.locator('#gameScreen:not(.hidden)').waitFor();
  await page.evaluate(()=>MahjongLabDebug.testDwell(0));
- for(let i=0;i<300;i++){
+ const deadline=Date.now()+90000;
+ while(Date.now()<deadline){
   const d=await page.evaluate(()=>MahjongLabDebug.state());
-  if(d.finished)break;
+  if(d.decisions>=8)break;
+  if(d.finished)throw Error('Match ended or aborted before minimum sample: '+JSON.stringify({state:d,cpu:await page.evaluate(()=>MahjongLabMortalCpuAudit()),status:await page.locator('#cpuSetupStatus').textContent()}));
   if(await page.locator('#resultOverlay:not(.hidden)').count()){if(await page.locator('#continueBtn').isEnabled())await page.locator('#continueBtn').click({force:true});}
   else if(await page.locator('#drawPreview:not(.hidden)').count()){if(await page.locator('#drawScoresBtn').isEnabled())await page.locator('#drawScoresBtn').click({force:true});}
   else if(d.pending==='turn'||d.pending==='reaction')await page.evaluate(()=>MahjongLabDebug.testStep(false));
-  else await page.waitForTimeout(60);
-  if(d.decisions>=8)break;
+  // Poll actual progress with a wall-clock budget; disabled settlement buttons
+  // must not consume a fixed iteration budget while the engine is waiting.
+  await page.waitForTimeout(60);
  }
  await page.waitForFunction(()=>MahjongLabS42Debug().pending===0,{}, {timeout:60000});
  const a=await page.evaluate(()=>MahjongLabPracticalAudit());console.log('MODE_'+mode+'='+JSON.stringify(a));
- assert.equal(a.policy.mode,mode);assert.equal(a.policy.formalEligible,false);assert.ok(a.summary.total>=8);assert.ok(a.summary.valid>0);assert.equal(a.errors['mask-or-q-mismatch']??0,0);assert.equal(a.errors['invalid-core-choice']??0,0);
+ const cpu=await page.evaluate(()=>MahjongLabMortalCpuAudit());
+ console.log('CPU_'+mode+'='+JSON.stringify(cpu));
+ assert.equal(cpu.fallbacks,0);
+ assert.equal(a.policy.mode,mode);assert.equal(a.policy.formalEligible,false);assert.ok(a.summary.total>=8,'Minimum 8 decisions not reached within wall-clock budget');assert.ok(a.summary.valid>0);assert.equal(a.errors['mask-or-q-mismatch']??0,0);assert.equal(a.errors['invalid-core-choice']??0,0);
  if(mode!=='coach'){assert.equal(await page.locator('#coachPanel').isVisible(),false);assert.equal(await page.locator('#coachFlash').isVisible(),false);}
  else assert.equal(await page.locator('#coachPanel').isVisible(),true);
  page.once('dialog',d=>d.accept());await page.locator('#exitBtn').click();
