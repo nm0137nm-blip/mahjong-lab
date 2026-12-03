@@ -464,7 +464,7 @@
       }
     ],
     "decision": "v46 API-only Stage1 stopped after 2 paid calls, 1 contract pass and 1 incomplete output due to cap. No evidence of typed condition contract failure from pilot82; no semantic certification. Original manual Stage1 plan not performed. No new paid generation authorized.",
-    "next": "Frozen actual S42 replay 100/100 exact cuts and Q, 3/3 path closure PASS; source map complete by pinned source inspection; public matched-pair workflow 47025111175 running. Audit outputs and repair failures; private computation only after scope/quota checks. No manual public dispatch, no paid overage, no confirmation/QA, no regression imitation primary.",
+    "next": "Source channel attribution 20/20 PASS. Private dev actual frozen-network pilot workflow prepared, requires user manual dispatch main with both approvals, verify included quota and no paid overage before run. Audit outcomes and failure denominators, do not rerun blindly; no access to holdout/QA or train imitation. No additional user action except dispatch.",
     "gate": "handoff/roadmap-v1.4-pilot-go-20261120.md",
     "bias_run_id": 44758490026,
     "manual_protocol": "handoff/v14-manual-pilot-execution-20261121.md",
@@ -9188,7 +9188,7 @@
                 }
               },
               "internalRepresentation20261203": {
-                "status": "FROZEN_NETWORK_REPLAY_PASS_SOURCE_CHANNEL_ATTRIBUTION_RUNNING",
+                "status": "SOURCE_CHANNEL_ATTRIBUTION_PASS_DEV_PILOT_MANUAL_REQUIRED",
                 "userDirection": "2026-12-03 JST user explicitly prioritizes decomposing Mortal Q into interpretable mahjong variables via the actual pretrained internal representation. Do not develop an original strong AI as the primary goal. Retain direct absolute-Q regressions only as comparison.",
                 "source": {
                   "upstream": "Equim-chan/Mortal",
@@ -9703,7 +9703,7 @@
                   "audit": "Job and live aggregate logs verified; ZIP metadata read, archive bytes not separately verified."
                 },
                 "sourceChannelAttribution20261203": {
-                  "status": "PUBLIC_FICTIONAL_WORKFLOW_RUNNING",
+                  "status": "PASS_ALL_20_NUMERICAL_TARGETS",
                   "source": {
                     "commit": "0cff2b52982be5b1163aa9a62fb01f03ce91e0d2",
                     "path": "libriichi/src/state/obs_repr.rs",
@@ -9720,7 +9720,40 @@
                   "run": 47025111175,
                   "design": "All 1012 source-defined channels manually enumerated; 7 matched fictional endpoint pairs (early/late scores, round, dora, concealed tile, opponent discard, tedashi). Native/WASM parity; fixed common action contrast, state value V, and centered advantage for same legal mask. Trace using original frozen network; adaptive input and latent path closure; source group contributions only when closed. Absolute Q delta = V delta + centered advantage delta for same mask. No training.",
                   "limitations": "Manual source mapping has structural count coverage, selected empirical boundary checks pending. Single-player tables are derived expected values, not true outcomes; changing state can change multiple correlated channels. Straight-line interpolation not legal history. No semantic/corpus/generalization claim; no private data.",
-                  "next": "Audit public run 47025111175, all closures, group mappings and endpoint legality, fix technical problems; then trace actual decision value/gap distribution using appropriately scoped dev-only data subject to quota and privacy. No new imitation training."
+                  "next": "Audit public run 47025111175, all closures, group mappings and endpoint legality, fix technical problems; then trace actual decision value/gap distribution using appropriately scoped dev-only data subject to quota and privacy. No new imitation training.",
+                  "job": 143975983682,
+                  "artifact": {
+                    "id": 15680818604,
+                    "bytes": 7996,
+                    "sha256": "e81e91a265a58bc56cb06f9a9979875e27fcf04e8a944f7e31f9c614685de75f"
+                  },
+                  "report": "reports/2026-12-03-s42-source-channel-audit.json",
+                  "reportCommit": "f9fc802918e1fbb93e34a8dfa74f93e22e9c7526",
+                  "result": {
+                    "pairs": 7,
+                    "targets": 20,
+                    "closed": 20,
+                    "maxSteps": 64,
+                    "sameMaskPairs": 6
+                  },
+                  "audit": "Live job success and detailed log verified; ZIP bytes not independently fetched. Mapping count and selected source boundary tests passed. No causal or generalization certification."
+                },
+                "devCircuitPilot20261203": {
+                  "status": "READY_MANUAL_DISPATCH_REQUIRED_NOT_RUN",
+                  "repo": "nm0137nm-blip/mahjong-lab-research",
+                  "branch": "main",
+                  "workflow": ".github/workflows/s42-circuit-dev-pilot.yml",
+                  "workflowCommit": "52a1befb5da149dd10bbc39a561fb0700f479a5d",
+                  "workflowBlob": "5db7776f4564454ccd83a6d68afdbce136f6a5d5",
+                  "script": "research/s42_circuit_dev_pilot.py",
+                  "scriptCommit": "a690888ad875d5f7ae836819f554b79d863dd9db",
+                  "scriptBlob": "ccd6357fdf4bee94b2d730c3bd74a8f33d31515c",
+                  "scope": "32 initial development matches only, same previously authenticated single artifact, exact 4633 decision Q/mask replay; up to 128 consecutive focal-turn pairs selected by chronology with >=2 common legal actions; trace fixed gap, V, centered advantage with target mask, separate exact baseline mean-advantage shift due to legal mask change; signed/absolute/RMS aggregate for numerically closed targets with denominator. No new model, no mixed archive, no heldout/QA, no row-level artifact.",
+                  "approvals": [
+                    "zero_paid_usage_verified",
+                    "use_real_development_key"
+                  ],
+                  "limits": "No end-to-end execution yet; static review and source reuse only, synthetics run before secret use. Nonrandom sample, compound changes not causality; baseline-dependent, path can be off-manifold. 100 minute hard runner timeout; no estimate verified. Do not claim scientific completion."
                 }
               }
             }
