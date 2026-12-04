@@ -1,6 +1,6 @@
 // Independent public synthetic fixture; actual WASM and ONNX worker.
-import {evaluateEvents,runSwap} from '../../src/practical/what-if.mjs?v=3';
-import {validatedDecision} from '../../src/practical/match-policy.mjs?v=5';
+import {evaluateEvents,runSwap} from '../../src/practical/what-if.mjs?v=4';
+import {validatedDecision} from '../../src/practical/match-policy.mjs?v=7';
 export async function runSyntheticWhatif(client){
  const round={seat:0,events:[{type:'start_game',names:['A','B','C','D']},{type:'start_kyoku',bakaze:'S',kyoku:1,honba:0,kyotaku:0,oya:0,dora_marker:'7s',scores:[25000,15000,30000,30000],tehais:[['1m','2m','3m','4m','5m','6m','7m','8m','9m','1p','2p','3p','E'],Array(13).fill('?'),Array(13).fill('?'),Array(13).fill('?')]},{type:'tsumo',actor:0,pai:'5s'}]};
  const result=await evaluateEvents(client,round.events,0),coreLegal=[0,1,2,3,4,5,6,7,8,9,10,11,22,27,37];
@@ -20,7 +20,7 @@ export async function runSyntheticKan(client){
  const q=detail.q.map((v,i)=>detail.legal[i]?v:null),legal=detail.legal.flatMap((v,i)=>v?[i]:[]);
  if(JSON.stringify(legal)!=='[0,10]'||!legal.every(i=>Number.isFinite(q[i]))||!legal.includes(detail.best))throw Error('invalid native kan result');
  const coreLegal=[0,10,20,21,22,23,27,42],evaluation=validatedDecision({coreLegal,op:{best:normal.best,qLegal:normal.q.map((v,i)=>normal.legal[i]?v:null)},chosen:42});
- const {runDetailReview}=await import('../../src/practical/detail-review.mjs?v=2');
+ const {runDetailReview}=await import('../../src/practical/detail-review.mjs?v=3');
  const human=await runDetailReview(client,{seat:0,events},{eventCount:3,seat:0,coreLegal,chosen:42,chosenDetail:'m1111',legalChoices:{phase:'turn',riichiDiscards:[],kan:['m1111','p2222']},evaluation},'kan');
  return {supported:true,normalBest:normal.best,detailBest:detail.best,detailLegal:legal,detailQ:legal.map(i=>q[i]),payload:selected.payload,human:{status:human.status,chosen:human.chosen,recommended:human.recommended,gap:human.gap}};
 }
@@ -29,7 +29,7 @@ export async function runSyntheticReach(client){
  const round={seat:0,events:[{type:'start_game',names:['A','B','C','D']},{type:'start_kyoku',bakaze:'E',kyoku:1,honba:0,kyotaku:0,oya:0,dora_marker:'7s',scores:[25000,25000,25000,25000],tehais:[['1m','2m','3m','4m','5m','6m','7m','8m','9m','1p','2p','3p','E'],Array(13).fill('?'),Array(13).fill('?'),Array(13).fill('?')]},{type:'tsumo',actor:0,pai:'5s'}]};
  const raw=await evaluateEvents(client,round.events,0),coreLegal=[0,1,2,3,4,5,6,7,8,9,10,11,22,27,37];
  const evaluation=validatedDecision({coreLegal,op:{best:raw.best,qLegal:raw.q.map((q,i)=>raw.legal[i]?q:null)},chosen:37});
- const {runDetailReview}=await import('../../src/practical/detail-review.mjs?v=2');
+ const {runDetailReview}=await import('../../src/practical/detail-review.mjs?v=3');
  const d=await runDetailReview(client,round,{eventCount:3,seat:0,coreLegal,chosen:37,chosenDetail:'s5_',legalChoices:{phase:'turn',riichiDiscards:['s5_','z1'],kan:[]},evaluation},'reach');
  return {status:d.status,legal:d.mask.flatMap((v,i)=>v?[i]:[]),chosen:d.chosen,recommended:d.recommended,gap:d.gap};
 }

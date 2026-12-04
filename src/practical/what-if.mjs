@@ -15,7 +15,7 @@ export function scoreSwap(round,record){
  return {original:events,changed,seat,swapped:[a,b],actions:[record.evaluation.chosen,record.evaluation.recommended],legal:record.coreLegal};
 }
 export function compareSwap(spec,baseline,changed,logged){
- const ids=spec.legal.slice().sort((a,b)=>a-b),valid=r=>Array.isArray(r.legal)&&r.legal.length===46&&Array.isArray(r.q)&&r.q.length===46&&JSON.stringify(r.legal.flatMap((v,i)=>v?[i]:[]))===JSON.stringify(ids)&&ids.every(i=>Number.isFinite(r.q[i]));
+ const ids=spec.legal.slice().sort((a,b)=>a-b),valid=r=>Array.isArray(r.legal)&&r.legal.length===46&&Array.from({length:46},(_,i)=>r.legal[i]).every(v=>v===0||v===1||v===false||v===true)&&Array.isArray(r.q)&&r.q.length===46&&JSON.stringify(r.legal.flatMap((v,i)=>v?[i]:[]))===JSON.stringify(ids)&&ids.every(i=>Number.isFinite(r.q[i]));
  if(!valid(baseline)||!valid(changed)||!ids.every(i=>Number.isFinite(logged.q[i])&&Math.abs(baseline.q[i]-logged.q[i])<=1e-4))throw Error('合法マスク又は元Qの再現不一致');
  const [a,b]=spec.actions,calc=r=>({gap:r.q[a]-r.q[b],ranks:[a,b].map(i=>1+ids.filter(j=>r.q[j]>r.q[i]).length)});
  return {before:calc(baseline),after:calc(changed),swapped:spec.swapped};
@@ -31,6 +31,7 @@ export async function evaluateEvents(client,events,seat,{kan=false}={}){
   obs=w.alloc_bytes(1012*34*4);mask=w.alloc_bytes(46);if(!obs||!mask||encode(state,obs,mask)!==0)throw Error('encode failed');
   data=new Float32Array(w.memory.buffer,obs,1012*34).slice();legal=new Uint8Array(w.memory.buffer,mask,46).slice();
  }finally{if(obs)w.free_bytes(obs,1012*34*4);if(mask)w.free_bytes(mask,46);if(state)w.drop_state(state);}
- return new Promise((resolve,reject)=>{const id='cpu-whatif-'+(++serial);let timer;const done=(err,v)=>{clearTimeout(timer);worker.removeEventListener('message',receive);err?reject(err):resolve(v);};const receive=({data})=>{if(data?.id!==id)return;if(data.type==='result')done(null,data);else if(data.type==='error')done(Error(data.reason));};worker.addEventListener('message',receive);timer=setTimeout(()=>done(Error('推論時間超過')),20000);try{worker.postMessage({type:'eval',id,obs:data,mask:legal},[data.buffer,legal.buffer]);}catch(e){done(e);}});
+ const expectedMask=Array.from(legal);
+ return new Promise((resolve,reject)=>{const id='cpu-whatif-'+(++serial);let timer;const done=(err,v)=>{clearTimeout(timer);worker.removeEventListener('message',receive);err?reject(err):resolve(v);};const receive=({data})=>{if(data?.id!==id)return;if(data.type==='result'){if(!Array.isArray(data.legal)||data.legal.length!==46||expectedMask.some((v,i)=>data.legal[i]!==v))done(Error('worker mask mismatch'));else done(null,data);}else if(data.type==='error')done(Error(data.reason));};worker.addEventListener('message',receive);timer=setTimeout(()=>done(Error('推論時間超過')),20000);try{worker.postMessage({type:'eval',id,obs:data,mask:legal},[data.buffer,legal.buffer]);}catch(e){done(e);}});
 }
 export async function runSwap(client,round,record){const spec=scoreSwap(round,record);const before=await evaluateEvents(client,spec.original,spec.seat),after=await evaluateEvents(client,spec.changed,spec.seat);return {...compareSwap(spec,before,after,record.evaluation),scoresBefore:spec.original[1].scores,scoresAfter:spec.changed[1].scores,actions:spec.actions};}

@@ -18,7 +18,7 @@ export function validatedDecision({coreLegal,op,chosen}) {
  return {status:'ok',mask,q:op.qLegal.slice(),v:null,chosen,recommended:op.best,gap:bestQ-chosenQ,rank:1+coreLegal.filter(i=>op.qLegal[i]>chosenQ).length};
 }
 
-export const VERSIONS=Object.freeze({app:'practical-dev-5',rules:'tenhou-target-4p-red-v1-unverified',reward:'S42-rank-6-4-2-0-GRP',modelSha256:'30381bf21389e2d25d3edf48fed11bf772336ef3daeee67d1bdae7fb9dd30cb4',encoder:'libriichi-v4-preview-25b01ddb',encoderSha256:null});
+export const VERSIONS=Object.freeze({app:'practical-dev-6',rules:'tenhou-target-4p-red-v1-unverified',reward:'S42-rank-6-4-2-0-GRP',modelSha256:'30381bf21389e2d25d3edf48fed11bf772336ef3daeee67d1bdae7fb9dd30cb4',encoder:'libriichi-v4-native-0cff2b5',encoderSha256:null});
 export function rankActions(v){if(v?.status!=='ok')return [];return v.q.flatMap((q,index)=>Number.isFinite(q)?[{index,q,gap:v.q[v.recommended]-q,rank:1+v.q.filter(a=>Number.isFinite(a)&&a>q).length}]:[]).sort((a,b)=>a.rank-b.rank||a.index-b.index);}
 export function priorityDecisions(rows){
  const seen=new Set(),contexts=new Set(),first=[],rest=[];

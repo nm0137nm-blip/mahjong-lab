@@ -27,6 +27,8 @@ const origin='http://127.0.0.1:8789';
   await restored.goto(origin+'/index.html',{waitUntil:'domcontentloaded'});
   await restored.waitForFunction(()=>typeof window.MahjongLabS42Debug==='function'&&MahjongLabS42Debug().ready,{}, {timeout:120000});
   assert.equal((await restored.evaluate(()=>MahjongLabS42Debug())).persisted,true);
+  await restored.waitForFunction(()=>typeof MahjongLabPracticalModules==='function'&&Object.values(MahjongLabPracticalModules()).every(Boolean),{}, {timeout:30000});
+  console.log('OFFLINE_ALL_REVIEW_MODULES_'+engine+'=PASS');
   await restored.locator('input[name="recordMode"][value="real"]').check();await restored.locator('#startBtn').click();await restored.locator('#gameScreen:not(.hidden)').waitFor();
   await restored.evaluate(()=>MahjongLabDebug.testDwell(0));
   const until=Date.now()+90000;
