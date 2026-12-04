@@ -10729,13 +10729,13 @@
           "difference": "upstream arena allows triple ron; LAB Tenhou profile aborts triple ron"
         }
       },
-      "next": "Latest product branch 903f211. Check WebKit real HTTP-loss offline CI 47270391487 and coach pre-hint CI 47270548088/47270548134; fix actual failures, do not wait on CI to implement independent tasks. Latest prior Chromium + persistence passes. Remaining: full integrated WebKit offline pass, broader decision/terminal fixtures, rule and license evidence and calibrated importance (raw Q only until proven), actual iPhone final. No paid API, production changes or research changes. Four report rules apply.",
+      "next": "Direct chat work only for product, no scheduled task delegation. Verify 47302029673 and 47302029664 on actual head; Phase1 remaining special case/terminal verification, Phase0 rule/license/calibration evidence, Phase3 scoped extension, Phase4 learning prioritization. iPhone final after integration. Use reportingPolicy on every progress report.",
       "product": {
         "branch": "product/lab-practical-phase1-20261204",
-        "head": "903f21149949a3afe50a23397076d9501d2b3307",
+        "head": "20c15ddb5eaeedf696e72ba7b97b7b22ed39c817",
         "nativeRun": 47229967431,
-        "foundationRun": 47270391490,
-        "browserRun": 47270391423,
+        "foundationRun": 47302029712,
+        "browserRun": 47302029673,
         "encoderSha256": "8aca9da1586ab801496ee49dc3572c3efdbcb19d5afe621350188efec84d0c31",
         "evidence": {
           "syntheticHanchanRounds": 11,
@@ -10749,9 +10749,11 @@
           "kanDetail": "real inference pass",
           "whatif": "score swap real inference pass",
           "syntheticPersistence": "excluded",
-          "linuxWebKitFullMatch": "PASS 137/137 human, CPU 431 model + 6 forced; offline page.goto failed",
+          "linuxWebKitFullMatch": "PASS including offline all review modules and rare action fixtures 47296061646",
           "normalUI": "PASS 6 rounds 92/92 human, CPU 276, archive/drill persisted",
-          "chromiumOffline": "PASS prior run 47230562943"
+          "chromiumOffline": "PASS prior run 47230562943",
+          "sixSeedReplay": "PASS 915/915 decisions; 8161 legal Q; max error 0; 3001 CPU decisions; 0 fallback; 47293138558",
+          "phase2Explanation": "implemented in 20c15dd; foundation passed; browser/WayKit CI running at first check"
         },
         "reports": [
           "reports/2026-12-04-lab-native-integrated.md",
@@ -10759,7 +10761,10 @@
           "reports/2026-12-04-lab-archive-identity.md",
           "reports/2026-12-04-lab-raw-distribution.md",
           "reports/2026-12-04-lab-offline-resume.md",
-          "reports/2026-12-04-lab-validated-prehint.md"
+          "reports/2026-12-04-lab-validated-prehint.md",
+          "reports/2026-12-04-lab-six-seed-pass.md",
+          "reports/2026-12-04-lab-remaining-work-tracker.md",
+          "reports/2026-12-04-lab-direct-restart-explanation.md"
         ],
         "release": false,
         "formalEligible": false,
@@ -10769,6 +10774,19 @@
         "coachHintRuns": [
           47270548088,
           47270548134
+        ],
+        "webkitRun": 47302029664
+      },
+      "reportingPolicy": {
+        "effective": "2026-12-04T08:58:15Z",
+        "mode": "direct chat development; product scheduled task paused; leave separate research task unchanged",
+        "reportFormat": "Every practical LAB progress report must include a single phase-by-phase schedule/status table: phase, approximate completion progress (if justified; explicitly non-certified), next concrete action, responsible actor, actual runtime status, precise reason for any inactivity/dependency, next verifiable completion gate, completion forecast or unknown, and last verified evidence/time. Separately identify final integration, licensing and actual iPhone user test. Show actual running Actions IDs and their status; no completed CI as running. Distinguish idle actionable work (stopped) from legitimate waiting (all actionable work exhausted), user action needed, genuine blocker, phase accepted. Do not claim continuing coding after chat response ends. No estimated future assistant work duration; observed CI runtimes are historical only. Report current work actually performed and verified commits, not plans as progress. Continue direct actionable work within development requests rather than delegate to periodic tasks.",
+        "states": [
+          "実行中（実在する処理）",
+          "停止中（着手可能）",
+          "待機中（実行可能作業なし）",
+          "対応必要（自力解決不能）",
+          "完了（全合格基準充足）"
         ]
       }
     }
