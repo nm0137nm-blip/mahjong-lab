@@ -45,7 +45,7 @@ const assert=require('node:assert/strict');
  await page.locator('#practicalDrillBtn').click();
  await page.locator('#practicalDrillArea .action-btn').first().click();
  const deck=await page.evaluate(()=>JSON.parse(localStorage.getItem('mahjonglab-practical-drills-v1')||'[]'));
- assert.equal(deck.length,1);assert.equal(deck[0].attempts,1);assert.ok(deck[0].due>Date.now());
+ assert.equal(deck.length,1);assert.equal(deck[0].schema,3);assert.equal(deck[0].attempts,1);assert.ok(deck[0].due>Date.now());assert.equal(deck[0].source.policy.mode,'free');assert.ok(Number.isFinite(deck[0].lastGap));await page.getByRole('button',{name:'次の復習',exact:true}).click();assert.ok((await page.locator('#practicalDrillArea').innerText()).includes('復習期限の問題なし'));
  await page.locator('#practicalHistoryBtn').click();assert.ok((await page.locator('#practicalHistoryArea').innerText()).includes('正式'));
  assert.deepEqual(errors,[]);assert.deepEqual(origins,[]);
  console.log('UI_ARCHIVE_DRILL_PASS');
