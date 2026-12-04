@@ -492,7 +492,7 @@
         <label><input type="radio" name="recordMode" value="coach"><span><strong>コーチ</strong><small>半荘・練習用</small></span></label>
         <label><input type="radio" name="recordMode" value="free"><span><strong>自由対局</strong><small>東風／半荘・正式集計外</small></span></label>
       </div>
-      <div id="practicalCoachSettings" class="table-controls" hidden><label><input id="practicalPre" type="checkbox" checked> 打牌前の牌効率</label><label><input id="practicalPost" type="checkbox" checked> 選択後の比較</label></div><p class="hint" id="practicalModeNote">正式指標はルール監査完了まで無効。重要度警告は未校正のため無効。</p>
+      <div id="practicalCoachSettings" class="table-controls" hidden><label><input id="practicalPre" type="checkbox" checked> 打牌前の牌効率・S42参考評価</label><label><input id="practicalPost" type="checkbox" checked> 選択後の比較</label></div><p class="hint" id="practicalModeNote">正式指標はルール監査完了まで無効。重要度警告は未校正のため無効。</p>
       <div class="table-controls"><label for="tenhouRoom">評価卓 <select id="tenhouRoom"><option value="tokujou">特上卓</option><option value="houou">鳳凰卓</option></select></label><label for="tenhouDan">評価段位 <select id="tenhouDan"><option value="4">4段</option><option value="5">5段</option><option value="6" selected>6段</option><option value="7">7段</option><option value="8">8段</option><option value="9">9段</option><option value="10">10段</option></select></label></div><p class="hint">段位ptは固定段位でのローカル評価です。卓・段位でCPUの打ち方は変わりません。</p><button class="primary big" id="startBtn" type="button">対局をはじめる <span>→</span></button><div class="mortal-setup"><div class="mortal-setup-title"><span>Mortal-S42 AIコーチ</span><span id="mortalLive" class="mortal-live">準備中</span></div><div id="mortalStatus" class="mortal-help">端末内AIの準備中です</div><button id="mortalDownloadBtn" class="mortal-download" type="button">S42モデルを取得・設定（初回43.7MB）</button><input id="mortalModelFile" type="file" class="mortal-file" accept=".onnx,application/octet-stream" aria-label="S42学習済みモデルを選択"><div class="mortal-help">S42は学習済みモデルの設定後に使用可能です。上の自動取得がSafariで失敗した場合は、下の「モデル配布元」を開き、model.onnx（約43.7MB）をiPhoneの「ファイル」に保存して、このファイル選択欄から読み込んでください。モデルは端末内に保存され、次回以降はオフラインで推論します。対局情報は送信しません。モデル未設定時は対局できません。</div><div class="mortal-source">モデル配布元：<a href="https://huggingface.co/xzhe121/Mortal-S42-onnx/blob/main/model.onnx" target="_blank" rel="noopener noreferrer" style="color:#c4e988">Hugging Face / S42 ONNX</a>（取得後SHA-256を照合）。通信・容量の制限で自動取得できない場合は、配布ページからmodel.onnxをダウンロードし、手動選択してください。</div></div>
     </section>
     <section class="stat-card">
@@ -5397,7 +5397,7 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
     if(!practicalLog)return;
     const legal=entry.legalChoices;let coreLegal=[],action=null;
     try{const map=legal.phase==='reaction'?cpuModule.reactionOptions([...legal.chi,...legal.pon,...legal.kan],legal.ron):cpuModule.turnOptions(legal.discards,legal.riichiDiscards,legal.kan,legal.tsumo,legal.nine);coreLegal=[...map.keys()].sort((a,b)=>a-b);action=entry.type==='discard'?s42Analytics.actionForDiscard(entry.discard,entry.riichi):entry.action;}catch(e){console.warn('合法手の変換失敗',e);}
-    const record={sequence:practicalLog.decisions.length,at:new Date().toISOString(),review:practicalCore.reviewSnapshot(entry),round:practicalLog.rounds.length-1,eventCount:practicalRound?.events.length??0,seat:practicalRound?.seat??null,type:entry.type,legalChoices:legal,coreLegal,chosen:action,choiceLabel:entry.choiceLabel,chosenDetail:entry.chosenMeld||entry.discard||null,decisionId:entry.mortalDecision,hints:{pre:coachPre(),post:coachPost()},evaluation:practicalCore.validatedDecision({coreLegal,op:entry.mortalOpinion,chosen:action})};
+    const record={sequence:practicalLog.decisions.length,at:new Date().toISOString(),review:practicalCore.reviewSnapshot(entry),round:practicalLog.rounds.length-1,eventCount:practicalRound?.events.length??0,seat:practicalRound?.seat??null,type:entry.type,legalChoices:legal,coreLegal,chosen:action,choiceLabel:entry.choiceLabel,chosenDetail:entry.chosenMeld||entry.discard||null,decisionId:entry.mortalDecision,hints:{pre:coachPre(),post:coachPost(),preEfficiencyDisplayed:coachPre()&&pending?.practicalEfficiencyShown===true,preS42Displayed:coachPre()&&pending?.practicalS42Shown===true},evaluation:practicalCore.validatedDecision({coreLegal,op:entry.mortalOpinion,chosen:action})};
     const failure=mortalClient?.decisionFailure(entry.mortalDecision);if(failure)record.evaluation={status:'inference-failed',reason:failure,q:null,v:null};
     entry.practical=record;practicalLog.decisions.push(record);
   }
@@ -5472,6 +5472,7 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
   }
   function attachS42Failure(f){const entry=decisionLog.find(x=>x.mortalDecision===f.id);if(!entry?.practical)return;entry.practical.evaluation={status:'inference-failed',reason:f.reason,q:null,v:null};if(gameEnded&&practicalLog?.complete){savePracticalLog();renderS42End();}else if(lastFeedback===entry)redrawSoon();}
   function attachS42Opinion(op){
+    if(coachPre()&&pending?.type==='turn'&&mortalClient?.activeDecision('turn')===op.id)redrawSoon();
     const entry=decisionLog.find(x=>x.mortalDecision===op.id);
     if(!entry)return;
     entry.mortalOpinion={...op};
@@ -5639,6 +5640,20 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
       html+='<p class="disclaimer">鳴く／スルーの判断は、選択後にS42のQ値が取得できた場合のみ評価します。鳴く前に正解は表示しません。</p>';
     } else if (!lastFeedback) html+='<p class="disclaimer">捨て牌を選ぶと、打牌前に比較した向聴数と受け入れを記録します。</p>';
     body.innerHTML=html;
+    if(pending?.type==='turn'&&candidateInfo.length)pending.practicalEfficiencyShown=true;
+    if(pending?.type==='turn'&&cpuModule&&practicalCore){
+      const op=mortalClient?.current,id=mortalClient?.activeDecision('turn');
+      if(id!==null&&id!==undefined&&op?.id===id){
+        try{const legal=captureCoachChoices(pending),indices=[...cpuModule.turnOptions(legal.discards,legal.riichiDiscards,legal.kan,legal.tsumo,legal.nine).keys()];
+          const checked=practicalCore.validatedDecision({coreLegal:indices,op,chosen:op.best});
+          if(checked.status==='ok'){
+            const hint=el('section','practical-pre-s42');hint.append(el('h3','','S42打牌前の参考評価'),el('p','s42-analysis-note','同一局面の合法行動Q値・順位。重要度は未校正。'));
+            for(const a of practicalCore.rankActions(checked).slice(0,3))hint.append(el('p','',a.rank+'位 '+s42ActionLabel(a.index)+' ／ ΔQ '+qText(a.gap,5)));
+            body.append(hint);pending.practicalS42Shown=true;
+          }
+        }catch(e){console.warn('打牌前評価を表示しません',e);}
+      }
+    }
   }
   let redrawQueued=false;
   function redrawSoon() { if(redrawQueued) return;redrawQueued=true;requestAnimationFrame(()=>{redrawQueued=false;if(!game||!$('gameScreen').classList.contains('hidden')){try{renderTable();renderHand();renderActions();renderReaction();renderCoach();fitBoard();}catch(e){notify('画面表示エラー: '+e.message);console.error(e);}}}); }

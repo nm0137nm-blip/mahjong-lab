@@ -37,8 +37,8 @@ const assert=require('node:assert/strict');
  console.log('CPU_'+mode+'='+JSON.stringify(cpu));
  assert.equal(cpu.fallbacks,0);
  assert.equal(a.policy.mode,mode);assert.equal(a.policy.formalEligible,false);assert.ok(a.summary.total>=8,'Minimum 8 decisions not reached within wall-clock budget');assert.ok(a.summary.valid>0);assert.equal(a.errors['mask-or-q-mismatch']??0,0);assert.equal(a.errors['invalid-core-choice']??0,0);
- if(mode!=='coach'){assert.equal(await page.locator('#coachPanel').isVisible(),false);assert.equal(await page.locator('#coachFlash').isVisible(),false);}
- else await page.locator('#coachPanel').waitFor({state:'visible',timeout:5000});
+ if(mode!=='coach'){assert.equal(await page.locator('#coachPanel').isVisible(),false);assert.equal(await page.locator('#coachFlash').isVisible(),false);assert.equal(await page.locator('#coachPanel .practical-pre-s42').count(),0);}
+ else {await page.locator('#coachPanel').waitFor({state:'visible',timeout:5000});await page.locator('#coachPanel .practical-pre-s42').waitFor({state:'visible',timeout:10000});}
  try{page.once('dialog',d=>d.accept());await page.locator('#exitBtn').click({timeout:5000});}catch(e){throw Error('Exit failed: '+JSON.stringify(await page.evaluate(()=>({state:MahjongLabDebug.state(),cpu:MahjongLabMortalCpuAudit(),status:document.querySelector('#cpuSetupStatus').textContent})))+' '+e.message);}
  await page.locator('#startScreen:not(.hidden)').waitFor();
  const after=await page.evaluate(()=>({cpu:MahjongLabMortalCpuAudit(),status:document.querySelector('#cpuSetupStatus').textContent}));
