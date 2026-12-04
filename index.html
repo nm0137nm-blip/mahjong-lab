@@ -5731,7 +5731,8 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
     const rows=(x.candidates||[]).filter(v=>Number.isFinite(v.shanten)&&Number.isFinite(v.ukeire));
     const sameTile=(v,p)=>v&&p&&v.p.slice(0,2)===p.slice(0,2);
     const own=rows.find(v=>v.p===x.discard)||rows.find(v=>sameTile(v,x.discard));
-    const ai=x.practical?.evaluation.status==='ok'&&x.mortalOpinion?.tile?rows.find(v=>sameTile(v,x.mortalOpinion.tile)):null;
+    const modelTile=x.practical?.evaluation.status==='ok'?practicalCore.discardTile(x.practical.evaluation.recommended):null;
+    const ai=modelTile?rows.find(v=>sameTile(v,modelTile)):null;
     const ranked=rows.slice().sort((a,b)=>a.shanten-b.shanten||b.ukeire-a.ukeire);
     const viewed=[],seen=new Set();
     function put(v,label){
@@ -5743,9 +5744,9 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
     }
     put(own,'あなたの選択');
     if(ai)put(ai,'S42の選択');
-    if(x.practical?.evaluation.status==='ok'&&x.mortalOpinion&&!x.mortalOpinion.tile){
-      target.append(el('p','s42-info','S42の推奨は「'+x.mortalOpinion.label+'」です。リーチ等は切り牌とは別の行動なので、S42の受け入れ欄は作りません。'));
-    }else if(x.practical?.evaluation.status==='ok'&&x.mortalOpinion?.tile&&!ai){
+    if(x.practical?.evaluation.status==='ok'&&!modelTile){
+      target.append(el('p','s42-info','S42の推奨は「'+s42ActionLabel(x.practical.evaluation.recommended)+'」です。リーチ等は切り牌とは別の行動なので、S42の受け入れ欄は作りません。'));
+    }else if(modelTile&&!ai){
       target.append(el('p','s42-analysis-note','S42の切り牌は、打牌前に記録した候補から特定できませんでした。受け入れ枚数は推測して補いません。'));
     }
     const efficiencySeen=new Set();
@@ -6133,14 +6134,16 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
     body.append(choices);
     if(s42ReplayAll){const jump=el('select','phoenix-input');jump.setAttribute('aria-label','振り返る判断を選択');s42ReviewRows.forEach((d,i)=>{const option=el('option','',(i+1)+' · '+d.round+' · '+d.choiceLabel);option.value=String(i);jump.append(option);});jump.value=String(s42ReviewCursor);jump.addEventListener('change',()=>{s42ReviewCursor=Number(jump.value);renderS42Replay();});body.append(jump);}
     if(view){
-      body.append(el('h3','','判断時点の自分の手牌'));
+      body.append(el('h3','','判断時点の自分の手牌'),el('p','s42-analysis-note','自風 '+view.ownWind+' ／ '+view.honba+'本場 供託 '+view.kyotaku+' ／ ツモ '+(view.drawn?tileName(view.drawn):'なし')));
       body.append(s42TilesRow(view.hand));
       if(view.selfMelds?.length){body.append(el('p','s42-replay-title','自分の副露 '+view.selfMelds.join(' / ')));}
       if(view.dora?.length){body.append(el('p','s42-replay-title','ドラ表示牌'));body.append(s42TilesRow(view.dora));}
       const rivers=el('div','s42-replay-rivers');
       for(const river of view.rivers||[]){
         const box=el('section','s42-replay-river');
-        box.append(el('h4','',river.name+(river.melds?.length?'（副露あり）':'')));
+        box.append(el('h4','',river.name+' '+(river.wind||'')+(river.riichi?' 立直':'')));
+        if(river.melds?.length)box.append(el('p','s42-analysis-note','副露 '+river.melds.join(' / ')));
+        if(river.discards?.length)box.append(el('p','s42-analysis-note',river.discards.map(d=>tileName(d.tile)+(d.tsumogiri?'●':'')+(d.riichi?'立直':'')+(d.called?'（鳴）':'')).join(' ')));
         box.append(s42TilesRow(river.tiles,'s42-replay-river-tiles'));rivers.append(box);
       }
       body.append(rivers);

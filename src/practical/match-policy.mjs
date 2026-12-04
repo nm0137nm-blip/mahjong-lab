@@ -81,3 +81,5 @@ export function archiveRows(log){
  if(!log?.complete||log.synthetic||!Array.isArray(log.decisions)||!log.versions)return [];
  return log.decisions.filter(d=>d.review?.scene).map(d=>({...d.review,practical:d,archiveLog:log}));
 }
+
+export function discardTile(i){if(!Number.isInteger(i)||i<0||i>36)return null;if(i>=34)return ['m0','p0','s0'][i-34];if(i>=27)return 'z'+(i-26);return ['m','p','s'][Math.floor(i/9)]+(i%9+1);}
