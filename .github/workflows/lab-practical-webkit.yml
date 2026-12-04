@@ -2,7 +2,7 @@ name: LAB practical WebKit and offline integration
 on:
   push:
     branches: ['product/lab-practical-phase1-20261204']
-    paths: ['.github/workflows/lab-practical-webkit.yml','tests/practical/offline-restore.cjs','tests/practical/browser-integration.cjs','tests/practical/full-match-integration.cjs']
+    paths: ['.github/workflows/lab-practical-webkit.yml','index.html','service-worker.js','src/practical/**','src/mortal/**','tests/practical/**','assets/mortal/**','assets/ort/**']
   workflow_dispatch:
 permissions:
   contents: read
