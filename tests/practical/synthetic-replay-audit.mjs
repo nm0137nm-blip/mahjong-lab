@@ -1,5 +1,5 @@
 // Development-only audit of generated browser matches. No actual user logs or research/QA.
-import {evaluateEvents} from '../../src/practical/what-if.mjs?v=4';
+import {evaluateEvents} from '../../src/practical/what-if.mjs?v=5';
 import {validatedDecision,decisionContext} from '../../src/practical/match-policy.mjs?v=7';
 export async function auditSyntheticMatch(client,log){
  if(!log?.complete||!log.synthetic||!Array.isArray(log.rounds)||!Array.isArray(log.decisions))throw Error('synthetic terminal match required');

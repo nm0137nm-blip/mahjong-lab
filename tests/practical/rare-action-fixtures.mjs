@@ -1,6 +1,6 @@
 // Independently constructed, non-user synthetic rare action situations.
 // Expected legal categories are enumerated from tile/rule facts, not model output.
-import {evaluateEvents} from '../../src/practical/what-if.mjs?v=4';
+import {evaluateEvents} from '../../src/practical/what-if.mjs?v=5';
 import {validatedDecision} from '../../src/practical/match-policy.mjs?v=7';
 import {turnOptions,reactionOptions,resolveAction} from '../../src/mortal/mortal-cpu.mjs?v=practical-reach2';
 const baseHand=['1m','2m','3m','4m','5m','6m','7m','8m','9m','1p','2p','3p','E'];

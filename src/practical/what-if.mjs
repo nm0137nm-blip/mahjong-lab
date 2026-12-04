@@ -1,14 +1,18 @@
-// Deliberately narrow first-turn counterfactual: swap public opponents' scores.
+// First-own-draw counterfactual: swap public opponents' scores, before any calls/reach.
+// A nondealer's preceding draws/discards are public or masked and replayed unchanged.
 // No alteration to hidden tiles, events after decision, or fixed legal actions.
 export function scoreSwap(round,record){
  const events=round?.events?.slice(0,record.eventCount);
- if(!events||events.length!==3||events[0].type!=='start_game'||events[1].type!=='start_kyoku'||events[2].type!=='tsumo')throw Error('対象は親の第一ツモのみ');
- const k=events[1],d=events[2],seat=record.seat;
- if(!Number.isInteger(seat)||seat<0||seat>3||d.actor!==seat||k.oya!==seat||round.seat!==seat||d.pai==='?')throw Error('視点不一致');
+ if(!events||!Number.isInteger(record.eventCount)||events.length!==record.eventCount||events.length<3||events[0].type!=='start_game'||events[1].type!=='start_kyoku')throw Error('初回ツモのイベント列が必要');
+ const k=events[1],d=events.at(-1),seat=record.seat;
+ if(!Number.isInteger(seat)||seat<0||seat>3||!Number.isInteger(k.oya)||k.oya<0||k.oya>3||d.type!=='tsumo'||d.actor!==seat||round.seat!==seat||typeof d.pai!=='string'||d.pai==='?')throw Error('視点不一致');
+ const distance=(seat-k.oya+4)%4;
+ if(events.length!==3+distance*2)throw Error('対象は鳴き・立直のない自分の第一ツモのみ');
+ for(let i=0;i<distance;i++){const actor=(k.oya+i)%4,draw=events[2+2*i],drop=events[3+2*i];if(draw.type!=='tsumo'||draw.actor!==actor||draw.pai!=='?'||drop.type!=='dahai'||drop.actor!==actor||typeof drop.pai!=='string'||drop.pai==='?'||typeof drop.tsumogiri!=='boolean')throw Error('第一巡の観測イベント不整合');}
  if(k.bakaze==='E'&&k.kyoku===1&&k.honba===0)throw Error('東1局開始時の点数は変更しない');
  if(!Array.isArray(k.scores)||k.scores.length!==4||k.scores.some(x=>!Number.isInteger(x)||x<0||x%100!==0)||!Number.isInteger(k.kyotaku)||k.kyotaku<0||k.scores.reduce((a,b)=>a+b,0)+1000*k.kyotaku!==100000)throw Error('点棒整合未確認');
  if(!Array.isArray(k.tehais)||k.tehais.length!==4||k.tehais.some((h,i)=>!Array.isArray(h)||h.length!==13||h.some(x=>i===seat?x==='?':x!=='?')))throw Error('非公開牌を含む');
- if(record.evaluation?.status!=='ok'||record.evaluation.chosen===record.evaluation.recommended)throw Error('比較可能な異なる2行動が必要');
+ if(record.evaluation?.status!=='ok'||record.evaluation.chosen===record.evaluation.recommended||!Array.isArray(record.coreLegal)||!record.coreLegal.includes(record.evaluation.chosen)||!record.coreLegal.includes(record.evaluation.recommended))throw Error('比較可能な異なる2行動が必要');
  const rivals=[0,1,2,3].filter(i=>i!==seat).sort((a,b)=>k.scores[a]-k.scores[b]||a-b),a=rivals[0],b=rivals[2];
  if(k.scores[a]===k.scores[b])throw Error('交換可能な点差なし');
  const changed=JSON.parse(JSON.stringify(events));[changed[1].scores[a],changed[1].scores[b]]=[k.scores[b],k.scores[a]];
