@@ -11,7 +11,7 @@ export function validatedDecision({coreLegal,op,chosen}) {
  if(!Array.isArray(coreLegal)||coreLegal.some(i=>!Number.isInteger(i)||i<0||i>=46)||new Set(coreLegal).size!==coreLegal.length||!coreLegal.includes(chosen))return {status:'invalid-core-choice',q:null,v:null};
  if(!op||!Array.isArray(op.qLegal)||op.qLegal.length!==46)return {status:'not-evaluated',q:null,v:null};
  const mask=Array.from({length:46},(_,i)=>coreLegal.includes(i));
- if(op.qLegal.some((q,i)=>mask[i]?!Number.isFinite(q):q!==null))return {status:'mask-or-q-mismatch',q:null,v:null};
+ if(mask.some((legal,i)=>legal?!Number.isFinite(op.qLegal[i]):op.qLegal[i]!==null))return {status:'mask-or-q-mismatch',q:null,v:null};
  const ordered=coreLegal.slice().sort((a,b)=>op.qLegal[b]-op.qLegal[a]||a-b);
  if(!coreLegal.includes(op.best)||op.qLegal[op.best]!==op.qLegal[ordered[0]])return {status:'invalid-recommendation',q:null,v:null};
  const chosenQ=op.qLegal[chosen],bestQ=op.qLegal[op.best];

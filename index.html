@@ -4906,7 +4906,7 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
   import('./src/practical/detail-review.mjs?v=2').then(m=>practicalDetail=m).catch(console.warn);
   import('./src/practical/what-if.mjs?v=3').then(m=>practicalWhatif=m).catch(console.warn);
   import('./src/practical/drill.mjs?v=2').then(m=>practicalDrill=m).catch(console.warn);
-  import('./src/practical/match-policy.mjs?v=5').then(m=>{practicalCore=m;refreshPracticalMode();}).catch(e=>{$('cpuSetupStatus').textContent='対局モード初期化失敗';console.error(e);});
+  import('./src/practical/match-policy.mjs?v=6').then(m=>{practicalCore=m;refreshPracticalMode();}).catch(e=>{$('cpuSetupStatus').textContent='対局モード初期化失敗';console.error(e);});
   function refreshPracticalMode(){const selected=document.querySelector('input[name="recordMode"]:checked')?.value||'real';const free=selected==='free';for(const node of document.querySelectorAll('input[name="length"]')){node.disabled=!free;if(!free)node.checked=node.value==='2';} $('practicalCoachSettings').hidden=selected!=='coach';}
   function coachPre(){return practicalSession?.preHint===true;}
   function coachPost(){return practicalSession?.postReview===true;}
@@ -6284,7 +6284,7 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
       try{await client.loadEncoder();}catch(e){setStatus('S42局面変換器の起動に失敗しました');return;}
       await client.restoreModel();
     }).catch(e=>{console.warn('S42コーチの起動失敗。牌効率は継続します',e);setStatus('S42未利用（基礎版コーチは使用できます）');});
-    import('./src/mortal/mortal-cpu.mjs?v=practical-reach1').then(mod=>{cpuModule=mod;MortalCpuClass=mod.createMortalCpuClass(AI);}).catch(e=>{$('cpuSetupStatus').textContent='S42 CPUモジュール起動失敗';console.warn(e);});
+    import('./src/mortal/mortal-cpu.mjs?v=practical-reach2').then(mod=>{cpuModule=mod;MortalCpuClass=mod.createMortalCpuClass(AI);}).catch(e=>{$('cpuSetupStatus').textContent='S42 CPUモジュール起動失敗';console.warn(e);});
     $('mortalDownloadBtn').addEventListener('click',async ()=>{
       if(!mortalClient){setStatus('S42の初期化中です。もう一度お試しください');return;}
       const btn=$('mortalDownloadBtn');btn.disabled=true;

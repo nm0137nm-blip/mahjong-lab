@@ -28,10 +28,11 @@ export function reactionOptions(calls,win){
 export function resolveAction(options,result){
  const legal=[...options.keys()].sort((a,b)=>a-b);
  if(!Array.isArray(result.q)||result.q.length!==46||!Array.isArray(result.legal)||result.legal.length!==46)throw Error('invalid S42 result');
+ if(Array.from(result.legal).some(v=>v!==true&&v!==false&&v!==0&&v!==1))throw Error('invalid S42 mask');
  const mask=result.legal.flatMap((v,i)=>v?[i]:[]);
  if(!same(legal,mask))throw Error('legal_mask_mismatch');
  const i=result.best;
- if(!options.has(i)||!Number.isFinite(result.q[i]))throw Error('illegal S42 recommendation');
+ if(!options.has(i)||legal.some(k=>!Number.isFinite(result.q[k]))||legal.some(k=>result.q[k]>result.q[i]))throw Error('illegal S42 recommendation');
  const details=options.get(i);
  let payload=details[0];
  if(i===37){

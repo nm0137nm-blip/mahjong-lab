@@ -1,0 +1,2 @@
+# 2026-12-04 15:54 JST validation hardening
+Latest 903f211 foundation 47270548134, actual inference 47270548088 and WebKit/offline 47270548202 all success. Harden sparse Q array validation and CPU finite legal Q / maximum / mask contract; add terminal, red and reaction category tests. These are category fixtures, not full terminal engine parity. CI pending. Phase0 A/B/C/D remain partial, E measurement established, iPhone and license release gates remain. No formal metric or severity enabled. No production or research changes.
