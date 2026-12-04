@@ -5,7 +5,8 @@ const assert=require('node:assert/strict');
  try{
  const page=await browser.newPage({viewport:{width:393,height:852}});
  // Fixed synthetic seed; no research/holdout data.
- await page.addInitScript(()=>{let s=20261204;Math.random=()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296;};});
+ const seed=Number(process.env.LAB_SEED||20261204);assert.ok(Number.isInteger(seed)&&seed>0&&seed<=0xffffffff);
+ await page.addInitScript(initial=>{let s=initial;Math.random=()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296;};},seed);
  const errors=[],origins=[];page.on('pageerror',e=>errors.push(String(e)));page.on('console',m=>{if(m.text().startsWith('S42 CPU stopped:'))console.error(m.text());});page.on('request',r=>{if(new URL(r.url()).origin!=='http://127.0.0.1:8788')origins.push(r.url());});
  await page.goto('http://127.0.0.1:8788/index.html',{waitUntil:'load'});
  await page.waitForFunction(()=>typeof window.MahjongLabS42Debug==='function');
@@ -48,6 +49,10 @@ const assert=require('node:assert/strict');
  const kan=await page.evaluate(()=>MahjongLabKanFixture());console.log('NATIVE_KAN_REAL='+JSON.stringify(kan));
  if(process.env.LAB_REQUIRE_NATIVE_KAN==='1')assert.equal(kan.supported,true);
  if(kan.supported){assert.deepEqual(kan.detailLegal,[0,10]);assert.equal(kan.payload.gang,kan.detailBest===0?'m1111':'p2222');assert.equal(kan.human.status,'ok');assert.equal(kan.human.chosen,0);assert.equal(kan.human.recommended,kan.detailBest);}
+ if(process.env.LAB_REPLAY_AUDIT==='1'){
+  const v=await page.evaluate(()=>MahjongLabSyntheticReplayAudit());console.log('SYNTHETIC_REPLAY='+JSON.stringify({seed,...v}));
+  assert.equal(v.failed,0,JSON.stringify(v.failures));assert.equal(v.checked,v.total);assert.ok(v.checked>0);assert.ok(v.maxQError<=1e-4);assert.equal(v.leaks,0);
+ }
  assert.deepEqual(errors,[]);assert.deepEqual(origins,[]);
  }finally{await browser.close();}
 })().catch(e=>{console.error(e.stack||e);process.exit(1)});

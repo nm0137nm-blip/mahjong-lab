@@ -1,0 +1,39 @@
+name: LAB practical stratified synthetic match replay
+on:
+  push:
+    branches: ['product/lab-practical-phase1-20261204']
+    paths: ['.github/workflows/lab-practical-replay-coverage.yml','tests/practical/synthetic-replay-audit.mjs']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        seed: [20261206,20261207,20261208,20261209,20261210,20261211]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Prepare fixed model
+        run: |
+          npm install --prefix /tmp/probe --ignore-scripts --no-audit --no-fund playwright-core@1.57.0
+          curl --fail --location --retry 2 --silent --show-error --max-time 160 'https://huggingface.co/xzhe121/Mortal-S42-onnx/resolve/main/model.onnx' -o /tmp/lab-model.onnx
+          echo '30381bf21389e2d25d3edf48fed11bf772336ef3daeee67d1bdae7fb9dd30cb4  /tmp/lab-model.onnx' | sha256sum --check
+      - name: Full synthetic hanchan and all recorded prefix parity
+        env:
+          LAB_SEED: ${{ matrix.seed }}
+          LAB_REPLAY_AUDIT: '1'
+          LAB_REQUIRE_NATIVE_KAN: '1'
+        run: |
+          set -euo pipefail
+          python3 -m http.server 8788 --bind 127.0.0.1 >/tmp/lab-http.log 2>&1 &
+          SERVER=$!
+          trap 'kill "$SERVER" || true' EXIT
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8788/index.html -o /dev/null && break; sleep 1; done
+          curl -fsS http://127.0.0.1:8788/index.html -o /dev/null
+          node tests/practical/full-match-integration.cjs
