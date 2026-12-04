@@ -10729,13 +10729,13 @@
           "difference": "upstream arena allows triple ron; LAB Tenhou profile aborts triple ron"
         }
       },
-      "next": "Continue on latest product branch. Native encoder integrated with source/lock and actual CPU/human detail Q test. Remaining: full WebKit/offline/PWA and persistence/drill browser verification, expanded action/terminal fixture coverage, bounded rule/provenance and calibration (no formal rating while unknown), license/actual iPhone final gate. Do not wait on release blockers or repeatedly monitor; do independent work. No user operation until integrated device test. No paid API, research state or production changes. Four report rules apply.",
+      "next": "Latest product branch 903f211. Check WebKit real HTTP-loss offline CI 47270391487 and coach pre-hint CI 47270548088/47270548134; fix actual failures, do not wait on CI to implement independent tasks. Latest prior Chromium + persistence passes. Remaining: full integrated WebKit offline pass, broader decision/terminal fixtures, rule and license evidence and calibrated importance (raw Q only until proven), actual iPhone final. No paid API, production changes or research changes. Four report rules apply.",
       "product": {
         "branch": "product/lab-practical-phase1-20261204",
-        "head": "d31c26a6e2f39d108f50212d604de082f7f1ea86",
+        "head": "903f21149949a3afe50a23397076d9501d2b3307",
         "nativeRun": 47229967431,
-        "foundationRun": 47229967533,
-        "browserRun": 47229967366,
+        "foundationRun": 47270391490,
+        "browserRun": 47270391423,
         "encoderSha256": "8aca9da1586ab801496ee49dc3572c3efdbcb19d5afe621350188efec84d0c31",
         "evidence": {
           "syntheticHanchanRounds": 11,
@@ -10748,16 +10748,28 @@
           "reachDetail": "real inference pass",
           "kanDetail": "real inference pass",
           "whatif": "score swap real inference pass",
-          "syntheticPersistence": "excluded"
+          "syntheticPersistence": "excluded",
+          "linuxWebKitFullMatch": "PASS 137/137 human, CPU 431 model + 6 forced; offline page.goto failed",
+          "normalUI": "PASS 6 rounds 92/92 human, CPU 276, archive/drill persisted",
+          "chromiumOffline": "PASS prior run 47230562943"
         },
         "reports": [
           "reports/2026-12-04-lab-native-integrated.md",
           "reports/2026-12-04-lab-native-integration-plan.md",
           "reports/2026-12-04-lab-archive-identity.md",
-          "reports/2026-12-04-lab-raw-distribution.md"
+          "reports/2026-12-04-lab-raw-distribution.md",
+          "reports/2026-12-04-lab-offline-resume.md",
+          "reports/2026-12-04-lab-validated-prehint.md"
         ],
         "release": false,
-        "formalEligible": false
+        "formalEligible": false,
+        "persistenceRun": 47230771430,
+        "webkitPreviousRun": 47230562943,
+        "webkitResumeRun": 47270391487,
+        "coachHintRuns": [
+          47270548088,
+          47270548134
+        ]
       }
     }
   },
