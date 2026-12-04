@@ -13,7 +13,7 @@ export async function runSyntheticKan(client){
  if(!client.encoderKanSupported)return {supported:false};
  const events=[{type:'start_game',names:['A','B','C','D']},{type:'start_kyoku',bakaze:'E',kyoku:1,honba:0,kyotaku:0,oya:0,dora_marker:'9s',scores:[25000,25000,25000,25000],tehais:[['1m','1m','1m','1m','2p','2p','2p','2p','3s','4s','5s','E','E'],Array(13).fill('?'),Array(13).fill('?'),Array(13).fill('?')]},{type:'tsumo',actor:0,pai:'6s'}];
  const normal=await evaluateEvents(client,events,0),detail=await evaluateEvents(client,events,0,{kan:true});
- const {turnOptions,resolveNativeAction}=await import('../../src/mortal/mortal-cpu.mjs?v=practical-reach1');
+ const {turnOptions,resolveNativeAction}=await import('../../src/mortal/mortal-cpu.mjs?v=practical-reach2');
  const options=turnOptions(['m1','p2','s3','s4','s5','s6_','z1'],[],['m1111','p2222'],false,false);
  // Exercise native branch explicitly. Do not change the reported model recommendation.
  const selected=await resolveNativeAction(options,{...normal,best:42},{evaluateDetail:async kind=>{if(kind!=='kan')throw Error('wrong detail');return detail;}});

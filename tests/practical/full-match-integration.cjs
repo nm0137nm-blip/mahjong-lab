@@ -49,6 +49,7 @@ const assert=require('node:assert/strict');
  const kan=await page.evaluate(()=>MahjongLabKanFixture());console.log('NATIVE_KAN_REAL='+JSON.stringify(kan));
  if(process.env.LAB_REQUIRE_NATIVE_KAN==='1')assert.equal(kan.supported,true);
  if(kan.supported){assert.deepEqual(kan.detailLegal,[0,10]);assert.equal(kan.payload.gang,kan.detailBest===0?'m1111':'p2222');assert.equal(kan.human.status,'ok');assert.equal(kan.human.chosen,0);assert.equal(kan.human.recommended,kan.detailBest);}
+ const rare=await page.evaluate(()=>MahjongLabRareActionFixtures());console.log('RARE_ACTIONS_REAL='+JSON.stringify(rare));assert.equal(rare.length,3);assert.deepEqual(rare.map(x=>x.rows.map(y=>y.chosen)),[[43,37],[43,45],[44,2]]);
  if(process.env.LAB_REPLAY_AUDIT==='1'){
   const v=await page.evaluate(()=>MahjongLabSyntheticReplayAudit());console.log('SYNTHETIC_REPLAY='+JSON.stringify({seed,...v}));
   assert.equal(v.failed,0,JSON.stringify(v.failures));assert.equal(v.checked,v.total);assert.ok(v.checked>0);assert.ok(v.maxQError<=1e-4);assert.equal(v.leaks,0);

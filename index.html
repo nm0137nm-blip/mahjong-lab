@@ -6344,6 +6344,7 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
   window.MahjongLabReachFixture=async()=>{if(!gameEnded||!practicalLog?.synthetic)throw Error('synthetic completed game required');const {runSyntheticReach}=await import('./tests/practical/what-if-real-fixture.mjs');return runSyntheticReach(mortalClient);};
   window.MahjongLabKanFixture=async()=>{if(!gameEnded||!practicalLog?.synthetic)throw Error('synthetic completed game required');const {runSyntheticKan}=await import('./tests/practical/what-if-real-fixture.mjs');return runSyntheticKan(mortalClient);};
   window.MahjongLabPracticalModules=()=>({core:!!practicalCore,detail:!!practicalDetail,whatif:!!practicalWhatif,drill:!!practicalDrill});
+  window.MahjongLabRareActionFixtures=async()=>{if(!gameEnded||!practicalLog?.synthetic)throw Error('synthetic completed match required');const {runRareActionFixtures}=await import('./tests/practical/rare-action-fixtures.mjs');return runRareActionFixtures(mortalClient);};
   window.MahjongLabSyntheticReplayAudit=async()=>{
     if(!practicalLog?.complete||!practicalLog.synthetic||!gameEnded)throw Error('synthetic completed match required');
     const {auditSyntheticMatch}=await import('./tests/practical/synthetic-replay-audit.mjs');
