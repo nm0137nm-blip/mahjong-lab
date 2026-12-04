@@ -43,6 +43,7 @@ const assert=require('node:assert/strict');
  await page.locator('#allReviewBtn').click();
  await page.locator('#s42ReviewOverlay:not(.hidden)').waitFor();
  assert.ok((await page.locator('#s42ReviewBody').innerText()).includes('ΔQ'));
+ await page.locator('.practical-explanation').waitFor({state:'visible'});const explanation=await page.locator('.practical-explanation').innerText();for(const label of ['観測事実・計算値','S42評価','What-if実測','一般戦術原則','理由は未特定'])assert.ok(explanation.includes(label),label);
  const wf=await page.evaluate(()=>MahjongLabWhatifFixture());console.log('REAL_WHATIF='+JSON.stringify(wf));
  assert.deepEqual(wf.scoresBefore,[25000,15000,30000,30000]);assert.deepEqual(wf.scoresAfter,[25000,30000,30000,15000]);assert.ok(Number.isFinite(wf.before.gap)&&Number.isFinite(wf.after.gap));
  const reach=await page.evaluate(()=>MahjongLabReachFixture());console.log('NATIVE_REACH_REAL='+JSON.stringify(reach));assert.equal(reach.status,'ok');assert.deepEqual(reach.legal,[22,27]);assert.equal(reach.chosen,22);assert.ok(Number.isFinite(reach.gap));

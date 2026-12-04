@@ -1,5 +1,5 @@
 // Mahjong LAB PWA — v2.5.8: evidence-based coaching preview.
-const CACHE='mahjong-lab-iphone-practical-dev-v15';
+const CACHE='mahjong-lab-iphone-practical-dev-v16';
 const SHELL=['./','./index.html'];
 const RESOURCES=[
  './src/coach/phoenix-coach.mjs?v=258',
@@ -8,6 +8,7 @@ const RESOURCES=[
  './src/mortal/mjai-bridge.mjs?v=2601',
  './src/mortal/mortal-client.mjs?v=practical4',
  './src/practical/match-policy.mjs?v=7',
+ './src/practical/explanation.mjs?v=1',
  './src/practical/what-if.mjs?v=4',
  './src/practical/drill.mjs?v=2',
  './src/practical/detail-review.mjs?v=3',
