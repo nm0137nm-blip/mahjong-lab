@@ -10568,7 +10568,7 @@
       }
     },
     "practicalLab20261203": {
-      "status": "PHASE1_TO_4_PARTIAL_IMPLEMENTATION_AUTOMATED_CI_PASS_RELEASE_BLOCKED",
+      "status": "REFERENCE_METRICS_IMPLEMENTED_CI_CHECK_RELEASE_BLOCKED",
       "branch": "product/lab-practical-phase0-20261203",
       "policy": "reports/2026-12-03-lab-practical-consensus-v1.md",
       "policyCommit": "f1ab758652a5abf2affcf325f0501b2507c7970e",
@@ -10741,10 +10741,10 @@
           ]
         }
       },
-      "next": "Direct chat work only: resolve release inventory remaining license gates; verify outstanding full settlement and integration acceptance, formal rule/calibration gates remain disabled unless independently verified; prepare personal iPhone candidate and device validation after package review. Phase5 not required for personal release. No paid API, production merge or scheduled product delegation.",
+      "next": "Direct work: verify reference metric CI and fix any regression, prepare usable personal candidate after safety/redistribution checks; defer metric calibration and optional research to iteration, keep formal metrics disabled until evidence supports them. No paid API or scheduled product delegation. Existing unresolved license and actual iPhone gates remain.",
       "product": {
         "branch": "product/lab-practical-phase1-20261204",
-        "head": "c6d3f2a0d5164141cba8a90eff508755385d95c7",
+        "head": "cb9302c001671671a522709f70b2931a18fd4d2f",
         "nativeRun": 47229967431,
         "foundationRun": 47572652355,
         "browserRun": 47572652380,
@@ -10793,7 +10793,59 @@
         ],
         "webkitRun": 47572652332,
         "testedCodeHead": "75580edf5eeffc07f6b458398db1f2506c77aa8f",
-        "checkpointDateJST": "2026-12-06"
+        "checkpointDateJST": "2026-12-06",
+        "referenceMetricsIteration": {
+          "head": "cb9302c001671671a522709f70b2931a18fd4d2f",
+          "firstCommit": "0685d70a24fdfd83328db04a43301221a43fc996",
+          "runs": [
+            {
+              "id": 47574508274,
+              "name": "LAB practical WebKit and offline integration",
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "id": 47574508350,
+              "name": "LAB practical real inference integration",
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "id": 47574508308,
+              "name": "LAB practical Phase 1 foundation",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "previousRuns": [
+            {
+              "id": 47574431871,
+              "name": "LAB practical WebKit and offline integration",
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "id": 47574431837,
+              "name": "LAB practical persisted decision review",
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "id": 47574431961,
+              "name": "LAB practical Phase 1 foundation",
+              "status": "completed",
+              "conclusion": "failure"
+            },
+            {
+              "id": 47574431920,
+              "name": "LAB practical real inference integration",
+              "status": "in_progress",
+              "conclusion": null
+            }
+          ],
+          "scope": "Reuse legacy S42 analytics on validated choices; Rating, strict agreement and discard-only low recommendation rate shown as reference; raw Q distribution folded; old history separated; no formal eligibility. First foundation failed due cached dependency URLs, fixed in head.",
+          "userDirection": "2026-12-06 JST: prioritize functioning implementation and iterative improvement; do not block development on metric calibration."
+        }
       },
       "reportingPolicy": {
         "effective": "2026-12-04T08:58:15Z",
