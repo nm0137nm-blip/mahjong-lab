@@ -10568,7 +10568,7 @@
       }
     },
     "practicalLab20261203": {
-      "status": "PHASE1_TO_4_IMPLEMENTED_IN_PART_NATIVE_ENCODER_INTEGRATED_RELEASE_BLOCKED",
+      "status": "PHASE1_TO_4_PARTIAL_IMPLEMENTATION_AUTOMATED_CI_PASS_RELEASE_BLOCKED",
       "branch": "product/lab-practical-phase0-20261203",
       "policy": "reports/2026-12-03-lab-practical-consensus-v1.md",
       "policyCommit": "f1ab758652a5abf2affcf325f0501b2507c7970e",
@@ -10727,15 +10727,27 @@
           "report": "reports/2026-12-04-lab-arena-rule-crosscheck.md",
           "status": "UPSTREAM_STATIC_ALIGNMENT_PARTIAL_NOT_TRAINING_CERTIFICATION",
           "difference": "upstream arena allows triple ron; LAB Tenhou profile aborts triple ron"
+        },
+        "licenseInventory": {
+          "commit": "c6d3f2a0d5164141cba8a90eff508755385d95c7",
+          "status": "PARTIAL_RELEASE_BLOCKED",
+          "tileSource": "37/37 embedded GIF hashes match kobalab/Majiang tree bc4fc6a14b340daa811a8c2079aaed4ae4cc5ce5; original artwork terms unverified",
+          "mitNotices": "upstream core and AI notices copied",
+          "remaining": [
+            "original tile artwork terms",
+            "S42 pinned license",
+            "AGPL final corresponding source scope",
+            "ORT third party notices"
+          ]
         }
       },
-      "next": "Direct chat work only for product, no scheduled task delegation. Verify 47302029673 and 47302029664 on actual head; Phase1 remaining special case/terminal verification, Phase0 rule/license/calibration evidence, Phase3 scoped extension, Phase4 learning prioritization. iPhone final after integration. Use reportingPolicy on every progress report.",
+      "next": "Direct chat work only: resolve release inventory remaining license gates; verify outstanding full settlement and integration acceptance, formal rule/calibration gates remain disabled unless independently verified; prepare personal iPhone candidate and device validation after package review. Phase5 not required for personal release. No paid API, production merge or scheduled product delegation.",
       "product": {
         "branch": "product/lab-practical-phase1-20261204",
-        "head": "20c15ddb5eaeedf696e72ba7b97b7b22ed39c817",
+        "head": "c6d3f2a0d5164141cba8a90eff508755385d95c7",
         "nativeRun": 47229967431,
-        "foundationRun": 47302029712,
-        "browserRun": 47302029673,
+        "foundationRun": 47572652355,
+        "browserRun": 47572652380,
         "encoderSha256": "8aca9da1586ab801496ee49dc3572c3efdbcb19d5afe621350188efec84d0c31",
         "evidence": {
           "syntheticHanchanRounds": 11,
@@ -10753,7 +10765,10 @@
           "normalUI": "PASS 6 rounds 92/92 human, CPU 276, archive/drill persisted",
           "chromiumOffline": "PASS prior run 47230562943",
           "sixSeedReplay": "PASS 915/915 decisions; 8161 legal Q; max error 0; 3001 CPU decisions; 0 fallback; 47293138558",
-          "phase2Explanation": "implemented in 20c15dd; foundation passed; browser/WayKit CI running at first check"
+          "phase2Explanation": "implemented; latest integrated CI passed, final acceptance pending",
+          "furitenFollowUp": "PASS 2fe831e; 47572383932/925/959",
+          "terminalBoundary": "PASS foundation 35/35; dealer stop, tie, bust, west extension, double ron settlement, triple ron routing only; 47572652355/380/332 all success",
+          "phase4Drill": "ec03a96 prior foundation, inference and persistence 47303516726/791/865 pass"
         },
         "reports": [
           "reports/2026-12-04-lab-native-integrated.md",
@@ -10764,7 +10779,8 @@
           "reports/2026-12-04-lab-validated-prehint.md",
           "reports/2026-12-04-lab-six-seed-pass.md",
           "reports/2026-12-04-lab-remaining-work-tracker.md",
-          "reports/2026-12-04-lab-direct-restart-explanation.md"
+          "reports/2026-12-04-lab-direct-restart-explanation.md",
+          "reports/2026-12-06-lab-release-inventory.md"
         ],
         "release": false,
         "formalEligible": false,
@@ -10775,7 +10791,9 @@
           47270548088,
           47270548134
         ],
-        "webkitRun": 47302029664
+        "webkitRun": 47572652332,
+        "testedCodeHead": "75580edf5eeffc07f6b458398db1f2506c77aa8f",
+        "checkpointDateJST": "2026-12-06"
       },
       "reportingPolicy": {
         "effective": "2026-12-04T08:58:15Z",
