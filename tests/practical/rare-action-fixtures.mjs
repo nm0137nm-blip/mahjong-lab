@@ -19,15 +19,23 @@ export async function runRareActionFixtures(client){
   {name:'temporary-furiten-pon-only',seat:3,events:make(3,shanpon,[draw(0),drop(0,'E'),draw(1),drop(1,'P')]),options:reactionOptions(['z555='],false),choices:[41,45]},
   {name:'own-discard-furiten-pon-only',seat:0,events:make(0,shanpon,[draw(0,'E'),drop(0,'E'),draw(1),drop(1,'P')]),options:reactionOptions(['z555+'],false),choices:[41,45]}
  ];
+ // A missed ron expires at the player's next draw; own-discard furiten does not.
+ // The extra histories keep the original shanpon wait and have no calls or riichi.
+ const followUps=[
+  {name:'temporary-furiten-clears-after-own-draw',seat:3,events:make(3,shanpon,[draw(0),drop(0,'E'),draw(1),drop(1,'9s'),draw(2),drop(2,'9p'),draw(3,'9s'),drop(3,'9s'),draw(0),drop(0,'P')]),options:reactionOptions(['z555-'],true),choices:[43,41,45],parent:'temporary-furiten-pon-only'},
+  {name:'own-discard-furiten-persists-after-own-draw',seat:0,events:make(0,shanpon,[draw(0,'E'),drop(0,'E'),draw(1),drop(1,'9s'),draw(2),drop(2,'9p'),draw(3),drop(3,'8s'),draw(0,'9s'),drop(0,'9s'),draw(1),drop(1,'P')]),options:reactionOptions(['z555+'],false),choices:[41,45],parent:'own-discard-furiten-pon-only'}
+ ];
  const results=[];
- for(const c of cases){
+ for(const c of [...cases,...followUps]){
   const raw=await evaluateEvents(client,c.events,c.seat),legal=[...c.options.keys()].sort((a,b)=>a-b);
   const got=raw.legal.flatMap((x,i)=>x?[i]:[]);
   if(JSON.stringify(legal)!==JSON.stringify(got))throw Error(c.name+': expected '+JSON.stringify(legal)+' actual '+JSON.stringify(got));
   const qLegal=raw.q.map((q,i)=>raw.legal[i]?q:null),rows=[];
   const cpu=resolveAction(c.options,raw);
   for(const chosen of c.choices){const d=validatedDecision({coreLegal:legal,chosen,op:{best:raw.best,qLegal}});if(d.status!=='ok')throw Error(c.name+' '+d.status);rows.push({chosen,rank:d.rank,gap:d.gap});}
-  results.push({name:c.name,legal,best:raw.best,cpu:cpu.action,rows});
+  const result={name:c.name,legal,best:raw.best,cpu:cpu.action,rows};
+  if(c.parent){const parent=results.find(r=>r.name===c.parent);if(!parent)throw Error('missing parent fixture');parent.followUp=result;}
+  else results.push(result);
  }
  return results;
 }
