@@ -1,5 +1,5 @@
 // Reference learning only: group by choice context and source version, never mix scores.
-import {decisionContext,validatedDecision} from './match-policy.mjs?v=7';
+import {decisionContext,validatedDecision} from './match-policy.mjs?v=8';
 // Personal practice deck; never contributes to formal measurements.
 export function makeCard(matchId,row,scene,now=Date.now(),source=null){
  const e=row?.evaluation;if(e?.status!=='ok'||row.coreLegal.length<2||!scene||!Array.isArray(scene.hand)||!row.legalChoices||!scene.rivers?.every(r=>Array.isArray(r.discards)))return null;

@@ -4904,9 +4904,9 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
   let practicalCore=null, practicalSession=null, practicalLog=null;
   let practicalRound=null,practicalWhatif=null,practicalDrill=null,practicalDetail=null,practicalExplain=null;
   import('./src/practical/explanation.mjs?v=1').then(m=>practicalExplain=m).catch(console.warn);
-  import('./src/practical/detail-review.mjs?v=4').then(m=>practicalDetail=m).catch(console.warn);
+  import('./src/practical/detail-review.mjs?v=5').then(m=>practicalDetail=m).catch(console.warn);
   import('./src/practical/what-if.mjs?v=5').then(m=>practicalWhatif=m).catch(console.warn);
-  import('./src/practical/drill.mjs?v=3').then(m=>practicalDrill=m).catch(console.warn);
+  import('./src/practical/drill.mjs?v=4').then(m=>practicalDrill=m).catch(console.warn);
   import('./src/practical/match-policy.mjs?v=8').then(m=>{practicalCore=m;refreshPracticalMode();}).catch(e=>{$('cpuSetupStatus').textContent='対局モード初期化失敗';console.error(e);});
   function refreshPracticalMode(){const selected=document.querySelector('input[name="recordMode"]:checked')?.value||'real';const free=selected==='free';for(const node of document.querySelectorAll('input[name="length"]')){node.disabled=!free;if(!free)node.checked=node.value==='2';} $('practicalCoachSettings').hidden=selected!=='coach';}
   function coachPre(){return practicalSession?.preHint===true;}
