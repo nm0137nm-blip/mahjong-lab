@@ -4907,7 +4907,7 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
   import('./src/practical/detail-review.mjs?v=4').then(m=>practicalDetail=m).catch(console.warn);
   import('./src/practical/what-if.mjs?v=5').then(m=>practicalWhatif=m).catch(console.warn);
   import('./src/practical/drill.mjs?v=3').then(m=>practicalDrill=m).catch(console.warn);
-  import('./src/practical/match-policy.mjs?v=7').then(m=>{practicalCore=m;refreshPracticalMode();}).catch(e=>{$('cpuSetupStatus').textContent='対局モード初期化失敗';console.error(e);});
+  import('./src/practical/match-policy.mjs?v=8').then(m=>{practicalCore=m;refreshPracticalMode();}).catch(e=>{$('cpuSetupStatus').textContent='対局モード初期化失敗';console.error(e);});
   function refreshPracticalMode(){const selected=document.querySelector('input[name="recordMode"]:checked')?.value||'real';const free=selected==='free';for(const node of document.querySelectorAll('input[name="length"]')){node.disabled=!free;if(!free)node.checked=node.value==='2';} $('practicalCoachSettings').hidden=selected!=='coach';}
   function coachPre(){return practicalSession?.preHint===true;}
   function coachPost(){return practicalSession?.postReview===true;}
@@ -6124,11 +6124,17 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
   }
 
   function renderPracticalDistribution(root,byContext){for(const [kind,v] of Object.entries(byContext||{})){root.append(el('h4','',kind+'：比較 '+v.valid+'/'+v.total+'件、強制 '+v.forced+'、未評価 '+v.missing),el('p','s42-analysis-note','平均ΔQ '+qText(v.mean,5)+' ／ 一致 '+v.agree+'件'));if(v.valid)root.append(el('p','s42-analysis-note',practicalCore.GAP_BINS.map((label,i)=>label+'：'+v.bins[i]).join(' / ')));}root.append(el('p','s42-analysis-note','上記は生ΔQの記述的な区間別件数であり、重要度・期待損失を表しません。'));}
+  function renderReferenceMetrics(root,m){
+    if(!m){root.append(el('p','s42-analysis-note','旧集計方式の記録：Rating・一致率・悪手率は未集計。'));return;}
+    const pct=v=>v==null?'—':(100*v).toFixed(1)+'%';
+    root.append(el('p','','Mortal Rating '+(m.rating==null?'—':m.rating.toFixed(1)+'/100')+' ／ S42一致率 '+pct(m.agreementRate)+' ／ 悪手率（参考） '+pct(m.badMoveRate)),el('p','s42-analysis-note','Rating・一致率対象 '+m.count+'判断 ／ 低推奨度 '+m.badCount+'/'+m.badReviewed+'打牌。悪手率は旧版と同じSoftmax温度0.1・推奨度5%未満。重大なミスの確定判定ではありません。同率最善手でもAIの選択と異なれば一致率では不一致です。'));
+  }
   function renderS42End(){
     const root=$('s42EndSummary');if(!root)return;root.replaceChildren();
     const s=practicalCore.summarize(practicalLog?.decisions||[]);
     root.append(el('h3','','S42 対局内の参考評価（正式集計外）'),el('p','','全 '+s.total+' 判断 ／ 比較可能 '+s.valid+' ／ 強制手 '+s.forced+' ／ 未評価 '+s.missing));
-    renderPracticalDistribution(root,s.byContext);
+    renderReferenceMetrics(root,s.referenceMetrics);
+    const detail=el('details','');detail.append(el('summary','','詳細：判断種類別のQ差'));renderPracticalDistribution(detail,s.byContext);root.append(detail);
     root.append(el('p','s42-analysis-note','教育上の重要度は未校正。Q差は点棒・確率ではありません。'));
     if(practicalLog?.storageStatus==='failed'||practicalLog?.historyStorageStatus==='failed')root.append(el('p','s42-analysis-note','端末保存に失敗しました。対局を離れる前にログを書き出してください。'));
     $('allReviewBtn').hidden=!decisionLog.some(x=>x.scene);
@@ -6225,7 +6231,7 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
     if(!practicalCore){area.textContent='準備中';return;}
     const rows=practicalCore.referenceCohorts(store.read('mahjonglab-practical-reference-history-v1',[]));
     area.append(el('p','s42-analysis-note','未認証ルールの参考傾向。正式な雀力・弱点指標ではありません。モード・対局形式・各バージョンは混ぜません。'));
-    for(const group of rows){area.append(el('h3','',group.mode+' ／ '+(group.length===2?'半荘':'東風')+' ／ '+group.matches+' 対局'),el('p','s42-analysis-note',group.versions.app+' / '+group.versions.rules+' / 前ヒント '+(group.hints?.pre?'あり':'なし')+' / 後評価 '+(group.hints?.post?'あり':'なし')));renderPracticalDistribution(area,group.byContext);}
+    for(const group of rows){area.append(el('h3','',group.mode+' ／ '+(group.length===2?'半荘':'東風')+' ／ '+group.matches+' 対局'),el('p','s42-analysis-note',group.versions.app+' / '+group.versions.rules+' / 前ヒント '+(group.hints?.pre?'あり':'なし')+' / 後評価 '+(group.hints?.post?'あり':'なし')));renderReferenceMetrics(area,group.referenceMetrics);const detail=el('details','');detail.append(el('summary','','詳細：判断種類別のQ差'));renderPracticalDistribution(detail,group.byContext);area.append(detail);}
     if(!rows.length)area.append(el('p','','参考記録なし'));
   });
   $('practicalDrillBtn').addEventListener('click',()=>{

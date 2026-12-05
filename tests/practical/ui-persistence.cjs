@@ -33,7 +33,7 @@ const assert=require('node:assert/strict');
  }
  await page.waitForFunction(()=>MahjongLabS42Debug().pending===0,{}, {timeout:60000});
  const result=await page.evaluate(()=>({audit:MahjongLabPracticalAudit(),cpu:MahjongLabMortalCpuAudit(),log:JSON.parse(localStorage.getItem('mahjonglab-practical-last-match-v1')||'null'),history:JSON.parse(localStorage.getItem('mahjonglab-practical-reference-history-v1')||'[]')}));
- assert.equal(result.audit.complete,true);assert.equal(result.audit.synthetic,false);assert.equal(result.cpu.fallbacks,0);assert.ok(result.log?.complete);assert.equal(result.log.policy.formalEligible,false);assert.ok(result.log.versions.encoderSha256);assert.ok(result.history.some(x=>x.id===result.log.matchId&&x.mode==='free'));assert.ok(result.log.decisions.some(x=>x.review?.scene&&x.evaluation.status==='ok'));
+ assert.equal(result.audit.complete,true);assert.equal(result.audit.synthetic,false);assert.equal(result.cpu.fallbacks,0);assert.ok(result.log?.complete);assert.equal(result.log.policy.formalEligible,false);assert.ok(result.log.versions.encoderSha256);assert.ok(result.history.some(x=>x.id===result.log.matchId&&x.mode==='free'));assert.ok(result.audit.summary.referenceMetrics.count>0);assert.ok((await page.locator('#s42EndSummary').innerText()).includes('Mortal Rating'));assert.ok(result.log.decisions.some(x=>x.review?.scene&&x.evaluation.status==='ok'));
  console.log('UI_PERSISTENCE='+JSON.stringify({rounds:result.audit.rounds,decisions:result.audit.summary.total,valid:result.audit.summary.valid,cpu:result.cpu.decisions,bytes:JSON.stringify(result.log).length}));
  await page.reload({waitUntil:'load'});await page.waitForFunction(()=>typeof MahjongLabPracticalAudit==='function'&&!!MahjongLabPracticalAudit().summary);
  await page.locator('#practicalLastReplayBtn').click();await page.locator('#s42ReviewOverlay:not(.hidden)').waitFor();
@@ -46,7 +46,7 @@ const assert=require('node:assert/strict');
  await page.locator('#practicalDrillArea .action-btn').first().click();
  const deck=await page.evaluate(()=>JSON.parse(localStorage.getItem('mahjonglab-practical-drills-v1')||'[]'));
  assert.equal(deck.length,1);assert.equal(deck[0].schema,3);assert.equal(deck[0].attempts,1);assert.ok(deck[0].due>Date.now());assert.equal(deck[0].source.policy.mode,'free');assert.ok(Number.isFinite(deck[0].lastGap));await page.getByRole('button',{name:'次の復習',exact:true}).click();assert.ok((await page.locator('#practicalDrillArea').innerText()).includes('復習期限の問題なし'));
- await page.locator('#practicalHistoryBtn').click();assert.ok((await page.locator('#practicalHistoryArea').innerText()).includes('正式'));
+ await page.locator('#practicalHistoryBtn').click();assert.ok((await page.locator('#practicalHistoryArea').innerText()).includes('正式'));assert.ok((await page.locator('#practicalHistoryArea').innerText()).includes('Mortal Rating'));
  assert.deepEqual(errors,[]);assert.deepEqual(origins,[]);
  console.log('UI_ARCHIVE_DRILL_PASS');
  await ctx.close();

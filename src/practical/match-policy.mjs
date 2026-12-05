@@ -1,3 +1,4 @@
+import {analyzeAction,aggregateDecisions,combineAggregates} from '../mortal/s42-analytics.mjs?v=2561';
 // Product development: no formal metrics until a separate audited rule gate.
 export const MODES=Object.freeze(['real','coach','free']);
 export const FORMAL_RULE_GATE=false;
@@ -43,10 +44,23 @@ function addStats(v,row){
  if(e?.status!=='ok'||!Number.isFinite(e.gap)||e.gap<0||row.coreLegal.length<2){v.missing++;return;}
  v.valid++;v.sum+=e.gap;v.agree+=Number(e.chosen===e.recommended);v.mean=v.sum/v.valid;v.bins[gapBin(e.gap)]++;
 }
+// Keep familiar reviewer metrics as descriptive reference values only.
+function referenceMetrics(rows){
+ const evaluated=[];
+ for(const row of rows){
+  const e=row.evaluation;
+  if(e?.status!=='ok'||row.coreLegal.length<2)continue;
+  const v=validatedDecision({coreLegal:row.coreLegal,op:{qLegal:e.q,best:e.recommended},chosen:e.chosen});
+  if(v.status!=='ok')continue;
+  const review=analyzeAction({qLegal:v.q,best:v.recommended},v.chosen);
+  if(review)evaluated.push({type:row.type,s42Review:review});
+ }
+ return aggregateDecisions(evaluated);
+}
 export function summarize(rows){
  const byType={},byContext={},all=emptyStats();
  for(const row of rows){addStats(all,row);addStats(byType[row.type]??=emptyStats(),row);addStats(byContext[decisionContext(row)]??=emptyStats(),row);}
- return {schema:2,total:all.total,valid:all.valid,forced:all.forced,missing:all.missing,byType,byContext,all};
+ return {schema:2,total:all.total,valid:all.valid,forced:all.forced,missing:all.missing,byType,byContext,all,referenceMetrics:referenceMetrics(rows)};
 }
 
 export function upsertHistory(history,row){return [...history.filter(x=>x.id!==row.id),row].slice(-500);}
@@ -54,9 +68,9 @@ export function referenceCohorts(history){
  const groups=new Map();
  for(const row of history){
   if(!row?.versions||!MODES.includes(row.mode)||![1,2].includes(row.length)||row.summary?.schema!==2)continue;
-  const key=JSON.stringify([row.mode,row.length,row.hints,row.versions,row.ruleConfig]);
-  if(!groups.has(key))groups.set(key,{mode:row.mode,length:row.length,hints:row.hints,versions:row.versions,matches:0,byType:{},byContext:{}});
-  const g=groups.get(key);g.matches++;
+  const key=JSON.stringify([row.mode,row.length,row.hints,row.versions,row.ruleConfig,row.summary.referenceMetrics?.version??null]);
+  if(!groups.has(key))groups.set(key,{mode:row.mode,length:row.length,hints:row.hints,versions:row.versions,matches:0,byType:{},byContext:{},referenceRows:[]});
+  const g=groups.get(key);g.matches++;if(row.summary.referenceMetrics)g.referenceRows.push(row.summary.referenceMetrics);
   for(const scope of ['byType','byContext'])for(const [type,v] of Object.entries(row.summary[scope]||{})){
    const a=g[scope][type]??=emptyStats();
    for(const k of ['valid','total','forced','missing','sum','agree'])a[k]+=v[k];
@@ -64,7 +78,7 @@ export function referenceCohorts(history){
    a.mean=a.valid?a.sum/a.valid:null;
   }
  }
- return [...groups.values()];
+ return [...groups.values()].map(({referenceRows,...g})=>({...g,referenceMetrics:referenceRows.length?combineAggregates(referenceRows):null}));
 }
 
 // Explicit viewpoint-only review projection; no raw game model or duplicated event prefix.
