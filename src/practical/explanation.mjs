@@ -1,6 +1,6 @@
 // Deterministic explanation from pre-decision facts only. No model rationale or
 // counterfactual inferred from observed correlations.
-import {discardTile} from './match-policy.mjs?v=7';
+import {discardTile} from './match-policy.mjs?v=8';
 const finite=x=>typeof x==='number'&&Number.isFinite(x);
 const tile=p=>typeof p==='string'?p.slice(0,2):null;
 export function explainDecision(entry){

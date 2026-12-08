@@ -4928,7 +4928,7 @@ window.MAHJONG_INLINE_IMAGES = (() => {
   async function loadPracticalModules(){
     try{practicalCore=await import('./src/practical/match-policy.mjs?v=8');refreshPracticalMode();}
     catch(e){practicalLoadErrors.core=String(e);$('cpuSetupStatus').textContent='対局モード初期化失敗';console.error(e);return;}
-    try{practicalExplain=await import('./src/practical/explanation.mjs?v=1');}catch(e){practicalLoadErrors.explanation=String(e);console.warn(e);}
+    try{practicalExplain=await import('./src/practical/explanation.mjs?v=2');}catch(e){practicalLoadErrors.explanation=String(e);console.warn(e);}
     try{practicalWhatif=await import('./src/practical/what-if.mjs?v=5');}catch(e){practicalLoadErrors.whatif=String(e);console.warn(e);}
     try{practicalDetail=await import('./src/practical/detail-review.mjs?v=5');}catch(e){practicalLoadErrors.detail=String(e);console.warn(e);}
     try{practicalDrill=await import('./src/practical/drill.mjs?v=4');}catch(e){practicalLoadErrors.drill=String(e);console.warn(e);}

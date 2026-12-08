@@ -31,7 +31,11 @@ jobs:
           cd /tmp/ort-npm
           npm pack --ignore-scripts onnxruntime-web@1.21.0 --silent
           tar -xzf onnxruntime-web-1.21.0.tgz
-          for f in ort.min.mjs ort-wasm-simd-threaded.mjs ort-wasm-simd-threaded.wasm; do cmp "package/dist/$f" "$GITHUB_WORKSPACE/product/assets/ort/$f"; done
+          # Repository calls the WASM-only entry ort.min.mjs; npm uses ort.wasm.min.mjs.
+          match=''
+          for f in package/dist/ort*.mjs; do if cmp -s "$f" "$GITHUB_WORKSPACE/product/assets/ort/ort.min.mjs"; then match="$f"; break; fi; done
+          test -n "$match"; echo "Exact ORT JS entry: $match"
+          for f in ort-wasm-simd-threaded.mjs ort-wasm-simd-threaded.wasm; do cmp "package/dist/$f" "$GITHUB_WORKSPACE/product/assets/ort/$f"; done
           if [ -s package/ThirdPartyNotices.txt ]; then cp package/ThirdPartyNotices.txt /tmp/personal-source/NOTICE/onnxruntime-ThirdPartyNotices.txt; else curl -fLsS --retry 2 --max-time 45 'https://raw.githubusercontent.com/microsoft/onnxruntime/v1.21.0/ThirdPartyNotices.txt' -o /tmp/personal-source/NOTICE/onnxruntime-ThirdPartyNotices.txt; fi
           test -s /tmp/personal-source/NOTICE/onnxruntime-ThirdPartyNotices.txt
           cp "$GITHUB_WORKSPACE/product/scripts/personal-practical-v3/NOTICE.txt" /tmp/personal-source/NOTICE/README.txt
