@@ -1,0 +1,74 @@
+name: LAB personal practical v3 delivery candidate
+on:
+  push:
+    branches: ['product/lab-practical-phase1-20261204']
+    paths: ['.github/workflows/lab-personal-practical-v3.yml','scripts/personal-practical-v3/**']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  package_and_verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: product
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: release/personal-practical-v3-20261208
+          path: delivery
+      - name: Audit fixed binaries and prepare distribution notices
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/personal-source/NOTICE /tmp/gate-test/personal-practical-v3 /tmp/ort-npm
+          cp product/index.html product/service-worker.js /tmp/personal-source/
+          cp -R product/assets product/src product/vendor /tmp/personal-source/
+          mkdir -p /tmp/personal-source/tests/practical
+          cp product/tests/practical/device-diagnostics.html /tmp/personal-source/tests/practical/
+          (cd product/assets/mortal/native-build; while read -r hash file; do case "$file" in encoder.js|encoder_bg.wasm) file="../$file";; esac; printf '%s  %s\n' "$hash" "$file" | sha256sum -c -; done < SHA256SUMS; tar -tzf corresponding-source.tar.gz > /tmp/native-source-list; grep -q 'src/lib.rs' /tmp/native-source-list)
+          cd /tmp/ort-npm
+          npm pack --ignore-scripts onnxruntime-web@1.21.0 --silent
+          tar -xzf onnxruntime-web-1.21.0.tgz
+          for f in ort.min.mjs ort-wasm-simd-threaded.mjs ort-wasm-simd-threaded.wasm; do cmp "package/dist/$f" "$GITHUB_WORKSPACE/product/assets/ort/$f"; done
+          if [ -s package/ThirdPartyNotices.txt ]; then cp package/ThirdPartyNotices.txt /tmp/personal-source/NOTICE/onnxruntime-ThirdPartyNotices.txt; else curl -fLsS --retry 2 --max-time 45 'https://raw.githubusercontent.com/microsoft/onnxruntime/v1.21.0/ThirdPartyNotices.txt' -o /tmp/personal-source/NOTICE/onnxruntime-ThirdPartyNotices.txt; fi
+          test -s /tmp/personal-source/NOTICE/onnxruntime-ThirdPartyNotices.txt
+          cp "$GITHUB_WORKSPACE/product/scripts/personal-practical-v3/NOTICE.txt" /tmp/personal-source/NOTICE/README.txt
+          cp "$GITHUB_WORKSPACE/product/assets/mortal/native-build/provenance.txt" /tmp/personal-source/NOTICE/encoder-provenance.txt
+          if find /tmp/personal-source -type f -name '*.onnx' | grep -q .; then exit 1; fi
+      - name: Prepare isolated test key and actual S42
+        run: |
+          set -euo pipefail
+          openssl genpkey -algorithm EC -pkeyopt ec_paramgen_curve:prime256v1 -out /tmp/test-private.pem
+          openssl pkcs8 -topk8 -nocrypt -in /tmp/test-private.pem -outform DER -out /tmp/test-private.der
+          openssl pkey -in /tmp/test-private.pem -pubout -outform DER -out /tmp/test-public.der
+          D=product/scripts/personal-practical-v3
+          cp "$D/index.html" "$D/unlock-sw.js" /tmp/gate-test/personal-practical-v3/
+          node "$D/pack.mjs" /tmp/personal-source /tmp/gate-test/personal-practical-v3 "$(base64 -w0 /tmp/test-public.der)"
+          curl -fLsS --retry 2 --max-time 160 'https://huggingface.co/xzhe121/Mortal-S42-onnx/resolve/main/model.onnx' -o /tmp/lab-model.onnx
+          echo '30381bf21389e2d25d3edf48fed11bf772336ef3daeee67d1bdae7fb9dd30cb4  /tmp/lab-model.onnx' | sha256sum -c -
+          npm install --prefix /tmp/probe --ignore-scripts --no-audit --no-fund playwright-core@1.57.0
+          /tmp/probe/node_modules/.bin/playwright-core install --with-deps webkit
+      - name: Verify encrypted app and cold offline play in both browsers
+        run: |
+          set -euo pipefail
+          LAB_BROWSER=chromium node product/scripts/personal-practical-v3/test.mjs
+          LAB_BROWSER=webkit node product/scripts/personal-practical-v3/test.mjs
+      - name: Prepare encrypted personal delivery branch (no public release)
+        run: |
+          set -euo pipefail
+          D=product/scripts/personal-practical-v3
+          O=delivery/personal-practical-v3
+          mkdir -p "$O"
+          cp "$D/index.html" "$D/unlock-sw.js" "$O/"
+          node "$D/pack.mjs" /tmp/personal-source "$O" 'MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAETj3x0NhQvhRVwAUdShrbv2RVwMD8n1yR56Sulfuz4Bt1Uh5qyQQMTTdGLVZOv7IHGQM8Q4QurHoBIj4ZnOICrA=='
+          printf 'User-only encrypted practical preview; existing recipient key; no weights. Source %s. Formal metrics disabled. Actual iPhone not verified.\n' "$GITHUB_SHA" > "$O/README.md"
+          cd delivery
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git config user.name 'github-actions[bot]'
+          git add personal-practical-v3
+          test -z "$(git diff --cached --name-only | grep -v '^personal-practical-v3/' || true)"
+          git commit -m 'Prepare encrypted personal practical v3 only'
+          git push origin HEAD:release/personal-practical-v3-20261208
+          git rev-parse HEAD

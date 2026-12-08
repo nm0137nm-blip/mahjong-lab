@@ -1,0 +1,6 @@
+麻雀LAB personal practical preview — reference metrics only; no formal rating certification.
+Tile faces: original local SVG geometry; previous third-party GIFs removed.
+Bundled kobalab majiang-core 1.4.1 and majiang-ai 1.3.0: MIT notices in ../vendor/.
+Mortal/libriichi native browser encoder: AGPL-3.0-or-later, source, build recipe, Cargo lock, hashes and provenance under ../assets/mortal/native-build/. Upstream fixed revision in provenance. This package supplies source and modifications; consult license text.
+ONNX Runtime Web 1.21.0: MIT license in ../assets/ort/LICENSE.MIT; third-party notices in this directory; exact package binaries compared during packaging.
+S42 model weights not distributed here; user imports their own model, fixed SHA-256 verified by app. Upstream model page https://huggingface.co/xzhe121/Mortal-S42-onnx. No paid API. Personal preview only, not a general public distribution authorization.
