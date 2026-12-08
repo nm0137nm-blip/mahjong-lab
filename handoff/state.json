@@ -10568,7 +10568,7 @@
       }
     },
     "practicalLab20261203": {
-      "status": "PERSONAL_V3_DELIVERY_CANDIDATE_VALIDATION",
+      "status": "PERSONAL_V3_PAGES_DEPLOYED_DEVICE_UNVERIFIED",
       "branch": "product/lab-practical-phase0-20261203",
       "policy": "reports/2026-12-03-lab-practical-consensus-v1.md",
       "policyCommit": "f1ab758652a5abf2affcf325f0501b2507c7970e",
@@ -10741,13 +10741,13 @@
           ]
         }
       },
-      "next": "Direct chat: verify encrypted candidate and final WebKit regression. If successful, inspect candidate diff, deliver only encrypted personal-practical-v3 subdirectory to main and confirm Pages. Formal skill calibration and Phase5 are post-preview iterations; actual iPhone check remains distinct. All LAB recurring tasks paused at user request 2026-12-08. No new schedules or paid API.",
+      "next": "Personal v3 deployed; user can open using v2 key, import existing S42 model if prompted. Actual iPhone check only by user, no claim of device certification. Continue iterative improvements only as requested. Formal rule/calibration and Phase5 not required for personal preview. No recurring LAB automations, no paid API. Public release remains not authorized.",
       "product": {
         "branch": "product/lab-practical-phase1-20261204",
         "head": "e1dd9a6e3bd539a25d732a21083937eb80f956f1",
         "nativeRun": 47229967431,
-        "foundationRun": 47572652355,
-        "browserRun": 47572652380,
+        "foundationRun": 47956922645,
+        "browserRun": 47956922646,
         "encoderSha256": "8aca9da1586ab801496ee49dc3572c3efdbcb19d5afe621350188efec84d0c31",
         "evidence": {
           "syntheticHanchanRounds": 11,
@@ -10768,7 +10768,9 @@
           "phase2Explanation": "implemented; latest integrated CI passed, final acceptance pending",
           "furitenFollowUp": "PASS 2fe831e; 47572383932/925/959",
           "terminalBoundary": "PASS foundation 35/35; dealer stop, tie, bust, west extension, double ron settlement, triple ron routing only; 47572652355/380/332 all success",
-          "phase4Drill": "ec03a96 prior foundation, inference and persistence 47303516726/791/865 pass"
+          "phase4Drill": "ec03a96 prior foundation, inference and persistence 47303516726/791/865 pass",
+          "latestWebKit": "PASS: 11 rounds 137/137 decisions, CPU 431 model decisions, fallback 0; offline all modules PASS",
+          "referenceMetrics": "PASS foundation and real inference, previous persisted review 92/92, current encrypted reference smoke 3/3 each browser"
         },
         "reports": [
           "reports/2026-12-04-lab-native-integrated.md",
@@ -10784,15 +10786,15 @@
         ],
         "release": false,
         "formalEligible": false,
-        "persistenceRun": 47230771430,
+        "persistenceRun": 47574431837,
         "webkitPreviousRun": 47230562943,
         "webkitResumeRun": 47270391487,
         "coachHintRuns": [
           47270548088,
           47270548134
         ],
-        "webkitRun": 47572652332,
-        "testedCodeHead": "75580edf5eeffc07f6b458398db1f2506c77aa8f",
+        "webkitRun": 47956922651,
+        "testedCodeHead": "e1dd9a6e3bd539a25d732a21083937eb80f956f1",
         "checkpointDateJST": "2026-12-06",
         "referenceMetricsIteration": {
           "head": "cb9302c001671671a522709f70b2931a18fd4d2f",
@@ -10857,33 +10859,75 @@
           "evidence": "Found stale explanation import of match-policy?v=7; fixed, extended cache test to explanation. Original generated tile SVGs replace all 37 previously unverified GIFs. Native binary/source checksum audit passed; exact upstream ORT variant and notices audit passed (workflow job step verified). Encrypted candidate uses existing recipient public key, no weights, retains prior preview, no public release yet.",
           "runs": [
             {
-              "id": 47956922646,
-              "status": "in_progress",
-              "conclusion": null,
-              "name": "LAB practical real inference integration"
-            },
-            {
-              "id": 47956922651,
-              "status": "in_progress",
-              "conclusion": null,
-              "name": "LAB practical WebKit and offline integration"
-            },
-            {
               "id": 47956922645,
               "status": "completed",
               "conclusion": "success",
-              "name": "LAB practical Phase 1 foundation"
+              "name": "foundation"
+            },
+            {
+              "id": 47956922646,
+              "status": "completed",
+              "conclusion": "success",
+              "name": "real inference"
+            },
+            {
+              "id": 47956922651,
+              "status": "completed",
+              "conclusion": "success",
+              "name": "WebKit and Chromium offline"
             },
             {
               "id": 47956922766,
-              "status": "in_progress",
-              "conclusion": null,
-              "name": "LAB personal practical v3 delivery candidate"
+              "status": "completed",
+              "conclusion": "success",
+              "name": "encrypted personal v3 delivery candidate"
             }
           ],
           "deploymentURL": "https://nm0137nm-blip.github.io/mahjong-lab/personal-practical-v3/",
-          "urlLive": false,
-          "actualIphoneTested": false
+          "urlLive": true,
+          "actualIphoneTested": false,
+          "status": "PAGES_DEPLOY_SUCCESS",
+          "deliveryHead": "388fe1aed0e8ca58e4a8b16b7d2e81a6337f4e83",
+          "deliveryPR": 133,
+          "mainMerge": "1f919b9ff8278930f2f12c455f0e4254b84ed52c",
+          "pagesRun": 47957362460,
+          "pagesJobs": [
+            {
+              "name": "build",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "report-build-status",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "name": "deploy",
+              "status": "completed",
+              "conclusion": "success"
+            }
+          ],
+          "encryptedBrowserEvidence": {
+            "chromium": {
+              "valid": 3,
+              "model": 14,
+              "faces": 37,
+              "allModules": true,
+              "offline": true
+            },
+            "webkit": {
+              "valid": 3,
+              "model": 14,
+              "faces": 37,
+              "allModules": true,
+              "offline": true
+            }
+          },
+          "sameRecipientKey": true,
+          "noModelBundled": true,
+          "oldRootAndV1V2Unchanged": true,
+          "publicSiteDirectHttpVerified": false
         }
       },
       "reportingPolicy": {
