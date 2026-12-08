@@ -13,7 +13,7 @@ try{
  await p.goto(base+'#key='+fs.readFileSync('/tmp/test-private.der').toString('base64url'));await p.waitForURL('**/app/index.html',{timeout:120000});
  await p.locator('#mortalModelFile').setInputFiles('/tmp/lab-model.onnx');
  await p.waitForFunction(()=>MahjongLabS42Debug().ready&&MahjongLabS42Debug().persisted&&Object.values(MahjongLabPracticalModules()).every(Boolean),{},{timeout:180000});
- const faces=await p.evaluate(async()=>{const a=Object.values(window.MAHJONG_INLINE_IMAGES);return Promise.all(a.map(src=>new Promise(resolve=>{const i=new Image();i.onload=()=>resolve(i.naturalWidth===80&&i.naturalHeight===112);i.onerror=()=>resolve(false);i.src=src;})));});
+ const faces=await p.evaluate(async()=>{const a=Object.values(window.MAHJONG_INLINE_IMAGES);if(a.some(src=>!src.startsWith('data:image/gif;base64,')))throw Error('original GIF faces not restored');if(!document.body.textContent.includes('Copyright(c)2004 silvia'))throw Error('missing tile credit');return Promise.all(a.map(src=>new Promise(resolve=>{const i=new Image();i.onload=()=>resolve(i.naturalWidth===80&&i.naturalHeight===112);i.onerror=()=>resolve(false);i.src=src;})));});
  assert.equal(faces.length,37);assert.ok(faces.every(Boolean));
  const closed=once(server,'exit');server.kill('SIGTERM');await closed;stopped=true;await assert.rejects(fetch(base));
  await p.reload({waitUntil:'domcontentloaded'});
