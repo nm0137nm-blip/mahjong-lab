@@ -10568,7 +10568,7 @@
       }
     },
     "practicalLab20261203": {
-      "status": "PERSONAL_V3_ORIGINAL_TILES_MERGED_PAGES_PENDING",
+      "status": "PERSONAL_V3_ORIGINAL_TILES_DEPLOYED_DEVICE_UNVERIFIED",
       "branch": "product/lab-practical-phase0-20261203",
       "policy": "reports/2026-12-03-lab-practical-consensus-v1.md",
       "policyCommit": "f1ab758652a5abf2affcf325f0501b2507c7970e",
@@ -10740,7 +10740,7 @@
           ]
         }
       },
-      "next": "Check Pages deployment run 48008060006; same key URL, open again online once deployment succeeds. No recurring tasks.",
+      "next": "Original tiles deployed; open existing key URL again online; actual iPhone verification remains. No recurring tasks.",
       "product": {
         "branch": "product/lab-practical-phase1-20261204",
         "head": "84ec8a3187adf15d78bb0ab57a2932320e63c96b",
@@ -10942,8 +10942,8 @@
           "pr": 134,
           "mainMerge": "923cf1875e3c8e6755ae0ff0e9ed0fa90a2383ca",
           "pagesRun": 48008060006,
-          "pagesStatus": "in_progress",
-          "pagesConclusion": null,
+          "pagesStatus": "completed",
+          "pagesConclusion": "success",
           "actualIphoneTested": false
         }
       },
