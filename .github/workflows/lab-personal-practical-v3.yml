@@ -4,6 +4,9 @@ on:
     branches: ['product/lab-practical-phase1-20261204']
     paths: ['.github/workflows/lab-personal-practical-v3.yml','scripts/personal-practical-v3/**']
   workflow_dispatch:
+concurrency:
+  group: personal-practical-v3-delivery
+  cancel-in-progress: true
 permissions:
   contents: write
 jobs:
@@ -63,6 +66,8 @@ jobs:
         run: |
           set -euo pipefail
           D=product/scripts/personal-practical-v3
+          # Refresh the delivery checkout before packaging, without changing unrelated paths.
+          git -C delivery pull --ff-only origin release/personal-practical-v3-20261208
           O=delivery/personal-practical-v3
           mkdir -p "$O"
           cp "$D/index.html" "$D/unlock-sw.js" "$O/"
