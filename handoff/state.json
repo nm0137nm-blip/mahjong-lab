@@ -10568,7 +10568,7 @@
       }
     },
     "practicalLab20261203": {
-      "status": "REFERENCE_METRICS_IMPLEMENTED_CI_CHECK_RELEASE_BLOCKED",
+      "status": "PERSONAL_V3_DELIVERY_CANDIDATE_VALIDATION",
       "branch": "product/lab-practical-phase0-20261203",
       "policy": "reports/2026-12-03-lab-practical-consensus-v1.md",
       "policyCommit": "f1ab758652a5abf2affcf325f0501b2507c7970e",
@@ -10741,10 +10741,10 @@
           ]
         }
       },
-      "next": "Direct work: verify reference metric CI and fix any regression, prepare usable personal candidate after safety/redistribution checks; defer metric calibration and optional research to iteration, keep formal metrics disabled until evidence supports them. No paid API or scheduled product delegation. Existing unresolved license and actual iPhone gates remain.",
+      "next": "Direct chat: verify encrypted candidate and final WebKit regression. If successful, inspect candidate diff, deliver only encrypted personal-practical-v3 subdirectory to main and confirm Pages. Formal skill calibration and Phase5 are post-preview iterations; actual iPhone check remains distinct. All LAB recurring tasks paused at user request 2026-12-08. No new schedules or paid API.",
       "product": {
         "branch": "product/lab-practical-phase1-20261204",
-        "head": "cb9302c001671671a522709f70b2931a18fd4d2f",
+        "head": "e1dd9a6e3bd539a25d732a21083937eb80f956f1",
         "nativeRun": 47229967431,
         "foundationRun": 47572652355,
         "browserRun": 47572652380,
@@ -10845,11 +10845,50 @@
           ],
           "scope": "Reuse legacy S42 analytics on validated choices; Rating, strict agreement and discard-only low recommendation rate shown as reference; raw Q distribution folded; old history separated; no formal eligibility. First foundation failed due cached dependency URLs, fixed in head.",
           "userDirection": "2026-12-06 JST: prioritize functioning implementation and iterative improvement; do not block development on metric calibration."
+        },
+        "deliveryV3": {
+          "branch": "release/personal-practical-v3-20261208",
+          "candidateSource": "e1dd9a6e3bd539a25d732a21083937eb80f956f1",
+          "deliveryRun": 47956922766,
+          "previousFailedRuns": [
+            47956390154,
+            47956785717
+          ],
+          "evidence": "Found stale explanation import of match-policy?v=7; fixed, extended cache test to explanation. Original generated tile SVGs replace all 37 previously unverified GIFs. Native binary/source checksum audit passed; exact upstream ORT variant and notices audit passed (workflow job step verified). Encrypted candidate uses existing recipient public key, no weights, retains prior preview, no public release yet.",
+          "runs": [
+            {
+              "id": 47956922646,
+              "status": "in_progress",
+              "conclusion": null,
+              "name": "LAB practical real inference integration"
+            },
+            {
+              "id": 47956922651,
+              "status": "in_progress",
+              "conclusion": null,
+              "name": "LAB practical WebKit and offline integration"
+            },
+            {
+              "id": 47956922645,
+              "status": "completed",
+              "conclusion": "success",
+              "name": "LAB practical Phase 1 foundation"
+            },
+            {
+              "id": 47956922766,
+              "status": "in_progress",
+              "conclusion": null,
+              "name": "LAB personal practical v3 delivery candidate"
+            }
+          ],
+          "deploymentURL": "https://nm0137nm-blip.github.io/mahjong-lab/personal-practical-v3/",
+          "urlLive": false,
+          "actualIphoneTested": false
         }
       },
       "reportingPolicy": {
         "effective": "2026-12-04T08:58:15Z",
-        "mode": "direct chat development; product scheduled task paused; leave separate research task unchanged",
+        "mode": "direct chat development; ALL LAB scheduled tasks paused on user request 2026-12-08; one-shot GitHub Actions for actual builds/tests only.",
         "reportFormat": "Every practical LAB progress report must include a single phase-by-phase schedule/status table: phase, approximate completion progress (if justified; explicitly non-certified), next concrete action, responsible actor, actual runtime status, precise reason for any inactivity/dependency, next verifiable completion gate, completion forecast or unknown, and last verified evidence/time. Separately identify final integration, licensing and actual iPhone user test. Show actual running Actions IDs and their status; no completed CI as running. Distinguish idle actionable work (stopped) from legitimate waiting (all actionable work exhausted), user action needed, genuine blocker, phase accepted. Do not claim continuing coding after chat response ends. No estimated future assistant work duration; observed CI runtimes are historical only. Report current work actually performed and verified commits, not plans as progress. Continue direct actionable work within development requests rather than delegate to periodic tasks.",
         "states": [
           "実行中（実在する処理）",
