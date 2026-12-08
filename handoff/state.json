@@ -10568,7 +10568,7 @@
       }
     },
     "practicalLab20261203": {
-      "status": "PERSONAL_V3_TILE_RESTORATION_BUILD_IN_PROGRESS",
+      "status": "PERSONAL_V3_ORIGINAL_TILES_MERGED_PAGES_PENDING",
       "branch": "product/lab-practical-phase0-20261203",
       "policy": "reports/2026-12-03-lab-practical-consensus-v1.md",
       "policyCommit": "f1ab758652a5abf2affcf325f0501b2507c7970e",
@@ -10740,7 +10740,7 @@
           ]
         }
       },
-      "next": "Verify updated encrypted delivery run 47961096429, compare delivery branch against main (only personal-practical-v3 paths), PR merge and confirm Pages deploy. No recurring task. Same key URL; re-unlock after update, actual iPhone not tested.",
+      "next": "Check Pages deployment run 48008060006; same key URL, open again online once deployment succeeds. No recurring tasks.",
       "product": {
         "branch": "product/lab-practical-phase1-20261204",
         "head": "84ec8a3187adf15d78bb0ab57a2932320e63c96b",
@@ -10936,8 +10936,15 @@
           "foundationRun": 47960922405,
           "foundationResult": "success",
           "updatedGateRun": 47961096429,
-          "updatedGateResult": "in_progress",
-          "note": "37 exact prior GIFs; existing key and app origin preserved, access-only cache/DB version bumped; same key must re-unlock; game storage untouched. Do not merge delivery branch until current build success and path-limited diff verified."
+          "updatedGateResult": "success",
+          "note": "37 exact prior GIFs; existing key and app origin preserved, access-only cache/DB version bumped; same key must re-unlock; game storage untouched. Do not merge delivery branch until current build success and path-limited diff verified.",
+          "deliveryHead": "08c8834d199982bc3228e0cb93ce1b4e4272451a",
+          "pr": 134,
+          "mainMerge": "923cf1875e3c8e6755ae0ff0e9ed0fa90a2383ca",
+          "pagesRun": 48008060006,
+          "pagesStatus": "in_progress",
+          "pagesConclusion": null,
+          "actualIphoneTested": false
         }
       },
       "reportingPolicy": {
