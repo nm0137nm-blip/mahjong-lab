@@ -1,5 +1,5 @@
 // Mahjong LAB PWA — v2.5.8: evidence-based coaching preview.
-const CACHE='mahjong-lab-iphone-practical-dev-v20';
+const CACHE='mahjong-lab-iphone-practical-dev-v21';
 const SHELL=['./','./index.html'];
 const RESOURCES=[
  './src/coach/phoenix-coach.mjs?v=258',
@@ -53,10 +53,10 @@ self.addEventListener('fetch',event=>{
   event.respondWith((async()=>{
     const cache=await caches.open(CACHE);
     if(isModule){
-      const hit=await cache.match(request);
+      const hit=await cache.match(url.href);
       if(hit)return hit;
       const r=await fetch(new Request(request,{cache:'reload'}));
-      if(r.ok)await cache.put(request,r.clone());
+      if(r.ok)await cache.put(url.href,r.clone());
       return r;
     }
     // Explicit cache keys avoid navigation-mode/request-header differences on Safari.

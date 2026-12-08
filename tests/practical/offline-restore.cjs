@@ -27,7 +27,8 @@ const origin='http://127.0.0.1:8789';
   await restored.goto(origin+'/index.html',{waitUntil:'domcontentloaded'});
   await restored.waitForFunction(()=>typeof window.MahjongLabS42Debug==='function'&&MahjongLabS42Debug().ready,{}, {timeout:120000});
   assert.equal((await restored.evaluate(()=>MahjongLabS42Debug())).persisted,true);
-  await restored.waitForFunction(()=>typeof MahjongLabPracticalModules==='function'&&Object.values(MahjongLabPracticalModules()).every(Boolean),{}, {timeout:30000});
+  try{await restored.waitForFunction(()=>typeof MahjongLabPracticalModules==='function'&&Object.values(MahjongLabPracticalModules()).every(Boolean),{}, {timeout:30000});}
+  catch(e){console.error('OFFLINE_MODULE_FAILURE',JSON.stringify(await restored.evaluate(()=>({modules:window.MahjongLabPracticalModules?.(),errors:window.MahjongLabPracticalModuleErrors?.()}))),errors);throw e;}
   console.log('OFFLINE_ALL_REVIEW_MODULES_'+engine+'=PASS');
   await restored.locator('input[name="recordMode"][value="real"]').check();await restored.locator('#startBtn').click();await restored.locator('#gameScreen:not(.hidden)').waitFor();
   await restored.evaluate(()=>MahjongLabDebug.testDwell(0));
@@ -37,3 +38,4 @@ const origin='http://127.0.0.1:8789';
   const v=await restored.evaluate(()=>({audit:MahjongLabPracticalAudit(),cpu:MahjongLabMortalCpuAudit(),model:MahjongLabS42Debug()}));console.log('OFFLINE_RESTORE_'+engine+'='+JSON.stringify(v));assert.ok(v.audit.summary.valid>=3);assert.equal(v.cpu.fallbacks,0);assert.equal(v.audit.errors['mask-or-q-mismatch']??0,0);assert.equal(v.model.broken,false);assert.deepEqual(errors,[]);assert.deepEqual(outside,[]);
  }finally{if(!stopped)server.kill('SIGTERM');await browser.close();}
 })().catch(e=>{console.error(e.stack||e);process.exit(1)});
+
