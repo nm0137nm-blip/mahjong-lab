@@ -64,13 +64,19 @@ export function summarize(rows){
 }
 
 export function upsertHistory(history,row){return [...history.filter(x=>x.id!==row.id),row].slice(-500);}
+// Only actual terminal results enter outcome statistics. Earlier summaries remain useful for S42 metrics.
+export function validMatchResult(r){
+ if(!r||r.schema!==1||!Number.isInteger(r.rank)||r.rank<1||r.rank>4||!Number.isInteger(r.score)||!Number.isInteger(r.hands)||r.hands<1)return false;
+ for(const k of ['wins','tsumoWins','dealIns','openHands','riichiHands'])if(!Number.isInteger(r[k])||r[k]<0||r[k]>r.hands)return false;
+ return r.tsumoWins<=r.wins&&Number.isInteger(r.winPoints)&&r.winPoints>=0&&(r.wins>0||r.winPoints===0);
+}
 export function referenceCohorts(history){
  const groups=new Map();
  for(const row of history){
   if(!row?.versions||!MODES.includes(row.mode)||![1,2].includes(row.length)||row.summary?.schema!==2)continue;
   const key=JSON.stringify([row.mode,row.length,row.hints,row.versions,row.ruleConfig,row.summary.referenceMetrics?.version??null]);
-  if(!groups.has(key))groups.set(key,{mode:row.mode,length:row.length,hints:row.hints,versions:row.versions,matches:0,byType:{},byContext:{},referenceRows:[]});
-  const g=groups.get(key);g.matches++;if(row.summary.referenceMetrics)g.referenceRows.push(row.summary.referenceMetrics);
+  if(!groups.has(key))groups.set(key,{key,mode:row.mode,length:row.length,hints:row.hints,versions:row.versions,matches:0,byType:{},byContext:{},referenceRows:[],results:[]});
+  const g=groups.get(key);g.matches++;if(validMatchResult(row.result))g.results.push(row.result);if(row.summary.referenceMetrics)g.referenceRows.push(row.summary.referenceMetrics);
   for(const scope of ['byType','byContext'])for(const [type,v] of Object.entries(row.summary[scope]||{})){
    const a=g[scope][type]??=emptyStats();
    for(const k of ['valid','total','forced','missing','sum','agree'])a[k]+=v[k];

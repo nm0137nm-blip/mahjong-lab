@@ -497,14 +497,14 @@
     </section>
     <section class="stat-card">
       <button id="practicalDrillBtn" class="secondary" type="button">マイ何切る・復習</button><section id="practicalDrillArea" hidden></section><button id="practicalHistoryBtn" class="secondary" type="button">対局別・判断種類別の参考傾向</button><section id="practicalHistoryArea" hidden></section><button id="practicalLastReplayBtn" class="secondary" type="button">前回の完了対局を振り返る</button><p id="practicalArchiveStatus" class="hint"></p><p class="hint"><a href="./tests/practical/device-diagnostics.html" target="_blank" rel="noopener">端末内S42診断（架空局面のみ）</a></p>
-      <div class="section-heading"><h2>旧版の参考成績（正式指標対象外）</h2><span>この端末だけに保存</span></div>
+      <div class="section-heading"><h2>対局成績・S42学習指標</h2><span>端末内保存・参考値</span></div><div class="table-controls"><label for="statsRecordMode">集計対象 <select id="statsRecordMode"><option value="real" selected>実戦</option><option value="coach">コーチ</option><option value="free">自由対局</option><option value="legacy">旧版（別集計）</option></select></label><label for="statsCohort">記録グループ <select id="statsCohort"></select></label></div><p class="hint" id="statsCoverage"></p>
       <div class="stat-tabs" role="group" aria-label="対局形式別成績">
-        <button id="statsEast" class="stat-tab active" type="button" aria-pressed="true">東風戦</button>
-        <button id="statsHalf" class="stat-tab" type="button" aria-pressed="false">半荘戦</button>
+        <button id="statsEast" class="stat-tab" type="button" aria-pressed="false">東風戦</button>
+        <button id="statsHalf" class="stat-tab active" type="button" aria-pressed="true">半荘戦</button>
       </div>
       <div class="stats" id="homeStats"></div><div id="homeS42Stats"></div>
       <div id="detailStats" class="stats-content"></div>
-      <p class="stats-note">※ 計測用対局の完走分のみ。率は総局数を基準（ツモ率のみ自分の和了数を基準）。旧ルール成績は端末に保持し、天鳳版の集計には混ぜません。卓・固定段位・対局形式別に集計。練習・途中中断・自動テストは対象外です。牌効率とS42のQ値は別の評価です。S42指標は解析済みの新しい対局から集計します。</p>
+      <p class="stats-note">※ 完走した非テスト対局のみ。実戦・コーチ・自由・旧版、ヒント条件・評価版・ルールを混ぜません。局率は総局数基準（ツモ率は和了数基準）。段位ptは選択中の評価卓・固定段位での参考計算で、天鳳の実績ではありません。旧v3の対局結果未保存分は順位・局率等の分母から除外します。正式な雀力指標は未認証です。</p>
     </section>
 
     <div class="home-footer">電脳麻将 / majiang-core / majiang-ai を利用 · MIT License</div>
@@ -4901,18 +4901,18 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
   }
   function signedPt(n){return (n>0?'+':'')+n+' pt';}
   const S42_REVIEW_KEY='mahjonglab-s42-reviews-last-v2';
-  let recordMode = 'real', statsMode = 1, debugUsed = false;
+  let recordMode = 'real', statsMode = 2, debugUsed = false;
   let practicalCore=null, practicalSession=null, practicalLog=null;
   let practicalRound=null,practicalWhatif=null,practicalDrill=null,practicalDetail=null,practicalExplain=null;
   // Resolve shared dependencies in order, including after a cold offline WebKit navigation.
   const practicalLoadErrors={};
   async function loadPracticalModules(){
-    try{practicalCore=await import('./src/practical/match-policy.mjs?v=8');refreshPracticalMode();}
+    try{practicalCore=await import('./src/practical/match-policy.mjs?v=9');refreshPracticalMode();renderStats();}
     catch(e){practicalLoadErrors.core=String(e);$('cpuSetupStatus').textContent='対局モード初期化失敗';console.error(e);return;}
-    try{practicalExplain=await import('./src/practical/explanation.mjs?v=2');}catch(e){practicalLoadErrors.explanation=String(e);console.warn(e);}
+    try{practicalExplain=await import('./src/practical/explanation.mjs?v=3');}catch(e){practicalLoadErrors.explanation=String(e);console.warn(e);}
     try{practicalWhatif=await import('./src/practical/what-if.mjs?v=5');}catch(e){practicalLoadErrors.whatif=String(e);console.warn(e);}
-    try{practicalDetail=await import('./src/practical/detail-review.mjs?v=5');}catch(e){practicalLoadErrors.detail=String(e);console.warn(e);}
-    try{practicalDrill=await import('./src/practical/drill.mjs?v=4');}catch(e){practicalLoadErrors.drill=String(e);console.warn(e);}
+    try{practicalDetail=await import('./src/practical/detail-review.mjs?v=6');}catch(e){practicalLoadErrors.detail=String(e);console.warn(e);}
+    try{practicalDrill=await import('./src/practical/drill.mjs?v=5');}catch(e){practicalLoadErrors.drill=String(e);console.warn(e);}
   }
   const practicalModulesReady=loadPracticalModules();
   function refreshPracticalMode(){const selected=document.querySelector('input[name="recordMode"]:checked')?.value||'real';const free=selected==='free';for(const node of document.querySelectorAll('input[name="length"]')){node.disabled=!free;if(!free)node.checked=node.value==='2';} $('practicalCoachSettings').hidden=selected!=='coach';}
@@ -4951,14 +4951,27 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
   }
   function renderStats() {
     const profile=readTenhouProfile();
-    const all=store.read(RECORD_KEY,[]).filter(x=>x?.ruleProfile===RULE_PROFILE && x?.room===profile.room && x?.dan===profile.dan && x?.mode===statsMode && x?.rank>=1 && x?.rank<=4);
+    const selected=$('statsRecordMode').value,select=$('statsCohort'),previous=select.value;
+    let all=[],group=null,matchCount=0;
+    if(selected==='legacy'){
+      all=store.read(RECORD_KEY,[]).filter(x=>x?.ruleProfile===RULE_PROFILE && x?.room===profile.room && x?.dan===profile.dan && x?.mode===statsMode && x?.rank>=1 && x?.rank<=4);
+      matchCount=all.length;select.replaceChildren();select.disabled=true;
+    }else{
+      const groups=(practicalCore?.referenceCohorts(store.read('mahjonglab-practical-reference-history-v1',[]))||[]).filter(g=>g.mode===selected&&g.length===statsMode).reverse();
+      select.replaceChildren();select.disabled=!groups.length;
+      for(const [n,g] of groups.entries()){const o=el('option','',g.versions.app+' / '+g.matches+'戦 / 前'+(g.hints?.pre?'あり':'なし')+'・後'+(g.hints?.post?'あり':'なし')+' / '+(n+1));o.value=g.key;select.append(o);}
+      if(groups.some(g=>g.key===previous))select.value=previous;
+      group=groups.find(g=>g.key===select.value)||null;matchCount=group?.matches??0;
+      all=(group?.results||[]).map(x=>({...x,rankPt:tenhouRankPt(profile.room,profile.dan,statsMode,x.rank)}));
+    }
     const total=all.length;
+    $('statsCoverage').textContent='完了対局 '+matchCount+'戦 ／ 順位・局別成績の取得 '+total+'戦'+(matchCount>total?'（以前のv3で対局結果が未保存の '+(matchCount-total)+'戦はS42成績のみ）':'')+'。正式指標対象外。';
     const sum=k=>all.reduce((a,x)=>a+Number(x[k]||0),0);
     const hands=sum('hands'),wins=sum('wins');
     const rate=(num,den)=>den?((100*num/den).toFixed(1)+'%'):'—';
     const avg=total?(sum('rank')/total).toFixed(2):'—';
     const root=$('homeStats');root.replaceChildren();
-    [['対局数',fmt(total)],['平均順位',avg],['平均素点',total?fmt(Math.round(sum('score')/total)):'—']].forEach(([name,v])=>{
+    [['対局数',fmt(matchCount)],['平均順位',avg],['平均素点',total?fmt(Math.round(sum('score')/total)):'—']].forEach(([name,v])=>{
       const b=el('div','stat-item');b.append(el('div','stat-val',v),el('div','stat-lab',name));root.append(b);
     });
     const detail=$('detailStats');detail.replaceChildren();
@@ -4970,9 +4983,9 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
     detail.append(rates);
     const grid=el('div','detail-stats');
     [
-      ['累計段位pt',signedPt(sum('rankPt'))],
+      ['累計段位pt',total?signedPt(sum('rankPt')):'—'],
       ['平均段位pt',total?signedPt(Number((sum('rankPt')/total).toFixed(2))):'—'],
-      ['総局数',fmt(hands)],
+      ['総局数',total?fmt(hands):'—'],
       ['和了率',rate(wins,hands)],
       ['放銃率',rate(sum('dealIns'),hands)],
       ['副露率',rate(sum('openHands'),hands)],
@@ -4984,7 +4997,7 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
       const cell=el('div','stat-detail');cell.append(el('div','stat-detail-value',value),el('div','stat-detail-label',label));grid.append(cell);
     });
     detail.append(grid);
-    const reviewed=s42Analytics?s42Analytics.combineAggregates(all.map(x=>x.s42)):{count:0,ratingCount:0,rating:null,agreementRate:null,badMoveRate:null,badReviewed:0,badCount:0};
+    const reviewed=(selected==='legacy'?(s42Analytics?s42Analytics.combineAggregates(all.map(x=>x.s42)):null):group?.referenceMetrics)||{count:0,ratingCount:0,rating:null,agreementRate:null,badMoveRate:null,badReviewed:0,badCount:0};
     const statBox=el('section','s42-review-pane');
     statBox.append(el('h3','', 'S42基準・学習指標'));
     const statGrid=el('div','s42-review-grid');
@@ -5079,40 +5092,28 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
   function onFinished(paipu) {
     if(!paipu || matchSaved)return;
     matchSaved = true;
-    // Save only explicitly opted-in, complete, non-debug matches.
-    if(recordMode==='measure' && !debugUsed) {
-      try {
-        const summary=summarizeMatch(paipu);
-        summary.matchId=recordedMatchId;
-        summary.s42=s42Aggregated();
-        if(summary.hands>0 && Number.isFinite(summary.score)) {
-          const history=store.read(RECORD_KEY,[]);
-          history.push(summary);
-          store.save(RECORD_KEY,history.slice(-500));
-        }
-      }catch(e){console.error('成績集計を保存できませんでした',e);}
-    }
+    // Store actual terminal results in the same practical cohort; never write into legacy history.
+    if(practicalLog&&!debugUsed)try{
+      if(!Number.isInteger(paipu.rank?.[0])||!Number.isInteger(paipu.defen?.[0]))throw Error('invalid terminal result');
+      const result={schema:1,...summarizeMatch(paipu)};
+      if(!practicalCore.validMatchResult(result))throw Error('invalid result statistics');
+      practicalLog.result=result;
+    }catch(e){console.error('成績集計を保存できませんでした',e);}
     // Per-discard notes are not league statistics.
     if(practicalLog){practicalLog.complete=true;practicalLog.synthetic=debugUsed;savePracticalLog();}
+    if(!debugUsed){$('statsRecordMode').value=recordMode;statsMode=Number(mode);}
     renderStats();
     if(gameEnded)renderS42End();
   }
   function savePracticalLog(){if(practicalLog?.complete&&!practicalLog.synthetic&&!debugUsed)try{
     practicalLog.storageStatus=store.save('mahjonglab-practical-last-match-v1',practicalLog)?'saved':'failed';
     const history=store.read('mahjonglab-practical-reference-history-v1',[]);
-    const row={id:practicalLog.matchId,mode:practicalLog.policy.mode,length:practicalLog.policy.length,hints:{pre:practicalLog.policy.preHint,post:practicalLog.policy.postReview},versions:practicalLog.versions,ruleConfig:practicalLog.ruleConfig,summary:practicalCore.summarize(practicalLog.decisions)};
+    const row={id:practicalLog.matchId,mode:practicalLog.policy.mode,length:practicalLog.policy.length,hints:{pre:practicalLog.policy.preHint,post:practicalLog.policy.postReview},versions:practicalLog.versions,ruleConfig:practicalLog.ruleConfig,summary:practicalCore.summarize(practicalLog.decisions),result:practicalLog.result??null};
     practicalLog.historyStorageStatus=store.save('mahjonglab-practical-reference-history-v1',practicalCore.upsertHistory(history,row))?'saved':'failed';
   }catch(e){console.warn('対局ログ保存失敗',e);}}
   function syncS42SavedAfterLateOpinion(){
     savePracticalLog();
-    if(!matchSaved||recordMode!=='measure'||debugUsed||!recordedMatchId)return;
-    const history=store.read(RECORD_KEY,[]);
-    const i=history.findIndex(x=>x?.matchId===recordedMatchId);
-    if(i<0)return;
-    history[i].s42=s42Aggregated();
-    store.save(RECORD_KEY,history);
-    store.save(S42_REVIEW_KEY,s42ReviewList());
-    renderStats();
+    if(matchSaved&&!debugUsed)renderStats();
   }
   function ownSeat() { return game ? game.model.player_id.indexOf(0) : 0; }
   function ownShoupai() { try {return human && human.shoupai;} catch {return null;} }
@@ -6219,6 +6220,8 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
     $('callTray').classList.add('hidden');$('coachOverlay').classList.add('hidden');
     $('startScreen').classList.remove('hidden');renderStats();
   }
+  $('statsRecordMode').addEventListener('change',renderStats);
+  $('statsCohort').addEventListener('change',renderStats);
   $('statsEast').addEventListener('click',()=>{statsMode=1;renderStats();});
   $('statsHalf').addEventListener('click',()=>{statsMode=2;renderStats();});
   $('tenhouRoom').addEventListener('change',()=>{refreshTenhouDan();renderStats();});
