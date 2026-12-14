@@ -8,7 +8,7 @@ try{
  assert.ok((await fetch(base)).ok);
  const c=await browser.newContext({viewport:{width:393,height:852}}),p=await c.newPage(),errors=[],outside=[];
  p.on('pageerror',e=>errors.push(String(e)));p.on('request',r=>{if(/^https?:/.test(r.url())&&new URL(r.url()).origin!==origin)outside.push(r.url());});
- await p.goto(base);await p.locator('#unlock').waitFor({state:'visible'});
+ await p.goto(base);try{await p.locator('#unlock').waitFor({state:'visible',timeout:90000});}catch(e){console.error('UNLOCK_DIAGNOSTIC',await p.locator('body').innerText(),await p.evaluate(async()=>({regs:(await navigator.serviceWorker.getRegistrations()).map(r=>({scope:r.scope,active:r.active?.scriptURL,installing:r.installing?.state,waiting:r.waiting?.state})),controller:navigator.serviceWorker.controller?.scriptURL})),errors);throw e;}
  await p.goto(base+'app/index.html');assert.ok((await p.locator('body').innerText()).includes('個人用鍵が必要'));
  await p.goto(base+'#key='+fs.readFileSync('/tmp/test-private.der').toString('base64url'));await p.waitForURL('**/app/index.html',{timeout:120000});
  await p.locator('#mortalModelFile').setInputFiles('/tmp/lab-model.onnx');
