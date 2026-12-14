@@ -10568,7 +10568,7 @@
       }
     },
     "practicalLab20261203": {
-      "status": "PERSONAL_V3_STATS_RESTORED_DELIVERY_RETRY",
+      "status": "PERSONAL_V3_STATS_RESTORED_MERGED_PAGES_PENDING",
       "branch": "product/lab-practical-phase0-20261203",
       "policy": "reports/2026-12-03-lab-practical-consensus-v1.md",
       "policyCommit": "f1ab758652a5abf2affcf325f0501b2507c7970e",
@@ -10740,7 +10740,7 @@
           ]
         }
       },
-      "next": "Verify encrypted delivery 49280442939, compare delivery head against main (personal-practical-v3 paths only), ensure README source f257639192c4fde664e82bb78d2a15e648e0fe89, PR merge, confirm Pages. No scheduled task.",
+      "next": "Verify Pages deployment 49280895187. Same key URL; no recurring tasks.",
       "product": {
         "branch": "product/lab-practical-phase1-20261204",
         "head": "f257639192c4fde664e82bb78d2a15e648e0fe89",
@@ -10981,14 +10981,21 @@
             },
             {
               "id": 49280442939,
-              "status": "in_progress",
-              "conclusion": null,
+              "status": "completed",
+              "conclusion": "success",
               "name": "encrypted startup retry with version handshake and diagnostics"
             }
           ],
           "scope": "Home stats restored using original terminal paipu summary; actual outcome rows saved alongside practical S42 metrics. Mode/length/hints/rule/model/encoder cohorts kept separate. Old practical S42-only history preserved; unavailable outcome fields excluded from outcome denominator, no guessed backfill. Legacy separate selector, current fixed rank-point evaluation only. Existing original tiles unchanged, same URL/key, cache access version stats1. Formal metrics remain disabled. No new Q decomposition integration requested; existing research preserved.",
           "testedStatsHead": "84ac61f1b7a5974e415d814b37180cc489a0fc7d",
-          "deliveryFix": "Version handshake after worker activation, network-first gate shell with offline cache fallback, access-only cache stats2. App and outcome aggregation unchanged."
+          "deliveryFix": "Version handshake after worker activation, network-first gate shell with offline cache fallback, access-only cache stats2. App and outcome aggregation unchanged.",
+          "deliveryHead": "df8bbb805c0f8722941ffbf4ca6ed6e3c8be8f15",
+          "pr": 135,
+          "mainMerge": "3b22125deaa668aa09321d2a59e59dc73a280d62",
+          "pagesRun": 49280895187,
+          "pagesStatus": "in_progress",
+          "pagesConclusion": null,
+          "actualIphoneTested": false
         }
       },
       "reportingPolicy": {
