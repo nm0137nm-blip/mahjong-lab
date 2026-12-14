@@ -10568,7 +10568,7 @@
       }
     },
     "practicalLab20261203": {
-      "status": "PERSONAL_V3_STATS_RESTORED_SOURCE_CI_PENDING",
+      "status": "PERSONAL_V3_STATS_RESTORED_DELIVERY_RETRY",
       "branch": "product/lab-practical-phase0-20261203",
       "policy": "reports/2026-12-03-lab-practical-consensus-v1.md",
       "policyCommit": "f1ab758652a5abf2affcf325f0501b2507c7970e",
@@ -10740,10 +10740,10 @@
           ]
         }
       },
-      "next": "Check all stats restoration CI runs including full match persistence 49278720558 and encrypted delivery 49278720445; if pass and delivery source matches, verify diff only personal-practical-v3 and merge PR then confirm Pages. Do not resume recurring tasks. Actual iPhone remains user-only verification.",
+      "next": "Verify encrypted delivery 49280442939, compare delivery head against main (personal-practical-v3 paths only), ensure README source f257639192c4fde664e82bb78d2a15e648e0fe89, PR merge, confirm Pages. No scheduled task.",
       "product": {
         "branch": "product/lab-practical-phase1-20261204",
-        "head": "84ac61f1b7a5974e415d814b37180cc489a0fc7d",
+        "head": "f257639192c4fde664e82bb78d2a15e648e0fe89",
         "nativeRun": 47229967431,
         "foundationRun": 47956922645,
         "browserRun": 47956922646,
@@ -10947,40 +10947,48 @@
           "actualIphoneTested": false
         },
         "statsRestore": {
-          "head": "84ac61f1b7a5974e415d814b37180cc489a0fc7d",
+          "head": "f257639192c4fde664e82bb78d2a15e648e0fe89",
           "runs": [
             {
               "id": 49278720389,
-              "name": "LAB practical Phase 1 foundation",
               "status": "completed",
-              "conclusion": "success"
-            },
-            {
-              "id": 49278720445,
-              "name": "LAB personal practical v3 delivery candidate",
-              "status": "in_progress",
-              "conclusion": null
-            },
-            {
-              "id": 49278720558,
-              "name": "LAB practical persisted decision review",
-              "status": "in_progress",
-              "conclusion": null
-            },
-            {
-              "id": 49278720337,
-              "name": "LAB practical WebKit and offline integration",
-              "status": "in_progress",
-              "conclusion": null
+              "conclusion": "success",
+              "name": "foundation"
             },
             {
               "id": 49278720777,
-              "name": "LAB practical real inference integration",
+              "status": "completed",
+              "conclusion": "success",
+              "name": "real inference"
+            },
+            {
+              "id": 49278720337,
+              "status": "completed",
+              "conclusion": "success",
+              "name": "WebKit offline"
+            },
+            {
+              "id": 49278720558,
+              "status": "completed",
+              "conclusion": "success",
+              "name": "UI persistence: 6 rounds, 92/92 valid, CPU 276"
+            },
+            {
+              "id": 49278720445,
+              "status": "completed",
+              "conclusion": "failure",
+              "name": "encrypted startup form timeout"
+            },
+            {
+              "id": 49280442939,
               "status": "in_progress",
-              "conclusion": null
+              "conclusion": null,
+              "name": "encrypted startup retry with version handshake and diagnostics"
             }
           ],
-          "scope": "Home stats restored using original terminal paipu summary; actual outcome rows saved alongside practical S42 metrics. Mode/length/hints/rule/model/encoder cohorts kept separate. Old practical S42-only history preserved; unavailable outcome fields excluded from outcome denominator, no guessed backfill. Legacy separate selector, current fixed rank-point evaluation only. Existing original tiles unchanged, same URL/key, cache access version stats1. Formal metrics remain disabled. No new Q decomposition integration requested; existing research preserved."
+          "scope": "Home stats restored using original terminal paipu summary; actual outcome rows saved alongside practical S42 metrics. Mode/length/hints/rule/model/encoder cohorts kept separate. Old practical S42-only history preserved; unavailable outcome fields excluded from outcome denominator, no guessed backfill. Legacy separate selector, current fixed rank-point evaluation only. Existing original tiles unchanged, same URL/key, cache access version stats1. Formal metrics remain disabled. No new Q decomposition integration requested; existing research preserved.",
+          "testedStatsHead": "84ac61f1b7a5974e415d814b37180cc489a0fc7d",
+          "deliveryFix": "Version handshake after worker activation, network-first gate shell with offline cache fallback, access-only cache stats2. App and outcome aggregation unchanged."
         }
       },
       "reportingPolicy": {
