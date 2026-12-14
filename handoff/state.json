@@ -10568,7 +10568,7 @@
       }
     },
     "practicalLab20261203": {
-      "status": "PERSONAL_V3_ORIGINAL_TILES_DEPLOYED_DEVICE_UNVERIFIED",
+      "status": "PERSONAL_V3_STATS_RESTORED_SOURCE_CI_PENDING",
       "branch": "product/lab-practical-phase0-20261203",
       "policy": "reports/2026-12-03-lab-practical-consensus-v1.md",
       "policyCommit": "f1ab758652a5abf2affcf325f0501b2507c7970e",
@@ -10740,10 +10740,10 @@
           ]
         }
       },
-      "next": "Original tiles deployed; open existing key URL again online; actual iPhone verification remains. No recurring tasks.",
+      "next": "Check all stats restoration CI runs including full match persistence 49278720558 and encrypted delivery 49278720445; if pass and delivery source matches, verify diff only personal-practical-v3 and merge PR then confirm Pages. Do not resume recurring tasks. Actual iPhone remains user-only verification.",
       "product": {
         "branch": "product/lab-practical-phase1-20261204",
-        "head": "84ec8a3187adf15d78bb0ab57a2932320e63c96b",
+        "head": "84ac61f1b7a5974e415d814b37180cc489a0fc7d",
         "nativeRun": 47229967431,
         "foundationRun": 47956922645,
         "browserRun": 47956922646,
@@ -10945,6 +10945,42 @@
           "pagesStatus": "completed",
           "pagesConclusion": "success",
           "actualIphoneTested": false
+        },
+        "statsRestore": {
+          "head": "84ac61f1b7a5974e415d814b37180cc489a0fc7d",
+          "runs": [
+            {
+              "id": 49278720389,
+              "name": "LAB practical Phase 1 foundation",
+              "status": "completed",
+              "conclusion": "success"
+            },
+            {
+              "id": 49278720445,
+              "name": "LAB personal practical v3 delivery candidate",
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "id": 49278720558,
+              "name": "LAB practical persisted decision review",
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "id": 49278720337,
+              "name": "LAB practical WebKit and offline integration",
+              "status": "in_progress",
+              "conclusion": null
+            },
+            {
+              "id": 49278720777,
+              "name": "LAB practical real inference integration",
+              "status": "in_progress",
+              "conclusion": null
+            }
+          ],
+          "scope": "Home stats restored using original terminal paipu summary; actual outcome rows saved alongside practical S42 metrics. Mode/length/hints/rule/model/encoder cohorts kept separate. Old practical S42-only history preserved; unavailable outcome fields excluded from outcome denominator, no guessed backfill. Legacy separate selector, current fixed rank-point evaluation only. Existing original tiles unchanged, same URL/key, cache access version stats1. Formal metrics remain disabled. No new Q decomposition integration requested; existing research preserved."
         }
       },
       "reportingPolicy": {
