@@ -1,0 +1,20 @@
+name: Existing feature matrix synthetic readiness
+on:
+  pull_request:
+    branches: [project-handoff]
+    paths: ['.github/workflows/private-matrix-readiness.yml','handoff/research-cloud/private_model_matrix.py','handoff/research-cloud/test_private_model_matrix.py']
+permissions:
+  contents: read
+jobs:
+  synthetic-only:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test matrix writer without real corpus or secrets
+        run: |
+          set -euo pipefail
+          python3 -m venv /tmp/matrix-env
+          /tmp/matrix-env/bin/pip install --quiet numpy==2.3.5
+          cd handoff/research-cloud
+          /tmp/matrix-env/bin/python -m unittest -v test_private_model_matrix
