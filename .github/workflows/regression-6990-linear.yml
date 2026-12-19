@@ -1,0 +1,81 @@
+name: 6990 complete corpus pooled linear regression
+on:
+  pull_request:
+    branches: [project-handoff]
+    paths: ['.github/workflows/regression-6990-linear.yml','handoff/research-cloud/regression_6990_linear.py']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: research-6990-linear-20261202
+  cancel-in-progress: false
+jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 65d69389f045929d989e3c8a523c351e04f1b2fc
+          path: cloud
+      - name: Verify pinned successful compute artifact metadata
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import os,json,urllib.request
+          root='https://api.github.com/repos/'+os.environ['GITHUB_REPOSITORY']+'/actions/'
+          def get(path):
+           q=urllib.request.Request(root+path,headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json'})
+           with urllib.request.urlopen(q,timeout=60) as r:return json.load(r)
+          r=get('runs/46599130655')
+          assert r['status']=='completed' and r['conclusion']=='success' and r['head_sha']=='d40af1721523e0cfbde73b8ea0ecf51d33f4c227'
+          a=get('artifacts/15558439169')
+          assert a['name']=='compute6990-pooled-linear-moments' and not a['expired'] and a['size_in_bytes']==4670984
+          assert a['digest']=='sha256:2b71f600a17d37a269ba80ed69412d3fb66269b09c6f133ade7c949ccd6887eb'
+          assert a['workflow_run']['id']==46599130655
+          print('Pinned computation artifact metadata PASS')
+          PY
+      - uses: actions/download-artifact@v4
+        with:
+          name: compute6990-pooled-linear-moments
+          run-id: 46599130655
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: /tmp/pooled-input
+      - name: Restore hash-pinned code-only feature registry
+        run: |
+          set -euo pipefail
+          umask 077
+          sudo install -d -m 0700 -o "$(id -u)" -g "$(id -g)" /mnt/data
+          mkdir -p /tmp/mlab_feature_v3 /mnt/data/mahjong_allseat_dev /mnt/data/mahjong_round_ev_dev_20261126
+          cat cloud/handoff/research-cloud/code-{1,2,3,4}.b64 | base64 -d > /tmp/cloud-code.zip
+          echo 'fbe260eec2ddd3e730eb64ef13d1394b10bd1fc39779506d220d681156bd3bd1  /tmp/cloud-code.zip' | sha256sum -c -
+          unzip -q /tmp/cloud-code.zip -d /tmp/mlab_feature_v3
+          cp /tmp/mlab_feature_v3/dependencies/mahjong_allseat_dev/* /mnt/data/mahjong_allseat_dev/
+          cp /tmp/mlab_feature_v3/dependencies/dev_fold_manifest.json /mnt/data/mahjong_round_ev_dev_20261126/
+          python3 -m venv /tmp/feature-venv
+          /tmp/feature-venv/bin/pip install --disable-pip-version-check --quiet numpy==2.3.5 orjson==3.11.9
+          cd /tmp/mlab_feature_v3
+          g++ -O3 -std=c++17 -shared -fPIC shape_cache.cpp -o shape_cache.so
+          g++ -O3 -std=c++17 -shared -fPIC shape_fast.cpp -o shape_fast2.so
+          g++ -O3 -std=c++17 -shared -fPIC shape_v5_fast.cpp -o shape_group_v5_fast.so
+          g++ -O3 -std=c++17 -shared -fPIC /mnt/data/mahjong_allseat_dev/shanten.cpp -o /mnt/data/mahjong_allseat_dev/shanten.so
+      - name: Fit nested group-fold pooled linear regression
+        env:
+          OPENBLAS_NUM_THREADS: '2'
+          OMP_NUM_THREADS: '2'
+          MKL_NUM_THREADS: '2'
+        run: |
+          set -euo pipefail
+          umask 077
+          /tmp/feature-venv/bin/python -u handoff/research-cloud/regression_6990_linear.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: regression-6990-linear-aggregate-report
+          path: linear-report/report.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: Clean temporary aggregate input and registry
+        if: always()
+        run: rm -rf /tmp/pooled-input /tmp/mlab_feature_v3 /tmp/allseat_candidates /tmp/mlab_private /tmp/cloud-code.zip /tmp/feature-venv /mnt/data/mahjong_allseat_dev /mnt/data/mahjong_round_ev_dev_20261126 linear-report
