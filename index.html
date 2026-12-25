@@ -544,8 +544,8 @@
 
   <div id="decisionOverlay" class="hidden" aria-hidden="true"></div>
   <div class="overlay coach-overlay hidden" id="coachOverlay" role="dialog" aria-modal="true" aria-label="牌効率の解説"><div class="modal coach-modal"><div class="modal-label">牌効率メモ</div><h2>直前の打牌を確認</h2><div id="coachModalBody"></div><button class="primary" id="closeCoachBtn" type="button">対局に戻る</button></div></div>
-  <div class="overlay hidden" id="resultOverlay" role="dialog" aria-modal="true" aria-labelledby="resultTitle"><div class="modal"><div class="modal-label" id="resultTag">局の結果</div><h2 id="resultTitle">流局</h2><p id="resultDetails"></p><div id="resultHandDetail" class="result-detail"></div><div id="resultDecisionReview" class="result-choice-review" hidden></div><div id="resultScores" class="result-scores"></div><button id="continueBtn" class="primary" type="button">次の局へ →</button></div></div>
-  <div class="overlay hidden" id="endOverlay" role="dialog" aria-modal="true" aria-labelledby="endTitle"><div class="modal"><div class="modal-label">FINISH</div><h2 id="endTitle">対局終了</h2><div id="endScores" class="result-scores"></div><div id="s42EndSummary" class="s42-review-pane"></div><div id="endLastReview" class="result-choice-review" hidden></div><button id="s42ReviewBtn" class="secondary" type="button" hidden>S42の大差候補局面を振り返る</button><button id="allReviewBtn" class="secondary" type="button" hidden>全判断を振り返る</button><p class="end-note">S42の生Q差は同一局面内の相対評価です。教育上の重要度は未校正です。</p><button id="restartBtn" class="primary" type="button">もう一度対局する →</button><button id="homeBtn" class="secondary" type="button">トップに戻る</button></div></div>
+  <div class="overlay hidden" id="resultOverlay" role="dialog" aria-modal="true" aria-labelledby="resultTitle"><div class="modal"><div class="modal-label" id="resultTag">局の結果</div><h2 id="resultTitle">流局</h2><p id="resultDetails"></p><div id="resultHandDetail" class="result-detail"></div><div id="resultDecisionReview" class="result-choice-review" hidden></div><div id="resultRoundAdvisor" class="result-choice-review" hidden></div><div id="resultScores" class="result-scores"></div><button id="continueBtn" class="primary" type="button">次の局へ →</button></div></div>
+  <div class="overlay hidden" id="endOverlay" role="dialog" aria-modal="true" aria-labelledby="endTitle"><div class="modal"><div class="modal-label">FINISH</div><h2 id="endTitle">対局終了</h2><div id="endScores" class="result-scores"></div><div id="s42EndSummary" class="s42-review-pane"></div><div id="endLastReview" class="result-choice-review" hidden></div><div id="endRoundAdvisor" class="result-choice-review"></div><button id="s42ReviewBtn" class="secondary" type="button" hidden>S42の大差候補局面を振り返る</button><button id="allReviewBtn" class="secondary" type="button" hidden>全判断を振り返る</button><p class="end-note">S42の生Q差は同一局面内の相対評価です。教育上の重要度は未校正です。</p><button id="restartBtn" class="primary" type="button">もう一度対局する →</button><button id="homeBtn" class="secondary" type="button">トップに戻る</button></div></div>
 <div class="overlay hidden" id="s42ReviewOverlay" role="dialog" aria-modal="true" aria-labelledby="s42ReviewTitle"><div class="modal"><div class="modal-label">S42 REVIEW</div><h2 id="s42ReviewTitle">局面の振り返り</h2><div id="s42ReviewBody"></div><div class="s42-review-control"><button id="s42ReviewPrev" class="secondary" type="button">← 前</button><button id="s42ReviewNext" class="secondary" type="button">次 →</button></div><button id="s42ReviewClose" class="primary" type="button">閉じる</button></div></div>
 <script>
 /* Original engine and CPU: Satoshi Kobayashi; MIT licensed. See vendor/*.txt */
@@ -5077,6 +5077,7 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
           announce(lastAction,true,f.l);
         }
         if(msg?.hule || msg?.pingju) {
+          recordAdvisorRoundResult(msg);
           pending=null;readyToNext=false;$('continueBtn').disabled=true;$('drawScoresBtn').disabled=true;
           game.stop(()=>{readyToNext=true;$('continueBtn').disabled=false;$('drawScoresBtn').disabled=false;redrawSoon();});
           if(msg.pingju) beginDrawPreview(msg.pingju);else {clearDrawPreview();showResult(msg);}
@@ -5978,8 +5979,9 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
   function advisorSave(value){const url=advisorUrl(value);if(!url)return null;try{localStorage.setItem(ADVISOR_KEY,url);}catch{}return url;}
   // An optional fragment configures the project locally; never send it to the repository.
   try{const h=new URLSearchParams(location.hash.slice(1));if(h.has('advisor')){advisorSave(h.get('advisor'));history.replaceState(null,'',location.pathname+location.search);}}catch{}
-  function advisorPrompt(entry,question=''){
-    const original=buildPhoenixPrompt(entry,'');if(!original)return null;
+  function advisorDecisionData(entry){
+    const row=entry?.practical;
+    const original=buildPhoenixPrompt(row?{...entry,legalChoices:row.legalChoices??entry.legalChoices,chosenMeld:entry.chosenMeld??row.chosenDetail,from:entry.from??row.legalChoices?.from}:entry,'');if(!original)return null;
     const marker='【判断時点の記録】\n',i=original.indexOf(marker);
     if(i<0)return null;
     const data=JSON.parse(original.slice(i+marker.length));
@@ -5993,12 +5995,72 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
     const source=entry.archiveLog||practicalLog;
     data.対局ルール=source?.ruleConfig??null;
     data.評価版=source?.versions??null;
+    return data;
+  }
+  function advisorPrompt(entry,question=''){
+    const data=advisorDecisionData(entry);if(!data)return null;
+    const marker='【判断時点の記録】\n';
     return "この局面について、麻雀に詳しい人に牌譜を見てもらう感覚で相談したいです。プロジェクト内の戦術書も参考にしながら、私の判断を一緒に考えてください。\n\n個別の質問があればそれを最優先に、なければ私の選択が妥当だったか、あなたならどうするかを最初に率直に教えてください。どちらも十分ありなら、無理に優劣をつけなくて構いません。\n\nそのうえで、この局面で本当に差がつくポイントを、具体的な牌や手牌の形、手役・打点、河、巡目、点数状況などと結びつけて説明してください。すべての観点を毎回網羅する必要はありません。候補を比較するときは、受け入れの先の変化や押し引きなど、判断が変わり得る要素も必要な範囲で触れてください。\n\nS42と意見が違う場合は、まず自分の戦術的な見解を示し、S42が重視している可能性のある要素を仮説として述べてください。S42に合わせて結論を作らず、僅差なら僅差と伝えてください。生Qは点数・確率・重大度ではなく、内部理由を断定できません。\n\n戦術書にこの局面に使える数値や判断基準があれば自然に織り込んでください。出典やページは実際に確認できる場合だけ示し、書籍の条件と今回の条件が違うときは区別してください。未計算の和了率・放銃率・期待点などは作らないでください。受け入れは見えている牌からの残枚数上限であり、山の実数ではありません。\n\n日本語で、上級者が対局後に話してくれるような自然な文章でお願いします。結論から入り、重要な理由を掘り下げ、必要なら次に似た場面で使える考え方を添えてください。固定の採点・章立て・全項目の羅列・データの読み上げは不要です。簡単な局面なら短く、複雑な局面なら必要なだけ詳しく。質問が具体的ならその答えに集中してください。\n\n判断時点の公開情報と合法行動だけを用い、結果論や非公開手牌・山の中身で判断しないでください。情報が不足している場合は必要な留保を付けてください。牌コードはm=萬、p=筒、s=索、z1〜7=東南西北白發中、0=赤5、_はツモ切り。副露の+は下家、=は対面、-は上家から鳴いた牌の直後。鳴かれた河牌と副露牌を二重計上しないでください。\n\n"+marker+JSON.stringify(data,null,2)+(question.trim()?'\n\n【質問】\n'+question.trim().slice(0,500):'');
   }
-  function renderExternalAdvisor(entry,target){
-    if(!entry?.scene)return;
+  // All indices below identify an actual round instance, including repeated honba.
+  function advisorPublicEvents(round){
+    if(!Array.isArray(round?.events)||!Number.isInteger(round.seat)||round.seat<0||round.seat>3)return [];
+    const seat=round.seat;
+    const keys={start_kyoku:['bakaze','dora_marker','kyoku','honba','kyotaku','oya','scores'],tsumo:['actor'],dahai:['actor','pai','tsumogiri'],reach:['actor'],reach_accepted:['actor'],chi:['actor','target','pai','consumed'],pon:['actor','target','pai','consumed'],daiminkan:['actor','target','pai','consumed'],ankan:['actor','consumed'],kakan:['actor','pai','consumed'],dora:['dora_marker'],hora:['actor','target','deltas'],ryukyoku:['deltas'],end_kyoku:[]};
+    return round.events.flatMap((e,i)=>{
+      if(!Object.prototype.hasOwnProperty.call(keys,e?.type))return [];
+      const out={eventIndex:i,type:e.type};
+      for(const k of keys[e.type])if(e[k]!==undefined)out[k]=e[k];
+      if(e.type==='tsumo')out.pai=e.actor===seat?e.pai??'?':'?';
+      if(e.type==='start_kyoku')out.ownInitialHand=Array.isArray(e.tehais?.[seat])?e.tehais[seat]:null;
+      return [out];
+    });
+  }
+  function advisorRoundReady(source,index){
+    const r=source?.rounds?.[index];return !!r&&(r.publicResults?.length>0||r.events?.some(e=>e.type==='end_kyoku'));
+  }
+  function advisorRoundPrompt(source,index,question=''){
+    if(!advisorRoundReady(source,index))return null;
+    const round=source.rounds[index],events=advisorPublicEvents(round),start=events.find(e=>e.type==='start_kyoku');
+    if(!start)return null;
+    const rows=(source.decisions||[]).filter(d=>d.round===index&&d.review?.scene).sort((a,b)=>a.sequence-b.sequence);
+    const decisions=rows.map(row=>{
+      const data=advisorDecisionData({...row.review,practical:row,archiveLog:source});
+      // River/event chronology supplied once; decision-specific facts retain independent snapshots.
+      if(!data)return null;
+      delete data.対局ルール;delete data.評価版;
+      return {sequence:row.sequence,eventCount:row.eventCount,ownDiscardCount:row.review.scene.ownDiscards??null,decision:data};
+    }).filter(Boolean);
+    const results=(round.publicResults||[]).map(r=>({type:r.type,winnerWind:r.winnerWind??null,loserWind:r.loserWind??null,drawName:r.drawName??null,fu:r.fu??null,han:r.han??null,deltasByWind:r.deltasByWind??null,scoresBeforePaymentByWind:r.scoresBeforePaymentByWind??null,scoresAfterPaymentByWind:r.scoresAfterPaymentByWind??null}));
+    const payload={対象局インデックス:index,対局形式:source.policy?.length===2?'半荘':source.policy?.length===1?'東風':null,対局ルール:source.ruleConfig??null,評価版:source.versions??null,自分の固定席ID:round.seat,局開始:start,公開イベント:events,判断履歴:decisions,終局時の公開結果:results,記録上の注意:'MJAIイベントは東1局から固定の0〜3席ID、各判断スナップショットと終局画面の点棒は当局の東南西北順。局開始oyaが当局の親ID。eventCountは判断直前の元イベント数でeventIndexがそれ未満の情報のみ当時利用可能。終局イベント・結果は事後情報。旧記録では複数和了・終局点数の記録が一部不足する場合がある。'};
+    return "この1局を、麻雀に詳しい人と牌譜検討するように振り返りたいです。プロジェクト内の戦術書を参考に、局開始時点の点数・残り局数・親子・配牌から、まずどんな局収支や最終着順を目指すべきだったか考えてください。例えば速度と打点、加点と失点回避、連荘や順位逆転の必要性など、この局で本当に意味のある狙いに絞ってください。\n\n局中の手牌進行、鳴き・立直・押し引き、他家の動きに沿って、当初の方針がどこで妥当だったか、状況の変化に応じて何を変えるべきだったかを検討してください。改善すべき判断があるなら具体的な巡目・牌・代替行動・理由を挙げ、重要なものから説明してください。問題がなければ無理に指摘を作らず、良かった判断も伝えてください。全打牌の逐一解説は不要ですが、S42と一致した手も含め局全体を見てください。\n\n実際の局収支と選択時点の期待局収支は別物です。最終順位率（1〜4着率）への影響も、残り局数・点差・ルール・局収支の分布を踏まえて、戦術書の実測や計算済み根拠がある場合だけ数値で説明し、なければ定性的な方向と判断条件を述べてください。未計算の和了率・放銃率・期待点・最終順位率は作らないでください。S42の生Qは局面内の相対評価で、点数・確率・重大度ではなく、局中のQ差を合算して期待損失としないでください。S42と違う見解も構いません。引用・出典は実際に資料を確認できた場合のみ示し、条件差を明記してください。\n\n後から分かった結果や他家情報を、それ以前の判断の評価に使わないでください。結果と戦術の評価を分け、記録が不足していれば明示してください。日本語の自然な文章で、全体の評価と狙い、重要な分岐、次に活かすことを必要な分量で。固定の採点・章立ては不要。個別の質問があれば優先してください。MJAI牌は1m〜9m等、5mr等は赤5、E/S/W/N/P/F/Cは東南西北白發中。判断スナップショットはm1〜m9等、m0等は赤5、z1〜7は東南西北白發中、_はツモ切り。副露の+は下家、=は対面、-は上家から鳴いた牌の直後。鳴かれた牌を二重計上しないでください。\n\n【1局の記録】\n"+JSON.stringify(payload)+(question.trim()?'\n\n【質問】\n'+question.trim().slice(0,500):'');
+  }
+  function recordAdvisorRoundResult(msg){
+    if(!practicalRound||!game)return;
+    const d=msg.hule||msg.pingju;if(!d)return;
+    const finite=n=>Number.isFinite(n)?n:null;
+    const wind=l=>Number.isInteger(l)&&l>=0&&l<4?WINDS[l]:null;
+    const before=game.model.player_id.map(id=>finite(game.model.defen[id]));
+    const delta=Array.from({length:4},(_,l)=>finite(d.fenpei?.[l]));
+    const result={type:msg.hule?(d.baojia==null?'tsumo':'ron'):'draw',winnerWind:msg.hule?wind(d.l):null,loserWind:msg.hule?wind(d.baojia):null,drawName:msg.pingju?String(d.name||'流局'):null,fu:finite(d.fu),han:finite(d.fanshu),deltasByWind:delta,scoresBeforePaymentByWind:before,scoresAfterPaymentByWind:before.map((n,l)=>n===null||delta[l]===null?null:n+delta[l])};
+    (practicalRound.publicResults??=[]).push(result);
+  }
+  function renderRoundAdvisorSelector(source,target,selected=null){
+    if(!source?.rounds)return;
+    const available=source.rounds.map((r,i)=>({r,i})).filter(({i})=>advisorRoundReady(source,i));
+    if(!available.length)return;
+    const wrap=el('section','');wrap.append(el('h3','','② 1局振り返り'));
+    const select=el('select','phoenix-input');select.setAttribute('aria-label','振り返る局');
+    const names={E:'東',S:'南',W:'西',N:'北'};
+    for(const {r,i} of available){const s=r.events?.find(e=>e.type==='start_kyoku');const o=el('option','',s?(names[s.bakaze]||s.bakaze)+s.kyoku+'局 '+s.honba+'本場（'+(i+1)+'局目）':'第'+(i+1)+'局');o.value=String(i);select.append(o);}
+    select.value=String(available.some(x=>x.i===selected)?selected:available.at(-1).i);
+    const content=el('div','');const refresh=()=>{content.replaceChildren();renderExternalAdvisor(null,content,{source,index:Number(select.value)});};
+    select.addEventListener('change',refresh);wrap.append(select,content);refresh();target.append(wrap);
+  }
+  function renderExternalAdvisor(entry,target,roundRequest=null){
+    if(roundRequest?!advisorRoundReady(roundRequest.source,roundRequest.index):!entry?.scene)return;
     const panel=el('details','phoenix-details');
-    panel.append(el('summary','','ChatGPTにこの判断を聞く'));
+    panel.append(el('summary','',roundRequest?'ChatGPTにこの1局を聞く':'① ChatGPTにこの判断を聞く'));
     const question=el('textarea','phoenix-input');question.rows=2;question.maxLength=500;question.placeholder='気になる点（任意）';question.setAttribute('aria-label','気になる点（任意）');
     const url=el('input','phoenix-input');url.type='url';url.placeholder='https://chatgpt.com/g/g-p-…';url.value=advisorStored()||'';url.setAttribute('aria-label','解説プロジェクトURL');
     const settings=el('details','phoenix-details');settings.open=!url.value;settings.append(el('summary','','解説プロジェクト設定（初回のみ）'),url);
@@ -6008,7 +6070,7 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
     const open=el('a','phoenix-open','麻雀アドバイザーを開く');open.target='_blank';open.rel='noopener noreferrer';
     const sync=()=>{const value=advisorUrl(url.value);if(value)open.href=value;else open.removeAttribute('href');};
     sync();url.addEventListener('input',sync);url.addEventListener('change',()=>{if(advisorSave(url.value)){sync();status.textContent='端末に設定しました。';}else status.textContent='ChatGPTプロジェクトのURLを確認してください。';});
-    copy.addEventListener('click',async()=>{let request;try{request=advisorPrompt(entry,question.value);}catch{status.textContent='局面情報を作成できませんでした。';return;}if(!request){status.textContent='局面記録なし';return;}if(advisorSave(url.value))sync();preview.value=request;
+    copy.addEventListener('click',async()=>{let request;try{request=roundRequest?advisorRoundPrompt(roundRequest.source,roundRequest.index,question.value):advisorPrompt(entry,question.value);}catch{status.textContent='局面情報を作成できませんでした。';return;}if(!request){status.textContent='局面記録なし';return;}if(advisorSave(url.value))sync();preview.value=request;
       try{await navigator.clipboard.writeText(request);preview.hidden=true;status.textContent='コピーしました。アドバイザーを開いて貼り付け、送信してください。';}
       catch{preview.hidden=false;preview.focus();preview.select();preview.setSelectionRange(0,request.length);status.textContent='自動コピーできませんでした。選択した文章を手動でコピーしてください。';}});
     open.addEventListener('click',ev=>{if(!advisorSave(url.value)){ev.preventDefault();settings.open=true;status.textContent='初回は解説プロジェクトURLを入力してください。';url.focus();}else sync();});
@@ -6175,6 +6237,8 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
     }
     $('continueBtn').textContent=willFinishAfterResult()?'終局 →':'次の局へ →';
     renderLastDecisionReview('resultDecisionReview',true);
+    const roundArea=$('resultRoundAdvisor');roundArea.replaceChildren();roundArea.hidden=true;
+    if(coachPost()&&advisorRoundReady(practicalLog,practicalLog.rounds.length-1)){roundArea.hidden=false;renderExternalAdvisor(null,roundArea,{source:practicalLog,index:practicalLog.rounds.length-1});}
     $('resultOverlay').classList.remove('hidden');
   }
 
@@ -6235,6 +6299,7 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
       section.append(el('p','s42-analysis-note',e.reason));body.append(section);
     }
     renderExternalAdvisor(x,body);
+    if(gameEnded||x.archiveLog)renderRoundAdvisorSelector(x.archiveLog||practicalLog,body,x.practical?.round);
     $('s42ReviewPrev').disabled=s42ReviewCursor===0;
     $('s42ReviewNext').disabled=s42ReviewCursor===s42ReviewRows.length-1;
   }
@@ -6258,6 +6323,7 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
     }
     renderS42End();
     renderLastDecisionReview('endLastReview',false);
+    const roundArea=$('endRoundAdvisor');roundArea.replaceChildren();renderRoundAdvisorSelector(practicalLog,roundArea);
     $('endOverlay').classList.remove('hidden');
   }
   function goHome() {
