@@ -5969,6 +5969,52 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
     target.append(el('p','s42-analysis-note','ショートカットは利用者が一度作成する必要があります。iPhoneのApple Intelligence/ChatGPT利用条件や上限に従います。麻雀LABはAPIキー・有料API・課金処理を持たず、上限時の有料経路への自動切替もありません。依頼内容はクリップボード経由で渡し、URLには含めません。生成した解説は手動貼り付けで最大12件まで端末内保存できます。解説の精度は保証されません。'));
     refresh();
   }
+  // Optional external adviser: only the selected, pre-decision public snapshot is exported.
+  const ADVISOR_KEY='mahjonglab-advisor-project-v1';
+  function advisorUrl(value){
+    try{const u=new URL(String(value).trim());return u.origin==='https://chatgpt.com'&&!u.username&&!u.password&&!u.search&&!u.hash&&/^\/g\/g-p-[a-zA-Z0-9-]+\/?$/.test(u.pathname)?u.origin+u.pathname.replace(/\/$/,''):null;}catch{return null;}
+  }
+  function advisorStored(){try{return advisorUrl(localStorage.getItem(ADVISOR_KEY));}catch{return null;}}
+  function advisorSave(value){const url=advisorUrl(value);if(!url)return null;try{localStorage.setItem(ADVISOR_KEY,url);}catch{}return url;}
+  // An optional fragment configures the project locally; never send it to the repository.
+  try{const h=new URLSearchParams(location.hash.slice(1));if(h.has('advisor')){advisorSave(h.get('advisor'));history.replaceState(null,'',location.pathname+location.search);}}catch{}
+  function advisorPrompt(entry,question=''){
+    const original=buildPhoenixPrompt(entry,'');if(!original)return null;
+    const marker='【判断時点の記録】\n',i=original.indexOf(marker);
+    if(i<0)return null;
+    const data=JSON.parse(original.slice(i+marker.length));
+    const e=entry.practical?.evaluation;
+    // Archive rows may not retain the older mortalOpinion object. Prefer validated Q.
+    if(e?.status==='ok'&&Array.isArray(e.q)){
+      data.S42={推奨:s42ActionLabel(e.recommended),選択行動:s42ActionLabel(e.chosen),選択順位:e.rank,最良との差_Q:e.gap,
+        合法Q:practicalCore.rankActions(e).map(a=>({行動:s42ActionLabel(a.index),Q:a.q,順位:a.rank,最良との差_Q:a.gap})),
+        注記:'同一局面の生Q。点数・確率・重大度・因果理由ではない。'};
+    }else if(entry.practical){data.S42=null;data.S42評価状態=e?.status||'未取得';}
+    const source=entry.archiveLog||practicalLog;
+    data.対局ルール=source?.ruleConfig??null;
+    data.評価版=source?.versions??null;
+    return 'この麻雀戦術プロジェクトの資料に基づいて、次の判断を解説してください。判断時点の公開情報だけで、候補の牌効率・打点・守備・着順を必要に応じて比較し、次回使える判断基準を示してください。S42は参考であり、内部理由・確率・期待点を推測で断定せず、不明な点は明示してください。資料の記述と一般的な推論も区別してください。牌コードはm=萬、p=筒、s=索、z1〜7=東南西北白發中、0=赤5、_はツモ切り。副露の+は下家、=は対面、-は上家から鳴いた牌の直後。鳴かれた河牌と副露牌を二重計上しないでください。\n\n'+marker+JSON.stringify(data,null,2)+(question.trim()?'\n\n【質問】\n'+question.trim().slice(0,500):'');
+  }
+  function renderExternalAdvisor(entry,target){
+    if(!entry?.scene)return;
+    const panel=el('details','phoenix-details');
+    panel.append(el('summary','','ChatGPTにこの判断を聞く'));
+    const question=el('textarea','phoenix-input');question.rows=2;question.maxLength=500;question.placeholder='気になる点（任意）';question.setAttribute('aria-label','気になる点（任意）');
+    const url=el('input','phoenix-input');url.type='url';url.placeholder='https://chatgpt.com/g/g-p-…';url.value=advisorStored()||'';url.setAttribute('aria-label','解説プロジェクトURL');
+    const settings=el('details','phoenix-details');settings.open=!url.value;settings.append(el('summary','','解説プロジェクト設定（初回のみ）'),url);
+    const status=el('p','s42-analysis-note');status.setAttribute('role','status');
+    const preview=el('textarea','phoenix-prompt');preview.readOnly=true;preview.rows=5;preview.hidden=true;preview.setAttribute('aria-label','手動コピー用の解説依頼');
+    const copy=el('button','primary','解説依頼をコピー');copy.type='button';
+    const open=el('a','phoenix-open','麻雀アドバイザーを開く');open.target='_blank';open.rel='noopener noreferrer';
+    const sync=()=>{const value=advisorUrl(url.value);if(value)open.href=value;else open.removeAttribute('href');};
+    sync();url.addEventListener('input',sync);url.addEventListener('change',()=>{if(advisorSave(url.value)){sync();status.textContent='端末に設定しました。';}else status.textContent='ChatGPTプロジェクトのURLを確認してください。';});
+    copy.addEventListener('click',async()=>{let request;try{request=advisorPrompt(entry,question.value);}catch{status.textContent='局面情報を作成できませんでした。';return;}if(!request){status.textContent='局面記録なし';return;}if(advisorSave(url.value))sync();preview.value=request;
+      try{await navigator.clipboard.writeText(request);preview.hidden=true;status.textContent='コピーしました。アドバイザーを開いて貼り付け、送信してください。';}
+      catch{preview.hidden=false;preview.focus();preview.select();preview.setSelectionRange(0,request.length);status.textContent='自動コピーできませんでした。選択した文章を手動でコピーしてください。';}});
+    open.addEventListener('click',ev=>{if(!advisorSave(url.value)){ev.preventDefault();settings.open=true;status.textContent='初回は解説プロジェクトURLを入力してください。';url.focus();}else sync();});
+    panel.append(question,settings,copy,preview,open,status,el('p','s42-analysis-note','自動送信・自動解説なし。対局データはコピー操作をしたときだけクリップボードに渡します。'));
+    target.append(panel);
+  }
   function openCoachDetails() {
     if(!lastFeedback||liveReviewBlocked())return;
     const x=lastFeedback,body=$('coachModalBody');body.replaceChildren();
@@ -5983,6 +6029,7 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
     try{renderS42EfficiencyChoices(x,efficient);}catch(e){console.warn('牌効率詳細の表示失敗',e);efficient.append(el('p','s42-analysis-note','牌効率の詳細を表示できませんでした。'));}
     try{renderS42QDetails(x,qpanel);}catch(e){console.warn('S42詳細の表示失敗',e);qpanel.append(el('p','s42-analysis-note','定量評価の詳細を表示できませんでした。'));}
     body.append(efficient,qpanel,coachpanel);
+    renderExternalAdvisor(x,body);
     let coachBuilt=false;
     const select=which=>{
       efficient.classList.toggle('s42-hidden',which!=='eff');
@@ -6187,6 +6234,7 @@ window.MAHJONG_INLINE_IMAGES = {"p9":"data:image/gif;base64,R0lGODlhUABwAOYAAAQc
       for(const [label,lines] of [['1. 観測事実・計算値',e.facts],['2. S42評価',e.model],['3. What-if実測',['上の実測ボタンが利用できる場合のみ比較します。未実測なら結論はありません。']],['4. 一般戦術原則',e.principles]]){section.append(el('h3','',label));for(const line of lines)section.append(el('p','s42-analysis-note',line));}
       section.append(el('p','s42-analysis-note',e.reason));body.append(section);
     }
+    renderExternalAdvisor(x,body);
     $('s42ReviewPrev').disabled=s42ReviewCursor===0;
     $('s42ReviewNext').disabled=s42ReviewCursor===s42ReviewRows.length-1;
   }

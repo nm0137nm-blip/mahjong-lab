@@ -2,7 +2,7 @@ name: LAB personal practical v3 delivery candidate
 on:
   push:
     branches: ['product/lab-practical-phase1-20261204']
-    paths: ['.github/workflows/lab-personal-practical-v3.yml','scripts/personal-practical-v3/**']
+    paths: ['index.html','.github/workflows/lab-personal-practical-v3.yml','scripts/personal-practical-v3/**']
   workflow_dispatch:
 concurrency:
   group: personal-practical-v3-delivery
@@ -22,6 +22,11 @@ jobs:
         with:
           ref: release/personal-practical-v3-20261208
           path: delivery
+      - name: Verify adviser export contract and app syntax
+        run: |
+          node --test product/tests/practical/advisor-export.test.mjs
+          python -c "from pathlib import Path; Path('/tmp/lab-app.js').write_text(Path('product/index.html').read_text().split('<script>',1)[1].split('</script>',1)[0])"
+          node --check /tmp/lab-app.js
       - name: Audit fixed binaries and prepare distribution notices
         run: |
           set -euo pipefail
