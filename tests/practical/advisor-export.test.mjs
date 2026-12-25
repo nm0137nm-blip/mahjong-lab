@@ -20,3 +20,10 @@ test('round export isolates honba, masks opponent draws and concealed hands, use
  assert.equal(ctx.f.advisorRoundPrompt({rounds:[{seat:0,events:[initial]}]},0),null);
 });
 test('round review available at coach result and all completed match ends, no live real-mode gate removal',()=>{assert.ok(s.includes('if(coachPost()&&advisorRoundReady'));assert.ok(s.includes('renderRoundAdvisorSelector(practicalLog,roundArea)'));assert.ok(s.includes('if(gameEnded||x.archiveLog)renderRoundAdvisorSelector'));});
+
+test('both modes require concrete verified book examples and independent advice, not generic references',()=>{
+ const decision=ctx.f.advisorPrompt({},'');
+ const round=ctx.f.advisorRoundPrompt({rounds:[{seat:0,events:[{type:'start_kyoku',bakaze:'E',kyoku:1,tehais:[[],[],[],[]]},{type:'end_kyoku'}]}],decisions:[]},0,'');
+ for(const p of [decision,round])for(const phrase of ['麻雀アドバイザー 解説ガイド・模範解答集','解説者自身ならどうするか','私の実際の判断に対するアドバイス','具体的な牌姿・実戦例・比較表・グラフ・統計値','共通点・相違点','関連する具体例を確認できない場合','数値・牌姿・出典を捏造しない'])assert.ok(p.includes(phrase),phrase);
+ assert.ok(round.includes('解説者自身なら配牌から何を狙い'));
+});
